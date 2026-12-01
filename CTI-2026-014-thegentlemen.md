@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-014"
-version: "1.5"
+version: "1.6"
 tipo: "Perfil de actor"
 foco_regional: "Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -10,7 +10,7 @@ actor: "TheGentlemen · Storm-2697"
 fecha: "2026-09-15"
 caduca: "2026-12-15"
 autor: "Célula CTI"
-distribucion: "Actualizado el 2026-11-19 con medición propia de victimología (§E-2.3: 1.020 víctimas reclamadas en 2026 y 129 latinoamericanas, 9 de ellas chilenas) y con las dos reivindicaciones de alto perfil del mes (§E-2.2): la de NVIDIA, listada sin prueba y negada por la compañía, y la de DirecTV, que no aparece en ninguna fuente. Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
+distribucion: "Actualizado el 2026-12-01 con la campaña en tanda del 30-11-2026 —27 reclamaciones en nueve minutos, catorce países y cinco latinoamericanas, corroborada de forma independiente por una segunda fuente que describe 37 en menos de 48 horas— y con el delta de victimología: 1.066 víctimas de 2026 y 132 latinoamericanas (§E-2.4, `KJ-11`). Actualizado el 2026-11-19 con medición propia de victimología (§E-2.3: 1.020 víctimas reclamadas en 2026 y 129 latinoamericanas, 9 de ellas chilenas) y con las dos reivindicaciones de alto perfil del mes (§E-2.2): la de NVIDIA, listada sin prueba y negada por la compañía, y la de DirecTV, que no aparece en ninguna fuente. Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-014
@@ -122,6 +122,9 @@ contradiría el modelo actual centrado en borde de red.
 publicado** —y **no lo verificamos**—, y **probable** *(55–80 %)* que las tres
 capacidades nuevas estén en uso real. **Confianza: alta para el registro, baja
 para el uso.** *Consecuencia:* se añade la hipótesis de caza `H-13` (`T-4`) sobre relevo de NTLM, y una advertencia operativa: **`Velociraptor` en un servidor que no esté en el inventario de respuesta a incidentes es una anomalía, no una tranquilidad.**
+
+**KJ-11.** **Publicó veintisiete reclamaciones en nueve minutos el 30-11-2026, catorce países y cinco latinoamericanas, y una segunda fuente independiente describe la misma campaña como 37 víctimas en menos de 48 horas.** La tanda entró entre las **08:18:23 y las 08:27:25 UTC** —nueve minutos y dos segundos—, con **27 de 27 con dominio** y **0 de 27 con captura de pantalla**; veintitrés de las veintisiete declaran **la misma fecha de ataque, el 25-11-2026**. Doce días antes hubo otra tanda menor: **13 entradas en cuatro minutos**, once de ellas con desplazamiento de un día. Valoramos **muy probable** *(80–95 %)* que las veintitrés con fecha común correspondan a **una campaña de explotación comprimida en el tiempo y no a veintitrés intrusiones independientes**, y la razón de que no sea mera especulación sobre el campo de fecha es doble: **este actor es el segundo que menos rellena ese campo de toda la cartera** —coincidencia del 39,5 % sobre 1.066 registros, frente al 92,4 % de Qilin (`CTI-2026-046` §O-3.2)—, de modo que cuando declara una fecha suele estar declarando algo; y **un tercero observó la misma compresión temporal de forma independiente**. **Confianza: moderada** — la compresión está corroborada por dos fuentes, pero **ninguna fuente identifica la vía de acceso de la campaña**, y sin eso no podemos distinguir una explotación masiva de un lote de accesos comprado (`O-7`, `H-14`). *Consecuencia operativa:* si fue explotación masiva de un dispositivo de borde —la vía que `KJ-2` ya documenta para este actor—, **el 25-11-2026 es una fecha de caza concreta** y las organizaciones de la región con el mismo producto perimetral deben revisar ese día en sus registros (§E-2.4).
+
 
 ---
 
@@ -325,8 +328,8 @@ La emisión original de este informe situaba ~868 víctimas acumuladas a septiem
 | `90` | Países alcanzados en total | **La mayor dispersión geográfica de toda la cartera** |
 | `46` | Registros con referencia de prensa | Indicio de confirmación por terceros |
 | `55` | Técnicas documentadas, en 13 tácticas | Segundo inventario del top 10 tras Qilin (71) |
-| `41 %` | Entradas con fecha de ataque igual a la de publicación | **Declara fecha anterior y distinta en el 59 %** |
-| `19 / 41` | Víctimas de 7 días por fecha de ataque / por publicación | **×2,2** (`CTI-2026-046` §O-3.1) |
+| `41 %` | Entradas con fecha de ataque igual a la de publicación | **Declara fecha anterior y distinta en el 59 %.** · **Y es lo que hace útil a este actor:** el campo es derivado y su valor por omisión es el día de observación (`CTI-2026-046` §O-3.2), de modo que **una coincidencia baja significa que el campo SÍ aporta información aquí** — es el segundo actor más informativo de la cartera tras `settra` (0 %) |
+| `19 / 41` | Víctimas de 7 días por fecha de ataque / por publicación | **×2,2** (`CTI-2026-046` §O-3.1). **Y para este actor la divergencia es real**, no artefacto del campo, precisamente porque su coincidencia es baja (§O-3.2 del mismo informe) |
 | `50` | Pico de publicaciones en un día (31-10-2026) | **Publica en tandas**, como INC Ransom |
 
 ### El reparto regional: dieciséis países
@@ -384,6 +387,102 @@ Tres elementos del inventario publicado no estaban en las versiones anteriores:
 > comprometido se suele leer como señal de que **alguien está investigando**.
 > Aquí puede ser señal de que **alguien está dentro**, y la única forma de
 > distinguirlo es un inventario de dónde la ha desplegado el propio equipo.
+
+## E-2.4 La campaña en tanda del 30 de noviembre de 2026 *(añadida en la versión 1.6)*
+
+> **Esta sección se añade en la versión 1.6.** `E-2.3` midió el acumulado al
+> 19-11-2026. Lo que sigue es el delta al 01-12-2026 y, sobre todo, **la tanda
+> que lo produce**, que es lo que tiene valor operativo.
+
+### El delta
+
+<!-- cti:stats -->
+
+| Cifra | 19-11-2026 | 01-12-2026 | Lectura |
+|---|---|---|---|
+| Víctimas reclamadas en 2026 | 1.020 | **1.066** | +46 en doce días |
+| Víctimas latinoamericanas | 129 | **132** | +3 |
+| **Brasil** | 36 | **38** | El mayor de la región para este actor |
+| México · Colombia | 24 · 11 | **26 · 13** | +2 cada uno |
+| **Chile** | **9** | **9** | **Sin cambio: ninguna víctima chilena nueva** |
+| Países alcanzados | 90 | **89** | Medido de nuevo sobre el censo del año |
+
+**La lectura regional no cambia, y conviene repetirla porque es contraintuitiva:**
+este actor sigue siendo **el de mayor dispersión regional de la cartera —132
+víctimas latinoamericanas, 16 países— y sigue teniendo menos de la mitad de las
+víctimas chilenas de Qilin (9 frente a 21)**. Gana en amplitud, no en Chile.
+
+### La tanda, que es el hallazgo
+
+| Medida | Tanda del **30-11-2026** | Tanda del **24-11-2026** |
+|---|---|---|
+| Entradas | **27** | 13 |
+| Ventana de observación | **08:18:23 → 08:27:25 UTC** | 18:51:57 → 18:56:06 UTC |
+| Duración | **9 min 02 s** | 4 min 09 s |
+| Países distintos | **14** | — |
+| Latinoamericanas | **5** (BR 2, CO 2, MX 1) | 1 (MX) |
+| **Con dominio** | **27 de 27** | — |
+| **Con captura de pantalla** | **0 de 27** | — |
+| Con referencia de prensa | 1 de 27 | — |
+| **Fecha de ataque declarada común** | **23 de 27 declaran el 25-11-2026** | 11 de 13 a un día |
+
+**Las cinco latinoamericanas de la tanda del 30-11**, todas con dominio y todas
+declarando el 25-11-2026 como fecha de ataque:
+
+| País | Sector |
+|---|---|
+| **Brasil** | Servicios profesionales |
+| **Brasil** | **Gobierno y defensa** |
+| **Colombia** | **Salud** |
+| **Colombia** | Otros |
+| **México** | Tecnología |
+
+**No se reproducen los nombres**, conforme a la regla de higiene de
+`CTI-2026-048` §E-4: son reclamaciones de sitio de filtración y ninguna
+organización ha confirmado nada. Sí conviene decir que **una fuente
+independiente nombra la víctima colombiana del sector salud**, lo que la hace
+verificable por un tercero, y que **las 27 traen dominio**, de modo que toda la
+tanda es verificable por quien quiera hacerlo.
+
+### Por qué la fecha común de 23 entradas es una señal y no ruido
+
+Es la pregunta que decide si esto vale algo. **Veintitrés organizaciones de trece
+países y doce sectores no se comprometen el mismo día por casualidad**, pero
+tampoco basta con que el adversario escriba la misma fecha: el campo de fecha de
+ataque del rastreador es **derivado**, y en dos tercios de los registros del año
+es simplemente el día de observación (`CTI-2026-046` §O-3.2).
+
+**Dos razones para tomarlo en serio en este caso concreto, y una para no pasarse.**
+
+1. **Este actor es de los que menos rellenan ese campo.** Su coincidencia es del
+   **39,5 % sobre 1.066 registros**, frente al 92,4 % de Qilin, el 95,8 % de
+   `BrainCipher` o el 100 % de `pixelleaks`. Sólo `settra` (0 % sobre 122) es más
+   informativo. **Cuando este actor declara una fecha, suele estar declarando
+   algo.** Y el desplazamiento de la tanda —cinco días exactos— cae en un valor
+   que sólo tiene el **1,6 %** de la masa del censo: no es el valor por omisión.
+2. **Un tercero observó la misma compresión temporal sin nuestros datos.** Una
+   fuente independiente describe una campaña de este actor con **37 supuestas
+   víctimas en menos de 48 horas**, y entre las latinoamericanas que nombra está
+   la víctima colombiana del sector salud que nuestra tanda contiene. **Las dos
+   mediciones no coinciden en la cifra** —27 en nueve minutos frente a 37 en 48
+   horas—, lo que es esperable porque miden ventanas distintas, **pero coinciden
+   en el hecho**: hubo una campaña comprimida.
+3. **Y la razón para no pasarse:** *ninguna fuente dice cómo entró.* Sin vía de
+   acceso, una campaña comprimida es compatible con dos cosas muy distintas —la
+   explotación masiva de un dispositivo de borde, que es la vía que `KJ-2` ya
+   documenta para este actor, o **un lote de accesos comprado a un corredor y
+   ejecutado en serie**—. Este informe **no elige** entre las dos (`H-14`).
+
+<!-- cti:note type="warn" -->
+
+> ⚠ **Lo que hay que hacer con esto, y tiene fecha.** Si la hipótesis de
+> explotación masiva es la correcta, **el 25-11-2026 es una fecha de caza
+> concreta**. Una organización de la región con el mismo tipo de dispositivo
+> perimetral que `KJ-2` describe debería **revisar los registros de
+> autenticación y de VPN de los días 24 a 26 de noviembre de 2026** antes de que
+> roten. No es una recomendación genérica de higiene: es una ventana de siete
+> días que se cierra.
+
 
 ## E-2.1 Foco regional: Chile y Latinoamérica
 
@@ -1347,6 +1446,7 @@ de A.3.
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| **1.6** | **2026-12-01** | **La campaña en tanda del 30-11-2026, corroborada por una segunda fuente, y el delta de victimología.** Se añade §E-2.4 y `KJ-11`: **27 reclamaciones observadas en nueve minutos y dos segundos** (08:18:23 → 08:27:25 UTC), **catorce países**, **27 de 27 con dominio**, **0 de 27 con captura**, y **23 de las 27 declarando la misma fecha de ataque, el 25-11-2026**; más una tanda menor de 13 entradas en cuatro minutos el 24-11. **Cinco de las veintisiete son latinoamericanas** —Brasil ×2, incluida una de gobierno y defensa; Colombia ×2, incluida una de salud; México ×1—, todas con dominio y **sin nombres reproducidos** conforme a `CTI-2026-048` §E-4. **Una fuente independiente describe la misma campaña como 37 víctimas en menos de 48 horas y nombra la víctima colombiana de salud**, de modo que la compresión temporal está corroborada por dos mediciones que no comparten datos. Delta del censo: **1.066 víctimas de 2026 y 132 latinoamericanas** (frente a 1.020 y 129 el 19-11), con **Chile sin cambio en 9** — el actor sigue ganando en amplitud y no en Chile. **Se añade la lectura nueva de dos filas de §E-2.3** a la luz de `CTI-2026-046` §O-3.2: la coincidencia del `41 %` deja de ser sólo una propiedad del actor y pasa a ser **la razón por la que su campo de fecha es informativo** —es el segundo actor menos relleno de la cartera tras `settra`—, y la divergencia `19 / 41` de ×2,2 se marca como **real y no artefacto** por ese mismo motivo. **No se extiende `caduca`:** sigue en 2026-12-15 —a catorce días—, porque esta versión añade victimología y una campaña, y no revalida los juicios técnicos de septiembre. **Queda pendiente la decisión de reemisión antes de esa fecha** |
 | **1.5** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1070.001` → `T1685.005`, `T1562.001` → `T1685`, `T1562.004` → `T1686`. **Y corrige dos errores de origen que la comprobación contra el catálogo destapó:** `T1548.008` **no existe en ATT&CK**, y el procedimiento que describía —CVE-2025-7771 en `ThrottleStop.sys`, un controlador firmado y vulnerable— es `T1068`; y `T1562.008` era *Disable Cloud Logs*, mientras que el procedimiento escrito (`wevtutil`, registro AutoLogger/GlobalLogger de WMI) es el de eventos de **Windows**, de modo que migra a `T1685.001` y no a `T1685.002` como indicaría la tabla de revocación. **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` | Célula CTI |
 | 1.0 | 2026-09-15 | Emisión inicial. Todo-fuente externa; §O-4 pendiente de telemetría propia |
 | 1.1 | 2026-09-15 | **Incorporación del eje regional Chile/LATAM** (fuentes 13–17): nuevo KJ-7; §E-2.1 con contexto chileno y obligación regulatoria; §O-6.1 con cronología regional y contraste con la alerta `AIA26-00012` del CSIRT Nacional; hipótesis de caza H-10 a H-12; detecciones D-13 y D-14; decisiones E-f a E-h; brechas G-8 a G-11. **Cambio de juicio:** el acceso inicial deja de considerarse exclusivamente por explotación de CVE — se añade la vía de cuenta válida con credenciales de infostealer como concurrente y no cubierta por el parcheo |

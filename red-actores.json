@@ -2592,9 +2592,9 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-044",
-   "d": "Familia de proxy residencial con 230 de las 524 direcciones de mando y control vivas del ecosistema, el 43,9 %. Aprovisionó dieciséis direcciones en un solo bloque en seis horas el 23-11-2026",
+   "d": "Familia de proxy residencial con 206 de las 535 direcciones de mando y control vivas del ecosistema, el 38,5 %. Aprovisiona bloques consecutivos enteros de golpe: cuatro en tres semanas, en cuatro sistemas autónomos y cuatro países.",
    "a": "-",
-   "af": "Medición propia del 24-11-2026 sobre la telemetría en vivo. Su huella de servicio es abanico 12337-12406 con reino de autenticación Proxy, verificada en Shodan el 22-11-2026"
+   "af": "Medición propia del 01-12-2026. Dos veces se han medido diez días exactos entre una dirección aislada en un /24 nuevo y el bloque que la sigue: la avanzadilla avisa. Baja de 230 a 206 mientras el total sube: es rotación."
   },
   {
    "id": "potassium",
