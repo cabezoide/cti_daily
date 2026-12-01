@@ -16,9 +16,9 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 
 | Informe | Tema | Tipo | Versión de | Ver. | TLP | Vigencia | Formatos |
 |---|---|---|---|---|---|---|---|
-| `CTI-2026-014` | TheGentlemen · Storm-2697 | Perfil de actor | 2026-12-01 | 1.6 | `TLP:CLEAR` | **por caducar** · 14 d | [md](CTI-2026-014-thegentlemen.md) · [html](CTI-2026-014-thegentlemen.html) |
-| `CTI-2026-015` | Qilin · Agenda · Storm-1934 | Perfil de actor | 2026-12-01 | 1.4 | `TLP:CLEAR` | vigente · 15 d | [md](CTI-2026-015-qilin.md) · [html](CTI-2026-015-qilin.html) |
-| `CTI-2026-016` | LockBit 5.0 · ChuongDong | Perfil de actor | 2026-11-21 | 1.2 | `TLP:CLEAR` | vigente · 15 d | [md](CTI-2026-016-lockbit5.md) · [html](CTI-2026-016-lockbit5.html) |
+| `CTI-2026-014` | TheGentlemen · Storm-2697 | Perfil de actor | 2026-12-01 | 1.7 | `TLP:CLEAR` | vigente · 62 d | [md](CTI-2026-014-thegentlemen.md) · [html](CTI-2026-014-thegentlemen.html) |
+| `CTI-2026-015` | Qilin · Agenda · Storm-1934 | Perfil de actor | 2026-12-01 | 1.5 | `TLP:CLEAR` | vigente · 62 d | [md](CTI-2026-015-qilin.md) · [html](CTI-2026-015-qilin.html) |
+| `CTI-2026-016` | LockBit 5.0 · ChuongDong | Perfil de actor | 2026-12-01 | 1.3 | `TLP:CLEAR` | vigente · 62 d | [md](CTI-2026-016-lockbit5.md) · [html](CTI-2026-016-lockbit5.html) |
 | `CTI-2026-017` | FamousSparrow · SparroWocky | Perfil de actor | 2026-11-17 | 1.2 | `TLP:CLEAR` | vigente · 78 d | [md](CTI-2026-017-famoussparrow.md) · [html](CTI-2026-017-famoussparrow.html) |
 | `CTI-2026-018` | Abuso de dominios de primer nivel | Evaluación estratégica | 2026-11-21 | 1.1 | `TLP:CLEAR` | vigente · 76 d | [md](CTI-2026-018-abuso-tld.md) · [html](CTI-2026-018-abuso-tld.html) |
 | `CTI-2026-019` | ARTEX · framework ofensivo agéntico | Evaluación estratégica | 2026-11-21 | 1.2 | `TLP:CLEAR` | vigente · 77 d | [md](CTI-2026-019-artex.md) · [html](CTI-2026-019-artex.html) |
@@ -47,7 +47,7 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 | `CTI-2026-042` | Devman · Funky Mantis · Dire Wolf · Sauron | Perfil de ecosistema | 2026-11-19 | 1.0 | `TLP:CLEAR` | vigente · 80 d | [md](CTI-2026-042-emergentes.md) · [html](CTI-2026-042-emergentes.html) |
 | `CTI-2026-043` | Operation ShadowCloud · BRONZE SANDCASTLE · GitDoor · GraphDoor | Perfil de operación sin atribuir | 2026-11-21 | 1.1 | `TLP:CLEAR` | vigente · 78 d | [md](CTI-2026-043-shadowcloud.md) · [html](CTI-2026-043-shadowcloud.html) |
 | `CTI-2026-044` | Redes de bots de DDoS y de proxy residencial · 33 familias | Perfil de ecosistema | 2026-12-01 | 1.6 | `TLP:CLEAR` | vigente · 49 d | [md](CTI-2026-044-redes-bots.md) · [html](CTI-2026-044-redes-bots.html) |
-| `CTI-2026-045` | Liso | Perfil de red de bots | 2026-12-01 | 1.6 | `TLP:CLEAR` | vigente · 49 d | [md](CTI-2026-045-liso.md) · [html](CTI-2026-045-liso.html) |
+| `CTI-2026-045` | Liso | Perfil de red de bots | 2026-12-01 | 1.7 | `TLP:CLEAR` | vigente · 49 d | [md](CTI-2026-045-liso.md) · [html](CTI-2026-045-liso.html) |
 | `CTI-2026-046` | Akira · Akira_v2 · Megazord · (linaje discutido) Conti | Perfil de operación de extorsión | 2026-12-01 | 1.2 | `TLP:CLEAR` | vigente · 80 d | [md](CTI-2026-046-akira.md) · [html](CTI-2026-046-akira.html) |
 | `CTI-2026-047` | INC Ransom · Inc Ransom · (marca hermana) Lynx | Perfil de operación de extorsión | 2026-11-19 | 1.0 | `TLP:CLEAR` | vigente · 80 d | [md](CTI-2026-047-incransom.md) · [html](CTI-2026-047-incransom.html) |
 | `CTI-2026-048` | n0n · N0n | Perfil de operación de extorsión | 2026-11-19 | 1.0 | `TLP:CLEAR` | vigente · 49 d | [md](CTI-2026-048-n0n.md) · [html](CTI-2026-048-n0n.html) |
@@ -86,7 +86,7 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 | Indicadores en listas planas | 1362 |
 | Indicadores en el índice con contexto | 3691 |
 | Caducados (exigen revisión) | 0 |
-| Por caducar en 14 días | 1 — `CTI-2026-014` |
+| Por caducar en 14 días | 0 |
 | Informe más reciente | 2026-11-24 |
 | Nodos del mapa de relaciones | 280, con 327 relaciones — [`red-actores-3d.html`](red-actores-3d.html) |
 

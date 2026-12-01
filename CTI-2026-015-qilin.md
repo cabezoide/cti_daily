@@ -2,15 +2,15 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-015"
-version: "1.4"
+version: "1.5"
 tipo: "Perfil de actor"
 foco_regional: "Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "Qilin · Agenda · Storm-1934"
 fecha: "2026-09-16"
-caduca: "2026-12-16"
+caduca: "2027-02-01"
 autor: "Célula CTI"
-distribucion: "Actualizado el 2026-12-01 con la víctima chilena número veintiuno (§E-2.2) y con el hallazgo que la acompaña: las veintiuna víctimas chilenas de este actor tienen la fecha de ataque igual a la de observación, de modo que el expediente no contiene la fecha de ningún incidente chileno —lo que importa para los plazos de la Ley 21.663— (`KJ-11`). Actualizado el 2026-11-19 con medición propia de victimología sobre un rastreador público: 1.221 víctimas reclamadas en 2026 y 122 latinoamericanas, de las cuales 20 chilenas (§E-2.1). Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
+distribucion: "Revalidado el 2026-12-01 (v1.5): se MODIFICA KJ-8 porque hubo acción policial —un miembro central detenido en Osaka y extraditado a Alemania, anunciado por la policía japonesa el 08-10-2026— y la operación NO se desmanteló, lo que pone a prueba y refuerza KJ-1 (§O-2.1). Caducidad extendida a 2027-02-01 con revalidación PARCIAL declarada: KJ-3, KJ-4 y KJ-5 no se han revalidado. Actualizado el 2026-12-01 con la víctima chilena número veintiuno (§E-2.2) y con el hallazgo que la acompaña: las veintiuna víctimas chilenas de este actor tienen la fecha de ataque igual a la de observación, de modo que el expediente no contiene la fecha de ningún incidente chileno —lo que importa para los plazos de la Ley 21.663— (`KJ-11`). Actualizado el 2026-11-19 con medición propia de victimología sobre un rastreador público: 1.221 víctimas reclamadas en 2026 y 122 latinoamericanas, de las cuales 20 chilenas (§E-2.1). Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-015
@@ -76,7 +76,7 @@ forma sostenida durante cinco trimestres consecutivos**, con 1.358 víctimas
 reivindicadas entre abril de 2025 y marzo de 2026 —un crecimiento del 443 %
 interanual— y un acumulado histórico próximo a las 2.100 organizaciones desde 2022.
 Valoramos **casi con certeza** *(95–99 %)* que siga operativa durante los próximos
-seis meses en ausencia de acción policial.
+seis meses. **La versión 1.5 retira la condición «en ausencia de acción policial», porque dejó de ser hipotética: hubo acción policial en octubre de 2026 y la operación siguió publicando** —80 reclamaciones en noviembre, entre ellas la víctima chilena veintiuna— (§O-2.1, `KJ-11`, `KJ-12`).
 **Confianza: alta.** *Base:* concordancia de seis trackers independientes (Black Kite, Check Point, Emsisoft, Breachsense, Halcyon, Cyble) sobre el liderazgo, pese a discrepancias de ±5 % en las cifras absolutas.
 
 **KJ-2.** El vector de acceso inicial dominante es **el borde de red: dispositivos
@@ -125,8 +125,8 @@ presión económica sobre los afiliados (tasa de pago en mínimo histórico, ~23
 degrade la operación en los próximos seis meses.
 **Confianza: moderada.** *Base:* serie mensual de un único tracker (Breachsense, B-2); la interpretación económica procede de Halcyon y Group-IB y no está corroborada por evidencia interna del actor.
 
-**KJ-8.** **Ningún gobierno ha emitido atribución formal, sanción ni acusación contra
-Qilin a la fecha de este informe**, y el actor ha ampliado su plataforma con
+**KJ-8** *(modificado en v1.5; véase `KJ-12`)*. **Ningún gobierno ha emitido atribución formal ni sanción contra
+Qilin como operación —pero sí hay un procedimiento penal contra un miembro central, y eso ya no se puede decir como lo decía la versión 1.4**, y el actor ha ampliado su plataforma con
 extorsión multicanal (DDoS integrado, «Call Lawyer», periodistas internos, chatbot
 de negociación). Valoramos **posibilidad real** *(45–55 %)* de rebranding o pivote de
 infraestructura en los próximos 12 meses, lo que **invalidaría los indicadores
@@ -145,6 +145,12 @@ descifrador gratuito, que colapsaría la economía del programa de afiliados.
 **KJ-10.** **Y tiene el inventario de capacidades más amplio de los 426 grupos que el rastreador sigue: 71 técnicas en 15 tácticas.** Entre lo que ese inventario añade a este informe hay tres elementos que merecen nombre propio: **Evilginx**, un marco de suplantación con intermediación que **sirve para derrotar el segundo factor**; **el actualizador del sensor en la nube de un producto de seguridad conocido, `upd.exe`, usado como herramienta**; y un **controlador de gestión de energía de un fabricante de portátiles empleado como controlador vulnerable firmado**. Valoramos **alta** la confianza en el inventario como dato publicado, y **no lo verificamos**. *Consecuencia, y es la que reordena las medidas de este expediente:* **si usa Evilginx, el segundo factor basado en códigos no protege el acceso inicial**, y la medida correcta es **segundo factor resistente a suplantación** —claves de paso o certificados de dispositivo—, no cualquier segundo factor (`E-2.1`).
 
 **KJ-11.** **Hay una víctima chilena nueva —la vigesimoprimera del año— y el expediente chileno de este actor no contiene la fecha de ningún ataque.** La reclamación se observó el **30-11-2026**, trae dominio y captura de pantalla en el rastreador, y **no está confirmada por la organización afectada ni tiene referencia de prensa**; dos fuentes públicas la nominan y este informe no reproduce el nombre, conforme a la regla de higiene de `CTI-2026-048` §E-4. Con ella Chile pasa de **20 a 21** y Latinoamérica de 122 a **125** sobre **1.248** víctimas de 2026 (§E-2.2). *Y el hallazgo que importa más que el recuento:* **las veintiuna víctimas chilenas, 21 de 21, tienen la fecha de ataque igual al día de observación, y ninguna de las veintiuna tiene referencia de prensa.** Como ese campo es derivado y su valor por omisión es el día de observación (`CTI-2026-046` §O-3.2, `KJ-9`), **no sabemos cuándo ocurrió ninguno de los veintiún incidentes chilenos de este actor**. Valoramos **casi con certeza** *(≥99 %)* el recuento y **casi con certeza** *(≥99 %)* la ausencia de fecha de incidente utilizable. **Confianza: alta para las dos cosas** — es aritmética sobre el censo del año. *Consecuencia, y es jurídica además de analítica:* **ninguna fecha de este expediente sirve para situar un incidente chileno en los plazos de notificación de la Ley 21.663**, y quien la use para eso estará datando el incidente por el día en que un rastreador vio la publicación. La fecha de observación acota **por arriba** —el ataque ocurrió antes— y nada más (§E-2.2).
+
+**KJ-12 (nuevo en v1.5; modifica `KJ-8`).** **Hubo acción policial contra esta operación en 2026, y la operación no se detuvo: las dos mitades del hecho importan igual.** Un ciudadano ruso de 28 años, descrito por las fuentes como **miembro central o destacado y no como el jefe**, fue **detenido en Osaka** y **extraditado a Alemania**; la Agencia Nacional de Policía de Japón lo anunció el **08-10-2026**, y el Tribunal Superior de Tokio aprobó la extradición conforme a la ley japonesa. La orden alemana se refiere a **un ataque a una empresa de logística en septiembre de 2024**, con cifrado y extorsión de **más de 160.000 dólares en criptomoneda**. Valoramos **casi con certeza** *(≥99 %)* el hecho de la detención y la extradición, por concordancia de **cuatro fuentes independientes** y de un anuncio oficial. **Confianza: alta para el hecho; moderada para las fechas**, porque las fuentes discrepan —la mayoría sitúa el traslado el 02-10-2026 y una lo sitúa en junio, con la detención en mayo—. *Lo que esto cambia en `KJ-8`:* **ya no es cierto que no haya acusación contra nadie de esta operación.** Sigue siendo cierto que **no hay sanción, ni incautación, ni aviso conjunto, ni atribución formal contra Qilin como organización**, y **no se ha anunciado ningún desmantelamiento** (§O-2.1).
+
+**KJ-13 (nuevo en v1.5).** **Y el dato que convierte la detención en información defensiva y no en una nota de prensa: la operación absorbió la pérdida sin inflexión medible.** Medición propia del 01-12-2026, serie mensual de 2026: **113 · 127 · 142 · 107 · 112 · 77 · 127 · 161 · 74 · 128 · 80**. El traslado del detenido y su anuncio caen en **octubre**, y octubre es **el tercer mes más alto del año con 128 reclamaciones**. Valoramos **muy probable** *(80–95 %)* que la detención de un miembro central **no degrade la capacidad operativa de este programa de afiliados en los próximos seis meses**. **Confianza: moderada** — es una ausencia de efecto medida sobre una sola fuente y una sola variable, el recuento de publicaciones, que no mide ingresos ni número de afiliados. *Consecuencia para la postura, y es la razón de que este juicio exista:* **no se debe reducir la prioridad de este actor por la noticia de la detención.** Es la lección que `CTI-2026-040` y `CTI-2026-042` documentaron cuatro veces en otra forma —la marca se apaga y la capacidad sigue—, y aquí se observa sin que la marca se haya apagado siquiera.
+
+**KJ-14 (nuevo en v1.5).** **Su programa de afiliados produjo al segundo actor del ranking, y este expediente no lo decía.** Fuentes de proveedor y de análisis sitúan al administrador de **TheGentlemen** —`CTI-2026-014`, segundo del año con 1.066 reclamaciones— como **antiguo afiliado de Qilin que operaba bajo el nombre `ArmCorp`**. Valoramos **probable** *(55–80 %)* el vínculo, que ya está recogido en `CTI-2026-014` y **no estaba en este informe**. **Confianza: moderada** — es atribución de proveedor sobre un alias de foro, no identificación confirmada. *Consecuencia estratégica, y no es menor:* **el riesgo de este programa de afiliados no termina en las víctimas que Qilin reivindica.** Un afiliado formado aquí se convirtió en un competidor con 1.066 víctimas propias y **la mayor dispersión geográfica de la cartera**, de modo que **las TTP de este informe describen también a su descendencia** — que es el argumento de transferencia que `CTI-2026-046` `KJ-8` hace para otro actor.
 
 ---
 
@@ -466,20 +472,35 @@ sin filtrar por informe —**46 reclamaciones en 15 grupos distintos**—:
 | **`qilin`** | **21** | **Sí — este informe** |
 | `thegentlemen` | 9 | Sí — `CTI-2026-014` |
 | `safepay` | 2 | Sí — `CTI-2026-058` |
-| **`Deadlock`** | **2** | **No** |
-| **`lockbit5`** | **2** | **No** |
-| `direwolf` · `interlock` · `lynx` · `apt73` · `AiLock` · `Majinahanashi` · `Aoqin` · `ms13089` | 1 cada uno | **No** (ocho grupos) |
-| `incransom` · `anubis` | 1 cada uno | Sí |
+| `lockbit5` | 2 | **Sí — `CTI-2026-016`**, que lo nombra «LockBit 5.0» |
+| **`Deadlock`** | **2** | **NO** |
+| `direwolf` | 1 | Sí — `CTI-2026-042`, como «Dire Wolf» |
+| `lynx` · `incransom` | 1 cada uno | Sí — `CTI-2026-047`, que cubre las dos marcas |
+| `anubis` | 1 | Sí — `CTI-2026-041` |
+| **`interlock` · `apt73` · `AiLock` · `Majinahanashi` · `Aoqin` · `ms13089`** | **1 cada uno** | **NO** (seis grupos) |
+
+<!-- cti:note type="warn" -->
+
+> ⚠ **Cuidado con la lista de «actores sin informe» del parte de vigilancia.**
+> Correlaciona por nombre y **falla cuando el rótulo del informe no coincide
+> literalmente con el del rastreador**: `CTI-2026-016` cubre `lockbit5` pero se
+> titula «LockBit 5.0», `CTI-2026-047` cubre `lynx` e `incransom` bajo «INC
+> Ransom», y `CTI-2026-042` cubre `direwolf` como «Dire Wolf». **Cuatro grupos
+> de esta tabla estuvieron un rato clasificados como descubiertos y no lo
+> están.** Comprobar informe a informe antes de afirmar una laguna.
 
 **Qilin concentra 21 de las 46 reclamaciones chilenas del año: el 45,7 % de toda
 la exposición chilena medida**, y más del doble que el segundo. Eso **confirma y
 precisa** `KJ-9`, que daba la cifra sobre el top 10 —20 de 30— en vez de sobre el
 censo completo.
 
-*Y el hueco que esta tabla destapa, que es trabajo de colección y no de este
-informe:* **diez de los quince grupos con víctima chilena no tienen informe en
-esta cartera**, y dos de ellos —`Deadlock` y `lockbit5`— tienen **dos cada uno**.
-Queda anotado como requisito de colección en §14.
+*Y la cobertura, que es la otra lectura de la tabla:* **la cartera cubre 38 de
+las 46 reclamaciones chilenas del año —el 82,6 %— con ocho expedientes**. Las
+**ocho restantes (17,4 %) están repartidas en siete grupos sin informe**, y de
+ellos **sólo `Deadlock` tiene más de una**. Queda anotado como requisito de
+colección en §14, con esa prioridad y no con otra: **seis de los siete tienen
+una sola víctima chilena**, y el `Anexo D` de `CTI-2026-042` existe
+precisamente para no abrir expediente a cada uno.
 
 
 ## E-3. Tendencia y pronóstico
@@ -570,6 +591,75 @@ exclusión CEI es una convención de todo el ecosistema y puede adoptarse como b
 falsa deliberada; el nombre chino del grupo es evidencia de que el actor manipula
 señales de origen. **La atribución de origen no debe usarse como base para decisiones
 operativas**: la defensa no cambia según dónde estén.
+
+## O-2.1 La acción policial de octubre de 2026, y el alcance de esta revalidación *(añadida en la versión 1.5)*
+
+> **Esta sección se añade en la versión 1.5 y modifica `KJ-8`**, que la versión
+> 1.4 formulaba como ausencia total de respuesta estatal.
+
+### Lo que ocurrió
+
+| Elemento | Dato | Valoración |
+|---|---|---|
+| Persona | Ciudadano **ruso de 28 años** | **Miembro central o destacado**, no el jefe de la operación. Dos titulares lo llaman «líder» y su propio cuerpo de texto dice «miembro destacado» |
+| Detención | **Osaka, Japón** | Una fuente la sitúa en **mayo de 2026**, en un hotel |
+| Extradición | **A Alemania** | Aprobada por el **Tribunal Superior de Tokio** conforme a la ley japonesa de extradición |
+| Fecha del traslado | **02-10-2026** según la mayoría de las fuentes | **Una fuente lo sitúa en junio.** La discrepancia no se resuelve |
+| Anuncio | **08-10-2026**, Agencia Nacional de Policía de Japón | Es el elemento oficial del expediente |
+| Cargos | Ataque a **una empresa de logística en septiembre de 2024**: intrusión, cifrado y extorsión de **más de 160.000 dólares** en criptomoneda | Un caso concreto, no la operación entera |
+| Desmantelamiento | **Ninguno anunciado** | No hay incautación de infraestructura ni cierre del sitio de filtración |
+
+**Cuatro fuentes independientes** y un anuncio oficial concuerdan en el hecho
+central. Discrepan en dos cosas que no resolvemos: **la fecha exacta del
+traslado** y **si existe o no relación de extradición entre Japón y Alemania**
+—una fuente afirma que no hay tratado y otra describe una relación funcional;
+lo que consta es que el tribunal japonés revisó y aprobó la solicitud—.
+
+### Lo que NO cambia, y conviene enunciarlo con precisión
+
+**`KJ-8` se modifica, no se refuta.** Sigue siendo cierto, al 01-12-2026, que
+**no hay sanción financiera, ni incautación, ni aviso conjunto de varias
+agencias, ni atribución formal contra Qilin como organización.** Lo que deja de
+ser cierto es que no haya **ningún** procedimiento penal contra nadie de esta
+operación: hay uno, en Alemania, contra una persona.
+
+**Y lo que la medición propia añade —que es lo que hace esto accionable—:** la
+operación **no acusó el golpe de forma medible**. Serie mensual de 2026:
+
+| Mes | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | **10** | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Reclamaciones | 113 | 127 | 142 | 107 | 112 | 77 | 127 | 161 | 74 | **128** | 80 |
+
+**Octubre —el mes del traslado y del anuncio— es el tercer mes más alto del
+año.** Noviembre baja a 80, pero 80 está por encima de septiembre (74) y de
+junio (77), meses sin ninguna acción policial: **la variación es la normal de
+esta serie.** De ahí `KJ-13`, y de ahí la retirada de la condición «en ausencia
+de acción policial» de `KJ-1`: **la condición se puso a prueba y el juicio
+aguantó.**
+
+### Qué se ha revalidado en esta versión y qué NO
+
+<!-- cti:note type="warn" -->
+
+> ⚠ **La revalidación es PARCIAL. La caducidad se extiende al 2027-02-01 y no
+> más allá precisamente por eso**, y los juicios técnicos de septiembre siguen
+> sin verificación nueva.
+
+| Juicio | Estado al 01-12-2026 | Cómo |
+|---|---|---|
+| `KJ-1` · liderazgo y continuidad | **Revalidado**, y se le retira una condición | Medición propia: 1.248 reclamaciones en 2026 y actividad sostenida tras la acción policial (`KJ-13`) |
+| `KJ-2` · acceso por borde de red | **Revalidado** | Fuentes de 2026 siguen vinculando a este actor con la omisión de autenticación de **PAN-OS** y con una vulnerabilidad de **VPN de Check Point** que, según un agregador, entró en el catálogo de vulnerabilidades explotadas de CISA tras actividad atribuida a Qilin. **No hemos leído el catálogo en origen**: queda como `G-11` |
+| `KJ-8` · impunidad | **MODIFICADO** → `KJ-12` | Detención y extradición, con anuncio oficial |
+| `KJ-9` · victimología medida | **Revalidado y ampliado** | §E-2.2: 1.248 / 125 / 21 |
+| `KJ-3` · neutralización de EDR por BYOVD | **NO revalidado** | Sigue apoyado en el análisis de binario de abril de 2026. Ninguna fuente nueva lo confirma ni lo refuta |
+| `KJ-4` · cifradores ELF dentro de WSL | **NO revalidado** | Sigue siendo hipótesis sobre nuestra propia cobertura (`G-7`) |
+| `KJ-5` · ventana de 3 a 6 días | **NO revalidado** | Sigue siendo mediana de proveedor de otras geografías |
+| `KJ-10` · inventario de capacidades | **NO revalidado** | Es dato publicado de un rastreador, no verificado |
+
+**En consecuencia: los `Anexo A`, `X-1`, `X-2` y `X-3` de este informe NO están
+revalidados**, y su caducidad efectiva es la que cada indicador declare, no la
+del documento.
+
 
 ## O-3. Modelo de negocio / de operación
 
@@ -1220,7 +1310,8 @@ level: critical
 | G-7 | Cobertura de detección de WSL y de carga de controladores no verificada en nuestra flota | KJ-4 se formula como hipótesis sobre nosotros y no como hecho | Prueba de emulación adversaria (purple team) de las técnicas T1211, T1562.001 y T1202 contra la pila actual | Alta |
 | G-8 | IOC del Anexo A limitados y de 2025 | El Anexo A tiene valor casi nulo como bloqueo preventivo | Suscripción a la fuente de IOC de proveedor con actualización continua; integración en TIP con caducidad automática a 30 días | Media |
 | **G-9** | **No se conoce la fecha de ningún incidente chileno de este actor.** Las 21 reclamaciones chilenas traen la fecha de ataque igual al día de observación, y ese campo es derivado (`CTI-2026-046` §O-3.2) | **`KJ-11`, §E-2.2, §O-6.** Ninguna fecha del expediente sirve para situar un incidente en los plazos de la Ley 21.663, y la cronología regional sólo mide ritmo de publicación | Pedir a la ANCI, por los canales de intercambio sectorial, **las fechas de conocimiento declaradas** de los incidentes notificados y atribuidos a este actor; y en cada reclamación nueva, comprobar si el sitio de filtración publica una fecha propia distinta de la del rastreador | **Alta** |
-| **G-10** | **Diez de los quince grupos con reclamación chilena en 2026 no tienen informe en esta cartera**, y `Deadlock` y `lockbit5` tienen dos cada uno (§E-2.2) | No afecta a los juicios de este informe, pero **el 54,3 % de la exposición chilena medida está fuera de la cartera**, y la priorización de `KJ-9` se construyó sobre el top 10 y no sobre el censo chileno | Aplicar el triaje del `Anexo D` de `CTI-2026-042` a `Deadlock` y `lockbit5` en la próxima jornada de vigilancia, por ser los dos únicos con más de una víctima chilena | **Alta** |
+| **G-10** | **Siete grupos con reclamación chilena en 2026 no tienen informe en esta cartera**, y entre ellos sólo `Deadlock` tiene más de una víctima (§E-2.2) | No afecta a los juicios de este informe. La cartera cubre **38 de las 46 reclamaciones chilenas del año (82,6 %)**; las ocho restantes (17,4 %) están repartidas en siete grupos, seis de ellos con una sola | Aplicar el triaje del `Anexo D` de `CTI-2026-042` a **`Deadlock`** en la próxima jornada, por ser el único sin informe con dos víctimas chilenas. Los otros seis **no justifican expediente** por ahora: una línea en la lista de vigilancia | **Media** |
+| **G-11** *(nueva en 1.5)* | **No hemos leído en origen el catálogo de vulnerabilidades explotadas de CISA** para confirmar que la vulnerabilidad de VPN de Check Point entró en él por actividad atribuida a este actor | `KJ-2` se revalida apoyándose en la mención de un agregador. Si la entrada del catálogo no cita a Qilin, la revalidación de `KJ-2` queda en una sola fuente | Consultar el catálogo KEV directamente por `CVE-2026-50751` y por `CVE-2026-0257`, y leer la nota de Arctic Wolf en original | Alta |
 
 ---
 
@@ -1333,7 +1424,8 @@ firma no confiable, tal como se expresa en D-6.
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
-| **1.4** | **2026-12-01** | **Víctima chilena número veintiuno, y el hallazgo de que el expediente chileno no contiene la fecha de ningún ataque.** Se añade §E-2.2 con el delta sobre el censo del año —**1.248 víctimas de 2026, 125 latinoamericanas, 21 chilenas**, frente a 1.221 / 122 / 20 el 19-11— y la reclamación chilena observada el **30-11-2026**, con dominio y captura pero **sin confirmación de la organización ni referencia de prensa**; **no se reproduce el nombre**, conforme a la regla de higiene de `CTI-2026-048` §E-4. Se añade `KJ-11` con el hallazgo principal: **las 21 reclamaciones chilenas, 21 de 21, tienen la fecha de ataque igual al día de observación, y ninguna tiene prensa**; como ese campo es derivado (`CTI-2026-046` §O-3.2), **no se conoce la fecha de ningún incidente chileno de este actor**, lo que tiene consecuencia jurídica para los plazos de la Ley 21.663 y se advierte expresamente porque §E-2.1 y §O-6 dan fechas por víctima que alguien podría tomar por fechas de incidente. **Se MODIFICA la lectura de dos filas de §E-2.1** —la del `93 %`, que la versión 1.2 interpretó como «publica casi siempre el mismo día», y la del `24 / 24`, que presentaba la coincidencia de las dos bases como corroboración—: **las cifras se conservan como se midieron y se corrige lo que significan.** Se añade además el contexto que faltaba: sobre el **censo chileno completo —46 reclamaciones en 15 grupos—, Qilin concentra el 45,7 %**, lo que precisa `KJ-9`, que lo daba sobre el top 10; y se destapa que **diez de esos quince grupos no tienen informe**, dos de ellos con dos víctimas chilenas cada uno. **No se extiende `caduca`:** sigue en 2026-12-16, porque esta versión añade victimología y corrige una lectura de método, y no revalida los juicios técnicos de septiembre | Célula CTI |
+| **1.5** | **2026-12-01** | **Revalidación para evitar la caducidad del 2026-12-16, y la MODIFICACIÓN de `KJ-8`: hubo acción policial.** Se añade §O-2.1 y tres juicios. **`KJ-12` modifica `KJ-8`:** un ciudadano ruso de 28 años, **miembro central y no el jefe**, fue **detenido en Osaka y extraditado a Alemania**, con anuncio de la Agencia Nacional de Policía de Japón el **08-10-2026** y aprobación del Tribunal Superior de Tokio; la orden alemana es por un ataque a una empresa de logística en septiembre de 2024 con extorsión de más de 160.000 dólares. Cuatro fuentes independientes concuerdan en el hecho y discrepan en la fecha del traslado —la mayoría el 02-10, una en junio—, y la discrepancia **no se resuelve**. **`KJ-8` se modifica y NO se refuta:** sigue siendo cierto que no hay sanción, incautación, aviso conjunto ni atribución formal contra Qilin como organización, y **no se ha anunciado desmantelamiento**; deja de ser cierto que no haya ningún procedimiento penal contra nadie de la operación. **`KJ-13`: la operación absorbió la pérdida sin inflexión medible** —serie mensual 113·127·142·107·112·77·127·161·74·**128**·80, con octubre, el mes del traslado y del anuncio, como **tercer mes más alto del año**—, de donde se sigue **no reducir la prioridad del actor por la noticia**. Por eso **`KJ-1` pierde la condición «en ausencia de acción policial»**: dejó de ser hipotética y el juicio aguantó. **`KJ-14`: su programa de afiliados produjo al segundo actor del ranking** —el administrador de TheGentlemen (`CTI-2026-014`, 1.066 reclamaciones) operaba antes como afiliado de Qilin bajo el nombre `ArmCorp`—, vínculo que ya estaba en ese informe y **no en éste**. **`caduca` SE EXTIENDE a 2027-02-01 con revalidación PARCIAL declarada** en una tabla de §O-2.1: `KJ-1`, `KJ-2`, `KJ-8` y `KJ-9` revalidados; **`KJ-3`, `KJ-4`, `KJ-5` y `KJ-10` NO**, y en consecuencia **el `Anexo A`, `X-1`, `X-2` y `X-3` no están revalidados** y su caducidad efectiva es la de cada indicador. Brecha nueva **`G-11`**: no se ha leído en origen el catálogo KEV de CISA que sostiene parte de la revalidación de `KJ-2` | Célula CTI |
+| **1.4** | **2026-12-01** | **Víctima chilena número veintiuno, y el hallazgo de que el expediente chileno no contiene la fecha de ningún ataque.** Se añade §E-2.2 con el delta sobre el censo del año —**1.248 víctimas de 2026, 125 latinoamericanas, 21 chilenas**, frente a 1.221 / 122 / 20 el 19-11— y la reclamación chilena observada el **30-11-2026**, con dominio y captura pero **sin confirmación de la organización ni referencia de prensa**; **no se reproduce el nombre**, conforme a la regla de higiene de `CTI-2026-048` §E-4. Se añade `KJ-11` con el hallazgo principal: **las 21 reclamaciones chilenas, 21 de 21, tienen la fecha de ataque igual al día de observación, y ninguna tiene prensa**; como ese campo es derivado (`CTI-2026-046` §O-3.2), **no se conoce la fecha de ningún incidente chileno de este actor**, lo que tiene consecuencia jurídica para los plazos de la Ley 21.663 y se advierte expresamente porque §E-2.1 y §O-6 dan fechas por víctima que alguien podría tomar por fechas de incidente. **Se MODIFICA la lectura de dos filas de §E-2.1** —la del `93 %`, que la versión 1.2 interpretó como «publica casi siempre el mismo día», y la del `24 / 24`, que presentaba la coincidencia de las dos bases como corroboración—: **las cifras se conservan como se midieron y se corrige lo que significan.** Se añade además el contexto que faltaba: sobre el **censo chileno completo —46 reclamaciones en 15 grupos—, Qilin concentra el 45,7 %**, lo que precisa `KJ-9`, que lo daba sobre el top 10; y se mide la cobertura: **la cartera cubre 38 de las 46 reclamaciones chilenas con ocho expedientes (82,6 %)**, y las ocho restantes se reparten en siete grupos sin informe de los que **sólo `Deadlock` tiene más de uno**. **Se advierte además de que la lista de «actores sin informe» del parte de vigilancia correlaciona por nombre y falla** cuando el rótulo del informe no es literal —`CTI-2026-016` cubre `lockbit5` como «LockBit 5.0», `CTI-2026-047` cubre `lynx` e `incransom`, `CTI-2026-042` cubre `direwolf`—, de modo que hay que comprobar informe a informe antes de afirmar una laguna. **No se extiende `caduca`:** sigue en 2026-12-16, porque esta versión añade victimología y corrige una lectura de método, y no revalida los juicios técnicos de septiembre | Célula CTI |
 | **1.3** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1070.001`, `T1562.001`, `T1562.006`, `T1562.009`, `T1574.002` → `T1574.001`, `T1685`, `T1685.005`, `T1688`. Son referencias que un `Tnnnn` bien formado no delata y que se copian de informes viejos. **Dos filas se funden en una:** `T1562.001` y `T1562.006` van las dos a `T1685`, y se conservan los dos procedimientos —Defender y `EDRSandblast`, más la supresión de ETW— para no perder lo que el informe medía. **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` contra el catálogo oficial | Célula CTI |
 | 1.0 | 2026-09-16 | Emisión inicial | Célula CTI |
 | 1.2 | 2026-11-19 | **Actualización de victimología con medición propia** sobre un rastreador público (§E-2.1, nuevos `KJ-9` y `KJ-10`): **1.221 víctimas reclamadas en 2026 —la cifra más alta de cualquier actor medido en esta cartera— y 122 latinoamericanas, de las cuales 20 chilenas**, con el reparto completo por país y la comparación con los diez actores del top 10 sobre los mismos datos. **Qilin concentra veinte de las treinta víctimas chilenas del conjunto**, lo que cuantifica la priorización que la versión 1.0 pedía. Se añade además lo que el inventario de capacidades publicado —**71 técnicas en 15 tácticas, el más amplio de los 426 grupos del rastreador**— aporta al expediente, con tres elementos nuevos: **Evilginx**, que **invalida el segundo factor por código como protección del acceso inicial** y obliga a exigir factor resistente a suplantación; **el actualizador del sensor de un producto de seguridad usado como herramienta**, que no se puede bloquear y hay que detectar por comportamiento; y un **controlador de gestión de energía usado como BYOVD**. **La caducidad NO se extiende**: sigue en 2026-12-16, porque esta versión añade victimología y capacidades publicadas, y no revalida los juicios técnicos de septiembre. **Se repara además la clave `distribucion` del frontmatter, que contenía un byte de control desde el commit inicial del repositorio** | Célula CTI |
