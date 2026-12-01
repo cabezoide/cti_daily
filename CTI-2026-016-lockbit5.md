@@ -2,15 +2,15 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-016"
-version: "1.2"
+version: "1.3"
 tipo: "Perfil de actor"
 foco_regional: "Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "LockBit 5.0 · ChuongDong"
 fecha: "2026-09-16"
-caduca: "2026-12-16"
+caduca: "2027-02-01"
 autor: "Célula CTI"
-distribucion: "Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
+distribucion: "Revalidado el 2026-12-01 con medición propia sobre el censo del año, y con un hallazgo regional que la versión 1.2 estimaba y se quedaba corta: Latinoamérica es el 20,2 % de las víctimas de este actor —la proporción regional más alta de toda la cartera— y Brasil es su segundo país del mundo (§E-2.1, KJ-8, y revalidación de KJ-1, KJ-5 y KJ-6). La caducidad se extiende a 2027-02-01 con revalidación PARCIAL declarada: KJ-2, KJ-4 y KJ-7 no se han revalidado. Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-016
@@ -121,7 +121,7 @@ histórico al **21,2 % en el primer trimestre de 2026**, mientras crecían Itali
 12–15 % del total. Valoramos **probable** *(55–80 %)* que la exposición relativa de
 organizaciones chilenas y latinoamericanas a este actor sea hoy mayor que en cualquier
 momento anterior de la marca.
-**Confianza: moderada.** *Base:* Check Point (Q1-2026) y ransomware.live (acumulado) concuerdan en la dirección; la interpretación como evasión deliberada de jurisdicciones con presión policial agresiva es inferencia analítica, no declaración del actor.
+**Confianza: moderada** para la interpretación; **alta para el hecho, REVALIDADO el 01-12-2026 con medición propia.** *Base:* Check Point (Q1-2026) y ransomware.live (acumulado) concuerdan en la dirección; la interpretación como evasión deliberada de jurisdicciones con presión policial agresiva es inferencia analítica, no declaración del actor. **Revalidación del 01-12-2026 sobre las 282 víctimas de 2026:** Estados Unidos ha seguido bajando, del 21,2 % de `Q1-2026` al **16,0 % del año**, y **Latinoamérica es el 20,2 %, no el «12–15 %» que esta versión estimaba**. El juicio se cumple **y se quedaba corto** (§E-2.1, `KJ-8`).
 
 **KJ-6.** **Hay actividad confirmada de LockBit 5.0 en Chile.** El 20 de febrero de
 2026 el actor reivindicó públicamente el compromiso de **Red Dávila**, prestador de
@@ -130,7 +130,7 @@ juicio: **agosto de 2026 fue el peor mes de ransomware registrado en Chile** —
 menos diez organizaciones afectadas según CronUp— y los ocho primeros meses del año
 superan cualquier año completo anterior. Valoramos **probable** *(55–80 %)* que
 aparezcan nuevas víctimas chilenas de este actor en los próximos seis meses.
-**Confianza: moderada.** *Base:* la reivindicación de Red Dávila está documentada por una única fuente comercial (DeXpose) sin corroboración de CSIRT nacional; el contexto de agosto procede de CronUp, con buen historial en el país.
+**Confianza: moderada.** *Base:* la reivindicación está documentada por una única fuente comercial (DeXpose) sin corroboración de CSIRT nacional; el contexto de agosto procede de CronUp, con buen historial en el país. **CUMPLIDO el 01-12-2026:** el rastreador registra una **segunda reclamación chilena**, de servicios profesionales, observada el **18-09-2026** y con dominio. *Y una discrepancia que conviene no esconder:* la reclamación de febrero que este juicio describe como de **salud y del día 20** figura en el rastreador el **14-02-2026 y como manufactura**. **No resolvemos la discrepancia** —puede ser clasificación sectorial del rastreador, fecha distinta o dos entradas— y queda como `G-7` (§E-2.1).
 
 **KJ-7.** LockBit forma parte de la **coalición anunciada en septiembre de 2025 con
 DragonForce y Qilin** para «dictar las condiciones del mercado» y compartir técnicas
@@ -139,6 +139,10 @@ características de Qilin —en particular la neutralización de EDR desde el ke
 mediante controladores vulnerables firmados— aparezcan en intrusiones de afiliados de
 LockBit dentro de los próximos doce meses.
 **Confianza: baja.** *Base:* el anuncio de la coalición está corroborado por múltiples fuentes, pero **no se ha observado todavía transferencia técnica verificada entre los tres grupos**. Es un pronóstico por razonamiento, no por evidencia. Se consigna marcado como especulativo.
+
+**KJ-8 (nuevo en v1.3).** **Para Latinoamérica este actor es, en proporción, el más peligroso de toda esta cartera, y Brasil es su segundo país del mundo.** Medición propia del 01-12-2026 sobre las **282 víctimas reclamadas en 2026**: **57 son latinoamericanas, el 20,2 %**, con **Brasil 25, México 9, Colombia 4, Venezuela 3, Argentina 3, República Dominicana 3, Chile 2, Perú 2** y una cada uno en Ecuador, Bolivia, Uruguay, Honduras, Panamá y Puerto Rico. Brasil, con 25, **sólo va detrás de Estados Unidos (45) y por delante de Italia (23) y Alemania (21)**. Para situarlo sobre el mismo conjunto de datos y el mismo día: **TheGentlemen 12,4 %, Qilin 10,0 %, INC Ransom 4,8 %, Akira 1,7 %**. Valoramos **casi con certeza** *(≥99 %)* las cifras medidas, con la salvedad de que **son reclamaciones de sitio de filtración y no brechas verificadas**, y de que sólo 4 de los 282 registros carecen de país —de modo que el sesgo por registro incompleto es del 1,4 % y no distorsiona la proporción—. **Confianza: alta para el recuento; moderada para su interpretación.** *La lectura que importa, y es la que separa este informe de un ranking:* **en volumen absoluto este actor es pequeño —282 víctimas frente a las 1.248 de Qilin— y en proporción regional es el mayor de todos.** Un programa que reparta atención por volumen global lo pondrá en el puesto décimo; **para una organización brasileña o latinoamericana es un error de prioridad** (§E-2.1).
+
+**KJ-9 (nuevo en v1.3).** **El declive de `KJ-1` se confirma en el tramo reciente, pero la curva es mucho más irregular de lo que esa versión describía, y la irregularidad es el dato.** Medición propia del 01-12-2026, serie mensual de 2026: **3 · 29 · 47 · 38 · 10 · 58 · 9 · 31 · 19 · 22 · 16**, con **282 en el año, 16 en los últimos treinta días y sólo 2 en los últimos siete**. La dirección del declive es real —los dos últimos meses están por debajo de todos los de la primera mitad salvo dos—, **pero no hay la caída limpia de «54 al mes a 18 al mes» que `KJ-1` describe**: hay meses de 58 seguidos de meses de 9. Valoramos **muy probable** *(80–95 %)* que esa irregularidad refleje **la baja barrera de entrada de afiliados de `KJ-2`** —pocos afiliados poco constantes producen series a saltos— y no una política de publicación. **Confianza: moderada** — es una inferencia sobre la causa, no una observación del programa de afiliados. *Consecuencia de método:* **cualquier media mensual de este actor es engañosa**, y una ventana de siete días lo es todavía más: con 2 registros en siete días, una sola tanda lo devolvería al medio del ranking. Las cifras de este informe se dan por **mes y por año**, nunca por semana (`CTI-2026-046` `Anexo D`).
 
 **Qué cambiaría estos juicios:** (a) una detención, incautación o filtración de claves
 privadas que permita un descifrador gratuito —colapsaría la operación—; (b) la
@@ -340,6 +344,101 @@ nacional**: se consigna con confianza moderada. El contexto nacional, en cambio,
 bien establecido: según la monitorización de CronUp, **agosto de 2026 fue el peor mes
 de ransomware registrado en Chile**, con al menos diez organizaciones afectadas, y la
 media mensual de 2026 —unas cuatro víctimas— cuadruplica la de 2023.
+
+## E-2.1 Medición propia del 1 de diciembre de 2026, y el alcance exacto de esta revalidación *(añadida en la versión 1.3)*
+
+> **Por qué existe esta sección.** La versión 1.2 caducaba el 2026-12-16. Las
+> cifras de `E-2` son de proveedor y de mediados de 2026. Las que siguen son
+> **medición propia** sobre el censo completo de registros de 2026 de un
+> rastreador público, tomadas el 01-12-2026, y son las que sostienen la
+> extensión de la caducidad.
+
+<!-- cti:stats -->
+
+| Cifra | Qué mide | Lectura |
+|---|---|---|
+| `282` | Víctimas reclamadas en 2026 | **Operación pequeña en volumen**: Qilin tiene 1.248 y TheGentlemen 1.066 |
+| **`57`** | **Víctimas latinoamericanas** | **El 20,2 %: la proporción regional más alta de toda la cartera** |
+| **`25`** | **Víctimas brasileñas** | **Su segundo país del mundo**, por delante de Italia (23) y Alemania (21) |
+| `45` | Víctimas estadounidenses | **El 16,0 %**, frente al 21,2 % de `Q1-2026` y al «más del 50 % histórico» de `KJ-5` |
+| `2` | Víctimas chilenas | 14-02-2026 y **18-09-2026**, las dos con dominio |
+| `65` | Países alcanzados | Dispersión amplia para su volumen |
+| `4 de 282` | Registros **sin país** | **El 1,4 %**: el sesgo por registro incompleto no distorsiona las proporciones |
+| `16` · `2` | Últimos 30 días · últimos 7 días | **Declive confirmado en el tramo reciente** |
+
+### El reparto latinoamericano, con nombre de país
+
+| País | 2026 | | País | 2026 |
+|---|---|---|---|---|
+| **Brasil** | **25** | | Perú | 2 |
+| **México** | **9** | | Ecuador · Bolivia · Uruguay | 1 cada uno |
+| Colombia | 4 | | Honduras · Panamá · Puerto Rico | 1 cada uno |
+| Venezuela · Argentina · R. Dominicana | 3 cada uno | | | |
+| **Chile** | **2** | | **Total** | **57** |
+
+### La comparación que sitúa a este actor, y corrige su puesto
+
+Todas las filas salen del mismo rastreador, el mismo día y con la misma
+metodología, que es lo que las hace comparables:
+
+| Actor | Víctimas 2026 | Latinoamericanas | **% regional** | Chilenas |
+|---|---|---|---|---|
+| **LockBit 5.0** *(este informe)* | **282** | **57** | **20,2 %** | 2 |
+| TheGentlemen (`CTI-2026-014`) | 1.066 | 132 | 12,4 % | 9 |
+| Qilin (`CTI-2026-015`) | 1.248 | 125 | 10,0 % | **21** |
+| INC Ransom (`CTI-2026-047`) | 462 | 22 | 4,8 % | 1 |
+| Akira (`CTI-2026-046`) | 424 | 7 | 1,7 % | 0 |
+
+**Es el actor de menor volumen de los cinco y el de mayor proporción regional.**
+Las dos cosas a la vez, y conviene no elegir una: **un programa que reparta
+atención por volumen global lo situará décimo; para una organización brasileña
+es su segundo riesgo del mundo por este actor.** Y **para una organización
+chilena sigue siendo Qilin**, con veintiuna frente a dos (`CTI-2026-015` §E-2.2).
+
+### La serie mensual, y por qué no se debe promediar
+
+| Mes | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Reclamaciones | 3 | 29 | 47 | 38 | 10 | 58 | 9 | 31 | 19 | 22 | 16 |
+
+**`KJ-1` describía una caída limpia de «unas 54 al mes en el primer trimestre a
+unas 18 entre abril y septiembre». La medición propia no la encuentra así.** El
+primer trimestre medido da **79 registros, una media de 26,3**, y abril a
+septiembre da **165, una media de 27,5** — es decir, **las dos medias son
+prácticamente iguales** y el declive aparece sólo en el último tramo: octubre y
+noviembre suman 38, una media de 19.
+
+**Las dos cifras son defendibles y no se contradicen**, porque `KJ-1` cuenta
+**362 organizaciones en doce meses** —una ventana que incluye el último trimestre
+de 2025— y esta sección cuenta **282 en el año natural de 2026**. Son bases
+distintas y se dicen las dos, que es la regla de esta cartera. **Lo que esta
+medición añade es la forma de la curva**, que no es una pendiente sino una
+sierra: 58 en junio y 9 en julio (`KJ-9`).
+
+### Qué se ha revalidado y qué NO, que es la condición de la caducidad nueva
+
+<!-- cti:note type="warn" -->
+
+> ⚠ **La revalidación de esta versión es PARCIAL, y la caducidad se extiende
+> sólo hasta el 2027-02-01 por eso.** Decirlo es la condición para que la fecha
+> signifique algo.
+
+| Juicio | Estado al 01-12-2026 | Cómo |
+|---|---|---|
+| `KJ-1` · declive | **Revalidado y matizado** → `KJ-9` | Medición propia del censo del año |
+| `KJ-3` · cifrado sin red | **Revalidado** | Una fuente de proveedor de 2026 independiente de las tres originales describe la misma combinación —**XChaCha20 con intercambio Curve25519**— y añade que el mismo ataque coordinado alcanza **Windows, Linux y VMware ESXi** |
+| `KJ-5` · desplazamiento geográfico | **Revalidado, y se quedaba corto** → `KJ-8` | Medición propia: EEUU al 16,0 %, Latinoamérica al 20,2 % |
+| `KJ-6` · Chile | **CUMPLIDO** su pronóstico | Segunda reclamación chilena el 18-09-2026 |
+| `KJ-2` · degradación de la marca y afiliados baratos | **NO revalidado** | Sigue apoyado en las fuentes de septiembre de 2026. `KJ-9` le da apoyo **indirecto** por la forma de la curva, que es una inferencia y no una observación |
+| `KJ-4` · ceguera de la telemetría de endpoint | **NO revalidado** | La búsqueda del 01-12 encuentra descripciones genéricas de que los *builds* de Windows «tienen las capacidades más completas para evadir defensas», **pero ninguna fuente nueva que confirme los artefactos concretos** —el parcheo de `EtwEventWrite`, los 63 servicios por hash, `EvtClearLog`—. **Los indicadores de `X-2` y `X-3` NO están revalidados** |
+| `KJ-7` · coalición con DragonForce y Qilin | **NO revalidado** | Sigue sin observarse transferencia técnica verificada. Se mantiene marcado como especulativo |
+
+**Y una brecha nueva que la medición destapa:** la reclamación chilena de
+febrero que `KJ-6` describe como **de salud y del día 20** figura en el
+rastreador el **14-02-2026 y como manufactura**. No la resolvemos: puede ser
+clasificación sectorial del rastreador, puede ser fecha distinta, pueden ser dos
+entradas. Queda como `G-7`.
+
 
 ## E-3. Tendencia y pronóstico
 
@@ -1062,6 +1161,7 @@ level: critical
 | G-4 | **Sin telemetría propia**: exposición, cobertura de EDR, superficie ESXi y visibilidad de ETW sin evaluar | §O-4 vacía. Ningún juicio de riesgo propio es calculable | Ejecutar el cuestionario de §O-4 y reemitir este informe como versión 2.0 | **Crítica** |
 | G-5 | Una sola víctima chilena identificada, de fuente comercial única | KJ-6 se emite con confianza moderada cuando el hecho podría verificarse | Consultar al CSIRT Nacional y a CronUp por actividad LockBit 5.0 en Chile; contrastar con el sitio de filtración | Alta |
 | G-6 | Sin verificación de transferencia técnica dentro de la coalición | KJ-7 se emite con confianza baja y H4 permanece abierta en paralelo | Vigilancia dirigida sobre I-3: primera aparición de BYOVD en intrusión LockBit | Media |
+| **G-7** *(nueva en 1.3)* | **Discrepancia no resuelta en la reclamación chilena de febrero**: `KJ-6` la describe como de salud y del 20-02-2026; el rastreador la registra el 14-02-2026 y como manufactura | `KJ-6` cita una víctima nominal a partir de una sola fuente comercial. Si son dos entradas distintas, el recuento chileno sería de tres y no de dos | Pedir a la ANCI o al CSIRT Nacional confirmación de las notificaciones atribuidas a este actor en febrero de 2026; y comprobar si el sitio de filtración conserva las dos entradas | Media |
 | G-7 | Proporción desconocida de incidentes de marca LockBit atribuibles a terceros con builders filtrados | Contamina toda estadística de victimología (H3) | Verificar, en cada caso de interés, la generación del cifrador por esquema criptográfico antes de atribuir | Media |
 | G-8 | Sin visibilidad de la economía de la operación posterior a mayo de 2025 | §O-3 usa cifras de rescate anteriores al lanzamiento de la versión 5.0 | Monitorizar análisis de blockchain sobre carteras asociadas al nuevo programa | Baja |
 
@@ -1181,6 +1281,7 @@ medida de protección principal.
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.3** | **2026-12-01** | **Revalidación para evitar la caducidad del 2026-12-16, y un hallazgo regional que la versión 1.2 estimaba y se quedaba corta.** Se añade §E-2.1 con medición propia sobre el censo de 2026 —**282 víctimas**— y dos juicios nuevos. **`KJ-8`: Latinoamérica es el 20,2 % de las víctimas de este actor, la proporción regional más alta de toda la cartera** —frente al 12,4 % de TheGentlemen, el 10,0 % de Qilin y el 1,7 % de Akira—, y **Brasil, con 25, es su segundo país del mundo**, por delante de Italia y Alemania. La lectura que eso obliga: **es el actor de menor volumen de los cinco comparados y el de mayor proporción regional**, de modo que un reparto de atención por volumen global lo situaría décimo y sería un error de prioridad para una organización brasileña. **`KJ-9`: el declive de `KJ-1` se confirma en el tramo reciente pero la curva es una sierra y no una pendiente** —serie mensual 3·29·47·38·10·58·9·31·19·22·16—, con el primer trimestre a 26,3 de media y abril-septiembre a 27,5, es decir **prácticamente iguales**; el declive aparece sólo en octubre y noviembre. Las dos cifras se conservan porque cuentan ventanas distintas —362 en doce meses frente a 282 en el año natural— y se dice cuál es cuál. **`KJ-5` se revalida y se le corrige la cifra**: Estados Unidos ha seguido bajando al **16,0 %** y Latinoamérica es el **20,2 %**, no el «12–15 %» estimado. **`KJ-6` queda CUMPLIDO**: hay una segunda reclamación chilena, de servicios profesionales, el 18-09-2026. **`caduca` SE EXTIENDE a 2027-02-01, y la revalidación es PARCIAL y declarada como tal** en una tabla de §E-2.1: `KJ-1`, `KJ-3`, `KJ-5` y `KJ-6` revalidados; **`KJ-2`, `KJ-4` y `KJ-7` NO**, y en particular **los indicadores de `X-2` y `X-3` no están revalidados** porque ninguna fuente nueva confirma los artefactos concretos de la ceguera de telemetría. Por eso la extensión es de dos meses y no de tres. **Brecha nueva `G-7`:** la reclamación chilena de febrero que `KJ-6` describe como de salud y del día 20 figura en el rastreador el 14-02 y como manufactura, y no se resuelve | Célula CTI |
 | **1.2** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1070.001`, `T1562.001`, `T1562.006` → `T1685`, `T1685.005`. Son referencias que un `Tnnnn` bien formado no delata y que se copian de informes viejos. **Dos filas se funden en una:** `T1562.001` y `T1562.006` van las dos a `T1685`; se conservan la terminación de 63 servicios por CRC32 y el cegado del canal de telemetría (`EtwEventWrite`, *unhooking*, AMSI). **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` contra el catálogo oficial | Célula CTI |
 | 1.0 | 2026-09-16 | Emisión inicial | Célula CTI |
 | 1.1 | 2026-11-16 | **Reclasificación de TLP:AMBER a TLP:CLEAR** por decisión del emisor, para publicación en el repositorio abierto `cti_daily`. Verificado previamente que el documento no contiene referencias a la organización emisora ni a marcas asociadas, telemetría propia, direccionamiento interno, nombres de personas ni datos de terceros. **Sin cambios en los juicios analíticos ni en los indicadores.** Se mantiene PAP:AMBER | Célula CTI |

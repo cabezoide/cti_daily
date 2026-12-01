@@ -2,15 +2,15 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-014"
-version: "1.6"
+version: "1.7"
 tipo: "Perfil de actor"
 foco_regional: "Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "TheGentlemen · Storm-2697"
 fecha: "2026-09-15"
-caduca: "2026-12-15"
+caduca: "2027-02-01"
 autor: "Célula CTI"
-distribucion: "Actualizado el 2026-12-01 con la campaña en tanda del 30-11-2026 —27 reclamaciones en nueve minutos, catorce países y cinco latinoamericanas, corroborada de forma independiente por una segunda fuente que describe 37 en menos de 48 horas— y con el delta de victimología: 1.066 víctimas de 2026 y 132 latinoamericanas (§E-2.4, `KJ-11`). Actualizado el 2026-11-19 con medición propia de victimología (§E-2.3: 1.020 víctimas reclamadas en 2026 y 129 latinoamericanas, 9 de ellas chilenas) y con las dos reivindicaciones de alto perfil del mes (§E-2.2): la de NVIDIA, listada sin prueba y negada por la compañía, y la de DirecTV, que no aparece en ninguna fuente. Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
+distribucion: "Revalidado el 2026-12-01 (v1.7): el cifrador autopropagante en Go queda confirmado por el análisis de un fabricante de mayo de 2026, no se ha identificado capacidad de día cero —lo que hace del parcheo una medida eficaz contra este actor—, y se añaden el alias GOLD SHERWOOD y la suite GentleKiller (§O-2.2, KJ-12). Caducidad extendida a 2027-02-01 con revalidación PARCIAL declarada. Actualizado el 2026-12-01 con la campaña en tanda del 30-11-2026 —27 reclamaciones en nueve minutos, catorce países y cinco latinoamericanas, corroborada de forma independiente por una segunda fuente que describe 37 en menos de 48 horas— y con el delta de victimología: 1.066 víctimas de 2026 y 132 latinoamericanas (§E-2.4, `KJ-11`). Actualizado el 2026-11-19 con medición propia de victimología (§E-2.3: 1.020 víctimas reclamadas en 2026 y 129 latinoamericanas, 9 de ellas chilenas) y con las dos reivindicaciones de alto perfil del mes (§E-2.2): la de NVIDIA, listada sin prueba y negada por la compañía, y la de DirecTV, que no aparece en ninguna fuente. Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-014
@@ -124,6 +124,10 @@ capacidades nuevas estén en uso real. **Confianza: alta para el registro, baja
 para el uso.** *Consecuencia:* se añade la hipótesis de caza `H-13` (`T-4`) sobre relevo de NTLM, y una advertencia operativa: **`Velociraptor` en un servidor que no esté en el inventario de respuesta a incidentes es una anomalía, no una tranquilidad.**
 
 **KJ-11.** **Publicó veintisiete reclamaciones en nueve minutos el 30-11-2026, catorce países y cinco latinoamericanas, y una segunda fuente independiente describe la misma campaña como 37 víctimas en menos de 48 horas.** La tanda entró entre las **08:18:23 y las 08:27:25 UTC** —nueve minutos y dos segundos—, con **27 de 27 con dominio** y **0 de 27 con captura de pantalla**; veintitrés de las veintisiete declaran **la misma fecha de ataque, el 25-11-2026**. Doce días antes hubo otra tanda menor: **13 entradas en cuatro minutos**, once de ellas con desplazamiento de un día. Valoramos **muy probable** *(80–95 %)* que las veintitrés con fecha común correspondan a **una campaña de explotación comprimida en el tiempo y no a veintitrés intrusiones independientes**, y la razón de que no sea mera especulación sobre el campo de fecha es doble: **este actor es el segundo que menos rellena ese campo de toda la cartera** —coincidencia del 39,5 % sobre 1.066 registros, frente al 92,4 % de Qilin (`CTI-2026-046` §O-3.2)—, de modo que cuando declara una fecha suele estar declarando algo; y **un tercero observó la misma compresión temporal de forma independiente**. **Confianza: moderada** — la compresión está corroborada por dos fuentes, pero **ninguna fuente identifica la vía de acceso de la campaña**, y sin eso no podemos distinguir una explotación masiva de un lote de accesos comprado (`O-7`, `H-14`). *Consecuencia operativa:* si fue explotación masiva de un dispositivo de borde —la vía que `KJ-2` ya documenta para este actor—, **el 25-11-2026 es una fecha de caza concreta** y las organizaciones de la región con el mismo producto perimetral deben revisar ese día en sus registros (§E-2.4).
+
+**KJ-12 (nuevo en v1.7).** **Explota vulnerabilidades conocidas con exploits públicos y no se le ha identificado capacidad de día cero, y ése es el juicio más útil de esta revalidación porque convierte el parcheo en una medida eficaz contra este actor.** Las intrusiones observadas por fuentes de proveedor usan **vulnerabilidades ya publicadas con prueba de concepto disponible**, y ninguna fuente le atribuye un día cero. Valoramos **probable** *(55–80 %)* que no disponga de capacidad de día cero propia. **Confianza: moderada, y conviene ser explícito sobre por qué: esto es una ausencia de evidencia, no una evidencia de ausencia.** Un día cero empleado con discreción contra pocas víctimas no aparecería en la literatura. *Consecuencia operativa, que es la contraria a la de `CTI-2026-015` `KJ-3`:* **contra este actor la ventana de parcheo es la defensa**, porque todo lo que explota tuvo antes un boletín. Lo que no protege es llegar tarde: `KJ-2` documenta su velocidad entre la publicación del exploit y su uso.
+
+**KJ-13 (nuevo en v1.7).** **El cifrador autopropagante, que es el juicio central de este informe, queda confirmado por el análisis de un fabricante, y el inventario del operador incluye una suite de neutralización de EDR como servicio a los afiliados.** Un análisis de **mayo de 2026** titulado explícitamente «disección de un cifrador autopropagante en Go» documenta un **cifrador en Go para Windows con XChaCha20 y mecanismos de clave basados en Curve25519**, su **módulo de autopropagación** y sus indicadores; el alcance declarado cubre **Windows, Linux, almacenamiento conectado en red y BSD, con un motor de cifrado separado para VMware ESXi**. Y el operador mantiene **`GentleKiller`, una suite centralizada de neutralización de productos de detección** que ofrece a sus afiliados, junto con **un fondo compartido de dispositivos FortiGate comprometidos y credenciales de VPN validadas**. Valoramos **casi con certeza** *(≥99 %)* la existencia y las características del cifrador, por análisis de binario de un fabricante. **Confianza: alta para el cifrador; moderada para `GentleKiller` y el fondo de accesos**, que son descripciones de proveedor sin muestra publicada. *Consecuencia, y es la que reordena la respuesta:* **el servicio que el operador vende no es el cifrador, es el conjunto** —autopropagación, matador de EDR y accesos ya validados—, de modo que **un afiliado poco hábil obtiene aquí un resultado que no sabría construir**, que es exactamente el riesgo que `CTI-2026-016` `KJ-2` describe para otra marca.
 
 
 ---
@@ -614,6 +618,7 @@ precedente de LockBit sugiere reconstitución parcial en meses.
 |---|---|---|
 | The Gentlemen / TheGentlemen | Autodenominación (sitio de filtración) | Referencia |
 | **Storm-2697** | Microsoft | Equivalente |
+| **GOLD SHERWOOD** | Sophos | Equivalente *(añadido en v1.7)* |
 | ArmCorp | Identidad previa como afiliado de Qilin | Antecesor, no equivalente |
 | «Spikey Scorpius» | Unit 42 | **Ambiguo** — la redacción de la fuente no permite determinar si designa a TheGentlemen, a ArmCorp o a Qilin. **No usar hasta aclaración** |
 
@@ -646,6 +651,58 @@ iniciales colaborador.
 > (c) error de una de las dos. **No se resuelve en este informe.** Impacto
 > práctico: ninguno sobre la defensa, relevante solo para correlación con futuros
 > informes y para eventual acción legal.
+
+## O-2.2 Revalidación del 1 de diciembre de 2026, y su alcance exacto *(añadida en la versión 1.7)*
+
+> **Por qué existe esta sección.** La versión 1.6 caducaba el **2026-12-15**.
+> Lo que sigue es lo que se comprobó para extender esa fecha, y **lo que no se
+> comprobó**, que importa igual.
+
+### Lo que se confirma, y es el juicio central del informe
+
+| Elemento | Qué dice la fuente nueva | Grado |
+|---|---|---|
+| **Cifrador autopropagante** | Un análisis de fabricante de **mayo de 2026**, titulado «disección de un cifrador autopropagante en Go», documenta el binario, su **módulo de autopropagación** y sus indicadores | **Confirmado por análisis de binario** |
+| **Criptografía** | **XChaCha20** con mecanismos de clave basados en **Curve25519** | Confirmado. Es la **misma combinación** que `CTI-2026-016` documenta para LockBit 5.0 — coincidencia de diseño, no de código, y no se infiere nada de ella |
+| **Alcance de plataformas** | **Windows, Linux, almacenamiento conectado en red y BSD**, con **motor separado para VMware ESXi** | Confirmado |
+| **`GentleKiller`** | Suite **centralizada** de neutralización de productos de detección, mantenida por el operador **como servicio a sus afiliados** | Descripción de proveedor, sin muestra publicada |
+| **Fondo de accesos** | **Dispositivos FortiGate comprometidos y credenciales de VPN validadas**, compartidos con los afiliados | Descripción de proveedor |
+| **Alias** | **GOLD SHERWOOD** (Sophos) | Añadido a `O-1` como equivalente |
+| **Sin capacidad de día cero** | Las intrusiones observadas usan **vulnerabilidades publicadas con prueba de concepto disponible**; ninguna fuente le atribuye un día cero | `KJ-12`. **Es ausencia de evidencia** |
+| **Sin acción policial** | **Ninguna detención, acusación, sanción ni incautación** al 01-12-2026 | Contrasta con `CTI-2026-015`, donde sí hubo (§`KJ-12` de ese informe) |
+
+### La curva de actividad, medida
+
+| Mes | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Reclamaciones | 33 | 86 | 49 | 84 | 90 | 76 | **177** | 113 | 105 | 143 | 110 |
+
+**1.066 en el año, 110 en noviembre y 40 en los últimos siete días.** No hay
+declive: la segunda mitad del año está por encima de la primera en todos los
+meses salvo uno. **Este actor es lo contrario de `CTI-2026-046`**, y la
+comparación importa porque los dos se miden sobre el mismo conjunto de datos.
+
+### Qué NO se ha revalidado
+
+<!-- cti:note type="warn" -->
+
+> ⚠ **La revalidación es PARCIAL y la caducidad se extiende al 2027-02-01 por
+> eso.** Lo que sigue sin verificación nueva:
+
+- **Los indicadores del `Anexo A`**, incluidos los de la alerta del CSIRT
+  Nacional `AIA26-00012`. **Su caducidad efectiva es la de cada indicador, no
+  la del documento.**
+- **`CVE-2025-7771` en `ThrottleStop.sys`** y el resto del inventario de BYOVD
+  de `T-2`: ninguna fuente nueva lo confirma ni lo refuta.
+- **`H-13`, el relevo de NTLM** añadido en la versión 1.4, que sigue siendo
+  hipótesis de caza y no observación.
+- **Las dos reivindicaciones de alto perfil de `E-2.2`** —la negada por la
+  compañía y la que no aparece en ninguna fuente—: su estado es el mismo que en
+  noviembre.
+- **La identidad nominal del administrador.** Sigue siendo atribución de
+  proveedor sobre alias de foro. Lo único nuevo es el vínculo con Qilin, que
+  ahora **también** consta en `CTI-2026-015` §O-2.1, en su revalidación del mismo día.
+
 
 ## O-3. Modelo de negocio: por qué escala
 
@@ -1022,6 +1079,23 @@ documentada en el escenario chileno.
 > parche.** Funciona contra sistemas completamente actualizados cuya
 > configuración no exija firma, de modo que **un programa de parcheo impecable
 > no la cierra**. Las cuatro medidas de la fila anterior sí.
+
+### H-14 · El lote del 25 de noviembre de 2026 *(añadida en la versión 1.7)*
+
+| Campo | Contenido |
+|---|---|
+| **Hipótesis** | Las **veintitrés** reclamaciones de la tanda del 30-11-2026 que declaran el **25-11-2026** como fecha de ataque corresponden a **una campaña única** y no a veintitrés intrusiones independientes. Y hay **dos variantes que esta hipótesis NO distingue**: (a) explotación masiva de un dispositivo de borde en una ventana corta, o (b) **un lote de accesos comprado a un corredor y ejecutado en serie** |
+| **Por qué** | `KJ-11`: veintitrés organizaciones de **trece países y doce sectores** no comparten día de compromiso por azar. Y el campo de fecha de este actor **sí es informativo** —coincide con el día de observación sólo en el 39,5 % de sus 1.066 registros, frente al 92,4 % de Qilin (`CTI-2026-046` §O-3.2)—, de modo que cuando declara una fecha suele estar declarando algo. El desplazamiento de **cinco días** cae además en un valor con apenas el 1,6 % de la masa del censo |
+| **Cómo se comprueba** | **Registros de autenticación y de VPN del 24 al 26 de noviembre de 2026**, con prioridad en los dispositivos perimetrales que `KJ-2` nombra. Señales que separan las dos variantes: una **ráfaga de intentos de explotación contra el mismo punto final en muchas organizaciones** apunta a (a); **un inicio de sesión válido, sin fase previa de explotación y desde una dirección nueva**, apunta a (b) — que es el patrón del fondo de credenciales de VPN validadas de `KJ-13` |
+| **Qué significa un positivo** | Compromiso de borde de red con **once meses de antelación perdidos** respecto a la publicación. Incidente de prioridad máxima, y **la variante (b) implica que la credencial puede seguir siendo válida** |
+| **Medidas** | Rotación de credenciales de VPN y de cuentas de servicio perimetrales · revisión de la configuración de los FortiGate expuestos frente al fondo de accesos de `KJ-13` · segundo factor resistente a suplantación en el acceso remoto · retención de registros de VPN superior a la ventana de este actor |
+
+> ⚠ **Esta hipótesis tiene fecha de caducidad real, y es la razón de que se
+> añada con prioridad.** Los registros de autenticación del 24 al 26 de
+> noviembre de 2026 **rotan**, y en muchas organizaciones la retención del
+> perímetro es de treinta a noventa días. **Comprobarla en diciembre es posible;
+> en marzo, probablemente no.** Es el único elemento de esta revalidación que
+> pierde valor por esperar.
 
 ## T-5. Brechas de visibilidad que hay que cerrar primero
 
@@ -1446,6 +1520,7 @@ de A.3.
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| **1.7** | **2026-12-01** | **Revalidación para evitar la caducidad del 2026-12-15.** Se añade §O-2.2 con el alcance exacto de lo comprobado, y dos juicios. **`KJ-13`: el cifrador autopropagante —el juicio central de este informe— queda confirmado por el análisis de un fabricante de mayo de 2026** titulado «disección de un cifrador autopropagante en Go», con **XChaCha20 y mecanismos de clave Curve25519**, módulo de autopropagación e indicadores, y alcance **Windows, Linux, almacenamiento conectado en red y BSD con motor separado para ESXi**. Se añade al inventario del operador **`GentleKiller`, una suite centralizada de neutralización de EDR ofrecida como servicio a los afiliados**, y **un fondo compartido de dispositivos FortiGate comprometidos y credenciales de VPN validadas**: lo que el operador vende **no es el cifrador sino el conjunto**, de modo que un afiliado poco hábil obtiene aquí un resultado que no sabría construir. **`KJ-12`: no se le ha identificado capacidad de día cero** —explota vulnerabilidades publicadas con prueba de concepto disponible—, **y ése es el juicio más útil de la revalidación porque convierte la ventana de parcheo en una defensa eficaz contra este actor**; se consigna expresamente que es **ausencia de evidencia y no evidencia de ausencia**. Se añade **`GOLD SHERWOOD`** (Sophos) a la tabla de alias de `O-1` como equivalente. Curva medida: **1.066 en 2026, 110 en noviembre, 40 en los últimos siete días, sin declive** — lo contrario de `CTI-2026-046`. **Ninguna acción policial** contra este actor, a diferencia de Qilin. **`caduca` SE EXTIENDE a 2027-02-01 con revalidación PARCIAL declarada:** NO se han revalidado los indicadores del `Anexo A` —incluidos los de la alerta `AIA26-00012`, cuya caducidad efectiva es la de cada indicador—, ni `CVE-2025-7771` en `ThrottleStop.sys` ni el resto del BYOVD de `T-2`, ni `H-13`, ni el estado de las dos reivindicaciones de alto perfil de `E-2.2`. **Se añade la hipótesis de caza `H-14`** sobre el lote del 25-11-2026, que `KJ-11` dejaba planteado sin dueño, y que **no distingue** entre explotación masiva y lote de accesos comprado pero **sí dice qué señal separa las dos** —ráfaga de explotación frente a inicio de sesión válido sin fase previa—. Es **el único elemento de esta revalidación con caducidad real**: los registros de VPN del 24 al 26 de noviembre rotan en treinta a noventa días |
 | **1.6** | **2026-12-01** | **La campaña en tanda del 30-11-2026, corroborada por una segunda fuente, y el delta de victimología.** Se añade §E-2.4 y `KJ-11`: **27 reclamaciones observadas en nueve minutos y dos segundos** (08:18:23 → 08:27:25 UTC), **catorce países**, **27 de 27 con dominio**, **0 de 27 con captura**, y **23 de las 27 declarando la misma fecha de ataque, el 25-11-2026**; más una tanda menor de 13 entradas en cuatro minutos el 24-11. **Cinco de las veintisiete son latinoamericanas** —Brasil ×2, incluida una de gobierno y defensa; Colombia ×2, incluida una de salud; México ×1—, todas con dominio y **sin nombres reproducidos** conforme a `CTI-2026-048` §E-4. **Una fuente independiente describe la misma campaña como 37 víctimas en menos de 48 horas y nombra la víctima colombiana de salud**, de modo que la compresión temporal está corroborada por dos mediciones que no comparten datos. Delta del censo: **1.066 víctimas de 2026 y 132 latinoamericanas** (frente a 1.020 y 129 el 19-11), con **Chile sin cambio en 9** — el actor sigue ganando en amplitud y no en Chile. **Se añade la lectura nueva de dos filas de §E-2.3** a la luz de `CTI-2026-046` §O-3.2: la coincidencia del `41 %` deja de ser sólo una propiedad del actor y pasa a ser **la razón por la que su campo de fecha es informativo** —es el segundo actor menos relleno de la cartera tras `settra`—, y la divergencia `19 / 41` de ×2,2 se marca como **real y no artefacto** por ese mismo motivo. **No se extiende `caduca`:** sigue en 2026-12-15 —a catorce días—, porque esta versión añade victimología y una campaña, y no revalida los juicios técnicos de septiembre. **Queda pendiente la decisión de reemisión antes de esa fecha** |
 | **1.5** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1070.001` → `T1685.005`, `T1562.001` → `T1685`, `T1562.004` → `T1686`. **Y corrige dos errores de origen que la comprobación contra el catálogo destapó:** `T1548.008` **no existe en ATT&CK**, y el procedimiento que describía —CVE-2025-7771 en `ThrottleStop.sys`, un controlador firmado y vulnerable— es `T1068`; y `T1562.008` era *Disable Cloud Logs*, mientras que el procedimiento escrito (`wevtutil`, registro AutoLogger/GlobalLogger de WMI) es el de eventos de **Windows**, de modo que migra a `T1685.001` y no a `T1685.002` como indicaría la tabla de revocación. **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` | Célula CTI |
 | 1.0 | 2026-09-15 | Emisión inicial. Todo-fuente externa; §O-4 pendiente de telemetría propia |
