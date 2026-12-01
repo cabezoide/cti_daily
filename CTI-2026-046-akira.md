@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-046"
-version: "1.1"
+version: "1.2"
 tipo: "Perfil de operación de extorsión"
 foco_regional: "Global · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -10,7 +10,7 @@ actor: "Akira · Akira_v2 · Megazord · (linaje discutido) Conti"
 fecha: "2026-11-19"
 caduca: "2027-02-19"
 autor: "Célula CTI"
-distribucion: "Elaborado con fuentes abiertas y con medición propia sobre la interfaz pública de consulta de un rastreador de sitios de filtración. No contiene telemetría de la organización emisora ni datos de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades de §3. Se mantiene PAP:AMBER: las herramientas del Anexo A.3 son legítimas y de uso administrativo normal, y no deben cargarse en bloqueo."
+distribucion: "Actualizado el 2026-12-01 con la medición que resuelve la disyuntiva que §O-3.1 dejó abierta: el campo de fecha de ataque del rastreador es un valor derivado y no una declaración del adversario, de modo que la coincidencia de las dos bases de conteo NO es un control de fiabilidad (§O-3.2, `KJ-9`, y modificación de `KJ-1`). Elaborado con fuentes abiertas y con medición propia sobre la interfaz pública de consulta de un rastreador de sitios de filtración. No contiene telemetría de la organización emisora ni datos de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades de §3. Se mantiene PAP:AMBER: las herramientas del Anexo A.3 son legítimas y de uso administrativo normal, y no deben cargarse en bloqueo."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-046
@@ -64,7 +64,7 @@ distribucion: "Elaborado con fuentes abiertas y con medición propia sobre la in
 
 <!-- cti:kj -->
 
-**KJ-1.** **Akira está en declive medido y sostenido, y ésa es la noticia que su cifra acumulada esconde.** Un proveedor sitúa su media mensual de reclamaciones en **unas 50 entre enero y junio de 2026 y unas 29 entre julio y octubre: una caída del 43 %**. Nuestra medición propia es consistente y la extiende hasta la fecha de emisión: **420 víctimas reclamadas en 2026, de las cuales sólo 42 en los últimos treinta días y 8 en los últimos siete**. Es decir, el 10 % de su año en el último mes. **Y Akira es, de los nueve actores que pudimos medir, el único en que las dos formas defendibles de contar una ventana de siete días —por fecha de publicación y por fecha de ataque declarada— dan el mismo número** (§O-3.1), lo que hace de su curva la más fiable del lote. Valoramos **muy probable** *(80–95 %)* que el declive sea real y no un artefacto de la ventana, porque **dos mediciones independientes con métodos distintos coinciden en la dirección y en el orden de magnitud**. **Confianza: alta.** *La lectura que importa:* Akira es **cuarta del año por volumen y décima en la semana**, y un programa que la priorice por su cifra acumulada estará defendiéndose del Akira de marzo.
+**KJ-1.** **Akira está en declive medido y sostenido, y ésa es la noticia que su cifra acumulada esconde.** Un proveedor sitúa su media mensual de reclamaciones en **unas 50 entre enero y junio de 2026 y unas 29 entre julio y octubre: una caída del 43 %**. Nuestra medición propia es consistente y la extiende hasta la fecha de emisión: **420 víctimas reclamadas en 2026, de las cuales sólo 42 en los últimos treinta días y 8 en los últimos siete**. Es decir, el 10 % de su año en el último mes. **Y las dos formas de contar una ventana de siete días que §O-3.1 trató como independientes —por fecha de publicación y por el campo de fecha de ataque— dan para Akira el mismo número, 8.** *Lo que la versión 1.2 corrige es la lectura de ese hecho:* la coincidencia **no corrobora** la curva, porque las dos cuentas no son independientes —el campo de fecha de ataque coincide con el de observación en el 66 % de los registros de Akira y en el 66,3 % de los 9.778 del año— (§O-3.2, `KJ-9`). El declive sigue sostenido, pero **por las dos mediciones de método distinto —la del proveedor y la nuestra—, no por la concordancia entre las dos bases**. Valoramos **muy probable** *(80–95 %)* que el declive sea real y no un artefacto de la ventana, porque **dos mediciones independientes con métodos distintos coinciden en la dirección y en el orden de magnitud**. **Confianza: alta.** *La lectura que importa:* Akira es **cuarta del año por volumen y décima en la semana**, y un programa que la priorice por su cifra acumulada estará defendiéndose del Akira de marzo.
 
 **KJ-2.** **El declive es de actividad, no de capacidad, y confundir las dos cosas es el error que este informe quiere evitar.** El aviso conjunto de noviembre de 2025 le atribuía **244,17 millones de dólares en ingresos por extorsión a finales de septiembre de 2025**, y fuentes de proveedor de 2026 hablan de **más de 1.400 víctimas desde 2023 y unos 245 millones**. Su inventario de herramientas, tal como lo documenta el rastreador, es **el más amplio de los ocho actores de este lote: 48 técnicas repartidas en 13 tácticas**, con **seis productos de administración remota**, diez herramientas de descubrimiento y siete de evasión. Valoramos **casi con certeza** *(≥99 %)* que conserva la capacidad de operar al ritmo de principios de año si decide hacerlo. **Confianza: alta para el inventario, que es dato publicado; moderada para la inferencia de capacidad latente.**
 
@@ -79,6 +79,8 @@ distribucion: "Elaborado con fuentes abiertas y con medición propia sobre la in
 **KJ-7.** **Hay una variante posterior y declarada, `Akira_v2`, y el aviso la añadió sin reclasificar la operación.** Valoramos **probable** *(55–80 %)* que esto indique evolución continua del cifrador bajo la misma marca, frente a la alternativa de un cambio de operador. **Confianza: moderada.** *Y conviene anotar la precaución del propio aviso:* **el vínculo con el linaje de Conti se trata como valoración analítica y no como hecho confirmado**, y este informe lo mantiene así (`O-5`).
 
 **KJ-8.** **Sus afiliados trabajan también para otras marcas, lo que hace de «Akira» una etiqueta de herramienta y no de equipo.** Fuentes de proveedor describen afiliados de Akira operando además con otras operaciones de extorsión. Valoramos **probable** *(55–80 %)* el solapamiento de personal. **Confianza: moderada** — es afirmación de proveedor sin base técnica publicada. *Consecuencia defensiva, que es la de toda esta cartera:* **las TTP observadas en un incidente de Akira son transferibles a incidentes de otras marcas**, y por tanto la detección construida contra este actor rinde más allá de él.
+
+**KJ-9.** **El campo «fecha de ataque» del rastreador es un valor derivado, no una declaración del adversario, y por tanto las dos bases de conteo de §O-3.1 nunca fueron independientes.** Lo medimos el 01-12-2026 sobre los **9.778 registros de 2026** de la interfaz pública: **ninguno carece del campo** —un dato que el adversario declarase tendría huecos—, **el 66,3 % lo tiene igual al día de observación**, y **27 registros sitúan el ataque *después* de haber sido observado**, lo que es imposible y prueba que el valor no se valida en origen. La ficha pública lo rotula **«Est. attack date»** —estimada—, la documentación de la interfaz no dice cómo se calcula, y dos clientes independientes de la misma fuente lo documentan como «fecha estimada de ataque **o de publicación**» y como «fecha de publicación en el sitio de filtración». Valoramos **casi con certeza** *(≥99 %)* que el campo sea un valor por omisión igual a la fecha de observación cuando no hay dato mejor. **Confianza: alta** — medición propia reproducible sobre el censo completo del año, con convergencia de una medición independiente de tercero que obtuvo el 65 % donde nosotros obtenemos el 66,3 %. *La consecuencia, y es la que reordena §O-3.1:* **una proporción alta de fechas coincidentes no describe la conducta de publicación del actor, describe que el campo no aporta información sobre ese actor** — de modo que la tabla de §O-3.1 hay que leerla al revés de como la leyó la versión 1.0: **el 0 % de `settra` es el dato más informativo del lote y el 100 % de `pixelleaks` el menos** (§O-3.2).
 
 ---
 
@@ -300,7 +302,7 @@ Lo que el rastreador publica —y que es la base de `KJ-4` y `KJ-5`— agrupado 
 |---|---|---|
 | **Año 2026** | **420** | Cuarta del lote |
 | Últimos 30 días | **42** | **El 10 % del año en el último mes** |
-| Últimos 7 días | **8** | **Décima del top 10** que motiva este lote. **Ocho por las dos bases de conteo**: es el único actor del lote en que coinciden (§O-3.1) |
+| Últimos 7 días | **8** | **Décima del top 10** que motiva este lote. Ocho por las dos bases de conteo, **lo que no es corroboración: las dos bases no son independientes** (§O-3.2) |
 | Primer registro de 2026 | 2026-01-05 | |
 | Último registro | 2026-11-18 | **Activa al cierre** |
 | Países distintos | **23** | Sobre los 311 registros con país asignado |
@@ -330,9 +332,9 @@ Un registro de víctima en este rastreador tiene **dos fechas**: la de **publica
 
 Establece, primero, que **la divergencia puede llegar a ser de un factor de ocho**: INC Ransom publicó **cincuenta entradas en un solo día, el 12 de noviembre de 2026**, con fechas de ataque repartidas por semanas anteriores. Contado por publicación es el actor más activo de la semana; contado por fecha de ataque es casi inactivo. **Las dos lecturas son correctas y describen cosas distintas.**
 
-Establece, segundo, que **hay dos prácticas opuestas y consistentes en el uso de la fecha de ataque**. `settra` declara una fecha de ataque distinta de la de publicación en **el 100 % de sus entradas**; `pixelleaks` y `curious worm`, en **ninguna**. Una operación que fecha sus intrusiones está aportando un dato comprobable contra la víctima; una que publica todo con fecha del día no aporta ninguno —o el rastreador le asigna la fecha de publicación por omisión, que para el lector tiene el mismo efecto—.
+Establece, segundo, que **hay dos prácticas opuestas y consistentes en el uso de la fecha de ataque**. `settra` declara una fecha de ataque distinta de la de publicación en **el 100 % de sus entradas**; `pixelleaks` y `curious worm`, en **ninguna**. Una operación que fecha sus intrusiones está aportando un dato comprobable contra la víctima; una que publica todo con fecha del día no aporta ninguno —o el rastreador le asigna la fecha de publicación por omisión, que para el lector tiene el mismo efecto—. **Esa disyuntiva, que esta sección dejó abierta en la versión 1.0, quedó resuelta el 01-12-2026 y en el segundo sentido: es el rastreador. Véase §O-3.2, y léase el resto de esta sección a su luz.**
 
-Y establece, tercero, que **Akira es el control del lote**: sus dos cuentas coinciden, de modo que su curva de `O-3` no depende de qué base se elija. Por eso el declive de `KJ-1` es el juicio mejor soportado de toda la serie.
+Y establece, tercero —**y esto es lo que la versión 1.2 retira**—, que «Akira es el control del lote» porque sus dos cuentas coinciden. **No lo es.** Coincidir con un campo que en dos tercios de los casos *es* la fecha de publicación no es pasar un control: es no haber hecho ninguna comprobación independiente (§O-3.2). El declive de `KJ-1` sigue siendo el juicio mejor soportado de la serie, pero **por la concordancia de dos mediciones de método distinto —la del proveedor y la nuestra—, que es la razón que `KJ-1` daba primero**.
 
 **Lo que esta tabla NO establece es cuál de las dos bases usa el ranking del sitio.** Para Akira el ranking dice 8 y las dos bases dicen 8; para INC Ransom dice 9 y las bases dicen 7 y 58; para `n0n` dice 104 y las bases dicen 39 y 104. **Los números del ranking se parecen a una base para unos actores y a la otra para otros**, y la diferencia puede deberse al momento exacto de captura y al corte de la ventana. **No lo podemos determinar desde fuera, y por tanto este informe no afirma cuál es** (`G-7`).
 
@@ -345,6 +347,106 @@ Y establece, tercero, que **Akira es el control del lote**: sus dos cuentas coin
 **Reparto sectorial** *(sobre los 420 registros)*: **Manufactura 124**, Servicios profesionales 81, Comercio minorista 38. Es el perfil habitual de la extorsión de volumen, sin exclusiones declaradas.
 
 **Reparto geográfico** *(sobre los 311 con país)*: Estados Unidos 207, Alemania 21, Canadá 15, Reino Unido 13, Suiza 12. **Es una operación de objetivo anglosajón y europeo occidental**, y eso explica por sí solo el `KJ-3`.
+
+### O-3.2 El campo de fecha de ataque es derivado, y eso invierte la lectura de la tabla anterior *(añadido en la versión 1.2)*
+
+> **Por qué esta subsección existe.** §O-3.1 planteó una disyuntiva y la dejó
+> abierta: una proporción alta de entradas con las dos fechas iguales puede
+> significar que el actor publica el mismo día **o** que el rastreador le asigna
+> la fecha de publicación por omisión. El 01-12-2026 la medimos. **Es lo
+> segundo**, y eso obliga a releer la tabla de §O-3.1 en sentido contrario.
+
+**La medición.** Sobre el censo completo de registros de 2026 de la interfaz
+pública —**9.778 entradas**—, comparando el campo de fecha de ataque con la
+marca de tiempo de observación del propio rastreador:
+
+<!-- cti:stats -->
+
+| Cifra | Qué mide | Por qué importa |
+|---|---|---|
+| `9.778` | Registros de 2026 examinados | Censo completo, no muestra |
+| `0` | **Registros sin el campo de fecha de ataque** | **Un dato declarado por el adversario tendría huecos. No tiene ninguno** |
+| `66,3 %` | Registros con fecha de ataque **igual** al día de observación | El valor modal del campo es «hoy» |
+| `72,9 %` | Registros a **un día o menos** de la observación | La cola informativa es menor de un tercio |
+| `27` | Registros con el ataque **posterior** a su observación | **Imposible.** El campo no se valida en origen |
+| `65 %` | La misma proporción, medida por un tercero independiente | **Convergencia**: nosotros 66,3 % |
+
+**Las cuatro pruebas, en orden de fuerza.**
+
+1. **La ausencia de huecos.** Ninguno de los 9.778 registros carece del campo.
+   Un dato que dependa de que el adversario lo escriba en su propia entrada
+   aparecería vacío con frecuencia. **Que esté siempre poblado sólo se explica
+   si algo lo rellena.**
+2. **Las fechas imposibles.** Veintisiete registros, repartidos en dieciocho
+   grupos distintos, declaran un ataque **posterior** al momento en que el
+   rastreador los observó. No es un error de un grupo: es un campo sin
+   validación.
+3. **El rótulo de la fuente.** La ficha pública de cada víctima no dice «attack
+   date», dice **«Est. attack date»**. La documentación de la interfaz describe
+   el campo sólo como «la fecha del incidente» y **no publica el método**, que
+   es una brecha de colección que no podemos cerrar desde fuera (`G-8`).
+4. **La lectura de terceros.** Dos clientes independientes de la misma fuente
+   documentan el campo como «fecha estimada de ataque **o de publicación**» y
+   como «fecha de publicación en el sitio de filtración, no la fecha de la
+   intrusión». **Ninguna fuente lo documenta como declaración del adversario.**
+
+**La heterogeneidad por grupo, que es la prueba decisiva.** Si la coincidencia
+midiera conducta de publicación, actores sin relación entre sí no tendrían por
+qué comportarse igual. Medido el 01-12-2026 sobre los registros de 2026 de cada
+grupo:
+
+| Grupo | Registros | Fechas coincidentes | Lectura |
+|---|---|---|---|
+| `pixelleaks` | 51 | **100 %** | El campo **no aporta nada** sobre este actor |
+| `SoulGroup` | 30 | **100 %** | Ídem |
+| `BrainCipher` | 71 | 95,8 % | Ídem |
+| `anubis` | 82 | 92,7 % | Ídem |
+| `qilin` | 1.248 | 92,4 % | Ídem — y es el actor de mayor exposición chilena de la cartera |
+| `rhysida` | 88 | 92,0 % | Ídem |
+| `dragonforce` | 329 | 78,7 % | |
+| `safepay` | 209 | 77,5 % | |
+| **`akira`** | **424** | **66,3 %** | **Exactamente el valor modal del censo** |
+| `vortex` | 33 | 66,7 % | |
+| `incransom` | 462 | 55,2 % | |
+| `N0n` | 306 | 53,3 % | |
+| **`thegentlemen`** | **1.066** | **39,5 %** | **El campo sí aporta sobre este actor** |
+| `medusa` | 6 | 16,7 % | |
+| **`settra`** | **122** | **0,0 %** | **El dato más informativo del conjunto: 122 de 122 se desvían del valor por omisión** |
+
+**Seis grupos sin relación conocida entre sí entre el 92 % y el 100 %, y uno en
+el 0,0 % sobre 122 registros.** Eso no es una distribución de conductas de
+publicación: es un valor por omisión con una cola de casos en que hay dato
+mejor.
+
+**Lo que cambia, y lo que no.**
+
+- **Cambia** el sentido de la columna «entradas con las dos fechas iguales» de
+  §O-3.1. No mide al actor: **mide cuánta información aporta el campo sobre ese
+  actor**. 100 % significa ninguna; 0 % significa toda.
+- **Cambia** la condición de Akira como «control del lote». Sus dos cuentas
+  coinciden porque su campo coincide en el 66 % de los casos con la fecha de
+  publicación, que es el valor modal del censo. **La coincidencia era esperable
+  por construcción.**
+- **No cambia** el declive de `KJ-1`, que se apoya en dos mediciones de método
+  distinto —la del proveedor, por media mensual, y la nuestra, por acumulado del
+  año—. Esa concordancia sigue intacta.
+- **No cambia** la divergencia de ×8,3 de INC Ransom, que es un hecho medido.
+  Pero ahora se explica mejor: **la divergencia no aparece cuando el actor
+  fecha sus intrusiones, aparece cuando el rastreador tiene dato mejor que el
+  valor por omisión** —en el caso de INC Ransom, una tanda de cincuenta
+  entradas con fechas repartidas por semanas anteriores—.
+- **No cambia** `KJ-3` de `CTI-2026-049` sobre `settra`, y de hecho **lo
+  refuerza**: que 122 de 122 entradas se desvíen del valor por omisión exige que
+  alguien ponga esa fecha a mano, una por una.
+
+**La consecuencia de método, que sustituye a la de §O-3.1 para los informes de
+esta cartera:** una cifra de ventana corta no se publica diciendo sólo sobre qué
+fecha se cuenta. **Se publica diciendo además qué proporción de esa cuenta
+coincide con la fecha de observación**, porque esa proporción es la que dice si
+las dos bases son dos medidas o una repetida. Para un actor al 92 % —Qilin, por
+ejemplo— «contar por fecha de ataque» es contar por fecha de publicación en nueve
+de cada diez registros.
+
 
 ## O-4. Nuestra exposición
 
@@ -669,7 +771,7 @@ si linea_de_ordenes contiene "vssadmin" y contiene "delete shadows":
 
 | # | Distorsión | Efecto en el ranking | Contramedida |
 |---|---|---|---|
-| **1** | **La tanda, y la fecha con que se cuenta** | Un grupo que publica un lote acumulado **puede** aparecer arriba sin haber atacado esa semana, y si eso ocurre depende de **qué fecha use el ranking**. INC Ransom publicó **cincuenta entradas el 12 de noviembre**: contado por publicación es el más activo de la semana, por fecha de ataque es casi inactivo —**una divergencia de ×8,3**— (§O-3.1). Y otro actor del lote publicó **veintiséis entradas en seis minutos, todas fechadas ese mismo día** | **Contar las dos bases y publicar las dos.** Y **comparar la ventana corta con el acumulado del año**: Akira es cuarta del año y décima de la semana; el actor de las veintiséis entradas no tiene año |
+| **1** | **La tanda, y la fecha con que se cuenta** | Un grupo que publica un lote acumulado **puede** aparecer arriba sin haber atacado esa semana, y si eso ocurre depende de **qué fecha use el ranking**. INC Ransom publicó **cincuenta entradas el 12 de noviembre**: contado por publicación es el más activo de la semana, por fecha de ataque es casi inactivo —**una divergencia de ×8,3**— (§O-3.1). Y otro actor del lote publicó **veintiséis entradas en seis minutos, todas fechadas ese mismo día** | **Contar las dos bases y publicar las dos —sabiendo que no son independientes** (§O-3.2): cuando coinciden no se han corroborado, y la coincidencia alta mide **ausencia de dato**, no conducta del actor—. Y **comparar la ventana corta con el acumulado del año**: Akira es cuarta del año y décima de la semana; el actor de las veintiséis entradas no tiene año |
 | **2** | **El que paga no aparece** | Un grupo eficaz cobrando publica **menos**. Un declive del 43 % es compatible con una tasa de pago mayor (`H-2`) | **No leer una caída como debilitamiento** sin una segunda señal |
 | **3** | **La entrada sin víctima** | Entradas anónimas, recicladas o duplicadas cuentan igual. En este lote hay un actor con **59 de 259 nombres anónimos** y otro cuyas listas un proveedor describe como potencialmente fabricadas | **Comprobar que las víctimas son nombradas y verificables por un tercero** — es el criterio 7 del `Anexo D` de `CTI-2026-042` |
 | **4** | **La ventana premia lo nuevo** | Un sitio recién abierto publica su fondo de catálogo de golpe y domina la ventana; una operación madura publica a ritmo | **Mirar la fecha de alta del grupo en el rastreador.** Cinco de los ocho de este lote son de las últimas seis semanas |
@@ -710,6 +812,7 @@ Las tablas `cti:ioc` alimentan `ioc_index.csv`. **Cinco advertencias:**
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.2** | **2026-12-01** | **Se resuelve la disyuntiva que §O-3.1 dejó abierta, y el resultado invierte una lectura de la versión 1.0.** Medición propia sobre los **9.778 registros de 2026** del rastreador: el campo «fecha de ataque» **es un valor derivado y no una declaración del adversario** —cero registros sin el campo, el 66,3 % igual al día de observación, 27 registros con el ataque posterior a su propia observación, rótulo público «Est. attack date», y dos clientes independientes de la fuente que lo documentan como fecha de publicación—, con convergencia de una medición de tercero que obtiene el 65 % donde nosotros obtenemos el 66,3 %. Se añade `KJ-9` y la subsección **§O-3.2** con la medición, las cuatro pruebas y el reparto por grupo —seis grupos sin relación entre el 92 % y el 100 %, y `settra` en el 0,0 % sobre 122 registros—. **Se MODIFICAN tres afirmaciones de la versión 1.0, y conviene decir cuáles:** (a) `KJ-1` ya **no** sostiene que la coincidencia de las dos bases haga de la curva de Akira «la más fiable del lote», porque las dos bases no son independientes —el declive se sigue sosteniendo, pero por la concordancia de las dos mediciones de método distinto, que es la razón que `KJ-1` daba primero—; (b) la tercera conclusión de §O-3.1, que hacía de Akira «el control del lote», **se retira** con su razón; (c) la contramedida 1 del `Anexo D` pasa de «contar las dos bases» a contar las dos **sabiendo que no son independientes**. **No se extiende `caduca`:** sigue en 2027-02-19, porque esta versión corrige un método de medición y no revalida ningún juicio técnico sobre el actor | Célula CTI |
 | 1.1 | 2026-11-19 | **Corrección de una cifra y de un razonamiento, detectados al medir el segundo informe de la serie.** La cuenta de siete días de Akira pasa de 11 a **8**: las 11 salían de contar por fecha de publicación con un corte propio, y 8 es lo que dan **las dos bases de conteo**, que en este actor coinciden. Se añade §O-3.1 con el hallazgo que lo motivó: **un registro tiene dos fechas —publicación y ataque declarado— y para algunos actores del lote las dos cuentas divergen hasta ×8,3** (INC Ransom: 7 frente a 58, por una tanda de cincuenta entradas publicadas el 12 de noviembre). Se corrige en consecuencia la distorsión 1 del `Anexo D`, que afirmaba que una tanda infla el ranking **sin señalar que eso depende de qué fecha use el ranking**, algo que §O-3.1 declara **no determinable desde fuera** (`G-7`). Y se registra un eje nuevo: `settra` declara fecha de ataque distinta en el **100 %** de sus entradas, `pixelleaks` y `curious worm` en **ninguna** | Célula CTI |
 | 1.0 | 2026-11-19 | Emisión inicial, primera de la serie `046`–`053` construida sobre el top 10 de actividad de siete días de un rastreador público. Incluye: el **declive medido y corroborado por dos métodos** —43 % de caída en media mensual, y el 10 % del año en el último mes— (`KJ-1`, `O-3`); la **separación entre declive de actividad y pérdida de capacidad** (`KJ-2`, `E-2`); la **exposición regional como la más baja del lote: 1,7 % y cero víctimas chilenas**, con el contraste medido frente a Qilin (10,0 %) y TheGentlemen (12,6 %) sobre los mismos datos (`KJ-3`, `E-3`); la lectura del **inventario como cadena casi íntegramente legítima** y la consecuencia de que la detección sea un inventario y no una firma (`KJ-4`, `X-1`); los **artefactos nombrados de evasión** —tres controladores y tres pares de carga lateral— (`KJ-5`, `A.2`); la **vía oficialmente documentada de borde a hipervisor** (`KJ-6`); el tratamiento del **linaje como no resuelto**, siguiendo la cautela del propio aviso (`O-5`); la **posición relativa dentro del lote de ocho** que permite priorizar (`E-1`); y el método del `Anexo D` para leer un ranking de ventana corta | Célula CTI |
 
