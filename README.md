@@ -47,7 +47,7 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 | `CTI-2026-042` | Devman · Funky Mantis · Dire Wolf · Sauron | Perfil de ecosistema | 2026-11-19 | 1.0 | `TLP:CLEAR` | vigente · 79 d | [md](CTI-2026-042-emergentes.md) · [html](CTI-2026-042-emergentes.html) |
 | `CTI-2026-043` | Operation ShadowCloud · BRONZE SANDCASTLE · GitDoor · GraphDoor | Perfil de operación sin atribuir | 2026-11-21 | 1.1 | `TLP:CLEAR` | vigente · 77 d | [md](CTI-2026-043-shadowcloud.md) · [html](CTI-2026-043-shadowcloud.html) |
 | `CTI-2026-044` | Redes de bots de DDoS y de proxy residencial · 33 familias | Perfil de ecosistema | 2026-12-01 | 1.6 | `TLP:CLEAR` | vigente · 48 d | [md](CTI-2026-044-redes-bots.md) · [html](CTI-2026-044-redes-bots.html) |
-| `CTI-2026-045` | Liso | Perfil de red de bots | 2026-12-02 | 1.8 | `TLP:CLEAR` | vigente · 48 d | [md](CTI-2026-045-liso.md) · [html](CTI-2026-045-liso.html) |
+| `CTI-2026-045` | Liso | Perfil de red de bots | 2026-12-02 | 1.9 | `TLP:CLEAR` | vigente · 48 d | [md](CTI-2026-045-liso.md) · [html](CTI-2026-045-liso.html) |
 | `CTI-2026-046` | Akira · Akira_v2 · Megazord · (linaje discutido) Conti | Perfil de operación de extorsión | 2026-12-01 | 1.2 | `TLP:CLEAR` | vigente · 79 d | [md](CTI-2026-046-akira.md) · [html](CTI-2026-046-akira.html) |
 | `CTI-2026-047` | INC Ransom · Inc Ransom · (marca hermana) Lynx | Perfil de operación de extorsión | 2026-11-19 | 1.0 | `TLP:CLEAR` | vigente · 79 d | [md](CTI-2026-047-incransom.md) · [html](CTI-2026-047-incransom.html) |
 | `CTI-2026-048` | n0n · N0n | Perfil de operación de extorsión | 2026-11-19 | 1.0 | `TLP:CLEAR` | vigente · 48 d | [md](CTI-2026-048-n0n.md) · [html](CTI-2026-048-n0n.html) |

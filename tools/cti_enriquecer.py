@@ -24,7 +24,7 @@ LAS SEIS REGLAS
 |---|---|---|
 | **`N1`** | Indicador publicado que es **infraestructura legítima** | Es el fallo de `AA26-293A`. Una ingesta lo convierte en un corte propio |
 | **`N2`** | **Conflicto de atribución**: un tercero lo asigna a otra familia | Publicar «es de X» cuando ThreatFox dice «es de Y» exige decidirlo, no ignorarlo |
-| **`N3`** | **Corroboración disponible y no citada** | Si un tercero confirma nuestro indicador, el informe gana grado y no lo sabe |
+| **`N3`** | **Corroboración disponible** de un tercero | El informe gana grado de evidencia —y el aviso **comprueba si ya la cita** antes de decir que no— |
 | **`N4`** | Indicador **declarado caducado que sigue vivo**, o al revés | La caducidad es un juicio y aquí se puede comprobar |
 | **`N5`** | **Colección parcial** | Doctrina de la casa: una fuente caída no es un veredicto limpio |
 | **`N6`** | **Corroboración circular**: el tercero remite a una fuente que el informe ya cita | Contar la misma fuente dos veces sube la confianza sin añadir evidencia |
@@ -66,6 +66,36 @@ laboratorio. Las dos señales que separan los casos salen del registro:
 **quién lo reporta** y **si lo ha vuelto a ver**. `N6` sólo salta cuando la
 referencia es de una fuente ya citada **y** el envío es anónimo o sin
 reobservar.
+
+EL TERCER ERROR: `N3` AFIRMABA ALGO QUE NO HABÍA COMPROBADO
+=========================================================
+
+El **02-12-2026**, al remedir las direcciones de `CTI-2026-045`, `N3` saltó
+**catorce veces** con la frase *«el informe gana grado de evidencia y no lo
+cita»* sobre un informe que **dedica dos secciones** a esa misma plataforma y
+que atribuye la corroboración **fila por fila** en el Anexo A. El hallazgo era
+correcto; **la frase era falsa**, y lo era porque `N3` es la rama `else`: se
+limitaba a afirmar la no citación sin comprobarla, mientras la comprobación
+estaba dos líneas más arriba —`citados` ya contiene los proveedores de la
+referencia que el texto del informe nombra—.
+
+**Un aviso que miente catorce veces al día deja de leerse, y con él los que
+sí aciertan.** Eso es más caro que el falso positivo, porque el coste no cae
+sobre el aviso equivocado sino sobre los correctos.
+
+`N3` distingue ahora cuatro situaciones, en este orden:
+
+| Qué se comprueba | Qué dice el aviso |
+|---|---|
+| El informe **cita** el proveedor de la referencia (`citados`) y la fuente **lo ha reobservado** | Lo que añade grado es **la reobservación, no la referencia**: comprobar que la fecha publicada sea la última |
+| La **propia fila** ya declara la corroboración (`threatfox` en el contexto) | Comprobar sólo que la fecha siga al día |
+| El informe cita la plataforma **en otro lugar** | Comprobar si **esta entrada concreta** está recogida |
+| Ninguna de las anteriores | El informe gana grado de evidencia **y no lo cita** |
+
+Nótese que **el caso primero no es `N6`**: ahí la fuente no había vuelto a ver
+el indicador, y aquí sí. La distinción sigue siendo la del apartado anterior
+—la observación, no el nombre del proveedor—; lo único que se arregla es que
+el aviso ya no asegura una cosa cuando ha medido otra.
 
 LO QUE NO HACE, Y ES DELIBERADO
 ===============================
@@ -540,13 +570,42 @@ def evaluar(inf, lote, cache, avisos, profundo):
                                    ", ".join(quien) or "sin reportante"),
                                 grave=False))
                 else:
-                    H_.append(H(ident, "N3", valor,
-                                "ThreatFox lo corrobora (%s, lo reporta `%s`, "
-                                "visto hasta %s). **El informe gana grado de "
-                                "evidencia y no lo cita.**"
-                                % (", ".join(sorted(fams)) or "sin familia",
-                                   ", ".join(quien) or "sin reportante",
-                                   ultima or "sin fecha")))
+                    # `N3` afirmaba «el informe gana grado de evidencia **y no
+                    # lo cita**» sin comprobar si lo cita, y la comprobación
+                    # estaba a mano: `citados` ya dice qué proveedores de la
+                    # referencia nombra el texto, y el contexto de la fila dice
+                    # si la propia fila declara la corroboración. En
+                    # `CTI-2026-045`, que cita la plataforma por extenso y la
+                    # atribuye fila por fila, la regla saltaba catorce veces al
+                    # día con una afirmación falsa. Un aviso que miente catorce
+                    # veces al día deja de leerse, y con él los que sí aciertan.
+                    comun = ("ThreatFox lo corrobora (%s, lo reporta `%s`, "
+                             "visto hasta %s)."
+                             % (", ".join(sorted(fams)) or "sin familia",
+                                ", ".join(quien) or "sin reportante",
+                                ultima or "sin fecha"))
+                    if citados:
+                        # El informe ya cita la fuente de la referencia, pero
+                        # la plataforma lo ha REOBSERVADO: lo que añade
+                        # evidencia es la reobservación, no la referencia. No
+                        # es `N6` —ahí la fuente no lo había vuelto a ver—
+                        # pero tampoco es un dato que el informe ignore.
+                        detalle = ("Remite a **%s**, que el informe **ya cita**: "
+                                   "lo que añade grado es **la reobservación**, "
+                                   "no la referencia. **Comprobar que la fecha "
+                                   "publicada sea la última.**" % ", ".join(citados))
+                    elif "threatfox" in ctx:
+                        detalle = ("La **propia fila ya declara** esta "
+                                   "corroboración: **comprobar sólo que la "
+                                   "fecha siga al día.**")
+                    elif "threatfox" in texto_inf:
+                        detalle = ("El informe **ya cita la plataforma** en otro "
+                                   "lugar: **comprobar si esta entrada concreta "
+                                   "está recogida**, y con qué fecha.")
+                    else:
+                        detalle = ("**El informe gana grado de evidencia y no "
+                                   "lo cita.**")
+                    H_.append(H(ident, "N3", valor, comun + " " + detalle))
 
                 # ── N4 · declarado caducado pero vivo DESPUÉS del informe
                 #
