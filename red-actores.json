@@ -2643,6 +2643,46 @@
    "r": "CTI-2026-065",
    "d": "Autómatas Logix. Explotada en el tramo de 2026 sobre equipos expuestos, cinco años después de su publicación",
    "a": "-"
+  },
+  {
+   "id": "globalgroup",
+   "l": "GLOBAL GROUP · GLOBAL",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-066",
+   "d": "RaaS de alta en junio de 2025. Treinta y ocho reclamaciones, el 84 % en tres meses, y cero chilenas en dieciocho meses. Acceso inicial por fuerza bruta contra concentradores de VPN, según literatura de proveedor.",
+   "a": "propio",
+   "af": "Medición propia del 02-12-2026 sobre el historico completo. No hay muestra del cifrador: el mútex y el vector son de terceros."
+  },
+  {
+   "id": "globalsecret",
+   "l": "Global Secret Group",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-066",
+   "d": "Marca distinta que comparte el nombre. Cincuenta y nueve reclamaciones desde julio de 2026, el 63 % en Estados Unidos. Sin análisis publicado: lo que circula son agregadores que reescriben su sitio.",
+   "a": "propio",
+   "af": "Cero victimas y cero sitios en común con GLOBAL GROUP, y activas a la vez. Medición propia."
+  },
+  {
+   "id": "blacklock",
+   "l": "BlackLock",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-066",
+   "d": "Marca intermedia del linaje, de mayo a julio de 2025. Hereda 48 victimas de Eldorado con dirección unanime. Su sitio de filtración fue desfigurado por un cartel rival en marzo de 2025, según literatura.",
+   "a": "propio",
+   "af": "La sucesión desde Eldorado es medición propia reproducible. El desfiguramiento es de terceros y no lo hemos verificado."
+  },
+  {
+   "id": "eldorado",
+   "l": "Eldorado",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-066",
+   "d": "Primera marca del linaje, de junio de 2024 a enero de 2025. Ciento doce reclamaciones, el 63 % en Estados Unidos. Precede a BlackLock en 183 días en el 100 % de los 48 casos comúnes.",
+   "a": "propio",
+   "af": "Medición propia concordante con el método de tres ejes de CTI-2026-055."
   }
  ],
  "aristas": [
@@ -4618,6 +4658,30 @@
    "cyberavengers",
    "cve22681",
    "explota",
+   "proveedor"
+  ],
+  [
+   "eldorado",
+   "blacklock",
+   "deriva",
+   "propio"
+  ],
+  [
+   "blacklock",
+   "globalgroup",
+   "disputado",
+   "proveedor"
+  ],
+  [
+   "globalgroup",
+   "globalsecret",
+   "noesalias",
+   "propio"
+  ],
+  [
+   "dragonforceactor",
+   "blacklock",
+   "disputado",
    "proveedor"
   ]
  ],
