@@ -2614,6 +2614,35 @@
    "r": "CTI-2026-044",
    "d": "Alojador de AS210558, asignación RIPE LEET-193-26-115-0. En 193.26.115.99 sirve el mismo certificado autofirmado que dos anfitriones de Liso, y aloja infraestructura propia del actor de CTI-2026-063: el mismo proveedor en dos expedientes",
    "a": "-"
+  },
+  {
+   "id": "cyberavengers",
+   "l": "CyberAv3ngers",
+   "t": "estado",
+   "p": "ir",
+   "r": "CTI-2026-065",
+   "d": "Nexo IRGC-CEC. Selecciona por autómata expuesto con credencial de fábrica, no por país. Reescritura de lógica de control y de seguridad en agua y energía",
+   "a": "oficial",
+   "af": "Aviso oficial AA23-335A y designación de sanciones de 2024 sobre seis responsables de la unidad cibernética; la continuidad con el tramo de 2026 queda abierta en KJ-5"
+  },
+  {
+   "id": "iocontrol",
+   "l": "IOCONTROL",
+   "t": "herramienta",
+   "p": "ir",
+   "r": "CTI-2026-065",
+   "d": "Implante modular para plataformas empotradas: encaminadores, autómatas, interfaces de operador y cámaras. Ejecución remota de órdenes y autoborrado. Ficha S9046",
+   "a": "proveedor",
+   "af": "Analizado por un equipo de investigación industrial sobre muestra de un sistema de gestión de combustible; el vector de despliegue no se determinó"
+  },
+  {
+   "id": "cve22681",
+   "l": "CVE-2021-22681 (Rockwell)",
+   "t": "cve",
+   "p": "-",
+   "r": "CTI-2026-065",
+   "d": "Autómatas Logix. Explotada en el tramo de 2026 sobre equipos expuestos, cinco años después de su publicación",
+   "a": "-"
   }
  ],
  "aristas": [
@@ -4578,6 +4607,18 @@
    "leet1337",
    "usa",
    "propio"
+  ],
+  [
+   "cyberavengers",
+   "iocontrol",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "cyberavengers",
+   "cve22681",
+   "explota",
+   "proveedor"
   ]
  ],
  "_evidencia": {
