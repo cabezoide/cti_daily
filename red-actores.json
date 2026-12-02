@@ -2462,9 +2462,9 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-045",
-   "d": "Red de bots de DDoS para Linux e IoT derivada de Mirai, catalogada en Malpedia como elf.jackskid. ThreatFox le atribuye las diecisiete direcciones de mando y control que esta cartera mide como Liso, con confianza declarada de 100.",
+   "d": "Red de bots de DDoS para Linux e IoT derivada de Mirai, catalogada en Malpedia como elf.jackskid. ThreatFox la vincula a las direcciones que esta cartera mide como Liso: catorce con corroboración independiente y cuatro circulares, en seis sistemas autónomos de dos continentes.",
    "a": "proveedor",
-   "af": "Analizada por Nokia Deepfield ERT y Comcast CTRL el 24-03-2026 sobre más de ochenta muestras. NO se declara alias de Liso: su literatura no menciona ese nombre ni su victimología brasileña."
+   "af": "Analizada por Nokia Deepfield ERT y Comcast CTRL el 24-03-2026 sobre más de ochenta muestras. El reparto en seis ASN descarta el coalojamiento casual. NO se declara alias de Liso: su literatura no menciona ese nombre."
   },
   {
    "id": "sckit",
