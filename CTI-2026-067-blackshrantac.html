@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CTI-2026-067 · BLACKSHRANTAC · BLACK SHRANTAC · `blackshrantac`</title>
+<style>
+/* ============================================================
+   CTI-2026-014 — Hoja de estilo
+   Paleta: #f7a400 · #4db99c · #375d9d · #5a7ebe
+   ============================================================ */
+:root{
+  --amber:#f7a400;
+  --mint:#4db99c;
+  --deep:#375d9d;
+  --sky:#5a7ebe;
+
+  --amber-soft:rgba(247,164,0,.14);
+  --mint-soft:rgba(77,185,156,.14);
+  --deep-soft:rgba(55,93,157,.18);
+  --sky-soft:rgba(90,126,190,.16);
+
+  --bg:#080c18;
+  --bg-2:#0b1225;
+  --surface:#0f1830;
+  --surface-2:#131e3a;
+  --line:rgba(90,126,190,.22);
+  --line-strong:rgba(90,126,190,.42);
+
+  --ink:#e9eefb;
+  --ink-2:#b9c6e2;
+  --ink-3:#8294b8;
+
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Fira Code",Menlo,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --r:14px;
+  --r-s:9px;
+  --shadow:0 18px 48px -22px rgba(0,0,0,.85);
+  --nav-w:286px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 12% -8%, rgba(55,93,157,.38), transparent 62%),
+    radial-gradient(760px 560px at 92% 4%, rgba(247,164,0,.10), transparent 60%),
+    radial-gradient(900px 700px at 60% 108%, rgba(77,185,156,.10), transparent 62%),
+    linear-gradient(180deg,#080c18 0%,#080c18 40%,#070a14 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42;
+  background-image:linear-gradient(rgba(90,126,190,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.055) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid rgba(90,126,190,.35);transition:color .18s,border-color .18s}
+a:hover{color:var(--mint);border-color:var(--mint)}
+
+/* ---------- Barra superior ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  padding-top:env(safe-area-inset-top,0px);
+  background:rgba(8,12,24,.82);backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:11px 20px;max-width:1560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.01em;font-size:14.5px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft);flex:none}
+.brand small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.topbar .spacer{flex:1}
+.tlp{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;
+  padding:5px 10px;border-radius:6px;background:var(--amber);color:#1a1200;white-space:nowrap
+}
+.pap{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;padding:5px 10px;border-radius:6px;
+  background:var(--amber-soft);color:var(--amber);border:1px solid rgba(247,164,0,.45);white-space:nowrap}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--sky),var(--mint),var(--amber));transition:width .1s linear}
+.navtoggle{
+  display:none;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);
+  border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)
+}
+
+/* ---------- Layout ---------- */
+.shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);gap:0;max-width:1560px;margin:0 auto}
+nav.toc{
+  position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;
+  padding:26px 14px 60px 22px;border-right:1px solid var(--line);scrollbar-width:thin
+}
+nav.toc::-webkit-scrollbar{width:7px}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(90,126,190,.3);border-radius:4px}
+nav.toc h6{
+  margin:20px 0 8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:700;
+  display:flex;align-items:center;gap:8px
+}
+nav.toc h6::before{content:"";width:16px;height:2px;border-radius:2px;background:currentColor;opacity:.5}
+nav.toc h6:first-child{margin-top:0}
+nav.toc a{
+  display:block;padding:6px 12px;margin:1px 0;border-radius:8px;font-size:13.4px;line-height:1.4;
+  color:var(--ink-2);border:0;border-left:2px solid transparent;transition:all .16s
+}
+nav.toc a:hover{background:rgba(90,126,190,.12);color:var(--ink)}
+nav.toc a.on{background:rgba(90,126,190,.16);color:#fff;border-left-color:var(--sky);font-weight:600}
+nav.toc .g-e h6{color:var(--deep)} nav.toc .g-e a.on{border-left-color:var(--deep)}
+nav.toc .g-o h6{color:var(--sky)}  nav.toc .g-o a.on{border-left-color:var(--sky)}
+nav.toc .g-t h6{color:var(--mint)} nav.toc .g-t a.on{border-left-color:var(--mint)}
+nav.toc .g-x h6{color:var(--amber)}nav.toc .g-x a.on{border-left-color:var(--amber)}
+
+main{padding:0 clamp(16px,3.2vw,52px) 120px;min-width:0}
+section{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto}
+
+/* ---------- Tipografía ---------- */
+h1,h2,h3,h4{letter-spacing:-.022em;line-height:1.18;margin:0}
+h2{font-size:clamp(25px,3.1vw,35px);font-weight:700;margin:0 0 6px}
+h3{font-size:clamp(19px,2.2vw,23px);font-weight:670;margin:44px 0 12px;color:#fff}
+h4{font-size:16.5px;font-weight:650;margin:28px 0 8px;color:var(--ink)}
+p{margin:0 0 16px;color:var(--ink-2)}
+strong{color:#fff;font-weight:650}
+em{color:var(--ink);font-style:italic}
+code{font-family:var(--mono);font-size:.875em;background:rgba(90,126,190,.15);border:1px solid var(--line);
+  padding:1.5px 6px;border-radius:5px;color:#cfe0ff;white-space:nowrap}
+ul,ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+li{margin:5px 0}
+li::marker{color:var(--sky)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+
+/* ---------- Encabezado de sección ---------- */
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin:0 0 26px;padding-top:8px}
+.sec-num{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;
+  padding:6px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line-strong);
+  color:var(--sky);flex:none;margin-top:6px
+}
+.sec-head p{margin:6px 0 0;font-size:15px;color:var(--ink-3)}
+
+/* Divisores de nivel */
+.level{
+  position:relative;margin:86px 0 40px;padding:30px 30px 28px;border-radius:var(--r);
+  border:1px solid var(--line);overflow:hidden;background:var(--surface)
+}
+.level::before{content:"";position:absolute;inset:0;opacity:.9;
+  background:linear-gradient(115deg,var(--lv-soft) 0%,transparent 58%)}
+.level::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lv)}
+.level>*{position:relative}
+.level .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lv);font-weight:700}
+.level h2{margin:8px 0 8px;color:#fff}
+.level .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--ink-3)}
+.level .meta b{color:var(--ink-2);font-weight:600}
+.lv-e{--lv:var(--deep);--lv-soft:var(--deep-soft)}
+.lv-o{--lv:var(--sky);--lv-soft:var(--sky-soft)}
+.lv-t{--lv:var(--mint);--lv-soft:var(--mint-soft)}
+.lv-x{--lv:var(--amber);--lv-soft:var(--amber-soft)}
+
+/* ---------- Tarjetas ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin:0 0 18px}
+.card.tight{padding:16px 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+
+/* Cifras */
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-34px;top:-34px;width:104px;height:104px;border-radius:50%;background:var(--c,var(--sky));opacity:.09}
+.stat .n{font-size:clamp(28px,4.2vw,38px);font-weight:750;letter-spacing:-.03em;line-height:1;color:var(--c,var(--sky));font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.44em;font-weight:600;letter-spacing:0;margin-left:3px;color:var(--ink-3)}
+.stat .l{margin-top:9px;font-size:13px;color:var(--ink-2);line-height:1.45}
+.stat .s{margin-top:5px;font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em}
+
+/* Notas */
+.note{
+  border-radius:var(--r);padding:16px 20px;margin:20px 0;border:1px solid var(--line);
+  background:var(--surface-2);position:relative;padding-left:22px
+}
+.note::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--nc,var(--sky))}
+.note p:last-child{margin-bottom:0}
+.note .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--nc,var(--sky));margin-bottom:8px}
+.note.warn{--nc:var(--amber);background:rgba(247,164,0,.07);border-color:rgba(247,164,0,.3)}
+.note.good{--nc:var(--mint);background:rgba(77,185,156,.07);border-color:rgba(77,185,156,.28)}
+.note.info{--nc:var(--sky)}
+.note.gap{--nc:#8294b8;background:rgba(130,148,184,.08)}
+
+/* ---------- Tablas ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:18px 0;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;min-width:520px}
+thead th{
+  text-align:left;padding:12px 15px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:700;background:rgba(90,126,190,.09);border-bottom:1px solid var(--line-strong);white-space:nowrap
+}
+tbody td{padding:11px 15px;border-bottom:1px solid rgba(90,126,190,.12);color:var(--ink-2);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(90,126,190,.06)}
+tbody td strong{color:#fff}
+table.mono td:nth-child(2){font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+
+/* ---------- Píldoras ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;letter-spacing:.03em;
+  padding:3px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;line-height:1.5}
+.p-amber{color:var(--amber);background:var(--amber-soft)}
+.p-mint{color:var(--mint);background:var(--mint-soft)}
+.p-sky{color:var(--sky);background:var(--sky-soft)}
+.p-deep{color:#7d9fdd;background:var(--deep-soft)}
+.p-grey{color:var(--ink-3);background:rgba(130,148,184,.1)}
+.p-red{color:#ff8b7a;background:rgba(255,139,122,.12)}
+
+/* ---------- Código ---------- */
+pre{
+  background:#060a14;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;overflow-x:auto;
+  font-family:var(--mono);font-size:12.6px;line-height:1.62;color:#c6d6f2;margin:16px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03)
+}
+pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
+.codewrap{position:relative;margin:16px 0}
+.codewrap pre{margin:0}
+.codehead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface-2);border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;
+  padding:8px 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase
+}
+.codewrap .codehead+pre{border-radius:0 0 var(--r) var(--r)}
+.copy{background:rgba(90,126,190,.16);border:1px solid var(--line-strong);color:var(--ink-2);border-radius:6px;
+  padding:3px 9px;font-size:11px;font-family:var(--mono);cursor:pointer;transition:.16s;letter-spacing:.04em}
+.copy:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+.copy.ok{background:var(--mint);color:#04140f;border-color:var(--mint)}
+.tok-k{color:var(--amber)} .tok-s{color:var(--mint)} .tok-c{color:#5f7296;font-style:italic} .tok-n{color:#d8a6ff}
+
+/* ---------- Animación de entrada ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  :root{--nav-w:0px}
+  .shell{grid-template-columns:1fr}
+  nav.toc{
+    position:fixed;top:0;left:0;bottom:0;width:284px;z-index:70;background:var(--bg-2);
+    height:100dvh;padding-top:calc(24px + env(safe-area-inset-top,0px));
+    transform:translateX(-102%);transition:transform .3s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow)
+  }
+  nav.toc.open{transform:none}
+  .navtoggle{display:block}
+  .scrim{position:fixed;inset:0;background:rgba(4,7,14,.66);z-index:69;backdrop-filter:blur(2px)}
+}
+@media (max-width:560px){
+  body{font-size:15.3px}
+  .card{padding:17px 15px}
+  .level{padding:22px 18px}
+  .topbar-in{padding:9px 14px;gap:9px}
+  .brand small{display:none}
+}
+
+/* ---------- Impresión ---------- */
+@media print{
+  body{background:#fff;color:#111}
+  body::before,body::after,nav.toc,.topbar,.scrim,.hero-3d,.fab{display:none!important}
+  .shell{display:block}
+  .card,.note,.tw,pre{break-inside:avoid;border-color:#ccc;background:#fff;color:#111}
+  a{color:#375d9d}
+  .rv{opacity:1;transform:none}
+}
+
+/* ============================================================
+   COMPONENTES ESPECIALES
+   ============================================================ */
+
+/* ---------- Portada ---------- */
+.hero{position:relative;padding:clamp(46px,8vw,92px) 0 46px;overflow:hidden}
+.hero .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:22px}
+.hero h1{font-size:clamp(33px,6.1vw,64px);font-weight:760;letter-spacing:-.036em;line-height:1.03;margin:0 0 6px;max-width:15ch}
+.hero h1 .hl{
+  background:linear-gradient(105deg,var(--amber) 0%,#ffd06b 42%,var(--mint) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero .sub{font-size:clamp(16px,2.1vw,20.5px);color:var(--ink-2);max-width:62ch;margin:16px 0 0;line-height:1.55}
+.hero .sub2{font-size:15px;color:var(--ink-3);max-width:58ch;margin:10px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+
+/* Escena 3D de portada: red que se auto-propaga */
+.hero-3d{position:relative;height:clamp(290px,38vw,392px);perspective:1100px;user-select:none}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-34deg);
+  transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.scene .plane{
+  position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;
+  border:1px solid rgba(90,126,190,.34);border-radius:10px;transform-style:preserve-3d;
+  background-image:linear-gradient(rgba(90,126,190,.1) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.1) 1px,transparent 1px);
+  background-size:37.5px 37.5px
+}
+.scene .plane.p1{transform:translateZ(0);background-color:rgba(55,93,157,.1)}
+.scene .plane.p2{transform:translateZ(62px);background-color:rgba(90,126,190,.07)}
+.scene .plane.p3{transform:translateZ(124px);background-color:rgba(247,164,0,.05);border-color:rgba(247,164,0,.3)}
+.scene .plabel{
+  position:absolute;left:308px;top:132px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);white-space:nowrap;transform:rotateZ(90deg) rotateY(0deg);transform-origin:0 0
+}
+.node{
+  position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:3px;
+  background:var(--sky);box-shadow:0 0 0 0 rgba(90,126,190,.5);transform-style:preserve-3d;transition:background .35s,box-shadow .35s
+}
+.node.host{background:rgba(90,126,190,.42)}
+.node.seed{background:var(--amber);box-shadow:0 0 14px 2px rgba(247,164,0,.6)}
+.node.hit{background:var(--amber);box-shadow:0 0 12px 1px rgba(247,164,0,.55)}
+.node.edr{background:var(--mint)}
+.hero-3d .legend{
+  position:absolute;left:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.3px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.03em
+}
+.hero-3d .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.hero-3d .hint{position:absolute;right:0;top:0;font-size:11px;color:var(--ink-3);font-family:var(--mono);opacity:.75}
+
+/* Metadatos de portada */
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:36px 0 0}
+.meta-grid div{background:var(--bg-2);padding:14px 16px}
+.meta-grid dt{font-size:10.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin:0 0 5px}
+.meta-grid dd{margin:0;font-size:14px;color:var(--ink);font-weight:600}
+.meta-grid dd.m{font-family:var(--mono);font-size:13px}
+
+/* ---------- Juicios clave ---------- */
+.kj{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
+  position:relative;overflow:hidden;transition:border-color .2s,transform .2s
+}
+.kj:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.kj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--kc,var(--sky))}
+.kj .id{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--kc,var(--sky))}
+.kj h4{margin:8px 0 10px;font-size:16.5px;line-height:1.38;color:#fff}
+.kj p{font-size:14.4px;margin:0 0 12px}
+.kj .base{font-size:12.6px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:10px;margin:12px 0 0}
+.kj .base b{color:var(--ink-2)}
+.kj-hi{--kc:var(--amber)} .kj-md{--kc:var(--sky)} .kj-lo{--kc:var(--ink-3)}
+
+/* Medidor de probabilidad */
+.gauge{margin:12px 0 6px}
+.gauge .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11.4px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.05em;margin-bottom:6px;gap:12px}
+.gauge .lab b{color:var(--kc,var(--sky));font-weight:700}
+.gauge .track{height:7px;border-radius:99px;background:rgba(90,126,190,.16);overflow:hidden;position:relative}
+.gauge .track i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.16,1,.3,1);
+  background:linear-gradient(90deg,var(--deep),var(--kc,var(--sky)))}
+.gauge .track::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 19px,rgba(8,12,24,.55) 19px 20px)}
+
+/* ---------- Gráfico de crecimiento ---------- */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 14px;margin:18px 0}
+.chart h4{margin:0 0 4px}
+.chart .cap{font-size:12.8px;color:var(--ink-3);margin:0 0 16px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.7s cubic-bezier(.22,1,.3,1)}
+.in .ln{stroke-dashoffset:0}
+.pt{cursor:pointer;transition:r .18s}
+.pt:hover{r:7}
+.gtxt{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3);letter-spacing:.04em}
+.gval{font-family:var(--mono);font-size:12px;font-weight:700;fill:#fff}
+
+/* Barras horizontales */
+.bars{display:grid;gap:9px;margin:14px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(96px,auto) 1fr minmax(38px,auto);gap:12px;align-items:center;font-size:13.4px}
+.bar .bn{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt{height:9px;border-radius:99px;background:rgba(90,126,190,.13);overflow:hidden}
+.bar .bt i{display:block;height:100%;width:0;border-radius:99px;background:var(--bc,var(--sky));
+  transition:width 1.05s cubic-bezier(.16,1,.3,1)}
+.bar .bv{font-family:var(--mono);font-size:12.4px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Cronología ---------- */
+.tl{position:relative;margin:22px 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--deep),var(--sky) 42%,var(--mint) 72%,var(--amber))}
+.tl .ev{position:relative;padding:0 0 20px 6px}
+.tl .ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2.4px solid var(--ec,var(--sky));box-shadow:0 0 0 4px rgba(8,12,24,.9)}
+.tl .ev.big::before{background:var(--ec,var(--amber));box-shadow:0 0 0 4px rgba(8,12,24,.9),0 0 14px 2px var(--ec)}
+.tl .d{font-family:var(--mono);font-size:11.6px;letter-spacing:.06em;color:var(--ec,var(--sky));font-weight:700}
+.tl .x{font-size:14.3px;color:var(--ink-2);margin-top:3px}
+.tl .x b{color:#fff}
+.tl .ev.cl{--ec:var(--amber)} .tl .ev.gl{--ec:var(--sky)} .tl .ev.ok{--ec:var(--mint)}
+.tlfilter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{
+  font-size:12.4px;font-weight:600;padding:5px 13px;border-radius:99px;cursor:pointer;
+  background:rgba(90,126,190,.1);border:1px solid var(--line);color:var(--ink-2);transition:.17s;font-family:var(--sans)
+}
+.chip:hover{border-color:var(--line-strong);color:#fff}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#06101f}
+.chip.on.a{background:var(--amber);border-color:var(--amber);color:#1a1200}
+
+/* ---------- Cadena de intrusión isométrica ---------- */
+.kill{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;overflow:hidden}
+.kill-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.kill-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:760px){.kill-stage{grid-template-columns:1fr}}
+.stage{
+  position:relative;border-radius:12px;padding:16px 16px 14px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--sc-soft),transparent 72%);transition:transform .22s,border-color .22s
+}
+.stage:hover,.stage.fixed{transform:translateY(-3px);border-color:var(--sc)}
+.stage.fixed{box-shadow:0 0 0 1px var(--sc),0 18px 40px -22px rgba(0,0,0,.9)}
+.stage .st{font-family:var(--mono);font-size:10.6px;letter-spacing:.15em;text-transform:uppercase;color:var(--sc);font-weight:700}
+.stage h5{margin:7px 0 10px;font-size:15.6px;color:#fff;font-weight:650;letter-spacing:-.01em}
+.stage ul{margin:0;padding-left:16px;font-size:13.2px}
+.stage li{margin:4px 0;color:var(--ink-2)}
+.stage li::marker{color:var(--sc)}
+.s-edge{--sc:var(--deep);--sc-soft:var(--deep-soft)}
+.s-dom{--sc:var(--sky);--sc-soft:var(--sky-soft)}
+.s-imp{--sc:var(--amber);--sc-soft:var(--amber-soft)}
+.dwell{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border-radius:10px;
+  background:rgba(247,164,0,.08);border:1px solid rgba(247,164,0,.26);font-size:13.6px;color:var(--ink-2)}
+.dwell b{color:var(--amber)}
+
+/* ---------- Pirámide del Dolor 3D ---------- */
+.pyr-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:20px 0}
+@media (max-width:820px){.pyr-wrap{grid-template-columns:1fr}}
+.pyr{perspective:900px;height:330px;position:relative;user-select:none}
+.pyr-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(64deg) rotateZ(0deg);
+  transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.slab{
+  position:absolute;left:50%;top:50%;border-radius:8px;transform-style:preserve-3d;cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,filter .3s;
+  display:flex;align-items:center;justify-content:center
+}
+.slab span{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none
+}
+.slab.act{box-shadow:0 0 0 2px #fff, 0 16px 40px -12px rgba(0,0,0,.8);filter:brightness(1.18)}
+.pyr-info{min-height:132px}
+.pyr-info .lv{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pc,var(--sky))}
+.pyr-info h4{margin:7px 0 8px;color:#fff}
+.pyr-info p{margin:0 0 10px;font-size:14.3px}
+.pyr-info .pv{font-size:13px;color:var(--ink-3)}
+
+/* ---------- Matriz ATT&CK ---------- */
+.attck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
+.search{
+  flex:1;min-width:190px;display:flex;align-items:center;gap:9px;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:9px 13px
+}
+.search input{
+  flex:1;background:none;border:0;outline:none;color:var(--ink);font-family:var(--sans);font-size:14px;min-width:0
+}
+.search input::placeholder{color:var(--ink-3)}
+.search svg{flex:none;opacity:.6}
+.count{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px;margin:12px 0}
+.mcol{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+.mcol h5{margin:0 0 9px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);font-weight:700;
+  display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mcol h5 i{font-style:normal;font-family:var(--mono);font-size:10.6px;color:var(--ink-3);
+  background:rgba(90,126,190,.14);border-radius:5px;padding:1px 6px}
+.tq{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:7px;
+  cursor:default;transition:.16s
+}
+.tq:hover{border-color:var(--mint);background:rgba(77,185,156,.08)}
+.tq .tid{font-family:var(--mono);font-size:10.8px;color:var(--amber);font-weight:700;letter-spacing:.04em}
+.tq .tn{font-size:13px;color:#fff;font-weight:600;margin:2px 0 3px;line-height:1.3}
+.tq .tp{font-size:11.8px;color:var(--ink-3);line-height:1.45}
+.tq .tp code{font-size:10.8px;white-space:normal}
+
+/* ---------- Acordeón de hipótesis ---------- */
+.acc{border:1px solid var(--line);border-radius:11px;background:var(--surface);margin-bottom:9px;overflow:hidden}
+.acc>button{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:none;border:0;cursor:pointer;
+  padding:14px 16px;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:620;line-height:1.4;transition:background .16s
+}
+.acc>button:hover{background:rgba(90,126,190,.08)}
+.acc .hid{font-family:var(--mono);font-size:11.6px;font-weight:700;color:var(--hc,var(--mint));flex:none;margin-top:2px;
+  background:var(--hc-soft,var(--mint-soft));border-radius:6px;padding:2px 7px;letter-spacing:.05em}
+.acc .ht{flex:1;min-width:0}
+.acc .ar{flex:none;transition:transform .25s;color:var(--ink-3);margin-top:3px}
+.acc.open .ar{transform:rotate(180deg)}
+.acc .body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.16,1,.3,1),padding .34s}
+.acc.open .body{padding:0 16px 16px;max-height:1400px}
+.acc .body p,.acc .body ul{font-size:14.1px;margin-bottom:10px}
+.acc .body p:last-child,.acc .body ul:last-child{margin-bottom:0}
+.h-crit{--hc:var(--amber);--hc-soft:var(--amber-soft)}
+.h-reg{--hc:#7d9fdd;--hc-soft:var(--deep-soft)}
+
+/* ---------- Detecciones ---------- */
+.det{border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden;margin-bottom:11px}
+.det .dh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,var(--dc-soft),transparent 60%)}
+.det .did{font-family:var(--mono);font-size:12.4px;font-weight:700;color:var(--dc);letter-spacing:.06em}
+.det .dn{font-size:14.4px;font-weight:620;color:#fff;flex:1;min-width:140px}
+.det pre{border:0;border-radius:0;margin:0;background:#060a14;font-size:12.2px}
+.det .act{padding:10px 15px;font-size:13.2px;color:var(--ink-2);border-top:1px solid var(--line);background:rgba(90,126,190,.05)}
+.det .act b{color:var(--dc)}
+.d-crit{--dc:var(--amber);--dc-soft:var(--amber-soft)}
+.d-high{--dc:var(--sky);--dc-soft:var(--sky-soft)}
+.d-med{--dc:var(--ink-3);--dc-soft:rgba(130,148,184,.1)}
+
+/* ---------- IOC ---------- */
+.ioc-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px;
+  border-bottom:1px solid rgba(90,126,190,.12);font-size:13.4px}
+.ioc-row:last-child{border-bottom:0}
+.ioc-row .ty{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.07em;text-transform:uppercase;
+  background:rgba(90,126,190,.12);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.ioc-row .vv{font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all;line-height:1.5}
+.ioc-row .vv em{display:block;font-family:var(--sans);font-style:normal;font-size:12.4px;color:var(--ink-3);margin-top:2px}
+
+/* ---------- Fuentes ---------- */
+.src{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:13px 15px;
+  border-bottom:1px solid rgba(90,126,190,.12)}
+.src:last-child{border-bottom:0}
+.src .rank{font-family:var(--mono);font-size:13px;font-weight:700;border-radius:7px;padding:4px 8px;white-space:nowrap;
+  background:var(--rc-soft,rgba(90,126,190,.14));color:var(--rc,var(--sky));border:1px solid currentColor}
+.src .sn{font-size:14.2px;color:#fff;font-weight:600;line-height:1.35}
+.src .sm{font-size:12.4px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+.r-a{--rc:var(--mint);--rc-soft:var(--mint-soft)}
+.r-b{--rc:var(--sky);--rc-soft:var(--sky-soft)}
+.r-c{--rc:var(--amber);--rc-soft:var(--amber-soft)}
+.r-d{--rc:var(--ink-3);--rc-soft:rgba(130,148,184,.12)}
+
+/* ---------- Botón flotante ---------- */
+.fab{
+  position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s,background .2s;transform:translateY(8px)
+}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+.fab:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+
+/* ---------- Pie ---------- */
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 10px;color:var(--ink-3);font-size:13.2px}
+footer .fg{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><button class="navtoggle" id="navToggle" aria-label="Abrir índice">&#9776; Índice</button><div class="brand"><span class="dot"></span><span>CTI-2026-067<small>BLACKSHRANTAC · BLACK SHRANTAC · `blackshrantac`</small></span></div><div class="spacer"></div><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div><div class="progress"><i id="prog"></i></div></header>
+<div class="shell">
+<nav class="toc" id="toc"><div class="g-top"><h6>Apertura</h6><a href="#portada">Portada y control</a><a href="#0-cabecera-de-control">0. Cabecera de control</a><a href="#1-juicios-clave">1. Juicios clave</a><a href="#2-resumen-ejecutivo">2. Resumen ejecutivo</a><a href="#3-alcance-fuentes-y-veredicto">3. Alcance, fuentes y veredicto</a></div><div class="g-e"><h6>Estratégico</h6><a href="#e-1-la-forma-de-una-vida-de-cuatro-meses">E-1. La forma de una vida de cuatro meses</a><a href="#e-2-peru-y-por-que-es-el-unico-foco-regional-que-admite-lectura">E-2. Perú, y por qué es el único foco regional que admite lectura</a><a href="#e-3-chile-el-cero-y-que-licencia">E-3. Chile: el cero, y qué licencia</a><a href="#e-4-una-marca-viva-en-un-mapa-y-muerta-en-los-datos">E-4. Una marca viva en un mapa y muerta en los datos</a><a href="#e-5-el-estado-de-la-literatura-publica-que-es-casi-su-ausencia">E-5. El estado de la literatura pública, que es casi su ausencia</a></div><div class="g-o"><h6>Operacional</h6><a href="#o-1-dos-sitios-a-la-vez-y-las-tres-pruebas-de-que-no-son-espejos">O-1. Dos sitios a la vez, y las tres pruebas de que no son espejos</a><a href="#o-2-el-contador-del-adversario-como-regla-de-medir">O-2. El contador del adversario como regla de medir</a><a href="#o-3-la-escalera-de-destape">O-3. La escalera de destape</a><a href="#o-4-las-fechas-una-es-medida-y-la-otra-es-nuestra">O-4. Las fechas: una es medida y la otra es nuestra</a><a href="#o-5-se-fue-la-marca-a-algun-sitio">O-5. ¿Se fue la marca a algún sitio?</a></div><div class="g-t"><h6>Táctico</h6><a href="#t-1-victimologia-que-eligio-en-la-medida-en-que-se-puede-decir">T-1. Victimología: qué eligió, en la medida en que se puede decir</a><a href="#t-2-mapa-mitre-att-ck">T-2. Mapa MITRE ATT&amp;CK</a><a href="#t-3-lo-que-no-se-puede-decir-de-la-capa-tecnica-y-por-que-se-dice-asi">T-3. Lo que no se puede decir de la capa técnica, y por qué se dice así</a></div><div class="g-x"><h6>Técnico</h6><a href="#x-1-el-instrumento-reproducible-paso-a-paso">X-1. El instrumento, reproducible paso a paso</a><a href="#x-2-la-trampa-de-agrupar-dos-contadores">X-2. La trampa de agrupar dos contadores</a><a href="#x-3-que-hacer-con-las-dos-direcciones-de-servicio-oculto">X-3. Qué hacer con las dos direcciones de servicio oculto</a><a href="#x-4-lo-poco-que-hay-para-deteccion-dicho-sin-inflar">X-4. Lo poco que hay para detección, dicho sin inflar</a><a href="#14-brechas-de-inteligencia-y-requisitos-de-coleccion">14. Brechas de inteligencia y requisitos de colección</a></div><div class="g-an"><h6>Anexos</h6><a href="#anexo-a-indicadores">Anexo A. Indicadores</a><a href="#anexo-b-la-cobertura-de-las-ocho-marcas-que-publican-contador">Anexo B. La cobertura de las ocho marcas que publican contador</a><a href="#anexo-c-las-cuarenta-y-tres-entradas-con-sitio-y-ordinal">Anexo C. Las cuarenta y tres entradas, con sitio y ordinal</a><a href="#anexo-d-el-metodo-cuando-el-recuento-de-un-tercero-es-la-unica-cifra-que-hay">Anexo D. El método: cuando el recuento de un tercero es la única cifra que hay</a><a href="#anexo-e-lexico-de-probabilidad-y-grados-de-fuente">Anexo E. Léxico de probabilidad y grados de fuente</a><a href="#anexo-f-que-cambiaria-este-informe">Anexo F. Qué cambiaría este informe</a><a href="#anexo-g-relacion-con-el-resto-de-la-cartera">Anexo G. Relación con el resto de la cartera</a><a href="#anexo-g-2-control-de-cambios">Anexo G.2 Control de cambios</a><a href="#anexo-h-hipotesis-de-caza">Anexo H. Hipótesis de caza</a></div></nav>
+<main>
+<section id="portada" class="hero">
+<div class="wrap"><div class="hero-grid"><div><div class="eyebrow"><span class="pill p-amber">Perfil de operación de extorsión + instrumento de medición de catálogo</span><span class="pill p-mint">Perú · Latinoamérica · Chile (por ausencia medida)</span><span class="pill p-sky">v1.0 · 2026-12-02</span></div><h1>BLACKSHRANTAC · BLACK SHRANTAC · <code>blackshrantac</code></h1><p class="sub">BLACKSHRANTAC: el contador del propio actor dice que el recuento público sobra en siete y falta en cuarenta y tres</p><p class="sub2">Dos sitios de filtración simultáneos sin una víctima en común, cuarenta y tres entradas que son treinta y seis víctimas, setenta y nueve objetivos numerados por el adversario, y cero chilenas sobre cuarenta de cuarenta y tres</p></div><div class="hero-3d" id="hero3d">
+  <div class="scene" id="scene">
+    <div class="plane p1" id="plane1"></div>
+    <div class="plane p2" id="plane2"></div>
+    <div class="plane p3" id="plane3"></div>
+  </div>
+  <div class="hint">arrastra para girar &#8635;</div>
+  <div class="legend">
+    <span><i style="background:var(--amber)"></i>host comprometido</span>
+    <span><i style="background:var(--sky)"></i>alcanzable</span>
+    <span><i style="background:rgba(90,126,190,.42)"></i>no alcanzado</span>
+  </div>
+</div></div>
+<dl class="meta-grid rv"><div><dt>Identificador</dt><dd class="m">CTI-2026-067</dd></div><div><dt>Caducidad / revisión</dt><dd class="m">2027-03-02</dd></div><div><dt>Niveles cubiertos</dt><dd>Estratégico · Operacional · Táctico · Técnico</dd></div><div><dt>Autor (analista)</dt><dd>Célula CTI</dd></div><div><dt>Marcado de difusión</dt><dd class="m" style="color:var(--amber)">TLP:CLEAR · PAP:WHITE</dd></div></dl></div>
+</section>
+<section id="0-cabecera-de-control" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">0</span><div><h2>Cabecera de control</h2></div></div>
+<dl class="meta-grid rv" style="margin-top:0"><div><dt>Identificador</dt><dd class="m"><code>CTI-2026-067</code></dd></div><div><dt>Versión</dt><dd><strong>1.0 — 2026-12-02</strong></dd></div><div><dt>Clasificación</dt><dd class="m"><code>TLP:CLEAR</code> · <code>PAP:WHITE</code></dd></div><div><dt>Tipo</dt><dd>Perfil de operación de extorsión + instrumento de medición de catálogo</dd></div><div><dt>Actor</dt><dd><strong><code>BLACKSHRANTAC</code></strong>, también escrito <strong><code>Black Shrantac</code></strong> y <strong><code>Blackshrantac</code></strong>. En los agregadores, la marca <code>blackshrantac</code>. <strong>Sin alias de familia conocido y sin muestra pública</strong></dd></div><div><dt>Lo que la distingue</dt><dd><strong>Es el primer expediente de esta cartera que mide el catálogo de un adversario con el CONTADOR DEL PROPIO ADVERSARIO</strong>, y el único de los ocho actores que exponen contador que operó <strong>dos sitios a la vez con numeraciones independientes</strong></dd></div><div><dt>Foco regional</dt><dd><strong>Perú, y es el único foco regional medible.</strong> Cuatro de las cuarenta y tres entradas son peruanas —dos de ellas organismos del Estado— y una mexicana. <strong>Cero chilenas</strong>, sobre las cuarenta entradas de las cuarenta y tres que declaran país</dd></div><div><dt>Horizonte</dt><dd class="m"><strong>Estratégico: histórico.</strong> La operación <strong>no publica desde el 16-01-2026</strong></dd></div><div><dt>Caducidad</dt><dd><strong>2027-03-02 (90 días).</strong> Más larga de lo habitual en esta cartera <strong>porque el objeto no es una campaña viva sino una medición cerrada sobre un histórico que ya no crece</strong>; lo que puede cambiar es la cobertura del agregador, no la actividad del actor</dd></div><div><dt>Origen de los datos</dt><dd><strong>Medición propia triple:</strong> el histórico completo de <code>blackshrantac</code> (43 reclamaciones, 17 campos por registro); el censo completo de reclamaciones de 2025 y 2026 (<strong>17.942 registros, 227 marcas</strong>) para la prueba de linaje; y el mismo cálculo de contador aplicado a <strong>las ocho marcas de todo el censo que publican ordinal</strong> (486 reclamaciones). Verificación de técnicas contra <strong>ATT&amp;CK Enterprise v20.1, 1.158 técnicas</strong>, por estado de revocación y con control positivo</dd></div><div><dt>Relación con otros informes</dt><dd><strong>Es la continuación instrumental de <code>CTI-2026-062</code></strong> —los recuentos de un sitio de filtración no son medidas— y <strong>le da por fin una regla de medir</strong>. Usa el método de tres ejes de <code>CTI-2026-055</code> con el límite que <code>CTI-2026-066</code> le puso ayer. Corrige al alza una cifra de <code>CTI-2026-066</code> sin tocar ninguna de sus conclusiones</dd></div><div><dt>Paquete legible por máquina</dt><dd>Las tablas <code>cti:ioc</code> del Anexo A alimentan <code>ioc_index.csv</code>. <strong>Las dos direcciones de servicio oculto llevan tipo <code>artefacto</code> y NO entran en ningún agregado plano, porque su acción permitida PROHÍBE bloquearlas y el tipo tiene que seguir a la acción</strong> —la compuerta bloqueó la primera versión de este informe, que les había puesto <code>domain</code>, y la nota del final del <code>Anexo A</code> lo documenta—. Los resultados de la medición de catálogo y el instrumento de extracción llevan también <code>artefacto</code>; los dos patrones restantes —uno de corrección de recuento y uno de detección de exposición— llevan <code>pattern</code> y llegan al índice con su contexto. La tabla de cobertura del <code>Anexo B</code> <strong>no lleva marcador de extracción</strong>, de modo que sus cifras no llegan al índice <strong>por construcción</strong> y no por acierto en la elección del tipo</dd></div><div><dt>Autor</dt><dd class="m">Célula CTI</dd></div></dl>
+</section>
+<section id="1-juicios-clave" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">1</span><div><h2>Juicios clave</h2></div></div>
+<div class="grid g2">
+<div class="kj kj-hi rv"><div class="id">KJ-1</div>
+<h4>Este actor operó DOS sitios de filtración a la vez, con numeraciones independientes, y no son espejos del mismo catálogo: no comparten ni una víctima. Las cuarenta y tres reclamaciones se reparten entre dos direcciones de servicio oculto, b2ykcy…feixwyd.onion (22 entradas) y jvkpexgk…hw3xryqd.onion (13 entradas), más ocho sin enlace</h4><p>Las tres pruebas que lo deciden son independientes entre sí: <strong>cero víctimas comunes</strong> de 22 y 13; <strong>ordinales que coinciden con víctimas distintas</strong> —el objetivo número 4 es un organismo tributario senegalés en el primer sitio y una empresa de seguridad coreana en el segundo, y lo mismo ocurre con los números 5 y 6—; y <strong>solapamiento temporal de setenta y un días</strong>, del 13-10 al 23-12-2025, que descarta que el segundo sea la mudanza del primero. Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que fueran dos sitios con catálogos separados y numeración propia, porque un espejo con renumeración produciría el mismo conjunto de víctimas en distinto orden, y el conjunto es disjunto.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Medición propia del 02-12-2026 sobre los enlaces de reclamación de las cuarenta y tres entradas del histórico completo.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-2</div>
+<h4>El recuento público de víctimas de este actor sobra en siete: las cuarenta y tres entradas del agregador son treinta y seis víctimas distintas, y la inflación tiene dos mecanismos distintos que se suman. El primero es trivial y mecánico: tres víctimas aparecen dos veces con el sufijo legal cambiado —una carpintería estadounidense con LLC y con Inc, un fabricante indio con y sin el punto del PVT, y una razón social india escrita una vez como dominio y otra como denominación completa; los literales están en el Anexo C—, y cualquier normalizador de nombres las colapsa</h4><p>El segundo <strong>no lo detecta ningún normalizador</strong>: es la <strong>escalera de destape</strong> de <code>KJ-4</code>, por la que el mismo objetivo se publica tres veces con el nombre progresivamente revelado, y en la que sólo el ordinal delata que son uno. Las dos correcciones dan 43 → 40 → <strong>36</strong>, y los dos caminos de cálculo reconcilian exactamente: <strong>33 ordinales distintos observados más 3 víctimas sin ordinal = 36</strong>. Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que el recuento correcto de víctimas publicadas sea 36 y no 43, porque las dos vías de cómputo son independientes y coinciden en el mismo número.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Medición propia reproducible; el procedimiento está escrito en <code>X-1</code> y la tabla completa en el <code>Anexo C</code>.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-3</div>
+<h4>Y a la vez falta en cuarenta y tres: los contadores del propio actor declaran al menos setenta y nueve objetivos, de los que el agregador público ve treinta y seis. El primer sitio numera hasta el 38 y de él se observan 20 ordinales; el segundo numera hasta el 41 y se observan 13</h4><p>Como son series independientes (<code>KJ-1</code>), el catálogo declarado por el adversario es <strong>al menos 38 + 41 = 79 objetivos</strong>, y la cobertura del agregador es de <strong>33 de 79 por ordinal (42 %)</strong> o <strong>36 de 79 contando víctimas (46 %)</strong>. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que el actor reclamara al menos setenta y nueve objetivos, y <strong>casi con certeza</strong> <em>(≥99 %)</em> que el agregador público cubra menos de la mitad, porque el límite inferior lo fija el propio adversario y no nuestra colección. <em>Lo que esto hace con <code>KJ-2</code> es lo interesante:</em> <strong>el recuento público se equivoca en las dos direcciones a la vez</strong> —sobra un 19 % en entradas y falta un 54 % en objetivos—, y por eso no sirve corregirlo con un factor. , que podría ser mayor si alguno de los dos sitios reinició su numeración.</p><div class="gauge" data-p="88"><div class="lab"><span>Casi con certeza</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta para el límite inferior, moderada para el total verdadero.</b> Medición propia sobre los ordinales de los enlaces de reclamación; la validez del ordinal como contador se prueba en <code>O-2.2</code>.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-4</div>
+<h4>La escalera de destape es un mecanismo de presión medible desde fuera, y dos de sus peldaños nunca llegaron arriba. Cinco de las cuarenta y tres entradas llevan el nombre de la víctima censurado con asteriscos, y en tres casos el histórico conserva la secuencia completa</h4><p>En el caso estadounidense, el nombre aparece el 26-09 con cinco caracteres tapados en la primera palabra y dos en la segunda, el 02-10 con casi todo tapado y el 04-10-2025 completo —<code>Standard Fiber</code>—, <strong>los tres con el mismo ordinal 3</strong>; en el caso indio, el 17-09 con seis caracteres tapados, el 18-09 con el dominio ya legible y el 20-09 con la razón social entera, ordinal 1. Los nombres literales de cada peldaño están en la tabla de <code>O-3</code> y en el <code>Anexo C</code>. <strong>Las otras dos nunca se destaparon:</strong> la del ordinal 5 del primer sitio y una entrada turca del 17-09-2025 siguen censuradas catorce meses después. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que la censura progresiva sea una cuenta atrás de negociación, porque la secuencia es monótona en la dirección del destape y coincide con el ordinal; y valoramos <strong>posible</strong> <em>(40–60 %)</em> que un nombre que nunca se destapa indique pago o acuerdo. <em>La acotación de esa segunda mitad es grande y es nuestra:</em> <strong>también lo explicaría que el actor perdiera interés, que el sitio cayera antes del plazo, o que nuestra colección no viera el destape.</strong> No tenemos forma de distinguirlo con esta fuente.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta para el mecanismo, baja para la lectura de pago.</b> Medición propia sobre los nombres y ordinales; la interpretación de la censura como cuenta atrás es inferencia nuestra sin corroboración documental.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-5</div>
+<h4>La relevancia chilena de este actor es cero, y conviene decir sobre cuántas entradas se mide ese cero. No hay ninguna víctima chilena en las cuarenta y tres entradas</h4><p><strong>Pero tres de las cuarenta y tres no declaran país</strong>, y las tres son precisamente entradas con el nombre censurado, de modo que <strong>el cero es un cero sobre cuarenta de cuarenta y tres</strong>. De las tres, una —la del ordinal 5 del primer sitio— nunca se destapó y por tanto <strong>no se puede descartar por nombre</strong>. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que no hubiera víctimas chilenas, y explícitamente <strong>no</strong> <em>casi con certeza</em>, porque queda una entrada sin resolver. <em>Consecuencia, y es la que decide el veredicto de §3.5:</em> este expediente <strong>no justifica ninguna medida defensiva específica</strong> por victimología chilena.</p><div class="gauge" data-p="88"><div class="lab"><span>Casi con certeza</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Medición propia sobre el campo de país de las cuarenta y tres entradas, con el recuento de indecidibles declarado.</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-6</div>
+<h4>El único foco regional medible es Perú, y la última reclamación de la vida del actor fue un organismo peruano de infraestructura crítica. Cuatro de las cuarenta y tres entradas son peruanas —el 9,3 %, cuarto país del expediente tras Estados Unidos (9), India (8) y Turquía (6)— y la quinta latinoamericana es mexicana</h4><p>Las cuatro peruanas son <strong>dos organismos del Estado</strong> —la <strong>Autoridad Nacional del Agua</strong> (<code>ana.gob.pe</code>) y la <strong>Superintendencia Nacional de Fiscalización Laboral</strong>— y <strong>dos agroindustriales</strong>. La de la autoridad del agua lleva el <strong>ordinal 40 del segundo sitio, con fecha 08-01-2026</strong>: es <strong>una de las dos últimas reclamaciones</strong> antes de que la marca callara. Valoramos <strong>probable</strong> <em>(55–80 %)</em> que la concentración peruana sea selección y no azar, porque cuatro de cuarenta y tres en un país de ese tamaño económico está por encima de lo que cabría esperar y dos de las cuatro son del mismo sector institucional; y <strong>poco probable</strong> <em>(20–45 %)</em> que el 11,6 % latinoamericano resultante signifique nada sobre intención regional, porque son <strong>cinco entradas con <code>n</code>=43</strong>.</p><div class="gauge" data-p="68"><div class="lab"><span>Poco probable</span><b>55–80 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> Medición propia; la lectura de selección es inferencia nuestra sobre <code>n</code> pequeño y queda expresamente acotada por la regla de <code>cti-recuentos-no-son-medidas</code>.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-7</div>
+<h4>La fecha de fin que circula en las fuentes públicas —20 de enero de 2026— no es una fecha de actividad del adversario: es una fecha de recolección nuestra. Ese día el agregador incorporó cinco entradas de golpe, con fechas de ataque repartidas entre el 15-10-2025 y el 16-01-2026 y ninguna con enlace de reclamación</h4><p>La última fecha de ataque real del expediente es el <strong>16-01-2026</strong>. Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que el 20-01-2026 sea un evento de colección y no de publicación del actor, porque cinco entradas con tres meses de dispersión en sus fechas de ataque no se publican el mismo día, y porque son exactamente las cinco que carecen de enlace. <em>Y la consecuencia general:</em> <strong>cualquier informe que tome la última observación de este agregador como fecha de cese del actor se equivoca en cuatro días en este caso</strong>, y la dirección del error no es predecible. Es el mismo error de familia que <code>CTI-2026-045</code> documentó seis veces con la ausencia en un feed, aplicado aquí al extremo del intervalo.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Medición propia sobre los campos de fecha de ataque y de observación de las cuarenta y tres entradas.</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-8</div>
+<h4>La marca no legó su catálogo a nadie: cero víctimas comunes con las otras doscientas veintiséis marcas del censo. Pero eso refuta una clase de cambio de marca y no todas. Cruzados los treinta y nueve nombres normalizados del expediente contra 17.942 registros de 2025 y 2026, no aparece ni una reclamada por otra marca</h4><p>El instrumento está validado con control positivo en los mismos datos: el par <code>eldorado</code> → <code>blacklock</code>, que <code>CTI-2026-055</code> documentó como sucesión real, da <strong>47 nombres comunes</strong> con el mismo normalizador. Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que no hubo sucesión de catálogo. <em>Y aquí se aplica sin cambios el límite que <code>CTI-2026-066</code> estableció ayer:</em> <strong>este eje mide sucesión de catálogo y NO identidad de operador</strong>, y un operador que cierra una marca tiene todas las razones para no republicar el catálogo viejo. De modo que <strong>no sabemos si los operadores siguen trabajando bajo otro nombre</strong>, y con esta fuente no podemos saberlo. Valoramos esa posibilidad <strong>posible</strong> <em>(40–60 %)</em>, que es el grado que permite la ausencia de evidencia en cualquier dirección.</p><div class="gauge" data-p="50"><div class="lab"><span>Casi con certeza</span><b>40–60 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta para el catálogo, nula para el operador.</b> Medición propia con control positivo reproducible; el límite del método es el publicado en <code>CTI-2026-066</code> <code>KJ-3</code>.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-9</div>
+<h4>El instrumento que hace posible este informe sólo alcanza a ocho de doscientas veintisiete marcas, y ninguna de las tres que más daño hacen en Chile está entre ellas. De las 227 marcas con reclamaciones en el censo de 2025 y 2026, sólo ocho publican un ordinal en el enlace de reclamación con suficientes casos para medir: direwolf, spacebears, global secret group, vortex, blackshrantac, obscura, curious worm y crazyhunter</h4><p><strong>Qilin, LockBit y Clop no lo hacen</strong>, de modo que para los actores que concentran la victimología chilena <strong>este instrumento no está disponible</strong> y el problema que <code>CTI-2026-062</code> planteó sigue abierto para ellos. Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que la cobertura del instrumento sea del 3,5 % de las marcas, porque es un recuento directo. <em>Consecuencia de colección:</em> la vía para los demás no es el contador sino <strong>la paginación del propio sitio</strong>, y eso exige recolección propia que esta cartera no hace.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Medición propia sobre los enlaces de reclamación de los 17.942 registros del censo.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-10</div>
+<h4>Donde el instrumento sí alcanza, el agregador público se deja fuera alrededor de un tercio del catálogo, de forma sistemática y en la misma dirección siempre. Las ocho marcas medibles dan coberturas del 42 %, 68 %, 69 %, 69 %, 79 %, 80 %, 86 % y 100 % —media del 74 %, mediana del 74 %— sobre 486 reclamaciones</h4><p><strong>Ninguna supera el 100 % y siete de las ocho quedan por debajo</strong>, lo que descarta que el hueco sea ruido simétrico. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que la subcobertura sea una propiedad estructural de la recolección y no un accidente de estas marcas, porque aparece en ocho catálogos independientes con el mismo signo; y <strong>probable</strong> <em>(55–80 %)</em> que el orden de magnitud —en torno a un cuarto o un tercio— se traslade a marcas sin contador. <em>Lo que no se puede hacer con esto:</em> <strong>corregir un recuento multiplicándolo por 1,35</strong>, porque <code>KJ-2</code> y <code>KJ-3</code> demuestran que el mismo expediente puede sobrar y faltar a la vez.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta para las ocho medidas, moderada para la extrapolación.</b> Medición propia; el detalle por sitio está en el <code>Anexo B</code>.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-11</div>
+<h4>Toda la literatura pública técnica sobre este actor cabe en unas ciento cuarenta palabras que no citan ni una fuente, y eso hace que la capa de técnicas de este expediente sea una brecha y no un hallazgo. La única página legible de las tres consultadas es una entrada de glosario que afirma doble extorsión sin citar muestra, informe ni víctima, presenta el vector de acceso inicial como sospecha —«is suspected to rely on compromised credentials, phishing, or exposed remote services»—, no contiene ni un indicador —ni fichero, ni extensión, ni nota de rescate, ni resumen criptográfico, ni dirección, ni CVE—, no cita ni un identificador ATT&amp;CK y no cuenta víctimas; además su fecha de actualización no encaja con su propio texto</h4><p>Las otras dos no se pudieron leer: una devuelve 403 y la otra agota el tiempo de espera. Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que no exista análisis técnico público de este actor a esta fecha. <em>Consecuencia, y es la honesta:</em> <strong>este informe no puede decir si el actor cifraba o sólo robaba datos</strong>, no puede nombrar su vector de acceso y no puede poblar una tabla de técnicas por debajo de la capa de impacto. Las dos técnicas de <code>T-2</code> son <strong>las dos que nuestra propia observación sostiene</strong> y ninguna más.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Lectura directa de las tres páginas el 02-12-2026, con el estado de cada una declarado en el <code>Anexo D</code>.</p></div></div>
+</section>
+<section id="2-resumen-ejecutivo" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">2</span><div><h2>Resumen ejecutivo</h2></div></div>
+<p class="rv"><strong>BLACKSHRANTAC fue una operación de extorsión que publicó durante cuatro meses y se apagó.</strong> Su primera reclamación con fecha de ataque es del <strong>17-09-2025</strong> y la última del <strong>16-01-2026</strong>; desde entonces, <strong>casi once meses de silencio</strong>. Un mapa comercial de actores fechado el 01-12-2026 la sigue listando como actor vivo, y ese desajuste es por sí mismo un dato para quien consuma ese mapa.</p>
+<p class="rv"><strong>Este informe no existe por el actor. Existe por el instrumento que el actor dejó accidentalmente a la vista.</strong> Los dos sitios de filtración de BLACKSHRANTAC numeran sus objetivos en la propia dirección de la reclamación —<code>…onion/targets/40</code>—, y ese número es <strong>una regla de medir que no depende de nuestra colección ni de la del agregador</strong>: la escribió el adversario.</p>
+<p class="rv"><strong>Aplicada, dice tres cosas que se contradicen sólo en apariencia.</strong> Primera: las cuarenta y tres entradas que el agregador publica son <strong>treinta y seis víctimas</strong>, porque tres se repiten con el sufijo legal cambiado y otras cuatro son peldaños de una escalera de destape progresivo del nombre. Segunda: los contadores de los dos sitios declaran <strong>al menos setenta y nueve objetivos</strong>, de modo que lo público cubre <strong>menos de la mitad</strong>. Y tercera, que es la que importa para cualquiera que use estos recuentos: <strong>el error va en las dos direcciones a la vez</strong>, sobra un 19 % en entradas y falta un 54 % en objetivos, y por eso <strong>no se arregla con un factor de corrección</strong>.</p>
+<p class="rv"><strong>El instrumento generaliza poco y hay que decirlo:</strong> de las 227 marcas con actividad en el censo de 2025 y 2026, sólo <strong>ocho</strong> publican ordinal. Ninguna de las tres que concentran la victimología chilena —Qilin, LockBit, Clop— está entre ellas. Pero donde sí alcanza, el resultado es consistente: <strong>siete de las ocho marcas tienen cobertura inferior al 100 %, con media y mediana del 74 %</strong>.</p>
+<p class="rv"><strong>La relevancia chilena de este actor es cero, medida, y el veredicto de §3.5 es BAJO sin matices.</strong> La única concentración regional es peruana: cuatro entradas, dos de ellas organismos del Estado —la Autoridad Nacional del Agua y la Superintendencia Nacional de Fiscalización Laboral—, y la del agua es <strong>una de las dos últimas reclamaciones de la vida del actor</strong>. Eso no justifica una medida defensiva chilena por victimología; justifica, como mucho, que las instituciones chilenas homólogas sepan que el sector fue objetivo en un país vecino.</p>
+<p class="rv"><strong>Y hay una brecha que este informe no puede cerrar ni disimular.</strong> La literatura pública sobre BLACKSHRANTAC es <strong>una entrada de glosario de unas ciento cuarenta palabras</strong> que declara el vector de acceso como <em>sospecha</em>, no aporta ni un indicador y no cita ni una fuente. <strong>No sabemos si este actor cifraba o sólo robaba datos.</strong> La tabla de técnicas de <code>T-2</code> tiene <strong>dos entradas</strong>, que son las dos que nuestra propia observación sostiene, y el resto está en §14 como brecha declarada.</p>
+</section>
+<section id="3-alcance-fuentes-y-veredicto" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">3</span><div><h2>Alcance, fuentes y veredicto</h2></div></div>
+<h3 class="rv">3.1 Qué pregunta responde este informe</h3>
+<p class="rv">Tres, y conviene separarlas porque tienen valor muy distinto:</p><ol class="rv"><li><strong>¿Qué fue BLACKSHRANTAC y qué relevancia tiene para Chile?</strong> Respuesta corta: una operación de cuatro meses con foco en Estados Unidos, India y Turquía, un bolsillo peruano, y <strong>cero relevancia chilena medida</strong>.</li><li><strong>¿Cuánto de lo que un adversario reclama llega a los recuentos que esta cartera usa?</strong> Respuesta: <strong>menos de la mitad, en este caso</strong>, y el camino para medirlo es el contador del propio adversario.</li><li><strong>¿Se fue la marca a otra parte?</strong> Respuesta: <strong>no se llevó el catálogo</strong>, y con esta fuente no se puede decir más.</li></ol>
+<h3 class="rv">3.2 Qué NO responde</h3><ul class="rv"><li><strong>No dice si el actor cifraba.</strong> No hay muestra pública ni análisis (<code>G-1</code>).</li><li><strong>No dice cómo entraba.</strong> El único vector publicado es una sospecha sin respaldo (<code>G-2</code>, <code>KJ-11</code>).</li><li><strong>No dice si los operadores siguen activos bajo otro nombre.</strong> El eje de catálogo no mide eso (<code>KJ-8</code>, <code>G-5</code>).</li><li><strong>No dice cuánto robó.</strong> Tres de las cuarenta y tres entradas declaran tamaño de datos y <strong>ninguna</strong> declara cifra de rescate.</li></ul>
+<h3 class="rv">3.3 Fuentes y grados</h3>
+<div class="tw rv"><table><thead>
+<tr><th>#</th><th>Fuente</th><th>Qué aporta</th><th>Grado</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>Histórico completo de reclamaciones del actor en un agregador público</strong> (43 registros, 17 campos)</td><td>Toda la cronología, los ordinales, los dos sitios y la victimología</td><td><code>C2</code> — proveedor, reproducible, campos derivados conocidos</td></tr>
+<tr><td>2</td><td><strong>Censo completo de reclamaciones de 2025 y 2026</strong> del mismo agregador (17.942 registros, 227 marcas)</td><td>La prueba de linaje de <code>KJ-8</code> y el alcance del instrumento de <code>KJ-9</code></td><td><code>C2</code></td></tr>
+<tr><td>3</td><td><strong>Catálogo del proveedor de marcas conocidas</strong> (434 entradas)</td><td>El control que distingue «catálogo vacío» de «nombre no reconocido» (<code>O-5.2</code>)</td><td><code>C2</code></td></tr>
+<tr><td>4</td><td><strong>MITRE ATT&amp;CK Enterprise v20.1</strong> (1.158 técnicas)</td><td>Verificación de las dos técnicas de <code>T-2</code> por estado de revocación</td><td><code>A1</code></td></tr>
+<tr><td>5</td><td><strong>Entrada de glosario de un proveedor de seguridad</strong>, ~140 palabras, leída el 02-12-2026</td><td><strong>Casi nada, y eso es el hallazgo <code>KJ-11</code>.</strong> Doble extorsión afirmada sin respaldo; vector declarado como sospecha</td><td><code>D4</code> — proveedor sin fuente primaria ni indicador</td></tr>
+<tr><td>6</td><td><strong>Dos páginas más que no se pudieron leer</strong> (403 y tiempo de espera agotado)</td><td>Nada. <strong>Se declaran como brecha de colección y no como ausencia de contenido</strong> (<code>G-3</code>)</td><td>—</td></tr></tbody></table></div>
+<p class="rv"><strong>Las descripciones de víctima del agregador vienen marcadas por la propia fuente como <code>[AI generated]</code></strong>, y una de ellas —la de la autoridad del agua peruana— dice literalmente <code>N/A</code>. <strong>No se usan como evidencia en ningún punto de este informe</strong>, y se señala aquí porque quien lea esa fuente las encontrará redactadas con aplomo.</p>
+<h3 class="rv">3.4 Lo que esta cartera hizo distinto esta vez</h3>
+<p class="rv"><strong>El control que separa un cero de una ausencia.</strong> Al reproducir los once pares de <code>CTI-2026-055</code> sobre el histórico completo, <strong>nueve dieron cero</strong> y la tentación era publicar que la prueba de catálogo depende de la ventana. <strong>Era falso.</strong> Los nueve ceros corresponden <strong>exactamente</strong> a los nueve nombres que <strong>no figuran</strong> en el catálogo de 434 marcas del proveedor: <code>hiveleak</code>, <code>killsecurity</code>, <code>ransomedvc</code>, <code>bashe</code>, <code>ragroup</code>, <code>dunghill_leak</code>, <code>unsafeleak</code>, <code>ransomblog_noname</code> y <code>soul</code>. El endpoint por grupo <strong>sólo responde al nombre canónico</strong>, y devuelve lista vacía para los demás. <strong>Una lista vacía no es un catálogo vacío: es un nombre que la fuente no reconoce</strong>, y es el mismo error de familia que <code>CTI-2026-045</code> documentó seis veces. El control está en <code>O-5.2</code>.</p>
+<h3 class="rv">3.5 Veredicto</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Dimensión</th><th>Veredicto</th><th>Base</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Relevancia para Chile</strong></td><td><strong>BAJA</strong></td><td><strong>Cero víctimas chilenas</strong> sobre 40 de 43 entradas con país declarado, y <strong>once meses sin publicaciones</strong> (<code>KJ-5</code>, <code>KJ-7</code>)</td></tr>
+<tr><td><strong>Relevancia para Latinoamérica</strong></td><td><strong>BAJA-MEDIA, y sólo para Perú</strong></td><td>4 entradas peruanas de 43, dos de ellas organismos del Estado; 1 mexicana (<code>KJ-6</code>)</td></tr>
+<tr><td><strong>Actividad actual</strong></td><td><strong>SIN PUBLICACIONES desde el 16-01-2026</strong></td><td>Última fecha de ataque del histórico; la fecha de fin que circula —20-01— es un evento de colección (<code>KJ-7</code>)</td></tr>
+<tr><td><strong>Capacidad técnica conocida</strong></td><td><strong>INDETERMINADA</strong></td><td>No hay muestra, análisis ni indicador público (<code>KJ-11</code>, <code>G-1</code>, <code>G-2</code>)</td></tr>
+<tr><td><strong>Valor del expediente</strong></td><td><strong>ALTO, y es metodológico</strong></td><td>Primer instrumento de esta cartera para medir el catálogo de un adversario con su propio contador (<code>KJ-2</code>, <code>KJ-3</code>, <code>KJ-10</code>)</td></tr>
+<tr><td><strong>Acción defensiva específica que justifica</strong></td><td><strong>NINGUNA por victimología</strong></td><td>Lo que justifica es <strong>recalibrar cómo esta cartera cuenta víctimas</strong> (<code>X-1</code>, <code>I-1</code>)</td></tr></tbody></table></div>
+</section>
+<div class="level lv-e rv" id="nivel-e"><div class="kicker">Nivel 01</div><h2>Estratégico</h2></div>
+<section id="e-1-la-forma-de-una-vida-de-cuatro-meses" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-1</span><div><h2>La forma de una vida de cuatro meses</h2></div></div>
+<p class="rv"><strong>La curva de actividad de este actor es un pico y una caída</strong>, y se lee mejor por fecha de ataque que por fecha de observación, por las razones que <code>O-4</code> explica.</p>
+<div class="card rv">
+<div class="bars" data-bars><div class="bar" style="--bc:var(--sky)"><span class="bn">2025-09</span><span class="bt"><i data-w="47"></i></span><span class="bv">8</span></div><div class="bar" style="--bc:var(--amber)"><span class="bn">2025-10</span><span class="bt"><i data-w="100"></i></span><span class="bv">17</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">2025-11</span><span class="bt"><i data-w="59"></i></span><span class="bv">10</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">2025-12</span><span class="bt"><i data-w="29"></i></span><span class="bv">5</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">2026-01</span><span class="bt"><i data-w="18"></i></span><span class="bv">3</span></div></div></div>
+<p class="rv"><strong>Diecisiete de las cuarenta y tres —el 40 %— caben en octubre de 2025</strong>, y desde ahí cae de forma monótona hasta apagarse. No hay un segundo pico, no hay reinicio y no hay el patrón de hueco-y-vuelta que <code>CTI-2026-066</code> midió en otra marca. <strong>Es una curva de operación que se agota, no de operación que pausa.</strong></p>
+<p class="rv"><strong>La acotación que esta cartera se debe a sí misma</strong>, y que aquí vale doble: lo que se mide es <strong>publicación</strong>, no operación. <code>CTI-2026-045</code> documentó seis veces que la ausencia en una fuente no es retirada del adversario. Lo que podemos afirmar es que <strong>esta marca no publica desde enero de 2026</strong>; lo que no podemos afirmar es que las personas detrás hayan parado (<code>KJ-8</code>, <code>G-5</code>).</p>
+</section>
+<section id="e-2-peru-y-por-que-es-el-unico-foco-regional-que-admite-lectura" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-2</span><div><h2>Perú, y por qué es el único foco regional que admite lectura</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>País</th><th>Entradas</th><th>%</th></tr></thead><tbody>
+<tr><td>Estados Unidos</td><td>9</td><td>20,9 %</td></tr>
+<tr><td>India</td><td>8</td><td>18,6 %</td></tr>
+<tr><td>Turquía</td><td>6</td><td>14,0 %</td></tr>
+<tr><td><strong>Perú</strong></td><td><strong>4</strong></td><td><strong>9,3 %</strong></td></tr>
+<tr><td><em>(sin país declarado)</em></td><td><em>3</em></td><td><em>7,0 %</em></td></tr>
+<tr><td>Corea del Sur</td><td>2</td><td>4,7 %</td></tr>
+<tr><td>Reino Unido · Australia · Indonesia · Tailandia · Bulgaria · Malasia · Catar · Egipto · Emiratos · <strong>México</strong> · Senegal</td><td>1 cada uno</td><td>2,3 %</td></tr></tbody></table></div>
+<p class="rv"><strong>Perú es el cuarto país del expediente y el único de Latinoamérica con más de una entrada.</strong> Las cuatro son:</p>
+<div class="tw rv"><table><thead>
+<tr><th>Víctima</th><th>Sector</th><th>Sitio</th><th>Ordinal</th><th>Fecha de ataque</th></tr></thead><tbody>
+<tr><td><strong>Superintendencia Nacional de Fiscalización Laboral</strong> (SUNAFIL)</td><td>Gobierno</td><td>A</td><td>31</td><td>2025-11-12</td></tr>
+<tr><td><strong>Carvimsa</strong></td><td>Manufactura <em>(agroindustria azucarera)</em></td><td>A</td><td>26</td><td>2025-11-13</td></tr>
+<tr><td><strong>Agrícola Cerro Prieto</strong></td><td>Agricultura y alimentación</td><td>A</td><td>38</td><td>2025-12-23</td></tr>
+<tr><td><strong>Autoridad Nacional del Agua</strong> (<code>ana.gob.pe</code>)</td><td>Gobierno</td><td>B</td><td><strong>40</strong></td><td><strong>2026-01-08</strong></td></tr></tbody></table></div>
+<p class="rv"><strong>Dos patrones, y los dos son del mismo tipo.</strong> Los cuatro objetivos peruanos se reparten en <strong>dos organismos reguladores del Estado</strong> y <strong>dos empresas agroindustriales de exportación</strong>; y <strong>tres de los cuatro están en el primer sitio en una franja de seis semanas</strong>, mientras el cuarto es de las últimas reclamaciones de la vida del actor, ya en el segundo sitio.</p>
+<p class="rv"><strong>La Autoridad Nacional del Agua merece una frase aparte</strong> porque es el objetivo de este expediente con mayor consecuencia potencial: es el organismo que administra el recurso hídrico de un país donde la agricultura de exportación depende de riego, <strong>y las otras dos víctimas peruanas no estatales son exactamente agricultura de exportación con riego tecnificado</strong>. No tenemos evidencia de que la secuencia fuera intencionada y <strong>no la presentamos como tal</strong>; se consigna porque la coincidencia sectorial es observable y porque el orden temporal —primero el regulador laboral y las agroindustrias, al final el regulador del agua— es compatible con reconocimiento previo y es igualmente compatible con azar en <code>n</code>=4 (<code>G-6</code>).</p>
+</section>
+<section id="e-3-chile-el-cero-y-que-licencia" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-3</span><div><h2>Chile: el cero, y qué licencia</h2></div></div>
+<div class="note warn rv"><p><strong>El cero chileno de este expediente es un cero, no una laguna, pero se mide sobre cuarenta de cuarenta y tres entradas.</strong> Las tres restantes no declaran país y las tres llevan el nombre censurado. Dos de ellas se destaparon más tarde —una resultó estadounidense— y <strong>una sigue sin destapar catorce meses después</strong>: la del ordinal 5 del primer sitio (<code>Anexo C</code>, fila 7). Por eso <code>KJ-5</code> dice <em>muy probable</em> y no <em>casi con certeza</em>: queda una entrada que no se puede descartar por nombre.</p></div>
+<p class="rv"><strong>Lo que el cero licencia</strong>, y no es nada: la prioridad de este actor en la cola de trabajo de esta cartera es <strong>la más baja de los huecos pendientes por victimología</strong>, y el motivo por el que se escribió este expediente es el instrumento de <code>X-1</code> y no el adversario.</p>
+<p class="rv"><strong>Lo que el cero NO licencia:</strong> concluir que el sector no es objetivo. Los dos organismos peruanos tienen homólogos chilenos evidentes —la <strong>Dirección General de Aguas</strong> y la <strong>Dirección del Trabajo</strong>—, y la lectura prudente no es «este actor viene a por ellos», que sería invención, sino <strong>«un actor de extorsión seleccionó dos reguladores sectoriales del Estado en un país vecino en el mismo trimestre»</strong>, que es un dato de contexto para esas instituciones y nada más. Queda como <code>I-2</code>.</p>
+</section>
+<section id="e-4-una-marca-viva-en-un-mapa-y-muerta-en-los-datos" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-4</span><div><h2>Una marca viva en un mapa y muerta en los datos</h2></div></div>
+<p class="rv"><strong>Un mapa comercial de actores fechado el 01-12-2026 lista a BLACKSHRANTAC entre sus actores.</strong> La medición de este informe, del día siguiente, dice que <strong>no publica desde el 16-01-2026</strong>: diez meses y medio.</p>
+<p class="rv"><strong>Eso no es un error del mapa necesariamente</strong>, y conviene ser justo: un mapa de actores puede listar deliberadamente marcas históricas, y la permanencia de una marca en un catálogo de seguimiento es defendible mientras no se sepa si los operadores volverán. <strong>Lo que sí es un problema es consumir ese mapa como lista de amenazas vigentes sin comprobar la última actividad de cada entrada</strong>, porque el mapa no publica ese campo.</p>
+<p class="rv"><strong>La contramedida es barata y esta cartera ya la tiene montada:</strong> una consulta por marca al histórico devuelve la última fecha de ataque, y el ciclo de vigilancia diaria lo hace ya para la cartera propia. Queda como <code>I-3</code>: <strong>aplicarla a todas las entradas del mapa antes de volver a usarlo para priorizar.</strong></p>
+</section>
+<section id="e-5-el-estado-de-la-literatura-publica-que-es-casi-su-ausencia" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-5</span><div><h2>El estado de la literatura pública, que es casi su ausencia</h2></div></div>
+<p class="rv">Se consultaron tres páginas el <strong>02-12-2026</strong>. <strong>Una cargó.</strong></p>
+<p class="rv"><strong>La que cargó</strong> es una entrada de glosario de un proveedor de seguridad, de unas <strong>ciento cuarenta palabras</strong>, con autoría nominal y fecha de actualización declarada. Afirma <strong>doble extorsión</strong> —<em>«encrypting victim systems while threatening to leak stolen data»</em>— <strong>sin citar muestra, informe ni víctima</strong>: es la descripción del modelo de negocio del género, no un hallazgo sobre este actor. Presenta el acceso inicial como <strong>sospecha</strong> explícita. <strong>No contiene ningún indicador de ningún tipo.</strong> No cita ningún identificador ATT&amp;CK. No cuenta víctimas, ni da fecha de inicio ni de fin; dice que el grupo <em>«emergió este año»</em> y su propia fecha de actualización no encaja con eso.</p>
+<p class="rv"><strong>Las dos que no cargaron</strong> devolvieron, respectivamente, un <strong>403</strong> —fallo permanente— y <strong>tiempo de espera agotado en dos intentos</strong>. <strong>Se declaran como brecha de colección</strong> (<code>G-3</code>) y <strong>no</strong> como páginas sin contenido: no las hemos leído y no decimos qué dicen.</p>
+<div class="note info rv"><div class="t">Por qué esto se escribe en el nivel estratégico y no en una nota al pie</div><p>Un expediente cuya única literatura es una entrada de glosario sin fuentes <strong>no admite la estructura habitual de esta cartera</strong>, en la que el nivel táctico y técnico se construyen sobre análisis publicado y la medición propia los corrobora. Aquí <strong>la medición propia es casi todo</strong>, y decirlo por adelantado es lo que permite al lector calibrar el resto. Es también la razón de que la tabla de técnicas tenga dos filas: <strong>las dos que sostiene nuestra propia observación</strong>, ni una más.</p></div>
+</section>
+<div class="level lv-o rv" id="nivel-o"><div class="kicker">Nivel 02</div><h2>Operacional</h2></div>
+<section id="o-1-dos-sitios-a-la-vez-y-las-tres-pruebas-de-que-no-son-espejos" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-1</span><div><h2>Dos sitios a la vez, y las tres pruebas de que no son espejos</h2></div></div>
+<p class="rv">Las cuarenta y tres reclamaciones llevan enlace a <strong>dos direcciones de servicio oculto distintas</strong>, y ocho no llevan enlace:</p>
+<div class="tw rv"><table><thead>
+<tr><th>Sitio</th><th>Dirección</th><th>Entradas</th><th>Primera observación</th><th>Última</th><th>Ordinales vistos</th><th>Máximo</th></tr></thead><tbody>
+<tr><td><strong>A</strong></td><td><code>b2ykcy2gcug4gnccm6hnrb5xapnresmyjjqgvhafaypppwgo4feixwyd.onion</code></td><td>22</td><td>2025-09-20</td><td>2025-12-23</td><td>20</td><td><strong>38</strong></td></tr>
+<tr><td><strong>B</strong></td><td><code>jvkpexgkuaw5toiph7fbgucycvnafaqmfvakymfh5pdxepvahw3xryqd.onion</code></td><td>13</td><td>2025-10-13</td><td>2026-01-08</td><td>13</td><td><strong>41</strong></td></tr>
+<tr><td>—</td><td><em>(sin enlace)</em></td><td>8</td><td>2025-09-17</td><td>2026-01-20</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p class="rv">La hipótesis barata es que <strong>B es la mudanza de A</strong>: el actor pierde el sitio, levanta otro y renumera. <strong>Las tres pruebas la descartan, y son independientes entre sí.</strong></p>
+<h3 class="rv">O-1.1 Primera prueba: cero víctimas comunes</h3>
+<p class="rv">De las 22 víctimas del sitio A y las 13 del sitio B, <strong>ninguna aparece en los dos</strong>. Un espejo con renumeración produciría <strong>el mismo conjunto de víctimas en distinto orden</strong>; el conjunto es disjunto. Una mudanza con catálogo abandonado también produciría disjunción, y por eso hace falta la tercera prueba.</p>
+<h3 class="rv">O-1.2 Segunda prueba: el mismo ordinal lleva víctimas distintas</h3>
+<p class="rv">Tres ordinales aparecen en los dos sitios, <strong>y en cada caso la víctima es otra</strong>:</p>
+<div class="tw rv"><table><thead>
+<tr><th>Ordinal</th><th>Sitio A</th><th>Sitio B</th></tr></thead><tbody>
+<tr><td><strong>4</strong></td><td>Organismo tributario de Senegal · 2025-09-25</td><td>Empresa de seguridad de Corea del Sur · 2025-10-17</td></tr>
+<tr><td><strong>5</strong></td><td>Entrada censurada · 2025-09-26</td><td>Aseguradora de Emiratos · 2025-10-16</td></tr>
+<tr><td><strong>6</strong></td><td>Fabricante mexicano de electrónica · 2025-10-10</td><td>Distribuidor de Catar · 2025-10-20</td></tr></tbody></table></div>
+<p class="rv"><strong>Esto es lo que descarta el espejo de forma limpia.</strong> Dos vistas del mismo catálogo no pueden asignar el número 4 a dos organizaciones de dos continentes. <strong>Son dos series de numeración independientes</strong>, lo que implica dos catálogos.</p>
+<h3 class="rv">O-1.3 Tercera prueba: setenta y un días de solapamiento</h3>
+<p class="rv">El sitio A se observa del <strong>20-09</strong> al <strong>23-12-2025</strong>; el sitio B, del <strong>13-10</strong> al <strong>08-01-2026</strong>. <strong>Se solapan setenta y un días</strong>, y en ese intervalo los dos reciben entradas nuevas: <strong>A suma catorce y B suma once</strong>. <strong>Una mudanza no deja el sitio viejo publicando catorce objetivos nuevos durante dos meses y medio.</strong></p>
+<div class="note info rv"><div class="t">Por qué importa para algo más que para este expediente</div><p>Un agregador que trate las dos direcciones como el mismo sitio —o que las trate como el mismo actor sin distinguir el catálogo— <strong>mezcla dos numeraciones y produce la cifra equivocada en <code>O-2.3</code></strong>. Y eso no es hipotético: el cálculo ingenuo da <strong>73 %</strong> de cobertura y el correcto <strong>42 %</strong>, treinta y un puntos de diferencia (<code>Anexo B</code>).</p></div>
+</section>
+<section id="o-2-el-contador-del-adversario-como-regla-de-medir" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-2</span><div><h2>El contador del adversario como regla de medir</h2></div></div>
+<h3 class="rv">O-2.1 Qué es exactamente</h3>
+<p class="rv">El enlace de reclamación de este actor tiene esta forma:</p>
+<div class="codewrap rv"><div class="codehead"><span>código</span><button class="copy">copiar</button></div>
+<pre><code>http://b2ykcy2gcug4gnccm6hnrb5xapnresmyjjqgvhafaypppwgo4feixwyd.onion/targets/26
+http://jvkpexgkuaw5toiph7fbgucycvnafaqmfvakymfh5pdxepvahw3xryqd.onion/targets/40</code></pre></div>
+<p class="rv">El número final es <strong>el identificador que el propio sitio asigna a cada objetivo</strong>. Si es un contador secuencial, entonces <strong>su valor máximo observado es un límite inferior del número de objetivos que el actor ha publicado</strong>, y ese límite <strong>no depende de nuestra colección ni de la del agregador</strong>: lo fija el adversario.</p>
+<h3 class="rv">O-2.2 La prueba de que es un contador y no un identificador cualquiera</h3>
+<p class="rv"><strong>La comprobación es la monotonía contra la fecha de ataque.</strong> Si el número se asigna al publicar, los ordinales bajos deben llevar fechas tempranas.</p>
+<div class="tw rv"><table><thead>
+<tr><th>Sitio</th><th>Pares consecutivos</th><th>Inversiones de fecha</th><th>Monotonía</th></tr></thead><tbody>
+<tr><td><strong>A</strong></td><td>21</td><td>5</td><td><strong>76 %</strong></td></tr>
+<tr><td><strong>B</strong></td><td>12</td><td>3</td><td><strong>75 %</strong></td></tr></tbody></table></div>
+<p class="rv"><strong>Tres de cada cuatro pares respetan el orden, y las inversiones tienen una explicación observable:</strong> se concentran en los <strong>lotes publicados el mismo día</strong>. En el sitio A, los ordinales 25 a 30 llevan todos fecha <strong>13-11-2025</strong> y el 31 lleva <strong>12-11</strong>; dentro de un lote el orden interno es arbitrario, y eso produce inversiones de un día sin romper el contador.</p>
+<p class="rv">Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que sea un contador secuencial de publicación. <strong>Lo que no podemos descartar</strong> es que alguno de los dos sitios reiniciara su numeración en algún momento, lo que haría que el límite inferior de <code>KJ-3</code> fuera <strong>todavía más bajo</strong> de lo real: el error, si existe, va en la dirección de subestimar al adversario.</p>
+<h3 class="rv">O-2.3 Aplicado: cuánto se ve</h3>
+<div class="grid g4 rv">
+<div class="stat" style="--c:var(--amber)"><div class="n">Entradas que el agregador publica</div><div class="l"><strong>43</strong></div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n">Entradas tras colapsar sufijos legales duplicados</div><div class="l"><strong>40</strong></div></div>
+<div class="stat" style="--c:var(--mint)"><div class="n">Víctimas distintas reales</div><div class="l"><strong>36</strong></div></div>
+<div class="stat" style="--c:var(--deep)"><div class="n">Ordinales distintos observados</div><div class="l"><strong>33</strong></div></div>
+<div class="stat" style="--c:var(--amber)"><div class="n">Víctimas sin ordinal observable</div><div class="l"><strong>3</strong></div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n" data-count="38">0<small>Objetivosdeclaradosporloscontadores(+)</small></div><div class="l"><strong>≥ 79</strong></div></div>
+<div class="stat" style="--c:var(--mint)"><div class="n">Cobertura por ordinal</div><div class="l"><strong>33 / 79 = 42 %</strong></div></div>
+<div class="stat" style="--c:var(--deep)"><div class="n">Cobertura por víctima</div><div class="l"><strong>36 / 79 = 46 %</strong></div></div>
+<div class="stat" style="--c:var(--amber)"><div class="n">Inflación del recuento publicado</div><div class="l"><strong>43 vs 36 = +19 %</strong></div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n">Déficit frente al catálogo declarado</div><div class="l"><strong>36 vs 79 = −54 %</strong></div></div></div>
+<p class="rv"><strong>Los dos caminos de cálculo reconcilian exactamente</strong>, y eso es la comprobación interna que da confianza al número: 33 ordinales distintos más 3 víctimas sin ordinal son <strong>36</strong>, que es el mismo 36 al que llega la vía independiente de colapsar duplicados y peldaños de la escalera.</p>
+<p class="rv"><strong>Los ordinales que faltan, uno por uno.</strong> En el sitio A faltan <strong>dieciocho</strong> de treinta y ocho —<code>7</code>, <code>8</code>, <code>9</code>, <code>10</code>, <code>11</code>, <code>12</code>, <code>14</code>, <code>15</code>, <code>16</code>, <code>17</code>, <code>18</code>, <code>19</code>, <code>20</code>, <code>21</code>, <code>22</code>, <code>23</code>, <code>24</code> y <code>35</code>—, con <strong>un hueco corrido del 7 al 24</strong> roto sólo por el 13. En el sitio B faltan <strong>veintiocho</strong> de cuarenta y uno, incluido todo el tramo del 25 al 39. <strong>Cada ausencia es un objetivo que el actor numeró y que no está en ningún recuento público.</strong></p>
+<p class="rv"><strong>El hueco corrido del sitio A merece una lectura aparte, porque tiene fechas y no es ruido aleatorio.</strong> El ordinal 6 se observa el <strong>10-10-2025</strong> y el 25 el <strong>13-11</strong>; entre los dos el sitio numeró <strong>dieciocho objetivos y la fuente vio uno</strong>, el 13, el 31-10. Y lo decisivo: <strong>en ese mismo intervalo la fuente estaba capturando el sitio B con normalidad</strong> —ocho de sus trece entradas son del 13-10 al 31-10—. De modo que el déficit <strong>no es una caída general de la recolección sino un hueco específico del sitio A</strong>, concentrado en treinta y cuatro días. Eso lo hace <strong>potencialmente recuperable</strong> por quien tenga archivo de ese intervalo, y es <code>I-4</code>.</p>
+</section>
+<section id="o-3-la-escalera-de-destape" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-3</span><div><h2>La escalera de destape</h2></div></div>
+<p class="rv"><strong>Cinco de las cuarenta y tres entradas llevan el nombre de la víctima censurado con asteriscos</strong>, y en dos casos el histórico conserva la secuencia completa de destape:</p>
+<div class="tlfilter rv" data-for="timeline"><button class="chip on" data-tl="all">Todo</button><button class="chip" data-tl="3">3</button><button class="chip" data-tl="x">—</button><button class="chip" data-tl="1">1</button><button class="chip" data-tl="big">Hitos</button></div>
+<div class="tl rv" id="timeline">
+<div class="ev gl big" data-k="3 big"><div class="d">2025-09-26</div><div class="x"><code>Sta***** Fib**.com</code></div></div>
+<div class="ev gl big" data-k="3 big"><div class="d">2025-10-02</div><div class="x"><code>S*** F***.com</code></div></div>
+<div class="ev gl" data-k="3"><div class="d">2025-10-04</div><div class="x"><code>Standard Fiber</code> <em>(Estados Unidos)</em></div></div>
+<div class="ev gl big" data-k="x big"><div class="d">2025-09-17</div><div class="x"><code>kli******erg.in</code></div></div>
+<div class="ev gl" data-k="x"><div class="d">2025-09-18</div><div class="x"><code>klingLnberg.in</code></div></div>
+<div class="ev gl" data-k="1"><div class="d">2025-09-20</div><div class="x"><code>Klinglnberg india pvt ltd</code> <em>(India)</em></div></div></div>
+<p class="rv"><strong>El mecanismo es una cuenta atrás pública.</strong> El actor publica primero una silueta del nombre, suficiente para que la víctima se reconozca y para que nadie más la identifique; luego destapa más; luego el nombre completo. En el caso estadounidense el recorrido dura <strong>ocho días</strong>; en el indio, <strong>tres</strong>.</p>
+<p class="rv"><strong>Y dos nunca llegaron arriba.</strong> La entrada de ordinal 5 del sitio A, del 26-09-2025, y una entrada turca del 17-09-2025 <strong>siguen censuradas</strong> —sus nombres literales, en la tabla de arriba y en el <code>Anexo C</code>—. La lectura tentadora es que <strong>pagaron</strong>, y es sólo una de varias:</p>
+<div class="tw rv"><table><thead>
+<tr><th>Lectura</th><th>A favor</th><th>En contra</th></tr></thead><tbody>
+<tr><td><strong>Pagaron o negociaron</strong></td><td>Es el resultado que el mecanismo busca</td><td>No tenemos ninguna confirmación, y el actor no publica estado de negociación</td></tr>
+<tr><td><strong>El actor perdió interés</strong></td><td>Ocurre, y <code>n</code>=2</td><td>No explica por qué sí destapó las otras tres</td></tr>
+<tr><td><strong>El sitio cayó antes del plazo</strong></td><td>El sitio A deja de recibir entradas el 23-12</td><td>Las dos censuradas son de septiembre, tres meses antes</td></tr>
+<tr><td><strong>Nuestra colección no vio el destape</strong></td><td><strong>Es la más probable de las tres alternativas</strong>, dado que la cobertura es del 42 % (<code>KJ-3</code>)</td><td>—</td></tr></tbody></table></div>
+<p class="rv"><strong>Por eso <code>KJ-4</code> valora la lectura de pago como <em>posible</em> y no más</strong>, y por eso la cuarta fila de esa tabla está marcada: <strong>la propia subcobertura que este informe mide es la explicación competidora más fuerte de su propia observación.</strong> Es la clase de salvedad que un expediente que presume de instrumento tiene la obligación de hacerse a sí mismo.</p>
+<div class="note warn rv"><div class="t">Consecuencia directa para cualquier recuento de víctimas de esta fuente</div><p>Un raspado que indexe por nombre de víctima <strong>cuenta tres víctimas donde hay una</strong> cada vez que captura los tres peldaños. No es un defecto del agregador: es que <strong>el nombre no es una clave estable</strong> mientras la extorsión está en curso. <strong>La clave estable es el ordinal</strong>, y sólo ocho marcas de 227 lo publican (<code>KJ-9</code>).</p></div>
+</section>
+<section id="o-4-las-fechas-una-es-medida-y-la-otra-es-nuestra" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-4</span><div><h2>Las fechas: una es medida y la otra es nuestra</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Medida</th><th>Valor</th></tr></thead><tbody>
+<tr><td>Entradas con fecha de ataque</td><td><strong>43 de 43</strong></td></tr>
+<tr><td>Entradas con fecha de observación</td><td><strong>43 de 43</strong></td></tr>
+<tr><td><strong>Entradas en que las dos coinciden al día</strong></td><td><strong>36 de 43 = 83,7 %</strong></td></tr>
+<tr><td>Entradas con desfase real</td><td><strong>7</strong></td></tr></tbody></table></div>
+<p class="rv"><strong>El 83,7 % de coincidencia es más alto que el 66,3 % que <code>CTI-2026-062</code> midió sobre los 9.778 registros de aquel expediente</strong>, y apunta en el mismo sentido: <strong>la fecha de ataque de esta fuente es, en la gran mayoría de los casos, la fecha de observación copiada</strong>. No es una medida independiente.</p>
+<p class="rv"><strong>Los siete desfases son los informativos</strong>, y se parten en dos grupos:</p>
+<div class="tw rv"><table><thead>
+<tr><th>Víctima</th><th>País</th><th>Fecha de ataque</th><th>Observación</th><th>Desfase</th></tr></thead><tbody>
+<tr><td>Organismo tributario</td><td>Senegal</td><td>2025-09-25</td><td>2025-09-29</td><td>4 d</td></tr>
+<tr><td><strong>SUNAFIL</strong></td><td><strong>Perú</strong></td><td><strong>2025-11-12</strong></td><td><strong>2025-11-21</strong></td><td><strong>9 d</strong></td></tr>
+<tr><td><code>PKT QS</code></td><td>Reino Unido</td><td>2026-01-16</td><td>2026-01-20</td><td>4 d</td></tr>
+<tr><td><code>Cabinets 2000 Inc</code></td><td>EE. UU.</td><td>2025-10-15</td><td><strong>2026-01-20</strong></td><td><strong>97 d</strong></td></tr>
+<tr><td><code>ETC Companies</code></td><td>EE. UU.</td><td>2025-10-19</td><td><strong>2026-01-20</strong></td><td><strong>93 d</strong></td></tr>
+<tr><td><code>HexaCream Dental Laboratory</code></td><td>Tailandia</td><td>2025-11-28</td><td><strong>2026-01-20</strong></td><td><strong>53 d</strong></td></tr>
+<tr><td><code>SCHNEIDER PROTOTYPING INDIA</code></td><td>India</td><td>2025-12-20</td><td><strong>2026-01-20</strong></td><td><strong>31 d</strong></td></tr></tbody></table></div>
+<p class="rv"><strong>Los cuatro últimos comparten la misma fecha de observación —el 20-01-2026— y ninguno tiene enlace de reclamación.</strong> Junto con <code>PKT QS</code>, son <strong>cinco entradas recogidas el mismo día con fechas de ataque repartidas en tres meses</strong>. Eso no es una tanda de publicaciones del actor: <strong>es un evento de recolección</strong>, y es lo que sostiene <code>KJ-7</code>.</p>
+<p class="rv"><strong>La consecuencia práctica es una fecha que circula y es falsa.</strong> Quien tome la última observación de esta fuente como fecha de cese del actor escribirá <strong>20-01-2026</strong>; la última fecha de ataque es <strong>16-01-2026</strong>. Cuatro días de error en este caso, <strong>y la dirección no es predecible</strong>: un evento de recolección tardío empuja la fecha hacia delante, y una entrada que la fuente nunca ve la empuja hacia atrás.</p>
+</section>
+<section id="o-5-se-fue-la-marca-a-algun-sitio" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-5</span><div><h2>¿Se fue la marca a algún sitio?</h2></div></div>
+<h3 class="rv">O-5.1 La prueba de catálogo, y su resultado</h3>
+<p class="rv">Cruzados los <strong>39 nombres normalizados</strong> del expediente contra el censo completo de 2025 y 2026 —<strong>17.942 registros, 227 marcas</strong>—, <strong>ninguna otra marca reclama ninguna de estas víctimas</strong>. Cero.</p>
+<p class="rv"><strong>El control positivo, en los mismos datos y con el mismo normalizador</strong>, es el par que <code>CTI-2026-055</code> documentó como sucesión real:</p>
+<div class="tw rv"><table><thead>
+<tr><th>Par</th><th>Víctimas de A</th><th>Víctimas de B</th><th>Comunes</th><th>Lectura</th></tr></thead><tbody>
+<tr><td><code>eldorado</code> → <code>blacklock</code></td><td>111</td><td>62</td><td><strong>47</strong></td><td><strong>Sucesión de catálogo</strong>, concordante con <code>CTI-2026-055</code></td></tr>
+<tr><td><code>blackshrantac</code> → <em>(cualquiera)</em></td><td>39</td><td>—</td><td><strong>0</strong></td><td><strong>Sin sucesión de catálogo</strong></td></tr></tbody></table></div>
+<p class="rv"><strong>El instrumento detecta un positivo cuando lo hay</strong>, así que el cero es un cero.</p>
+<h3 class="rv">O-5.2 El control que evitó publicar una conclusión falsa</h3>
+<div class="note warn rv"><p><strong>Esta sección documenta un error que estuvo a punto de entrar en este informe, y la comprobación de dos minutos que lo detuvo.</strong></p><p>Al reproducir los once pares de <code>CTI-2026-055</code> sobre el <strong>histórico completo</strong> —para comprobar si el eje de catálogo depende de la ventana de observación—, <strong>nueve de los once dieron cero víctimas comunes</strong> donde aquel informe había medido entre el 89 % y el 100 %. La conclusión que se insinuaba era llamativa: <em>«el solapamiento de catálogo es un artefacto de la ventana»</em>.</p><p><strong>Era falsa.</strong> Los nueve ceros corresponden <strong>exactamente</strong> a los nueve nombres que <strong>no figuran en el catálogo de 434 marcas</strong> del proveedor: <code>hiveleak</code>, <code>killsecurity</code>, <code>ransomedvc</code>, <code>bashe</code>, <code>ragroup</code>, <code>dunghill_leak</code>, <code>unsafeleak</code>, <code>ransomblog_noname</code> y <code>soul</code>. <strong>El endpoint por grupo responde sólo al nombre canónico y devuelve lista vacía para los demás.</strong> Los nueve ceros eran <strong>nueve consultas fallidas</strong>, no nueve catálogos vacíos.</p><p><strong>La comprobación es el control de existencia del nombre</strong>, y cuesta una consulta: pedir el catálogo de marcas y verificar que el nombre está antes de interpretar su respuesta. <strong>Es el mismo error de familia que <code>CTI-2026-045</code> documentó seis veces</strong> —la ausencia en una fuente no es la ausencia del fenómeno—, aquí aplicado a un nombre en vez de a un indicador.</p></div>
+<p class="rv"><strong>Dato lateral que el control deja, y que vale:</strong> los nueve nombres ausentes son <strong>exactamente los segundos miembros de los pares que <code>CTI-2026-055</code> identificó como registro duplicado</strong>. De modo que <strong>la duplicación de aquel informe vive en las etiquetas de las entradas y no en el índice de marcas del proveedor</strong>. No podemos decir que el proveedor deduplicara su catálogo a raíz de nada, porque no medimos su catálogo entonces; lo que podemos decir es <strong>dónde vive la duplicación</strong>, y eso ya es útil para quien ingiera esa fuente.</p>
+<h3 class="rv">O-5.3 Y lo que la prueba no alcanza</h3>
+<p class="rv"><strong>El eje de catálogo mide sucesión de catálogo y no identidad de operador</strong>, y ese límite lo estableció ayer <code>CTI-2026-066</code> <code>KJ-3</code>. Aplicado aquí:</p><ul class="rv"><li><strong>Lo que queda refutado:</strong> que alguna marca del censo heredara, republicara o reutilizara las víctimas de BLACKSHRANTAC. <code>casi con certeza</code>.</li><li><strong>Lo que no queda tocado:</strong> que las personas que operaron esta marca estén hoy operando otra con catálogo nuevo. <strong>Un operador que cierra una marca tiene todas las razones para no republicar lo viejo</strong>, de modo que el cero es <strong>compatible con la continuidad de operador</strong> y no la mide.</li></ul>
+<p class="rv">Valoramos esa continuidad <strong>posible</strong> <em>(40–60 %)</em>, que es el grado honesto para una ausencia de evidencia en las dos direcciones, y queda como <code>G-5</code>. <strong>Lo que la decidiría no es este eje</strong>: sería un alias de foro, un reutilizado de infraestructura o un artefacto compartido en una muestra, y no tenemos ninguno de los tres.</p>
+</section>
+<div class="level lv-t rv" id="nivel-t"><div class="kicker">Nivel 03</div><h2>Táctico</h2></div>
+<section id="t-1-victimologia-que-eligio-en-la-medida-en-que-se-puede-decir" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-1</span><div><h2>Victimología: qué eligió, en la medida en que se puede decir</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Sector <em>(etiqueta de la fuente)</em></th><th>Entradas</th><th>%</th></tr></thead><tbody>
+<tr><td>Manufactura</td><td><strong>12</strong></td><td>27,9 %</td></tr>
+<tr><td>Tecnología</td><td>8</td><td>18,6 %</td></tr>
+<tr><td><em>(sin determinar)</em></td><td>6</td><td>14,0 %</td></tr>
+<tr><td>Servicios financieros</td><td>4</td><td>9,3 %</td></tr>
+<tr><td><strong>Gobierno y defensa</strong></td><td><strong>3</strong></td><td>7,0 %</td></tr>
+<tr><td>Comercio minorista y electrónico</td><td>3</td><td>7,0 %</td></tr>
+<tr><td>Servicios profesionales</td><td>3</td><td>7,0 %</td></tr>
+<tr><td>Agricultura y alimentación · Salud · Energía y suministros · Otros</td><td>1 cada uno</td><td>2,3 %</td></tr></tbody></table></div>
+<p class="rv"><strong>La lectura prudente es que no hay especialización sectorial.</strong> Manufactura y tecnología suman el 46 %, que es aproximadamente lo que suman en la población general de víctimas de extorsión; y <strong>el 14 % sin sector determinar</strong> —que incluye las entradas censuradas— limita cualquier inferencia fina.</p>
+<p class="rv"><strong>Lo que sí admite lectura es el tamaño.</strong> Entre las cuarenta y tres hay despachos de abogados de dos y tres socios (<code>TENAX Law Group PC</code>, <code>The Matlusky Firm LLC</code>), preparadores de impuestos (<code>CCI Tax Pros, Inc</code>, <code>MultistateTax Inc</code>), una carpintería (<code>Cabinets 2000</code>) y un laboratorio dental (<code>HexaCream Dental Laboratory</code>), junto a tres organismos estatales y una empresa de seguridad coreana cotizada. <strong>Es la mezcla de un actor que toma lo que encuentra</strong>, no la de uno que selecciona por capacidad de pago.</p>
+<p class="rv"><strong>Y un dato que conviene no sobreinterpretar:</strong> tres de las cuarenta y tres son organismos del Estado —Senegal, Perú (dos)— y <strong>los tres están en el tercio superior de la vida del actor</strong>. Con <code>n</code>=3 no se sostiene ninguna afirmación sobre intención, y se consigna como observación.</p>
+</section>
+<section id="t-2-mapa-mitre-att-ck" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-2</span><div><h2>Mapa MITRE ATT&amp;CK</h2></div></div>
+<p class="rv"><strong>Esta tabla tiene dos filas y eso no es un descuido: es el estado real de la evidencia.</strong> No hay muestra pública, no hay análisis de binario, no hay aviso oficial y la única literatura legible no cita ni un identificador (<code>KJ-11</code>). <strong>Las dos técnicas que siguen son las dos que nuestra propia observación de los sitios de filtración sostiene</strong>, y ninguna de las dos está por debajo de la capa de impacto y de desarrollo de recursos. Lo que falta está en §14 como brecha declarada, <strong>no rellenado con lo que suele hacer el género</strong>.</p>
+<div class="tw rv"><table><thead>
+<tr><th>Táctica</th><th>ID</th><th>Técnica</th><th>Base</th></tr></thead><tbody>
+<tr><td>Impact</td><td>T1657</td><td>Financial Theft</td><td><strong>Observación propia:</strong> 43 reclamaciones de extorsión en dos sitios de filtración, con mecanismo de presión por destape progresivo del nombre documentado en <code>O-3</code>. La extorsión es el único efecto del que tenemos evidencia directa</td></tr>
+<tr><td>Resource Development</td><td>T1583</td><td>Acquire Infrastructure</td><td><strong>Observación propia:</strong> dos servicios ocultos de Tor operados <strong>simultáneamente</strong> durante setenta y un días, con numeración independiente y conjuntos de víctimas disjuntos (<code>O-1</code>). Es infraestructura adquirida y mantenida por el actor, medida en nuestros propios datos</td></tr></tbody></table></div>
+<p class="rv"><strong>Las dos están verificadas contra ATT&amp;CK Enterprise v20.1 (1.158 técnicas) por estado de revocación</strong>, no por existencia del identificador. La diferencia importa y la cartera la aprendió por las malas: <strong>una técnica revocada sigue existiendo como identificador</strong>, de modo que comprobar que existe no detecta nada. El control positivo de la comprobación es <code>T0812</code>, que el catálogo marca <strong>revocada</strong> y remite a <code>T1694.001</code>; el instrumento la detecta, así que la verificación de estas dos filas vale.</p>
+</section>
+<section id="t-3-lo-que-no-se-puede-decir-de-la-capa-tecnica-y-por-que-se-dice-asi" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-3</span><div><h2>Lo que no se puede decir de la capa técnica, y por qué se dice así</h2></div></div>
+<div class="note warn rv"><div class="t">No sabemos si este actor cifraba</div><p>La única literatura legible afirma doble extorsión —cifrado más amenaza de filtración—, pero <strong>lo afirma sin citar muestra, informe ni víctima</strong>, y es la descripción genérica del modelo de negocio del género. Y hay una segunda afirmación en contra, cuya procedencia hay que declarar con cuidado: <strong>un resultado de búsqueda atribuye a otro sitio de seguimiento la descripción de este actor como extorsión SIN cifrado</strong>, es decir robo de datos sin programa cifrador. <strong>Esa página no se ha leído</strong>, de modo que lo que consta aquí es que <strong>existe una contradicción entre descripciones de proveedor</strong>, no el contenido de la segunda. <strong>Las dos son de proveedor, ninguna trae evidencia, y se contradicen.</strong> Esta cartera <strong>no elige entre dos fuentes sin evidencia</strong>: lo deja como <code>G-1</code> y no lo escribe en ninguna tabla.</p></div>
+<p class="rv"><strong>El vector de acceso inicial corre la misma suerte.</strong> La única mención pública lo da como <strong>sospecha</strong> explícita —credenciales comprometidas, suplantación de identidad o servicios remotos expuestos—, que es la lista de las tres posibilidades por defecto de cualquier operación de extorsión y por tanto <strong>no informa nada sobre ésta</strong>. Queda como <code>G-2</code>.</p>
+<p class="rv"><strong>Y una consecuencia de esto que vale para toda la cartera.</strong> Un expediente puede ser valioso sin capa técnica, <strong>si dice con precisión qué hueco tiene</strong>. Lo que no puede hacer es <strong>rellenar el hueco con el perfil del género</strong> y presentarlo como caracterización del actor, porque entonces el lector recibe una ficha que parece específica y es un promedio. <strong>Este informe prefiere la tabla de dos filas.</strong></p>
+</section>
+<div class="level lv-x rv" id="nivel-x"><div class="kicker">Nivel 04</div><h2>Técnico</h2></div>
+<section id="x-1-el-instrumento-reproducible-paso-a-paso" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-1</span><div><h2>El instrumento, reproducible paso a paso</h2></div></div>
+<p class="rv"><strong>Lo que sigue es todo lo que hace falta para repetir la medición de <code>KJ-2</code> y <code>KJ-3</code> sobre cualquier marca</strong>, y por eso se escribe completo en vez de describirse.</p>
+<h3 class="rv">X-1.1 Paso uno: traer el histórico y extraer el contador</h3>
+<p class="rv">El enlace de reclamación de cada entrada lleva, cuando el sitio numera, la forma <code>//&lt;servicio-oculto&gt;.onion/&lt;ruta&gt;/&lt;ordinal&gt;</code>. <strong>Hay que capturar el servicio oculto y el ordinal por separado</strong>, porque de ese par depende todo lo demás:</p>
+<div class="codewrap rv"><div class="codehead"><span>PYTHON</span><button class="copy">copiar</button></div>
+<pre><code>RE = re.compile(r&quot;//([a-z2-7]{16,70})\.onion/([a-z/_-]*?)(\d{1,6})(?:[/?#]|$)&quot;, re.I)
+# grupo 1 = servicio oculto · grupo 2 = ruta · grupo 3 = ORDINAL</code></pre></div>
+<h3 class="rv">X-1.2 Paso dos: agrupar POR SITIO y no por marca</h3>
+<p class="rv"><strong>Éste es el paso donde se cometen los errores</strong>, y cuesta treinta y un puntos en este expediente (<code>Anexo B</code>). El cálculo correcto es:</p>
+<div class="codewrap rv"><div class="codehead"><span>código</span><button class="copy">copiar</button></div>
+<pre><code>objetivos_declarados = Σ  max(ordinales del sitio s)        para cada sitio s
+objetivos_vistos     = Σ  |ordinales distintos del sitio s|  para cada sitio s
+cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div>
+<p class="rv"><strong>Lo que NO se puede hacer</strong> es unir todos los ordinales de la marca y dividir por el máximo global: eso supone una sola serie de numeración, y si hay dos sitios con series independientes <strong>el resultado sale inflado</strong> porque el denominador se queda en el máximo de uno de los dos.</p>
+<h3 class="rv">X-1.3 Paso tres: colapsar los duplicados, en dos pasadas distintas</h3>
+<p class="rv"><strong>Primera pasada, mecánica.</strong> Normalizar el nombre de la víctima quitando acentos, sufijos legales y puntuación: colapsa <code>Cabinets 2000, LLC</code> con <code>Cabinets 2000 Inc</code> y <code>PVT. LTD</code> con <code>PVT LTD</code>. En este expediente, <strong>43 → 40</strong>.</p>
+<p class="rv"><strong>Segunda pasada, que ningún normalizador hace.</strong> Los peldaños de la escalera de destape <strong>tienen nombres distintos a propósito</strong> y sólo el ordinal los une. El procedimiento es: <strong>agrupar por <code>(sitio, ordinal)</code> y quedarse con el nombre más largo del grupo</strong>. En este expediente, <strong>40 → 36</strong>.</p>
+<p class="rv"><strong>Y la comprobación interna que valida el resultado:</strong> contar por el otro camino —ordinales distintos más víctimas sin ordinal— y verificar que da el mismo número. Aquí <strong>33 + 3 = 36</strong>. Si los dos caminos no coinciden, hay un error en uno de los dos.</p>
+<h3 class="rv">X-1.4 Paso cuatro: el control que no se puede saltar</h3>
+<p class="rv"><strong>Antes de interpretar una lista vacía, comprobar que el nombre existe.</strong> El endpoint por grupo responde sólo al nombre canónico; un nombre que la fuente no reconoce devuelve <strong>lista vacía, no error</strong>. La consulta al catálogo de marcas cuesta una petición y separa «catálogo vacío» de «nombre inexistente» (§O-5.2). <strong>Sin este control, nueve de once pares de prueba dan un cero falso.</strong></p>
+</section>
+<section id="x-2-la-trampa-de-agrupar-dos-contadores" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-2</span><div><h2>La trampa de agrupar dos contadores</h2></div></div>
+<p class="rv"><strong>Aplicado a BLACKSHRANTAC, el cálculo ingenuo y el correcto difieren en treinta y un puntos:</strong></p>
+<div class="tw rv"><table><thead>
+<tr><th>Cálculo</th><th>Ordinales vistos</th><th>Denominador</th><th>Cobertura</th></tr></thead><tbody>
+<tr><td><strong>Ingenuo</strong> <em>(una sola serie)</em></td><td>30 distintos de la unión</td><td>41 <em>(máximo global)</em></td><td><strong>73 %</strong></td></tr>
+<tr><td><strong>Correcto</strong> <em>(por sitio)</em></td><td>20 + 13 = 33</td><td>38 + 41 = <strong>79</strong></td><td><strong>42 %</strong></td></tr></tbody></table></div>
+<p class="rv"><strong>El ingenuo se equivoca dos veces en la misma dirección:</strong> pierde los ordinales que coinciden entre los dos sitios —el 4, el 5 y el 6, que son seis objetivos distintos contados como tres— y <strong>se queda con 41 como denominador cuando el adversario declaró 79</strong>.</p>
+<p class="rv"><strong>De las ocho marcas medibles, BLACKSHRANTAC es la única con dos sitios</strong>, de modo que para las otras siete el cálculo ingenuo y el correcto coinciden exactamente. <strong>Eso no hace la trampa irrelevante: la hace invisible</strong>, porque quien implemente el cálculo ingenuo lo verá funcionar en siete de ocho casos.</p>
+</section>
+<section id="x-3-que-hacer-con-las-dos-direcciones-de-servicio-oculto" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-3</span><div><h2>Qué hacer con las dos direcciones de servicio oculto</h2></div></div>
+<div class="note warn rv"><p><strong>Estas dos direcciones NO son bloqueables y publicarlas en una lista de corte no haría nada.</strong> Un servicio oculto de Tor <strong>no se resuelve por DNS ordinario</strong> y no aparece en el tráfico de una red salvo que alguien dentro esté usando Tor. Añadirlas a un cortafuegos de nombres es ruido, y añadirlas a una lista de reputación es peor, porque <strong>la operación no publica desde enero de 2026</strong> y un indicador de una operación apagada sólo consume atención.</p></div>
+<p class="rv"><strong>Para qué sirven entonces, que es lo que justifica publicarlas:</strong></p><ol class="rv"><li><strong>Reproducir la medición.</strong> Son la clave de agrupación de <code>X-1.2</code> y sin ellas el cálculo no se puede repetir.</li><li><strong>Vigilancia del propio nombre.</strong> Una organización que encuentre su nombre en una de las dos direcciones sabe <strong>en qué sitio y con qué ordinal</strong> está, lo que da la fecha de publicación y el peldaño de la escalera en que quedó.</li><li><strong>Detectar un regreso.</strong> Si alguna de las dos vuelve a recibir entradas, <code>KJ-7</code> y <code>KJ-8</code> cambian a la vez. Es <code>I-5</code>.</li></ol>
+</section>
+<section id="x-4-lo-poco-que-hay-para-deteccion-dicho-sin-inflar" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-4</span><div><h2>Lo poco que hay para detección, dicho sin inflar</h2></div></div>
+<p class="rv"><strong>No hay huella de ejecución de este actor en esta cartera.</strong> Ni fichero, ni extensión, ni nota de rescate, ni resumen criptográfico, ni dirección de mando y control, ni CVE. <strong>Nada de eso existe públicamente</strong> (<code>KJ-11</code>) y esta cartera no tiene muestra.</p>
+<p class="rv"><strong>Lo único accionable es de nivel de proceso, no de red</strong>, y conviene decir de qué nivel es:</p>
+<div class="tw rv"><table><thead>
+<tr><th>Qué</th><th>Para qué sirve</th><th>Qué NO es</th></tr></thead><tbody>
+<tr><td><strong>Vigilar el propio nombre y dominio en los dos servicios ocultos de <code>X-3</code></strong></td><td>Enterarse de una publicación en el peldaño de silueta, <strong>antes del destape completo</strong> (<code>O-3</code>)</td><td>No es detección de intrusión: cuando esto salta, el robo ya ocurrió</td></tr>
+<tr><td><strong>Alertar de la aparición del propio dominio en el campo <code>domain</code> del agregador</strong>, para cualquier marca</td><td>La vía más barata de aviso temprano que existe para una organización pequeña</td><td>No requiere acuerdo con nadie ni infraestructura propia</td></tr>
+<tr><td><strong>Contar por <code>(sitio, ordinal)</code> y no por nombre</strong> en cualquier tablero que use esta fuente</td><td>Evita triplicar víctimas en curso de negociación (<code>O-3</code>)</td><td>Sólo aplica a las ocho marcas de <code>KJ-9</code></td></tr></tbody></table></div>
+<p class="rv"><strong>La fila de en medio es la recomendación operativa real de este expediente</strong>, y no sale del actor sino de haberlo medido: la escalera de destape da a la víctima <strong>entre tres y ocho días</strong> entre la silueta y el nombre completo, y quien vigile su propio dominio en el agregador los aprovecha. Para las otras organizaciones —las que descubren la filtración cuando el nombre ya está entero— <strong>esos días existieron y nadie los miró</strong>.</p>
+</section>
+<section id="14-brechas-de-inteligencia-y-requisitos-de-coleccion" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">14</span><div><h2>Brechas de inteligencia y requisitos de colección</h2></div></div>
+<p class="rv"><strong>Brechas.</strong></p>
+<p class="rv"><strong><code>G-1</code>. No sabemos si este actor cifraba.</strong> Las dos descripciones de proveedor disponibles se contradicen —doble extorsión frente a robo sin cifrado— y <strong>ninguna aporta evidencia</strong>. Sin muestra ni análisis no se puede decidir, y esta cartera no elige entre dos fuentes vacías (<code>T-3</code>). <strong>Es la brecha que más limita el valor defensivo del expediente.</strong></p>
+<p class="rv"><strong><code>G-2</code>. No sabemos cómo entraba.</strong> El único vector publicado es una sospecha que enumera las tres posibilidades por defecto del género, de modo que <strong>no informa</strong>. Sin esto, el expediente no tiene nivel de prevención.</p>
+<p class="rv"><strong><code>G-3</code>. Dos de las tres páginas de literatura no se pudieron leer</strong> —403 permanente y tiempo de espera agotado en dos intentos—. <strong>Se declara como brecha de colección y no como ausencia de contenido</strong>: no sabemos qué dicen. Una de las dos es un sitio de seguimiento de incidentes industriales, y si documenta el caso de la autoridad del agua peruana <strong>cambiaría <code>E-2</code></strong>.</p>
+<p class="rv"><strong><code>G-4</code>. Los cuarenta y seis objetivos que el actor numeró y nadie vio.</strong> Dieciocho del sitio A y veintiocho del sitio B. Para el sitio A el hueco está <strong>acotado en el tiempo</strong> —treinta y cuatro días entre el 10-10 y el 13-11-2025— y por tanto es el único recuperable con archivo de ese intervalo (<code>I-4</code>).</p>
+<p class="rv"><strong><code>G-5</code>. No sabemos si los operadores siguen activos bajo otra marca.</strong> El eje de catálogo da cero y <strong>mide otra cosa</strong> (<code>O-5.3</code>). Lo decidiría un alias de foro, un reutilizado de infraestructura o un artefacto compartido en muestra, y no tenemos ninguno de los tres.</p>
+<p class="rv"><strong><code>G-6</code>. La secuencia sectorial peruana no está decidida.</strong> Dos agroindustrias de riego y dos reguladores —uno de ellos el del agua, al final— es compatible con reconocimiento previo y es igualmente compatible con azar en <code>n</code>=4. <strong>No hay forma de decidirlo con esta fuente.</strong></p>
+<p class="rv"><strong><code>G-7</code>. La identidad de una víctima sigue sin resolver.</strong> La entrada de ordinal 5 del sitio A lleva catorce meses censurada, <strong>y es la razón por la que el cero chileno de <code>KJ-5</code> se valora como <em>muy probable</em> y no como <em>casi con certeza</strong></em>.</p>
+<p class="rv"><strong><code>G-8</code>. No sabemos si alguno de los dos sitios reinició su numeración</strong>, lo que haría que el límite inferior de setenta y nueve fuera <strong>todavía más bajo de lo real</strong>. El error, si existe, va en la dirección de subestimar al adversario.</p>
+<p class="rv"><strong>Requisitos de colección.</strong></p>
+<p class="rv"><strong><code>I-1</code>. Implantar el conteo por <code>(sitio, ordinal)</code> en el utillaje de la cartera, para las ocho marcas que lo permiten.</strong> Es el requisito con mayor relación entre valor y coste de este expediente: <strong>corrige a la vez la inflación por escalera de destape y la subcobertura</strong>, y el procedimiento está escrito completo en <code>X-1</code>. <strong>Una de las ocho marcas es <code>global secret group</code>, que <code>CTI-2026-066</code> documentó ayer</strong>, de modo que el primer efecto es sobre un expediente propio (<code>Anexo D</code>).</p>
+<p class="rv"><strong><code>I-2</code>. Hacer llegar a la Dirección General de Aguas y a la Dirección del Trabajo la observación de <code>E-3</code></strong>, con su acotación intacta: <strong>un actor de extorsión seleccionó dos reguladores sectoriales del Estado en Perú en el mismo trimestre</strong>, y eso es contexto, no advertencia sobre ellas. <strong>El requisito incluye no exagerarlo.</strong></p>
+<p class="rv"><strong><code>I-3</code>. Comprobar la última fecha de ataque de todas las entradas del mapa comercial de actores antes de volver a usarlo para priorizar.</strong> Este expediente demuestra que el mapa puede listar una marca con diez meses y medio de silencio, y <strong>el mapa no publica ese campo</strong> (<code>E-4</code>). La consulta es una por marca y el ciclo de vigilancia ya la hace para la cartera propia.</p>
+<p class="rv"><strong><code>I-4</code>. Buscar archivo del sitio A entre el 10-10 y el 13-11-2025</strong>, que es donde están dieciocho de los cuarenta y seis objetivos perdidos. Es el único tramo del déficit que está acotado.</p>
+<p class="rv"><strong><code>I-5</code>. Vigilar las dos direcciones de servicio oculto por si vuelven a recibir entradas.</strong> Si cualquiera de las dos revive, <strong><code>KJ-7</code> y <code>KJ-8</code> cambian a la vez</strong> y el expediente pasa de histórico a vigente.</p>
+<p class="rv"><strong><code>I-6</code>. Reintentar la página de seguimiento de incidentes industriales</strong>, que falló por tiempo de espera y no por rechazo. Si documenta el caso de la autoridad del agua, es la primera fuente independiente del expediente sobre una víctima concreta.</p>
+<p class="rv"><strong><code>I-7</code>. Repetir la medición de cobertura de <code>KJ-10</code> dentro de noventa días sobre las ocho marcas.</strong> Si la cobertura media sube, el déficit era retardo de ingesta; si se mantiene en torno al 74 %, es estructural. <strong>Hoy no se puede distinguir</strong>, y la distinción decide si el número sirve para corregir recuentos.</p>
+</section>
+<div class="level  rv" id="nivel-an" style="--lv:var(--ink-3);--lv-soft:rgba(130,148,184,.12)"><h2>Anexos</h2></div>
+<section id="anexo-a-indicadores" class="wrap"><div class="sec-head rv"><div><h2>Anexo A. Indicadores</h2></div></div>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="iocSearch" type="search" placeholder="Filtrar indicadores…" autocomplete="off"></label><span class="count" id="iocCount"></span></div>
+<div class="card rv" style="padding:0">
+<div class="ioc-row" data-s="artefacto b2ykcy2gcug4gnccm6hnrb5xapnresmyjjqgvhafaypppwgo4feixwyd.onion sitio de filtración a. 22 entradas, del 20-09 al 23-12-2025, ordinales 1 a 38. contador independiente del sitio b (o-1.2) · alta como observación del agregador · histórica: sin entradas nuevas desde el 23-12-2025 ⚠ no bloquear: es un servicio oculto y no se resuelve por dns ordinario. vigilancia del propio nombre y reproducción de la medición (x-3)"><span class="ty">artefacto</span><span class="vv">b2ykcy2gcug4gnccm6hnrb5xapnresmyjjqgvhafaypppwgo4feixwyd.onion<em>Sitio de filtración A. 22 entradas, del 20-09 al 23-12-2025, ordinales 1 a 38. Contador independiente del sitio B (O-1.2) · Alta como observación del agregador · Histórica: sin entradas nuevas desde el 23-12-2025</em></span><span class="pill p-amber">⚠ NO bloquear: es un servicio oculto y no se resuelve por DNS ordinario. Vigilancia del propio nombre y reproducción de la medición (X-3)</span></div>
+<div class="ioc-row" data-s="artefacto jvkpexgkuaw5toiph7fbgucycvnafaqmfvakymfh5pdxepvahw3xryqd.onion sitio de filtración b. 13 entradas, del 13-10-2025 al 08-01-2026, ordinales 4 a 41. cero víctimas en común con el sitio a · alta como observación del agregador · histórica: sin entradas nuevas desde el 08-01-2026 ⚠ no bloquear, por lo mismo. vigilancia del propio nombre (x-3)"><span class="ty">artefacto</span><span class="vv">jvkpexgkuaw5toiph7fbgucycvnafaqmfvakymfh5pdxepvahw3xryqd.onion<em>Sitio de filtración B. 13 entradas, del 13-10-2025 al 08-01-2026, ordinales 4 a 41. Cero víctimas en común con el sitio A · Alta como observación del agregador · Histórica: sin entradas nuevas desde el 08-01-2026</em></span><span class="pill p-amber">⚠ NO bloquear, por lo mismo. Vigilancia del propio nombre (X-3)</span></div>
+<div class="ioc-row" data-s="artefacto extracción del ordinal del enlace de reclamación: servicio oculto, ruta y ordinal por separado (expresión literal en el bloque de código de x-1.1) instrumento de medición del catálogo del adversario. la captura separada del servicio oculto es lo que permite el cálculo por sitio de x-1.2, sin el cual la cobertura sale inflada en treinta y un puntos · alta: validada sobre 486 reclamaciones de ocho marcas · estructural instrumento de medición. no es un indicador de compromiso y no entra en ningún agregado plano"><span class="ty">artefacto</span><span class="vv">Extracción del ordinal del enlace de reclamación: servicio oculto, ruta y ordinal por separado (expresión literal en el bloque de código de X-1.1)<em>Instrumento de medición del catálogo del adversario. La captura separada del servicio oculto es lo que permite el cálculo por sitio de X-1.2, sin el cual la cobertura sale inflada en treinta y un puntos · Alta: validada sobre 486 reclamaciones de ocho marcas · Estructural</em></span><span class="pill p-mint">Instrumento de medición. NO es un indicador de compromiso y no entra en ningún agregado plano</span></div>
+<div class="ioc-row" data-s="pattern agrupar por (servicio oculto, ordinal) y conservar el nombre más largo del grupo el único procedimiento que colapsa los peldaños de la escalera de destape (o-3), que ningún normalizador de nombres detecta porque los nombres son distintos a propósito · alta · estructural corrección de recuentos"><span class="ty">pattern</span><span class="vv">Agrupar por (servicio oculto, ordinal) y conservar el nombre más largo del grupo<em>El único procedimiento que colapsa los peldaños de la escalera de destape (O-3), que ningún normalizador de nombres detecta porque los nombres son distintos a propósito · Alta · Estructural</em></span><span class="pill p-mint">Corrección de recuentos</span></div>
+<div class="ioc-row" data-s="pattern aparición del dominio propio en el campo de dominio de víctima de un agregador de sitios de filtración aviso temprano más barato que existe. la escalera de destape da entre tres y ocho días entre la silueta y el nombre completo (x-4) · alta como mecanismo; depende de la cobertura del agregador · estructural detección y respuesta. aplicable a cualquier marca, no sólo a ésta"><span class="ty">pattern</span><span class="vv">Aparición del dominio propio en el campo de dominio de víctima de un agregador de sitios de filtración<em>Aviso temprano más barato que existe. La escalera de destape da entre tres y ocho días entre la silueta y el nombre completo (X-4) · Alta como mecanismo; depende de la cobertura del agregador · Estructural</em></span><span class="pill p-mint">Detección y respuesta. Aplicable a cualquier marca, no sólo a ésta</span></div>
+<div class="ioc-row" data-s="artefacto blackshrantac: 43 entradas = 36 víctimas = 46 % de ≥79 objetivos declarados resultado de la medición de catálogo (kj-2, kj-3). las dos vías de cálculo reconcilian en 36 · alta para el límite inferior; moderada para el total real (g-8) · revisar a los 90 días (i-7) sustituir el recuento de 43 en cualquier tablero o comparación"><span class="ty">artefacto</span><span class="vv">blackshrantac: 43 entradas = 36 víctimas = 46 % de ≥79 objetivos declarados<em>Resultado de la medición de catálogo (KJ-2, KJ-3). Las dos vías de cálculo reconcilian en 36 · Alta para el límite inferior; moderada para el total real (G-8) · Revisar a los 90 días (I-7)</em></span><span class="pill p-mint">Sustituir el recuento de 43 en cualquier tablero o comparación</span></div>
+<div class="ioc-row" data-s="artefacto blackshrantac → (ninguna marca): 0 víctimas comunes sobre 17.942 registros y 227 marcas sucesión de catálogo refutada (kj-8). control positivo en los mismos datos: eldorado → blacklock da 47 comunes. no refuta identidad de operador (o-5.3) · alta para la medición · sin caducidad no fusionar este expediente con ningún otro en los recuentos"><span class="ty">artefacto</span><span class="vv">blackshrantac → (ninguna marca): 0 víctimas comunes sobre 17.942 registros y 227 marcas<em>Sucesión de catálogo REFUTADA (KJ-8). Control positivo en los mismos datos: eldorado → blacklock da 47 comunes. NO refuta identidad de operador (O-5.3) · Alta para la medición · Sin caducidad</em></span><span class="pill p-mint">No fusionar este expediente con ningún otro en los recuentos</span></div>
+<div class="ioc-row" data-s="artefacto cobertura del agregador en las ocho marcas con contador: 42 %, 68 %, 69 %, 69 %, 79 %, 80 %, 86 %, 100 % media y mediana del 74 % sobre 486 reclamaciones. siete de ocho por debajo del 100 %, ninguna por encima: el déficit es asimétrico (kj-10) · alta para las ocho medidas; moderada para extrapolar · revisar a los 90 días (i-7) usar como orden de magnitud del déficit, nunca como factor de corrección (kj-10)"><span class="ty">artefacto</span><span class="vv">Cobertura del agregador en las ocho marcas con contador: 42 %, 68 %, 69 %, 69 %, 79 %, 80 %, 86 %, 100 %<em>Media y mediana del 74 % sobre 486 reclamaciones. Siete de ocho por debajo del 100 %, ninguna por encima: el déficit es asimétrico (KJ-10) · Alta para las ocho medidas; moderada para extrapolar · Revisar a los 90 días (I-7)</em></span><span class="pill p-mint">Usar como orden de magnitud del déficit, NUNCA como factor de corrección (KJ-10)</span></div></div>
+<div class="note info rv"><p><strong>Higiene del paquete legible por máquina, y una contradicción que la compuerta detuvo en este mismo informe.</strong> Las dos direcciones de servicio oculto se escribieron primero con tipo <code>domain</code>, que es lo que esta cartera usa para las treinta y una direcciones de sitio de filtración de informes anteriores. <strong>La regla <code>R7</code> de la compuerta lo bloqueó, y tenía razón:</strong> el tipo <code>domain</code> envía el valor al agregado <code>ioc_url.txt</code>, <strong>que es una lista de bloqueo</strong>, mientras la columna de acción permitida de estas dos filas dice <strong>no bloquear</strong>. <strong>La fila se contradecía a sí misma</strong>, y el argumento con que se había justificado —que una dirección de servicio oculto no puede colisionar con infraestructura legítima, luego el coste de listarla es sólo atención— es cierto y <strong>no viene al caso</strong>: lo que la regla vigila no es el daño a un tercero sino la <strong>coherencia entre el tipo y la acción</strong>, porque es el tipo, y no la prosa de la columna, lo que viaja al agregado.</p><p><strong>Las dos llevan ahora tipo <code>artefacto</code></strong>, que es además el tipo correcto por lo que son: <strong>evidencia e instrumento de medición de una operación apagada</strong>, no indicadores sobre los que actuar. Con <code>artefacto</code> llegan a <code>ioc_index.csv</code> <strong>con su contexto y su advertencia</strong> y no llegan a ninguna lista plana.</p><p><strong>La diferencia con <code>CTI-2026-066</code> es real y conviene no borrarla:</strong> allí las cinco direcciones de sitio de filtración llevan <code>domain</code> y <strong>sí</strong> entran en el agregado, porque su columna de acción dice <em>vigilancia del propio nombre</em> y advierte de que no son resolubles, <strong>sin prohibir el bloqueo</strong>. Aquí la prohibición es expresa porque la operación está apagada, y <strong>un indicador de una operación apagada en una lista de corte sólo consume atención</strong>. <strong>El tipo tiene que seguir a la acción, no al parecido del valor.</strong></p></div>
+</section>
+<section id="anexo-b-la-cobertura-de-las-ocho-marcas-que-publican-contador" class="wrap"><div class="sec-head rv"><div><h2>Anexo B. La cobertura de las ocho marcas que publican contador</h2><p><strong>Esta tabla no lleva marcador de extracción</strong>, de modo que sus cifras <strong>no llegan al índice de indicadores ni a ningún agregado plano por construcción</strong>, y no por acierto en la elección del tipo. Son recuentos de catálogos de terceros y <strong>no son indicadores de nada</strong>.</p></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Marca</th><th>Sitios</th><th>Cálculo ingenuo</th><th><strong>Cálculo por sitio</strong></th><th>Diferencia</th></tr></thead><tbody>
+<tr><td><code>direwolf</code></td><td>1</td><td>68 % (98/145)</td><td><strong>68 %</strong></td><td>+0 pp</td></tr>
+<tr><td><code>spacebears</code></td><td>1</td><td>69 % (86/125)</td><td><strong>69 %</strong></td><td>+0 pp</td></tr>
+<tr><td><code>global secret group</code></td><td>1</td><td>79 % (33/42)</td><td><strong>79 %</strong></td><td>+0 pp</td></tr>
+<tr><td><code>vortex</code></td><td>1</td><td>80 % (37/46)</td><td><strong>80 %</strong></td><td>+0 pp</td></tr>
+<tr><td><strong><code>blackshrantac</code></strong></td><td><strong>2</strong></td><td><strong>73 % (30/41)</strong></td><td><strong>42 % (33/79)</strong></td><td><strong>−31 pp</strong></td></tr>
+<tr><td><code>obscura</code></td><td>1</td><td>86 % (12/14)</td><td><strong>86 %</strong></td><td>+0 pp</td></tr>
+<tr><td><code>curious worm</code></td><td>1</td><td>69 % (11/16)</td><td><strong>69 %</strong></td><td>+0 pp</td></tr>
+<tr><td><code>crazyhunter</code></td><td>1</td><td>100 % (10/10)</td><td><strong>100 %</strong></td><td>+0 pp</td></tr></tbody></table></div>
+<p class="rv"><strong>Tres lecturas, en orden de importancia.</strong></p>
+<p class="rv"><strong>Primera: siete de ocho están por debajo del 100 % y ninguna por encima.</strong> Si el déficit fuera ruido de colección simétrico, habría marcas con cobertura aparente superior al 100 % por renumeración o por entradas duplicadas. No hay ninguna. <strong>El sesgo tiene un signo.</strong></p>
+<p class="rv"><strong>Segunda: el caso de una sola marca con dos sitios es el que esconde la trampa.</strong> Para siete de las ocho, el cálculo ingenuo y el correcto coinciden al punto. <strong>Eso hace que un error de implementación pase siete pruebas de ocho.</strong></p>
+<p class="rv"><strong>Tercera, y es la que toca a esta cartera:</strong> <code>global secret group</code> está en la lista con <strong>59 entradas y 33 ordinales de un máximo de 42</strong>. <code>CTI-2026-066</code>, emitido ayer, usó la cifra de 59. <strong>Ninguna de sus conclusiones depende de ese número</strong> —la desambiguación descansa en cero víctimas comunes, cero sitios comunes y actividad simultánea, y las tres aguantan—, pero <strong>la cifra de 59 sobra respecto al conteo por ordinal</strong> y queda anotada en el <code>Anexo D</code>.</p>
+</section>
+<section id="anexo-c-las-cuarenta-y-tres-entradas-con-sitio-y-ordinal" class="wrap"><div class="sec-head rv"><div><h2>Anexo C. Las cuarenta y tres entradas, con sitio y ordinal</h2><p>Ordenadas por fecha de ataque. <strong><code>A</code> y <code>B</code> son los dos sitios de <code>O-1</code>; el guion significa que la entrada no llevaba enlace de reclamación.</strong></p></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>#</th><th>Víctima</th><th>País</th><th>Sector</th><th>Sitio</th><th>Ord.</th><th>Ataque</th><th>Observado</th></tr></thead><tbody>
+<tr><td>1</td><td><code>alt******.tr</code></td><td>TR</td><td>—</td><td>—</td><td>—</td><td>2025-09-17</td><td>2025-09-17</td></tr>
+<tr><td>2</td><td><code>kli******erg.in</code></td><td>IN</td><td>—</td><td>—</td><td>—</td><td>2025-09-17</td><td>2025-09-17</td></tr>
+<tr><td>3</td><td><code>klingLnberg.in</code></td><td>IN</td><td>—</td><td>—</td><td>—</td><td>2025-09-18</td><td>2025-09-18</td></tr>
+<tr><td>4</td><td>Klinglnberg India Pvt Ltd</td><td>IN</td><td>Manufactura</td><td>A</td><td>1</td><td>2025-09-20</td><td>2025-09-20</td></tr>
+<tr><td>5</td><td>Altaş</td><td>TR</td><td>Manufactura</td><td>A</td><td>2</td><td>2025-09-20</td><td>2025-09-20</td></tr>
+<tr><td>6</td><td>General Directorate of Taxes and Estates</td><td>SN</td><td>Gobierno</td><td>A</td><td>4</td><td>2025-09-25</td><td>2025-09-29</td></tr>
+<tr><td>7</td><td><code>Ak** Me***</code></td><td><strong>??</strong></td><td>—</td><td>A</td><td>5</td><td>2025-09-26</td><td>2025-09-26</td></tr>
+<tr><td>8</td><td><code>Sta***** Fib**.com</code></td><td><strong>??</strong></td><td>Manufactura</td><td>A</td><td>3</td><td>2025-09-26</td><td>2025-09-26</td></tr>
+<tr><td>9</td><td><code>S*** F***.com</code></td><td><strong>??</strong></td><td>—</td><td>A</td><td>3</td><td>2025-10-02</td><td>2025-10-02</td></tr>
+<tr><td>10</td><td>Standard Fiber</td><td>US</td><td>Manufactura</td><td>A</td><td>3</td><td>2025-10-04</td><td>2025-10-04</td></tr>
+<tr><td>11</td><td>Falco Electronics</td><td><strong>MX</strong></td><td>Tecnología</td><td>A</td><td>6</td><td>2025-10-10</td><td>2025-10-10</td></tr>
+<tr><td>12</td><td>Altas Temizlik</td><td>TR</td><td>Minorista</td><td>B</td><td>8</td><td>2025-10-13</td><td>2025-10-13</td></tr>
+<tr><td>13</td><td>Cabinets 2000 Inc</td><td>US</td><td>Manufactura</td><td>—</td><td>—</td><td>2025-10-15</td><td><strong>2026-01-20</strong></td></tr>
+<tr><td>14</td><td>Gulf Warranties LLC</td><td>AE</td><td>Minorista</td><td>B</td><td>5</td><td>2025-10-16</td><td>2025-10-16</td></tr>
+<tr><td>15</td><td>SK shieldus</td><td>KR</td><td>Tecnología</td><td>B</td><td>4</td><td>2025-10-17</td><td>2025-10-17</td></tr>
+<tr><td>16</td><td>ETC Companies</td><td>US</td><td>Servicios prof.</td><td>—</td><td>—</td><td>2025-10-19</td><td><strong>2026-01-20</strong></td></tr>
+<tr><td>17</td><td>Al Ahly Leasing &amp; Factoring</td><td>EG</td><td>Financiero</td><td>B</td><td>11</td><td>2025-10-20</td><td>2025-10-20</td></tr>
+<tr><td>18</td><td>Cabinets 2000, LLC</td><td>US</td><td>Manufactura</td><td>B</td><td>10</td><td>2025-10-20</td><td>2025-10-20</td></tr>
+<tr><td>19</td><td>Computer World W.L.L</td><td>QA</td><td>Tecnología</td><td>B</td><td>6</td><td>2025-10-20</td><td>2025-10-20</td></tr>
+<tr><td>20</td><td>Eligibility Tracking Calculators</td><td>US</td><td>Tecnología</td><td>B</td><td>19</td><td>2025-10-28</td><td>2025-10-28</td></tr>
+<tr><td>21</td><td>ApleNet Co., Ltd</td><td>KR</td><td>Tecnología</td><td>B</td><td>21</td><td>2025-10-30</td><td>2025-10-30</td></tr>
+<tr><td>22</td><td>TENAX Law Group PC</td><td>US</td><td>Servicios prof.</td><td>B</td><td>15</td><td>2025-10-31</td><td>2025-10-31</td></tr>
+<tr><td>23</td><td>CyPark Resources Berhad</td><td>MY</td><td>Energía</td><td>B</td><td>22</td><td>2025-10-31</td><td>2025-10-31</td></tr>
+<tr><td>24</td><td>The Matlusky Firm LLC</td><td>US</td><td>Servicios prof.</td><td>A</td><td>13</td><td>2025-10-31</td><td>2025-10-31</td></tr>
+<tr><td>25</td><td>CCI Tax Pros, Inc</td><td>US</td><td>Financiero</td><td>B</td><td>14</td><td>2025-10-31</td><td>2025-10-31</td></tr>
+<tr><td>26</td><td><strong>Superintendencia Nacional de Fiscalización Laboral</strong></td><td><strong>PE</strong></td><td><strong>Gobierno</strong></td><td>A</td><td>31</td><td>2025-11-12</td><td>2025-11-21</td></tr>
+<tr><td>27</td><td>M&amp;BM, Inc</td><td>BG</td><td>Otros</td><td>A</td><td>25</td><td>2025-11-13</td><td>2025-11-13</td></tr>
+<tr><td>28</td><td>simsekas, Inc</td><td>TR</td><td>Manufactura</td><td>A</td><td>29</td><td>2025-11-13</td><td>2025-11-13</td></tr>
+<tr><td>29</td><td><strong>Carvimsa</strong></td><td><strong>PE</strong></td><td>Manufactura</td><td>A</td><td>26</td><td>2025-11-13</td><td>2025-11-13</td></tr>
+<tr><td>30</td><td>MultistateTax Inc</td><td>US</td><td>Financiero</td><td>A</td><td>27</td><td>2025-11-13</td><td>2025-11-13</td></tr>
+<tr><td>31</td><td>Newgen Digitalwork</td><td>IN</td><td>Tecnología</td><td>A</td><td>30</td><td>2025-11-13</td><td>2025-11-13</td></tr>
+<tr><td>32</td><td>libertyshoes, Inc</td><td>IN</td><td>Minorista</td><td>A</td><td>28</td><td>2025-11-13</td><td>2025-11-13</td></tr>
+<tr><td>33</td><td>HexaCream Dental Laboratory</td><td>TH</td><td>Salud</td><td>—</td><td>—</td><td>2025-11-28</td><td><strong>2026-01-20</strong></td></tr>
+<tr><td>34</td><td>Badan Pengelola Keuangan Haji</td><td>ID</td><td>Financiero</td><td>A</td><td>32</td><td>2025-11-29</td><td>2025-11-29</td></tr>
+<tr><td>35</td><td>Rasen Insaat Ve Yatirim Ticaret</td><td>TR</td><td>Manufactura</td><td>A</td><td>33</td><td>2025-11-29</td><td>2025-11-29</td></tr>
+<tr><td>36</td><td>VFM Systems &amp; Services</td><td>IN</td><td>Tecnología</td><td>A</td><td>36</td><td>2025-12-14</td><td>2025-12-14</td></tr>
+<tr><td>37</td><td>demilac, Inc</td><td>TR</td><td>Manufactura</td><td>A</td><td>34</td><td>2025-12-15</td><td>2025-12-15</td></tr>
+<tr><td>38</td><td>Netstar Australia PTY Ltd</td><td>AU</td><td>Tecnología</td><td>A</td><td>37</td><td>2025-12-17</td><td>2025-12-17</td></tr>
+<tr><td>39</td><td>SCHNEIDER PROTOTYPING INDIA PVT LTD</td><td>IN</td><td>Manufactura</td><td>—</td><td>—</td><td>2025-12-20</td><td><strong>2026-01-20</strong></td></tr>
+<tr><td>40</td><td><strong>Agrícola Cerro Prieto</strong></td><td><strong>PE</strong></td><td>Agricultura</td><td>A</td><td>38</td><td>2025-12-23</td><td>2025-12-23</td></tr>
+<tr><td>41</td><td>SCHNEIDER PROTOTYPING INDIA PVT. LTD</td><td>IN</td><td>Manufactura</td><td>B</td><td>41</td><td>2026-01-08</td><td>2026-01-08</td></tr>
+<tr><td>42</td><td><strong>Autoridad Nacional del Agua</strong></td><td><strong>PE</strong></td><td><strong>Gobierno</strong></td><td>B</td><td><strong>40</strong></td><td><strong>2026-01-08</strong></td><td>2026-01-08</td></tr>
+<tr><td>43</td><td><code>PKT QS</code></td><td>GB</td><td>—</td><td>—</td><td>—</td><td><strong>2026-01-16</strong></td><td><strong>2026-01-20</strong></td></tr></tbody></table></div>
+<p class="rv"><strong>Las filas 1 a 3 y 8 a 10 son peldaños de escalera</strong> y no víctimas independientes: las filas 2, 3 y 4 son el mismo objetivo indio y las filas 8, 9 y 10 el mismo estadounidense. <strong>Las filas 13 y 18 son la misma carpintería</strong>, y <strong>las filas 39 y 41 el mismo fabricante indio</strong>. De ahí 43 → 36 (<code>X-1.3</code>).</p>
+</section>
+<section id="anexo-d-el-metodo-cuando-el-recuento-de-un-tercero-es-la-unica-cifra-que-hay" class="wrap"><div class="sec-head rv"><div><h2>Anexo D. El método: cuando el recuento de un tercero es la única cifra que hay</h2></div></div>
+<p class="rv"><strong>Esta cartera lleva tres expedientes diciendo que los recuentos de un sitio de filtración no son medidas.</strong> <code>CTI-2026-062</code> lo demostró con las fechas —el 66,3 % de los registros tienen fecha de ataque idéntica al día de observación— y <code>cti-recuentos-no-son-medidas</code> enumeró los tres mecanismos de distorsión: desagregación por fichero o filial, agregación por marca propia de los afiliados, y duplicación de índice. <strong>Lo que faltaba era una regla de medir.</strong></p>
+<p class="rv"><strong>La aportación de este expediente es que, a veces, la regla la publica el adversario.</strong> Un sitio de filtración que numera sus objetivos está declarando el tamaño de su propio catálogo, y ese número <strong>no pasa por nuestra colección</strong> ni por la del agregador. Es la única cifra del género que no es un recuento de lo que alguien consiguió ver.</p>
+<h3 class="rv">D.1 Los tres límites de la regla, en orden de gravedad</h3>
+<p class="rv"><strong>Primero: alcanza al 3,5 % de las marcas.</strong> Ocho de 227. <strong>Y ninguna de las tres que concentran la victimología chilena está entre ellas</strong> (<code>KJ-9</code>). Para Qilin, LockBit y Clop el problema de <code>CTI-2026-062</code> <strong>sigue abierto</strong>, y este expediente no lo cierra: lo acota.</p>
+<p class="rv"><strong>Segundo: el límite inferior puede estar muy por debajo del real.</strong> Si un sitio reinicia su numeración —al mudarse, al rehacer el portal— el máximo observado deja de ser el total (<code>G-8</code>). El error va siempre en la dirección de <strong>subestimar</strong> al adversario, lo que es la dirección prudente para un denominador y la imprudente para un titular.</p>
+<p class="rv"><strong>Tercero, y es el que se puede implementar mal sin notarlo: el cálculo tiene que ser por sitio.</strong> De las ocho marcas medibles, <strong>siete tienen un solo sitio</strong>, de modo que una implementación que agrupe todos los ordinales de la marca <strong>da el resultado correcto en siete de ocho casos</strong> y se equivoca en treinta y un puntos en el octavo (<code>X-2</code>). <strong>Un error que pasa siete de ocho pruebas es peor que uno que falla siempre.</strong></p>
+<h3 class="rv">D.2 Lo que la regla permite afirmar, y lo que no</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Se puede afirmar</th><th>No se puede afirmar</th></tr></thead><tbody>
+<tr><td><strong>«El actor numeró al menos N objetivos»</strong></td><td>«El actor atacó exactamente N organizaciones»</td></tr>
+<tr><td><strong>«El recuento público cubre X % de lo que el actor numeró»</strong></td><td>«Multiplicando el recuento público por 1/X se obtiene el verdadero»</td></tr>
+<tr><td><strong>«Estas dos entradas son el mismo objetivo»</strong>, cuando comparten sitio y ordinal</td><td>«Estas dos entradas son objetivos distintos» cuando tienen ordinales distintos en sitios distintos</td></tr>
+<tr><td><strong>«El déficit de cobertura tiene un signo»</strong>, con ocho casos y siete por debajo</td><td>«El déficit es del 26 % en general», que extrapola de ocho a 227</td></tr></tbody></table></div>
+<p class="rv"><strong>La segunda fila es la importante</strong> y es la que <code>KJ-10</code> guarda expresamente: <strong>no se puede corregir un recuento con un factor</strong>, porque <code>KJ-2</code> y <code>KJ-3</code> demuestran que el mismo expediente <strong>sobra un 19 % y falta un 54 % a la vez</strong>. Un factor único arregla una de las dos y empeora la otra.</p>
+<h3 class="rv">D.3 Dos anotaciones sobre expedientes propios</h3>
+<p class="rv"><strong>Sobre <code>CTI-2026-066</code>, emitido ayer.</strong> Usó la cifra de <strong>59 reclamaciones</strong> para <code>global secret group</code>. El conteo por ordinal de esa marca da <strong>33 ordinales de un máximo de 42</strong> sobre esas 59 entradas, de modo que <strong>la cifra de 59 sobra</strong> respecto al catálogo numerado. <strong>Ninguna conclusión de aquel informe depende de ese número</strong>: la desambiguación entre las dos marcas «Global» descansa en cero víctimas comunes, cero sitios comunes y actividad simultánea, y las tres aguantan con cualquier recuento. <strong>Se anota para que la cifra no se reutilice como si fuera un censo</strong>, y se recoge en <code>I-1</code>.</p>
+<p class="rv"><strong>Sobre <code>CTI-2026-055</code>.</strong> La reproducción de sus once pares sobre el histórico completo <strong>no fue concluyente y conviene decir por qué</strong>, porque el resultado parcial es tentador. De los once pares, <strong>nueve no se pudieron medir</strong>: el segundo nombre de cada uno no figura en el catálogo de marcas del proveedor (§O-5.2). <strong>De los dos que sí resolvieron, los dos bajan mucho su solapamiento al pasar de la ventana de 184 días al histórico completo</strong> —<code>blacklock</code>/ <code>eldorado</code> del 96 % al 37 % de Jaccard, y <code>j</code>/<code>l group</code> del 100 % al 35 %—, porque la ventana <strong>recorta el catálogo exclusivo de cada marca sin recortar las víctimas comunes</strong>: en el par documentado, las comunes son <strong>47 en los dos cálculos</strong>. Eso sugiere que <strong>la ventana infla el Jaccard</strong>, y en la dirección que más afecta a las sucesiones, cuyo predecesor tiene la mayor parte del catálogo fuera. <strong>Pero son dos casos y no se publica como hallazgo.</strong> Lo que se publica es que <strong>aquel informe declara su ventana de 184 días en su propio anexo de fuentes</strong>, de modo que sus cifras son internamente consistentes; lo que no lleva marca de ventana son <strong>los umbrales de su <code>KJ-2</code></strong> —«un alias comparte el 90 % o más del catálogo»—, escritos como si fueran independientes de la ventana. <strong>Queda como sugerencia y no como corrección</strong>, y la medición que la decidiría necesita un endpoint que acepte nombres no canónicos.</p>
+</section>
+<section id="anexo-e-lexico-de-probabilidad-y-grados-de-fuente" class="wrap"><div class="sec-head rv"><div><h2>Anexo E. Léxico de probabilidad y grados de fuente</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Expresión</th><th>Banda</th></tr></thead><tbody>
+<tr><td>casi con certeza</td><td>≥ 99 %</td></tr>
+<tr><td>muy probable</td><td>80–95 %</td></tr>
+<tr><td>probable</td><td>55–80 %</td></tr>
+<tr><td>posible</td><td>40–60 %</td></tr>
+<tr><td>poco probable</td><td>20–45 %</td></tr>
+<tr><td>casi imposible</td><td>≤ 1 %</td></tr></tbody></table></div>
+<p class="rv"><strong>Grados de fuente (OTAN).</strong> Fiabilidad <code>A</code>–<code>F</code>, de completamente fiable a no evaluable; credibilidad <code>1</code>–<code>6</code>, de confirmada a no evaluable. En §3.3 cada fuente lleva su par. <strong>La entrada de glosario que es toda la literatura de este actor lleva <code>D4</code></strong>, y lo lleva por no citar fuente primaria ni aportar indicador, no por el prestigio de quien la publica.</p>
+</section>
+<section id="anexo-f-que-cambiaria-este-informe" class="wrap"><div class="sec-head rv"><div><h2>Anexo F. Qué cambiaría este informe</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Si apareciera…</th><th>Cambia</th></tr></thead><tbody>
+<tr><td><strong>Una muestra del cifrador, o la confirmación de que no había cifrado</strong></td><td><code>G-1</code> cerrada; <code>T-2</code> pasa de dos filas a una caracterización real; <strong>es el hallazgo que más valor añadiría</strong></td></tr>
+<tr><td><strong>Entradas nuevas en cualquiera de los dos sitios</strong></td><td><code>KJ-7</code> y <code>KJ-8</code> cambian a la vez; el expediente pasa de histórico a vigente (<code>I-5</code>)</td></tr>
+<tr><td><strong>Una víctima chilena, incluido el destape de la entrada censurada de <code>G-7</code></strong></td><td><code>KJ-5</code> de cero medido a primer caso; <code>G-7</code> cerrada; se reordena la prioridad</td></tr>
+<tr><td><strong>Archivo del sitio A entre el 10-10 y el 13-11-2025</strong></td><td>Recupera hasta dieciocho de los cuarenta y seis objetivos perdidos; <strong><code>KJ-3</code> se mide mejor sin cambiar de sentido</strong> (<code>I-4</code>)</td></tr>
+<tr><td><strong>Un alias de foro, infraestructura reutilizada o artefacto compartido con otra marca</strong></td><td><code>G-5</code> decidible; <strong><code>KJ-8</code> NO cambia</strong>, porque mide otra cosa (<code>O-5.3</code>)</td></tr>
+<tr><td><strong>Un ordinal observado por encima de 38 en el sitio A o de 41 en el B</strong></td><td>El límite inferior de <code>KJ-3</code> sube y la cobertura baja</td></tr>
+<tr><td><strong>Un reinicio de numeración documentado en cualquiera de los dos sitios</strong></td><td><code>G-8</code> confirmada; <strong>el método de <code>X-1</code> necesita un paso más</strong></td></tr>
+<tr><td><strong>Que la cobertura media de las ocho marcas suba a los noventa días</strong></td><td>El déficit de <code>KJ-10</code> era retardo de ingesta y no estructural; <strong>el número deja de servir como orden de magnitud</strong> (<code>I-7</code>)</td></tr></tbody></table></div>
+</section>
+<section id="anexo-g-relacion-con-el-resto-de-la-cartera" class="wrap"><div class="sec-head rv"><div><h2>Anexo G. Relación con el resto de la cartera</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Informe</th><th>Qué comparte</th><th>Qué aporta este expediente a aquél</th></tr></thead><tbody>
+<tr><td><strong><code>CTI-2026-062</code></strong></td><td>La tesis de que los recuentos de un sitio de filtración no son medidas</td><td><strong>La regla de medir que aquel informe no tenía</strong>, con su alcance acotado al 3,5 % de las marcas (<code>KJ-9</code>, <code>Anexo D</code>)</td></tr>
+<tr><td><strong><code>CTI-2026-066</code></strong></td><td>El límite del eje de catálogo, aplicado aquí sin cambios</td><td><strong>Una anotación de precisión sobre su cifra de 59</strong>, que no toca ninguna de sus conclusiones (<code>Anexo D.3</code>)</td></tr>
+<tr><td><strong><code>CTI-2026-055</code></strong></td><td>El método de tres ejes y su control positivo</td><td><strong>El control de existencia del nombre canónico</strong>, sin el cual nueve de sus once pares dan un cero falso al reproducirlos (§O-5.2); y una sugerencia sobre la ventana de sus umbrales</td></tr>
+<tr><td><strong><code>CTI-2026-045</code></strong></td><td>La regla de que la ausencia en una fuente no es la ausencia del fenómeno</td><td><strong>Un séptimo caso, en otra forma</strong>: aquí la lista vacía era un nombre no reconocido, no un catálogo vacío (§O-5.2)</td></tr>
+<tr><td><strong><code>CTI-2026-065</code></strong></td><td>La verificación de técnicas por estado de revocación y no por existencia</td><td><strong>Segunda aplicación del control positivo <code>T0812</code> → <code>T1694.001</code></strong>, esta vez sobre una tabla de dos filas</td></tr></tbody></table></div>
+</section>
+<section id="anexo-g-2-control-de-cambios" class="wrap"><div class="sec-head rv"><div><h2>Anexo G.2 Control de cambios</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Versión</th><th>Fecha</th><th>Cambio</th><th>Autor</th></tr></thead><tbody>
+<tr><td><strong>1.0</strong></td><td><strong>2026-12-02</strong></td><td><strong>Emisión inicial.</strong> Nace como informe de hueco por proporción latinoamericana —cinco entradas de cuarenta y tres, el 11,6 %— y la medición cambia el objeto: <strong>el actor lleva casi once meses sin publicar, su relevancia chilena es cero y toda su literatura pública cabe en ciento cuarenta palabras sin fuentes</strong>. Lo que queda es <strong>un instrumento</strong>: los dos sitios de filtración de este actor numeran sus objetivos, y ese contador es la primera regla de medir de esta cartera que no depende de la colección propia ni de la del agregador. <strong>Aplicado, dice que el recuento público se equivoca en las dos direcciones a la vez:</strong> las 43 entradas son <strong>36 víctimas</strong> —tres sufijos legales duplicados y cuatro peldaños de una escalera de destape que ningún normalizador de nombres detecta— y los contadores declaran <strong>al menos 79 objetivos</strong>, de modo que lo público cubre el <strong>46 %</strong>. Las dos vías de cálculo reconcilian en 36, que es la comprobación interna del resultado. <strong>Tres hallazgos de apoyo:</strong> los dos sitios <strong>no son espejos</strong> —cero víctimas comunes, el mismo ordinal con víctimas distintas y setenta y un días de solapamiento—; la <strong>fecha de fin que circula, el 20-01-2026, es un evento de colección</strong> y no de actividad, porque ese día entraron cinco entradas sin enlace con fechas de ataque repartidas en tres meses; y la <strong>escalera de destape</strong> da a la víctima entre tres y ocho días de aviso que nadie mira. <strong>Y un error propio detenido a tiempo, en §O-5.2:</strong> al reproducir los once pares de <code>CTI-2026-055</code> sobre el histórico completo, nueve dieron cero y la conclusión que se insinuaba —«el solapamiento de catálogo es un artefacto de la ventana»— <strong>era falsa</strong>: los nueve ceros son los nueve nombres que no figuran en el catálogo de 434 marcas del proveedor, y el endpoint devuelve lista vacía para un nombre que no reconoce. <strong>Séptimo caso de la cartera del mismo error de familia.</strong> La tabla ATT&amp;CK tiene <strong>dos filas, y es deliberado</strong> (<code>T-3</code>)</td><td>Célula CTI</td></tr></tbody></table></div>
+</section>
+<section id="anexo-h-hipotesis-de-caza" class="wrap"><div class="sec-head rv"><div><h2>Anexo H. Hipótesis de caza</h2></div></div>
+<p class="rv"><strong>Advertencia previa, y es seria: este expediente NO aporta hipótesis de caza de intrusión</strong>, porque no hay huella de ejecución publicada ni muestra propia (<code>G-1</code>, <code>G-2</code>). Lo que sigue son <strong>hipótesis de detección de exposición</strong> y de corrección de medición, y conviene no confundirlas con lo primero.</p>
+<div class="tw rv"><table><thead>
+<tr><th>#</th><th>Hipótesis</th><th>Cómo se comprueba</th><th>Qué decide</th></tr></thead><tbody>
+<tr><td><strong>H-1</strong></td><td><strong>Mi organización está publicada en un sitio de filtración y todavía en el peldaño de silueta</strong></td><td>Buscar el dominio propio, y las siluetas plausibles de su nombre, en el campo de dominio y de víctima de un agregador de reclamaciones</td><td><strong>Da entre tres y ocho días</strong> antes del destape completo (<code>O-3</code>, <code>X-4</code>)</td></tr>
+<tr><td><strong>H-2</strong></td><td><strong>Nuestro tablero de víctimas está contando peldaños de escalera como víctimas distintas</strong></td><td>Agrupar por <code>(servicio oculto, ordinal)</code> y comparar el recuento con el de nombres distintos</td><td>En este expediente, <strong>43 frente a 36</strong>. Si la diferencia es cero, el tablero ya agrupa bien</td></tr>
+<tr><td><strong>H-3</strong></td><td><strong>Nuestro recuento de víctimas de una de las ocho marcas con contador está incompleto en más de un cuarto</strong></td><td>Calcular cobertura por sitio con el procedimiento de <code>X-1.2</code></td><td><strong>Siete de ocho marcas dan menos del 100 %</strong>, con media del 74 % (<code>Anexo B</code>)</td></tr>
+<tr><td><strong>H-4</strong></td><td><strong>Hemos implementado el cálculo de cobertura agrupando por marca y no por sitio</strong></td><td>Probarlo contra <code>blackshrantac</code>, que es el único caso de dos sitios</td><td>Si da <strong>73 %</strong> en vez de <strong>42 %</strong>, la implementación agrupa mal (<code>X-2</code>)</td></tr>
+<tr><td><strong>H-5</strong></td><td><strong>Estamos tomando la última observación de un agregador como fecha de cese de un actor</strong></td><td>Comparar la última fecha de observación con la última fecha de ataque, y mirar si varias entradas comparten el día de observación</td><td>Aquí <strong>cinco entradas comparten el 20-01-2026</strong> con tres meses de dispersión: es colección (<code>KJ-7</code>)</td></tr>
+<tr><td><strong>H-6</strong></td><td><strong>Hemos interpretado una lista vacía de un endpoint por grupo como catálogo vacío</strong></td><td>Pedir el catálogo de marcas del proveedor y comprobar que el nombre consultado está en él</td><td><strong>Nueve de once pares de prueba fallan este control</strong> (§O-5.2)</td></tr>
+<tr><td><strong>H-7</strong></td><td><strong>Un mapa comercial de actores que usamos para priorizar incluye marcas sin actividad reciente</strong></td><td>Consultar la última fecha de ataque de cada marca del mapa</td><td>Esta marca lleva <strong>diez meses y medio</strong> y el mapa la lista (<code>E-4</code>, <code>I-3</code>)</td></tr></tbody></table></div>
+</section>
+<footer class="wrap"><div class="fg"><div><strong style="color:var(--ink-2)">CTI-2026-067 · v1.0 · 2026-12-02</strong> · caduca 2027-03-02</div><div style="display:flex;gap:8px;align-items:center"><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div></div><p style="margin:14px 0 0;font-size:12.6px;max-width:74ch">Elaborado con medición propia sobre el histórico completo de reclamaciones de un agregador público de sitios de filtración, cruzado con el censo completo de 2025 y 2026 —17.942 registros, 227 marcas— y con el catálogo MITRE ATT&amp;CK v20.1 verificado por estado de revocación. <strong>La literatura pública sobre este actor es una entrada de glosario de unas 140 palabras que declara su vector de acceso como SOSPECHA, no aporta ni un indicador, no cita ni una fuente primaria y no menciona una sola víctima; otras dos páginas no se pudieron leer. De modo que casi todo lo afirmado aquí es medición propia, y lo que no lo es se señala.</strong> <strong>El aporte central es un instrumento: los dos sitios de filtración de este actor NUMERAN sus objetivos, y ese contador es una regla de medir independiente del recuento del agregador.</strong> Aplicado, dice que el recuento público <strong>sobra en siete entradas y falta en cuarenta y tres objetivos a la vez</strong>. <strong>Advertencia de uso sobre las dos direcciones de servicio oculto del Anexo A: pertenecen a una operación sin publicaciones desde enero de 2026, no son resolubles por DNS ordinario y NO sirven para bloquear nada; se publican para vigilancia del propio nombre y para reproducir la medición.</strong> <strong>Segunda advertencia: la relevancia chilena de este actor es CERO medido, el veredicto de §3.5 es BAJO y este informe no justifica ninguna acción defensiva específica por victimología.</strong> Difusión libre, conservando la atribución y las salvedades de §3.</p></footer>
+<div class="fab" id="toTop" title="Volver arriba" role="button" tabindex="0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+</main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $  = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in"); animateIn(e.target); io.unobserve(e.target);
+    });
+  },{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  $$(".rv").forEach(function(el){io.observe(el);});
+
+  function animateIn(root){
+    $$(".gauge",root).concat(root.classList&&root.classList.contains("gauge")?[root]:[]).forEach(function(g){
+      var p = Math.max(0,Math.min(100, parseFloat(g.getAttribute("data-p"))||0));
+      var bar = $(".track i",g); if(bar) setTimeout(function(){bar.style.width = p+"%";},60);
+    });
+    $$("[data-bars] i[data-w]",root).forEach(function(i,k){
+      setTimeout(function(){ i.style.width = i.getAttribute("data-w")+"%"; }, 40+k*55);
+    });
+    $$("[data-count]",root).forEach(countUp);
+  }
+
+  function countUp(el){
+    if(el.dataset.done) return; el.dataset.done="1";
+    var target = parseFloat(el.getAttribute("data-count"))||0;
+    var suf = el.querySelector("small"); var sufHTML = suf ? suf.outerHTML : "";
+    if(reduce){ el.innerHTML = target.toLocaleString("es-CL")+sufHTML; return; }
+    var dur = 1100, t0 = performance.now();
+    (function step(t){
+      var k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3);
+      el.innerHTML = Math.round(target*e).toLocaleString("es-CL")+sufHTML;
+      if(k<1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  var prog = $("#prog"), fab = $("#toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(prog) prog.style.width = (h>0 ? (window.scrollY/h)*100 : 0).toFixed(2)+"%";
+    if(fab) fab.classList.toggle("show", window.scrollY > 700);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  if(fab){
+    var up=function(){ window.scrollTo({top:0,behavior: reduce?"auto":"smooth"}); };
+    fab.addEventListener("click", up);
+    fab.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();up();} });
+  }
+
+  var links = $$("nav.toc a"), map = {};
+  links.forEach(function(a){
+    var s = document.getElementById(a.getAttribute("href").slice(1));
+    if(s) map[s.id] = a;
+  });
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting || !map[e.target.id]) return;
+      links.forEach(function(l){l.classList.remove("on");});
+      map[e.target.id].classList.add("on");
+    });
+  },{rootMargin:"-88px 0px -72% 0px",threshold:0});
+  Object.keys(map).forEach(function(k){ spy.observe(document.getElementById(k)); });
+
+  var toc = $("#toc"), toggle = $("#navToggle"), scrim = null;
+  function closeNav(){ if(toc) toc.classList.remove("open"); if(scrim){scrim.remove(); scrim=null;} }
+  if(toggle) toggle.addEventListener("click", function(){
+    if(toc.classList.contains("open")) return closeNav();
+    toc.classList.add("open");
+    scrim = document.createElement("div"); scrim.className="scrim";
+    scrim.addEventListener("click", closeNav); document.body.appendChild(scrim);
+  });
+  links.forEach(function(a){ a.addEventListener("click", function(){ if(window.innerWidth<=1080) closeNav(); }); });
+
+  /* escena 3D de portada */
+  (function(){
+    var scene = $("#scene"), host = $("#hero3d"); if(!scene||!host) return;
+    var planes = [$("#plane1"),$("#plane2"),$("#plane3")], G=5, nodes=[];
+    planes.forEach(function(pl,pi){
+      for(var r=0;r<G;r++) for(var c=0;c<G;c++){
+        if(pi===0 && (r+c)%2===1) continue;
+        if(pi===2 && (r%2===1||c%2===1)) continue;
+        var n=document.createElement("i"); n.className="node host";
+        n.style.left=(12+c*19)+"%"; n.style.top=(12+r*19)+"%";
+        pl.appendChild(n); nodes.push({el:n,p:pi,r:r,c:c,on:false});
+      }
+    });
+    function neighbours(n){
+      return nodes.filter(function(m){
+        if(m.on) return false;
+        var dp=Math.abs(m.p-n.p), dr=Math.abs(m.r-n.r), dc=Math.abs(m.c-n.c);
+        if(dp===0) return dr+dc<=2 && dr+dc>0;
+        if(dp===1) return dr<=2 && dc<=2;
+        return false;
+      });
+    }
+    var queue=[];
+    function seed(){
+      nodes.forEach(function(n){n.on=false;n.el.className="node host";});
+      queue=[];
+      var start=nodes.filter(function(n){return n.p===0;});
+      var s=start[Math.floor(Math.random()*start.length)];
+      s.on=true; s.el.className="node seed"; queue.push(s); step();
+    }
+    function step(){
+      if(reduce) return;
+      setTimeout(function(){
+        if(!queue.length){ setTimeout(seed,1600); return; }
+        var batch=queue.splice(0,2), next=[];
+        batch.forEach(function(n){
+          neighbours(n).slice(0,3).forEach(function(m){
+            if(m.on) return; m.on=true; m.el.className="node hit"; next.push(m);
+          });
+        });
+        queue=queue.concat(next); step();
+      },220);
+    }
+    if(!reduce) seed(); else nodes.forEach(function(n,i){ if(i%3===0) n.el.className="node hit"; });
+    drag(host, scene, 58, -34, 24, 80);
+  })();
+
+  /* pirámide 3D, alimentada por data-* */
+  (function(){
+    var pyr=$("#pyr"), inner=$("#pyrIn"); if(!pyr||!inner) return;
+    var slabs=$$(".slab",inner), infoEl=$("#pyrInfo");
+    function darken(hex,f){
+      var n=parseInt(hex.slice(1),16);
+      return "rgb("+Math.round(((n>>16)&255)*f)+","+Math.round(((n>>8)&255)*f)+","+Math.round((n&255)*f)+")";
+    }
+    slabs.forEach(function(s){
+      var col=s.style.getPropertyValue("--col").trim();
+      s.style.width=s.style.getPropertyValue("--w").trim();
+      s.style.height=s.style.getPropertyValue("--d").trim();
+      s.style.background="linear-gradient(135deg,"+col+","+darken(col,.78)+")";
+      s.style.transform="translate(-50%,-50%) translateZ("+s.style.getPropertyValue("--z").trim()+")";
+      var side=darken(col,.5), sh=[];
+      for(var i=1;i<=13;i++) sh.push("0 "+i+"px 0 "+side);
+      sh.push("0 22px 34px -12px rgba(0,0,0,.75)");
+      s.style.boxShadow=sh.join(",");
+    });
+    function select(i){
+      slabs.forEach(function(s){ s.classList.toggle("act", +s.getAttribute("data-i")===i); });
+      var s=slabs.filter(function(x){return +x.getAttribute("data-i")===i;})[0]; if(!s) return;
+      infoEl.style.setProperty("--pc", s.style.getPropertyValue("--col").trim());
+      $("#pyrLv").textContent = s.getAttribute("data-lv")||"";
+      $("#pyrTitle").textContent = s.getAttribute("data-t")||"";
+      $("#pyrBody").innerHTML = s.getAttribute("data-b")||"";
+      var src=$("#pyrSrc"); if(src) src.innerHTML = s.getAttribute("data-s")||"";
+    }
+    slabs.forEach(function(s){
+      s.addEventListener("click", function(){ select(+s.getAttribute("data-i")); });
+    });
+    if(slabs.length) select(slabs.length-1);
+    drag(pyr, inner, 64, 0, 20, 84);
+  })();
+
+  /* rotación por arrastre, compartida */
+  function drag(host, target, rx0, rz0, minX, maxX){
+    var rx=rx0, rz=rz0, on=false, sx=0, sy=0;
+    function apply(){ target.style.transform="rotateX("+rx+"deg) rotateZ("+rz+"deg)"; }
+    function pt(e){ var t=e.touches&&e.touches[0]; return {x:t?t.clientX:e.clientX, y:t?t.clientY:e.clientY}; }
+    function down(e){ on=true; var p=pt(e); sx=p.x; sy=p.y; target.style.transition="none"; }
+    function move(e){
+      if(!on) return; var p=pt(e);
+      rz += (p.x-sx)*0.44; rx = Math.max(minX, Math.min(maxX, rx-(p.y-sy)*0.3));
+      sx=p.x; sy=p.y; apply();
+      if(e.type==="touchmove" && e.cancelable) e.preventDefault();
+    }
+    function up(){ on=false; target.style.transition=""; }
+    host.addEventListener("mousedown",down);
+    host.addEventListener("touchstart",down,{passive:true});
+    window.addEventListener("mousemove",move);
+    window.addEventListener("touchmove",move,{passive:false});
+    window.addEventListener("mouseup",up);
+    window.addEventListener("touchend",up);
+    apply();
+  }
+
+  /* cronologías con filtros */
+  $$(".tlfilter").forEach(function(bar){
+    var tl = document.getElementById(bar.getAttribute("data-for")); if(!tl) return;
+    var evs = $$(".ev", tl);
+    $$("[data-tl]", bar).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var k = btn.getAttribute("data-tl");
+        $$("[data-tl]", bar).forEach(function(b){ b.classList.remove("on","a"); });
+        btn.classList.add("on");
+        if(k!=="all" && k!=="gl") btn.classList.add("a");
+        evs.forEach(function(ev){
+          var keys=(ev.getAttribute("data-k")||"").split(" ");
+          ev.hidden = !(k==="all" || keys.indexOf(k)>=0);
+        });
+      });
+    });
+  });
+
+  /* buscadores */
+  function wire(inputId, counterId, itemSel, groupSel, noun){
+    var input=$("#"+inputId); if(!input) return;
+    var items=$$(itemSel), groups=groupSel?$$(groupSel):[], counter=$("#"+counterId);
+    function run(){
+      var q=input.value.trim().toLowerCase(), shown=0;
+      items.forEach(function(t){
+        var hay=((t.getAttribute("data-s")||"")+" "+t.textContent).toLowerCase();
+        var ok = !q || hay.indexOf(q)>=0; t.hidden=!ok; if(ok) shown++;
+      });
+      groups.forEach(function(g){ g.hidden = $$(itemSel,g).every(function(t){return t.hidden;}); });
+      if(counter) counter.textContent = shown+" de "+items.length+" "+noun;
+    }
+    input.addEventListener("input", run); run();
+  }
+  wire("attckSearch","attckCount",".tq","[data-col]","técnicas");
+  wire("iocSearch","iocCount",".ioc-row",null,"indicadores");
+
+  $$(".ioc-row .vv").forEach(function(v){
+    v.style.cursor="copy"; v.title="Pulsa para copiar";
+    v.addEventListener("click", function(){
+      var txt = v.childNodes[0] ? v.childNodes[0].textContent.trim() : v.textContent.trim();
+      copy(txt, function(ok){
+        var old=v.style.color; v.style.color= ok?"#4db99c":"#f7a400";
+        setTimeout(function(){ v.style.color=old; },700);
+      });
+    });
+  });
+
+  $$(".acc > button").forEach(function(b){
+    b.addEventListener("click", function(){ b.parentElement.classList.toggle("open"); });
+  });
+
+  $$(".stage").forEach(function(s){
+    s.addEventListener("click", function(){
+      var on=s.classList.contains("fixed");
+      $$(".stage").forEach(function(o){ o.classList.remove("fixed"); });
+      if(!on) s.classList.add("fixed");
+    });
+  });
+
+  function copy(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){cb(true);},function(){cb(false);}); return;
+    }
+    try{
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); cb(true);
+    }catch(e){ cb(false); }
+  }
+  $$(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var wrap=btn.closest(".codewrap"), pre=wrap?wrap.querySelector("pre"):null; if(!pre) return;
+      copy(pre.innerText, function(ok){
+        btn.textContent = ok?"copiado ✓":"error"; btn.classList.toggle("ok",ok);
+        setTimeout(function(){ btn.textContent="copiar"; btn.classList.remove("ok"); },1500);
+      });
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key==="/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+      var vis=$$(".search input").filter(function(i){
+        var r=i.getBoundingClientRect(); return r.top>0 && r.top<window.innerHeight;
+      });
+      if(vis.length){ e.preventDefault(); vis[0].focus(); }
+    }
+    if(e.key==="Escape") closeNav();
+  });
+})();
+</script>
+</body>
+</html>
