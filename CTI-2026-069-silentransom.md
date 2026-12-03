@@ -61,7 +61,7 @@ distribucion: "Elaborado con DOS documentos oficiales del FBI leídos en origina
 
 **KJ-8.** **El aviso oficial de este actor no publica ni una dirección IP ni un hash, y eso es lo correcto — justo lo contrario del que esta cartera midió ayer.** `FLASH-20260526-01` publica **un** dominio, el del sitio de filtración; **siete** herramientas legítimas de administración remota; y una salvedad explícita: *«el uso de estas herramientas no debe atribuirse como malicioso sin evidencia analítica que respalde que se usan por indicación de, o bajo control de, los actores de SRG»*. El aviso de 2025 ya decía que son *«indicaciones potenciales, pero no definitivas»*. Compárese con `AA23-158A`, medido en `CTI-2026-068`: **107 direcciones, ninguna salvedad, y doce pertenecientes a infraestructura de tercero legítimo**. Valoramos **casi con certeza** *(≥99 %)* el contraste, porque son los dos documentos leídos en original. **Confianza: alta.** *Consecuencia:* la cartera tiene ahora **un modelo publicado de cómo debe redactarse la sección de indicadores de un aviso cuando el actor usa herramientas legítimas**, y es este.
 
-**KJ-9.** **Las nueve técnicas del aviso están vigentes, las nueve.** Verificadas contra v20.1 por estado de revocación y con control positivo: `T1566`, `T1598.004`, `T1219`, `T1078`, `T1560`, `T1530`, `T1567`, `T1052.001` y `T1657`. Cero revocadas, cero obsoletas. Valoramos **casi con certeza** *(≥99 %)* el resultado, porque es consulta directa al catálogo. **Confianza: alta.** *Base:* §T-2. *Consecuencia:* un aviso de mayo de 2026 mapea limpio contra el catálogo de diciembre de 2026, mientras uno de junio de 2023 arrastra una referencia muerta (`CTI-2026-068` juicio KJ-13). **La caducidad del mapa ATT&CK de un aviso es función de su edad, no de su calidad**, y tres años es suficiente para que algo se revoque.
+**KJ-9.** **Las nueve técnicas del aviso están vigentes, las nueve.** Verificadas contra v20.1 por estado de revocación y con control positivo: `T1566`, `T1598.004`, `T1219`, `T1078`, `T1560`, `T1530`, `T1567`, `T1052.001` y `T1657`. Cero revocadas, cero obsoletas. Valoramos **casi con certeza** *(≥99 %)* el resultado, porque es consulta directa al catálogo. **Confianza: alta.** *Base:* §T-2. *Consecuencia:* un aviso de mayo de 2026 mapea limpio contra el catálogo de diciembre de 2026, mientras uno de junio de 2023 arrastra una referencia muerta (`CTI-2026-068` juicio KJ-13). **La caducidad del mapa ATT&CK de un aviso es función de su edad, no de su calidad**, y tres años es suficiente para que algo se revoque. **Pero hay un tercer modo de desviación que no depende de la edad:** tres de las nueve filas del aviso —`T1598.004`, `T1219` y `T1078`— **asignan una táctica que no es la canónica del catálogo**, y la tabla de §T-2 las normaliza. Valoramos **casi con certeza** *(≥99 %)* la desviación, detectada por la familia `G7.6` de nuestra compuerta. *Consecuencia:* **quien ingiera la tabla de un aviso tal cual hereda la desviación en una de cada tres filas**, y eso no se arregla esperando a que el aviso sea nuevo.
 
 **KJ-10.** **El recuento de víctimas de este actor no es computable, y por una vez el censo público se queda CORTO en vez de largo.** De las 222 entradas, **111 no traen dominio**, de modo que el número de víctimas distintas está entre **108** —los dominios distintos observados— y **219**, y no se puede estrechar. Y el aviso de 2025 del FBI añade la vuelta de tuerca: dice que el actor es *«inconsistente en el uso del sitio y no siempre cumple con publicar los datos de la víctima»*. Valoramos **muy probable** *(80–95 %)* que el número real de víctimas de este actor sea **mayor** que cualquier cifra derivable del censo público. **Confianza: moderada-alta.** *Base:* medición propia más la declaración oficial. *Consecuencia:* es el caso inverso al de `CTI-2026-067`, donde el recuento público sobraba, y al de `CTI-2026-068`, donde sobraba por duplicados. **Aquí falta, y lo dice la fuente oficial, no nuestra inferencia.**
 
@@ -728,15 +728,15 @@ muchas víctimas del censo nunca tuvieron página —**posible** *(40–60 %)*�
 
 | Táctica | ID | Técnica | Base |
 |---|---|---|---|
-| Acceso inicial | `T1566` | Phishing | `FLASH-20260526-01`, verificada vigente en v20.1 |
-| Reconocimiento | `T1598.004` | Phishing for Information: Spearphishing Voice | `FLASH-20260526-01`, verificada vigente |
-| Ejecución | `T1219` | Remote Access Tools | `FLASH-20260526-01`, verificada vigente |
-| Acceso a credenciales | `T1078` | Valid Accounts | `FLASH-20260526-01`, verificada vigente |
-| Recolección | `T1560` | Archive Collected Data | `FLASH-20260526-01`, verificada vigente |
-| Recolección | `T1530` | Data from Cloud Storage | `FLASH-20260526-01`, verificada vigente |
-| Exfiltración | `T1567` | Exfiltration Over Web Service | `FLASH-20260526-01`, verificada vigente |
-| Exfiltración | `T1052.001` | Exfiltration over USB | `FLASH-20260526-01`, verificada vigente |
-| Impacto | `T1657` | Financial Theft | `FLASH-20260526-01`, verificada vigente |
+| Acceso inicial | T1566 | Phishing | `FLASH-20260526-01`, verificada vigente en v20.1 |
+| Reconocimiento | T1598.004 | Phishing for Information: Spearphishing Voice | `FLASH-20260526-01`, verificada vigente |
+| Mando y control | T1219 | Remote Access Tools | `FLASH-20260526-01`, verificada vigente |
+| Acceso inicial | T1078 | Valid Accounts | `FLASH-20260526-01`, verificada vigente |
+| Recolección | T1560 | Archive Collected Data | `FLASH-20260526-01`, verificada vigente |
+| Recolección | T1530 | Data from Cloud Storage | `FLASH-20260526-01`, verificada vigente |
+| Exfiltración | T1567 | Exfiltration Over Web Service | `FLASH-20260526-01`, verificada vigente |
+| Exfiltración | T1052.001 | Exfiltration over USB | `FLASH-20260526-01`, verificada vigente |
+| Impacto | T1657 | Financial Theft | `FLASH-20260526-01`, verificada vigente |
 
 <!-- cti:note type="info" -->
 
@@ -750,11 +750,22 @@ muchas víctimas del censo nunca tuvieron página —**posible** *(40–60 %)*�
 > años bastan para que algo se mueva. Cualquier informe de esta cartera que cite técnicas de
 > un aviso de más de dos años debe reverificarlas antes de usarlas.
 >
-> **Dos observaciones sobre las asignaciones del propio aviso**, que se reproducen tal cual
-> porque son del emisor oficial y no nuestras: `T1598.004` aparece bajo un rótulo de táctica
-> que no es el canónico —el catálogo la sitúa en Reconocimiento, y aquí se ha normalizado—, y
-> `T1078` aparece bajo Acceso a credenciales cuando el catálogo la lista en cuatro tácticas.
-> Ninguna de las dos afecta a la validez de los identificadores.
+> **TRES de las nueve filas del aviso están bajo una táctica que no es la canónica, y la
+> tabla de arriba las normaliza.** Se consigna porque el identificador es del emisor oficial
+> pero la táctica no coincide con el catálogo, y la compuerta de esta cartera lo detecta:
+>
+> | Técnica | Táctica en el aviso | Táctica en v20.1 | Aquí |
+> |---|---|---|---|
+> | `T1598.004` | «Resource Development / Social Engineering» | Reconnaissance | **Reconocimiento** |
+> | `T1219` | «Execution» | Command and Control | **Mando y control** |
+> | `T1078` | «Credential Access» | Stealth, Persistence, Privilege Escalation, Initial Access | **Acceso inicial** |
+>
+> Ninguna de las tres afecta a la validez de los identificadores, que son los nueve correctos
+> y vigentes. Pero **un aviso oficial que asigna tácticas a mano se desvía del catálogo en una
+> de cada tres filas**, y quien ingiera su tabla tal cual hereda la desviación. Es un tercer
+> modo de caducidad de un mapa ATT&CK, además de la revocación y el renombrado: **la
+> asignación de táctica nunca fue canónica.** Se detecta con la familia `G7.6` de la
+> compuerta, y conviene pasarla sobre todo informe que copie una tabla ajena.
 
 ## T-3. Las siete herramientas, y por qué no son indicadores
 
@@ -931,6 +942,7 @@ Dado que no hay indicadores bloqueables, la detección se escribe como preguntas
 | **I-5** | **Vigilar la aparición de la técnica en español.** Un correo de suscripción falsa o una llamada de soporte suplantado en castellano es el indicador temprano del riesgo real para Chile | `KJ-7`. El riesgo no es este actor, es su idea |
 | **I-6** | **Preguntar al agregador por su procedimiento de alta de marca**, o localizar su documentación | Confirmaría o refutaría `KJ-4` directamente, y afecta a 21 de 227 marcas del censo |
 | **I-7** | **Reverificar las técnicas ATT&CK de todo informe de la cartera que cite un aviso de más de dos años** | `KJ-9`: el de 2023 arrastra una revocada, el de 2026 no. Es sistemático y comprobable |
+| **I-9** | **Pasar la familia `G7.6` de la compuerta sobre todo informe de la cartera que copie una tabla ATT&CK ajena**, no sólo sobre los que la escriben de cero | `KJ-9`: tres de nueve filas de un aviso oficial de 2026 asignan táctica no canónica. La desviación se hereda al ingerir |
 | **I-8** | **Medir si las seis marcas ciegas de §O-2.4 tienen alguna otra señal** —por ejemplo completitud de campos, como en §O-3— que permita decidirlas | Cerraría `G-1`, que es el hueco declarado del método |
 
 ---
@@ -1082,7 +1094,7 @@ de proveedor sin fuente primaria.
 
 | Versión | Fecha | Cambio |
 |---|---|---|
-| **1.0** | **2026-12-02** | Primera emisión. Doce juicios. Segundo instrumento de detección de relleno del censo, con calibración sobre 238 racimos y control positivo recuperado de `CTI-2026-064`. Autocorrección del alcance del instrumento de `CTI-2026-068`, publicado el mismo día. Medida de que 21 de 227 marcas tienen su mayor día de publicación en su fecha de alta. Desambiguación de las tres marcas con «silent». Lectura estructural del cero latinoamericano a partir del vector. Contraste de higiene entre dos avisos del mismo emisor oficial |
+| **1.0** | **2026-12-02** | Primera emisión. Doce juicios. Segundo instrumento de detección de relleno del censo, con calibración sobre 238 racimos y control positivo recuperado de `CTI-2026-064`. Autocorrección del alcance del instrumento de `CTI-2026-068`, publicado el mismo día. Medida de que 21 de 227 marcas tienen su mayor día de publicación en su fecha de alta. Desambiguación de las tres marcas con «silent». Lectura estructural del cero latinoamericano a partir del vector. Contraste de higiene entre dos avisos del mismo emisor oficial. Tercer modo de desviación de un mapa ATT&CK: la asignación de táctica no canónica, en tres de las nueve filas del aviso |
 
 ## Anexo H — Relación con el resto de la cartera
 
