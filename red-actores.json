@@ -2733,6 +2733,26 @@
    "d": "Extorsion sin cifrado por suplantacion del soporte informatico: una llamada y, si falla, una persona enviada a la sede a insertar un dispositivo. 222 reclamaciones, 140 estadounidenses de 152 con pais, cero latinoamericanas. El vector exige idioma y presencia fisica, y no escala.",
    "a": "oficial",
    "af": "Dos documentos del FBI leidos en original: aviso 20250523-001 de 23-05-2025 y alerta FLASH-20260526-01 de 26-05-2026, que dan los alias Luna Moth, Chatty Spider y UNC3753 y describen el vector. El recuento regional es medicion propia."
+  },
+  {
+   "id": "nightspire",
+   "l": "NIGHTSPIRE",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-070",
+   "d": "Extorsion doble con cifrador propio en Go, extension .nspire y programa de afiliados que el actor rotulo en un servicio oculto. 369 entradas y 261 dominios en veinte meses. Dos victimas chilenas, energia y transporte. Primer expediente que pasa los tres instrumentos de fechado.",
+   "a": "propio",
+   "af": "Medicion propia del 02-12-2026 sobre el historico completo por grupo: 369 entradas, los tres instrumentos negativos, solape cruzado de 3 victimas en 227 marcas con primera publicacion suya en las tres, y seis espejos con uno en pie."
+  },
+  {
+   "id": "cve55591",
+   "l": "CVE-2024-55591 (aparato de red perimetral)",
+   "t": "cve",
+   "p": "-",
+   "r": "CTI-2026-070",
+   "d": "Omision de autenticacion que concede superadministrador sin credenciales. Puntuacion 9,6. En el catalogo oficial de explotadas desde el 14-01-2025 y explotada como dia cero desde noviembre de 2024. El parche NO deshace la cuenta administrativa que el intruso crea.",
+   "a": "oficial",
+   "af": "Ficha oficial de la vulnerabilidad y catalogo oficial de vulnerabilidades explotadas. La atribucion de este vector a este actor es de proveedor, grado C3, y hay fuentes que discrepan."
   }
  ],
  "aristas": [
@@ -4750,6 +4770,12 @@
    "clop",
    "cobaltstrike",
    "despliega",
+   "proveedor"
+  ],
+  [
+   "nightspire",
+   "cve55591",
+   "explota",
    "proveedor"
   ]
  ],
