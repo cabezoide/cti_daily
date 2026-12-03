@@ -2753,6 +2753,16 @@
    "d": "Omision de autenticacion que concede superadministrador sin credenciales. Puntuacion 9,6. En el catalogo oficial de explotadas desde el 14-01-2025 y explotada como dia cero desde noviembre de 2024. El parche NO deshace la cuenta administrativa que el intruso crea.",
    "a": "oficial",
    "af": "Ficha oficial de la vulnerabilidad y catalogo oficial de vulnerabilidades explotadas. La atribucion de este vector a este actor es de proveedor, grado C3, y hay fuentes que discrepan."
+  },
+  {
+   "id": "deadlock",
+   "l": "DEADLOCK",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-071",
+   "d": "Cifrador en Rust que varios grupos despliegan. Guarda la direccion de su servidor de conversacion y el contenido de su blog de filtraciones en dos contratos de una cadena de bloques publica: no hay sitio que incautar. 116 entradas, dos chilenas, y la mayor proporcion latinoamericana de su lote.",
+   "a": "proveedor",
+   "af": "Analisis de malware de un fabricante de sistema operativo del 10-08-2026 leido en original, que publica las dos direcciones de contrato y es verificable por cualquiera. Los recuentos y el reparto regional son medicion propia del 02-12-2026."
   }
  ],
  "aristas": [
@@ -4777,6 +4787,18 @@
    "cve55591",
    "explota",
    "proveedor"
+  ],
+  [
+   "deadlock",
+   "incransom",
+   "vinculado",
+   "inferido"
+  ],
+  [
+   "deadlock",
+   "lynxactor",
+   "vinculado",
+   "inferido"
   ]
  ],
  "_evidencia": {

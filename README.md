@@ -73,6 +73,7 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 | `CTI-2026-068` | CLOP · Cl0p · CL0P · TA505 · `clop` | Perfil de operación de extorsión por explotación masiva + auditoría de fechado del censo público | 2026-12-02 | 1.0 | `TLP:CLEAR` | vigente · 62 d | [md](CTI-2026-068-clop.md) · [html](CTI-2026-068-clop.html) |
 | `CTI-2026-069` | SILENT RANSOM GROUP · SRG · Luna Moth · Chatty Spider · UNC3753 · `SilentRansomGroup` | Perfil de operación de extorsión sin cifrado + segundo instrumento de detección de relleno del censo | 2026-12-02 | 1.0 | `TLP:CLEAR` | vigente · 61 d | [md](CTI-2026-069-silentransom.md) · [html](CTI-2026-069-silentransom.html) |
 | `CTI-2026-070` | NIGHTSPIRE · NightSpire · `nightspire` | Perfil de operación de extorsión doble + tercer dominio de validez del censo de exposición | 2026-12-02 | 1.0 | `TLP:CLEAR` | vigente · 60 d | [md](CTI-2026-070-nightspire.md) · [html](CTI-2026-070-nightspire.html) |
+| `CTI-2026-071` | DEADLOCK · DeadLock · `Deadlock` | Perfil de cifrador compartido con infraestructura en cadena de bloques + el cuarto discriminante de fechado | 2026-12-02 | 1.0 | `TLP:CLEAR` | vigente · 60 d | [md](CTI-2026-071-deadlock.md) · [html](CTI-2026-071-deadlock.html) |
 
 ### Agregados de indicadores
 
@@ -80,21 +81,21 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 |---|---|---|---|
 | [`ioc_ipv4.txt`](ioc_ipv4.txt) | 494 | `ipv4`, `ip`, `ipv4:puerto` | `CTI-2026-014`, `CTI-2026-015`, `CTI-2026-017`, `CTI-2026-019`, `CTI-2026-020`, `CTI-2026-021`, `CTI-2026-022`, `CTI-2026-023`, `CTI-2026-025`, `CTI-2026-026`, `CTI-2026-028`, `CTI-2026-030`, `CTI-2026-031`, `CTI-2026-034`, `CTI-2026-035`, `CTI-2026-036`, `CTI-2026-037`, `CTI-2026-038`, `CTI-2026-040`, `CTI-2026-043`, `CTI-2026-044`, `CTI-2026-045`, `CTI-2026-058`, `CTI-2026-063`, `CTI-2026-064` |
 | [`ioc_ipv6.txt`](ioc_ipv6.txt) | 2 | `ipv6` | `CTI-2026-030` |
-| [`ioc_url.txt`](ioc_url.txt) | 434 | `domain`, `url`, `fqdn`, `hostname` | `CTI-2026-017`, `CTI-2026-018`, `CTI-2026-019`, `CTI-2026-020`, `CTI-2026-021`, `CTI-2026-022`, `CTI-2026-023`, `CTI-2026-024`, `CTI-2026-025`, `CTI-2026-026`, `CTI-2026-031`, `CTI-2026-033`, `CTI-2026-034`, `CTI-2026-035`, `CTI-2026-037`, `CTI-2026-038`, `CTI-2026-043`, `CTI-2026-054`, `CTI-2026-056`, `CTI-2026-057`, `CTI-2026-058`, `CTI-2026-059`, `CTI-2026-060`, `CTI-2026-061`, `CTI-2026-063`, `CTI-2026-064`, `CTI-2026-066`, `CTI-2026-068`, `CTI-2026-069`, `CTI-2026-070` |
-| [`ioc_hash.txt`](ioc_hash.txt) | 464 | `md5`, `sha1`, `sha256`, `sha512`, `imphash` | `CTI-2026-014`, `CTI-2026-015`, `CTI-2026-016`, `CTI-2026-017`, `CTI-2026-019`, `CTI-2026-020`, `CTI-2026-021`, `CTI-2026-022`, `CTI-2026-023`, `CTI-2026-024`, `CTI-2026-025`, `CTI-2026-026`, `CTI-2026-030`, `CTI-2026-031`, `CTI-2026-033`, `CTI-2026-036`, `CTI-2026-037`, `CTI-2026-038`, `CTI-2026-041`, `CTI-2026-043`, `CTI-2026-045`, `CTI-2026-063`, `CTI-2026-068` |
-| [`ioc_index.csv`](ioc_index.csv) | 3796 | todos: `appid`, `artefacto`, `asn`, `asunto`, `cartera`, `clave`, `contrato`, `cve`, `domain`, `email`, `filename`, `filepath`, `fqdn`, `herramienta`, `ipv4`, `ipv4:puerto`, `ipv6`, `md5`, `mutex`, `path`, `pattern`, `puerto`, `servicio`, `sha1`, `sha256`, `url`, `useragent` | `CTI-2026-014`, `CTI-2026-015`, `CTI-2026-016`, `CTI-2026-017`, `CTI-2026-018`, `CTI-2026-019`, `CTI-2026-020`, `CTI-2026-021`, `CTI-2026-022`, `CTI-2026-023`, `CTI-2026-024`, `CTI-2026-025`, `CTI-2026-026`, `CTI-2026-027`, `CTI-2026-028`, `CTI-2026-029`, `CTI-2026-030`, `CTI-2026-031`, `CTI-2026-032`, `CTI-2026-033`, `CTI-2026-034`, `CTI-2026-035`, `CTI-2026-036`, `CTI-2026-037`, `CTI-2026-038`, `CTI-2026-039`, `CTI-2026-040`, `CTI-2026-041`, `CTI-2026-042`, `CTI-2026-043`, `CTI-2026-044`, `CTI-2026-045`, `CTI-2026-046`, `CTI-2026-047`, `CTI-2026-048`, `CTI-2026-049`, `CTI-2026-050`, `CTI-2026-051`, `CTI-2026-052`, `CTI-2026-053`, `CTI-2026-054`, `CTI-2026-055`, `CTI-2026-056`, `CTI-2026-057`, `CTI-2026-058`, `CTI-2026-059`, `CTI-2026-060`, `CTI-2026-061`, `CTI-2026-062`, `CTI-2026-063`, `CTI-2026-064`, `CTI-2026-065`, `CTI-2026-066`, `CTI-2026-067`, `CTI-2026-068`, `CTI-2026-069`, `CTI-2026-070` |
+| [`ioc_url.txt`](ioc_url.txt) | 439 | `domain`, `url`, `fqdn`, `hostname` | `CTI-2026-017`, `CTI-2026-018`, `CTI-2026-019`, `CTI-2026-020`, `CTI-2026-021`, `CTI-2026-022`, `CTI-2026-023`, `CTI-2026-024`, `CTI-2026-025`, `CTI-2026-026`, `CTI-2026-031`, `CTI-2026-033`, `CTI-2026-034`, `CTI-2026-035`, `CTI-2026-037`, `CTI-2026-038`, `CTI-2026-043`, `CTI-2026-054`, `CTI-2026-056`, `CTI-2026-057`, `CTI-2026-058`, `CTI-2026-059`, `CTI-2026-060`, `CTI-2026-061`, `CTI-2026-063`, `CTI-2026-064`, `CTI-2026-066`, `CTI-2026-068`, `CTI-2026-069`, `CTI-2026-070`, `CTI-2026-071` |
+| [`ioc_hash.txt`](ioc_hash.txt) | 465 | `md5`, `sha1`, `sha256`, `sha512`, `imphash` | `CTI-2026-014`, `CTI-2026-015`, `CTI-2026-016`, `CTI-2026-017`, `CTI-2026-019`, `CTI-2026-020`, `CTI-2026-021`, `CTI-2026-022`, `CTI-2026-023`, `CTI-2026-024`, `CTI-2026-025`, `CTI-2026-026`, `CTI-2026-030`, `CTI-2026-031`, `CTI-2026-033`, `CTI-2026-036`, `CTI-2026-037`, `CTI-2026-038`, `CTI-2026-041`, `CTI-2026-043`, `CTI-2026-045`, `CTI-2026-063`, `CTI-2026-068`, `CTI-2026-071` |
+| [`ioc_index.csv`](ioc_index.csv) | 3819 | todos: `appid`, `artefacto`, `asn`, `asunto`, `cartera`, `clave`, `contrato`, `cve`, `domain`, `email`, `filename`, `filepath`, `fqdn`, `herramienta`, `ipv4`, `ipv4:puerto`, `ipv6`, `md5`, `mutex`, `path`, `pattern`, `puerto`, `servicio`, `sha1`, `sha256`, `url`, `useragent` | `CTI-2026-014`, `CTI-2026-015`, `CTI-2026-016`, `CTI-2026-017`, `CTI-2026-018`, `CTI-2026-019`, `CTI-2026-020`, `CTI-2026-021`, `CTI-2026-022`, `CTI-2026-023`, `CTI-2026-024`, `CTI-2026-025`, `CTI-2026-026`, `CTI-2026-027`, `CTI-2026-028`, `CTI-2026-029`, `CTI-2026-030`, `CTI-2026-031`, `CTI-2026-032`, `CTI-2026-033`, `CTI-2026-034`, `CTI-2026-035`, `CTI-2026-036`, `CTI-2026-037`, `CTI-2026-038`, `CTI-2026-039`, `CTI-2026-040`, `CTI-2026-041`, `CTI-2026-042`, `CTI-2026-043`, `CTI-2026-044`, `CTI-2026-045`, `CTI-2026-046`, `CTI-2026-047`, `CTI-2026-048`, `CTI-2026-049`, `CTI-2026-050`, `CTI-2026-051`, `CTI-2026-052`, `CTI-2026-053`, `CTI-2026-054`, `CTI-2026-055`, `CTI-2026-056`, `CTI-2026-057`, `CTI-2026-058`, `CTI-2026-059`, `CTI-2026-060`, `CTI-2026-061`, `CTI-2026-062`, `CTI-2026-063`, `CTI-2026-064`, `CTI-2026-065`, `CTI-2026-066`, `CTI-2026-067`, `CTI-2026-068`, `CTI-2026-069`, `CTI-2026-070`, `CTI-2026-071` |
 
 ### Estado del ciclo
 
 | Métrica | Valor |
 |---|---|
-| Informes publicados | 57 |
-| Indicadores en listas planas | 1394 |
-| Indicadores en el índice con contexto | 3796 |
+| Informes publicados | 58 |
+| Indicadores en listas planas | 1400 |
+| Indicadores en el índice con contexto | 3819 |
 | Caducados (exigen revisión) | 0 |
 | Por caducar en 14 días | 0 |
 | Informe más reciente | 2026-12-02 |
-| Nodos del mapa de relaciones | 294, con 337 relaciones — [`red-actores-3d.html`](red-actores-3d.html) |
+| Nodos del mapa de relaciones | 295, con 339 relaciones — [`red-actores-3d.html`](red-actores-3d.html) |
 
 <!-- FIN AUTO-ÍNDICE -->
 
