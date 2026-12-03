@@ -228,19 +228,31 @@ def _bajada(texto):
 # teclea y no lo que el catálogo decidió llamarlo. Se mantiene corto a
 # propósito: cada entrada es una promesa de que esos términos devuelven ESE
 # conjunto de informes, y una lista larga de sinónimos acaba mintiendo. Va
-# indexado por la categoría canónica, que es el motivo de que la taxonomía
-# se consolidara en ocho valores.
+# indexado por la categoría canónica — las OCHO de `TAXONOMIA`, y sólo ésas:
+# una clave que no sea un valor canónico es sinónimo muerto que nunca casa.
 SINONIMOS = {
-    "Perfil de operación de extorsión": "ransomware raas cifrado rescate",
-    "Perfil de ecosistema de extorsión": "ransomware raas cifrado rescate",
-    "Perfil de red de bots": "botnet ddos denegacion de servicio",
+    "Perfil de operación de extorsión": "ransomware raas cifrado rescate extorsion",
     "Perfil de actor estatal": "apt estado estatal espionaje",
-    "Perfil de bloque de actores": "apt estado estatal",
-    "Perfil de operación sin atribuir": "apt sin atribuir clúster",
     "Perfil de actor": "apt",
+    "Perfil de ecosistema": "panorama ecosistema",
+    "Perfil de red de bots": "botnet ddos denegacion de servicio",
+    "Perfil de operación sin atribuir": "apt sin atribuir clúster",
     "Evaluación estratégica": "panorama tendencia",
-    "Perfil de ecosistema": "panorama",
+    "Método analítico": "metodo fuentes coleccion",
 }
+
+# La taxonomía cerrada del campo `tipo`. Es cerrada a propósito y la compuerta
+# la hace cumplir (regla G9): el campo se infló una vez a 22 valores porque
+# cada informe nuevo le pegaba su aportación metodológica —«+ el cuarto
+# discriminante de fechado»—, y una píldora distinta por informe no clasifica
+# nada. Lo que el informe aporta va en su título y en su §1, no en el campo que
+# agrupa la portada.
+#
+# Los dos valores de ecosistema NO se fusionan: el grafo pinta la función de
+# cada nodo leyendo este campo, y un «Perfil de ecosistema» en `CTI-2026-045`
+# —cuyos nodos son de tipo `crimen` y cuyo campo `actor` dice sólo «Liso»— se
+# pintaría como extorsión. La distinción es la que salva ese color.
+TAXONOMIA = tuple(SINONIMOS)
 
 
 def _marcado_ligero(s, e):

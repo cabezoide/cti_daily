@@ -31,7 +31,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. No incorp
 |---|---|
 | Identificador | `CTI-2026-020` |
 | Versión / fecha | `1.1` — 2026-11-21 |
-| Tipo de producto | Perfil de actor + informe de campaña |
+| Tipo de producto | Perfil de actor |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Latinoamérica, con lectura específica para Chile |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

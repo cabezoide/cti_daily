@@ -4,7 +4,7 @@ pap: "PAP:AMBER"
 id: "CTI-YYYY-NNN"
 version: "1.0"
 fecha: "YYYY-MM-DD"
-tipo: "Informe de campaña | Perfil de actor | Alerta flash | Evaluación estratégica | Soporte a IR | Respuesta a RFI"
+tipo: "Perfil de operación de extorsión | Perfil de actor estatal | Perfil de actor | Perfil de ecosistema | Perfil de red de bots | Perfil de operación sin atribuir | Evaluación estratégica | Método analítico"
 actor: "<Actor / campaña>"
 foco_regional: "<Chile · Latinoamérica · Global>"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -54,7 +54,7 @@ distribucion: "<Nota de distribución que aparecerá al pie del HTML>"
 |---|---|
 | Identificador | `CTI-YYYY-NNN` |
 | Versión / fecha | `1.0` — `YYYY-MM-DD` |
-| Tipo de producto | |
+| Tipo de producto | <el MISMO valor que el `tipo` del frontmatter: la compuerta G9 los compara> |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Marcado de difusión | `TLP:AMBER+STRICT` · `PAP:AMBER` |
 | Clasificación interna | |

@@ -323,10 +323,13 @@ const EVID_ORDEN = ['oficial','propio','proveedor','inferido'];
    red de bots», «Perfil de operación de extorsión»— y `actor`, y eso ya es
    un juicio escrito por el analista. `TIPOS_INFORME` lo trae del build.
 
-   El único caso que el `tipo` no resuelve: `CTI-2026-042` y `CTI-2026-044`
-   son los dos «Perfil de ecosistema», pero uno es de extorsión y el otro de
-   redes de bots. Lo desempata el campo `actor`, que en el 044 dice «Redes de
-   bots de DDoS y de proxy residencial». */
+   El campo es una taxonomía CERRADA de ocho valores que la compuerta hace
+   cumplir (`cti_gate.py`, regla G9). Por eso aquí se puede buscar la cadena
+   literal: «Perfil de red de bots» y «Perfil de ecosistema» son valores
+   distintos a propósito, y no se fusionaron precisamente para que el 045
+   —nodos de tipo `crimen`, campo `actor` igual a «Liso»— no se pinte como
+   extorsión. El desempate por campo `actor` sigue en la expresión como red
+   de seguridad, no como mecanismo principal. */
 const FUNCION = {
   extorsion:    {c:'--crimen', s:'EX', n:'Extorsión'},              // #ef5f8c
   ddos:         {c:'--ru',     s:'DS', n:'Denegación de servicio'}, // #e2574c
@@ -348,7 +351,7 @@ function _funcionDe(n){
   const txt = ((inf ? inf.t + ' ' + inf.a : '')).toLowerCase();
   if (/red(es)? de bots|ddos|denegaci/.test(txt)) return 'ddos';
   if (/extorsi/.test(txt))                         return 'extorsion';
-  if (/actor estatal|bloque de actores/.test(txt)) return 'estatal';
+  if (/actor estatal/.test(txt))                   return 'estatal';
   if (t === 'estado')                              return 'estatal';
   if (t === 'crimen')                              return 'extorsion';
   if (t === 'clúster' || t === 'subgrupo')         return 'estatal';

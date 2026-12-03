@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR, incluidos
 |---|---|
 | Identificador | `CTI-2026-024` |
 | Versión / fecha | `1.1` — 2026-11-21 |
-| Tipo de producto | Perfil de operación de extorsión más **estudio de caso nacional**. El caso del Ejército de Chile se desarrolla como tal porque es la única víctima chilena documentada de este actor y porque su gestión pública aporta lecciones que no son técnicas |
+| Tipo de producto | Perfil de operación de extorsión |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Chile como víctima documentada** (Ejército de Chile, mayo-junio de 2023), con el conjunto de 317 víctimas publicadas como contexto |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

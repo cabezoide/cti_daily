@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-015"
 version: "1.5"
-tipo: "Perfil de actor"
+tipo: "Perfil de operación de extorsión"
 foco_regional: "Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "Qilin · Agenda · Storm-1934"
@@ -31,7 +31,7 @@ distribucion: "Revalidado el 2026-12-01 (v1.5): se MODIFICA KJ-8 porque hubo acc
 |---|---|
 | Identificador | `CTI-2026-015` |
 | Versión / fecha | `1.1` — 2026-09-16 |
-| Tipo de producto | Perfil de actor + informe de campaña |
+| Tipo de producto | Perfil de operación de extorsión |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Chile · Latinoamérica |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |
@@ -140,7 +140,7 @@ inicial por phishing masivo o por cadena de suministro de software, que contradi
 el modelo actual centrado en borde de red y credenciales; (d) la publicación de un
 descifrador gratuito, que colapsaría la economía del programa de afiliados.
 
-**KJ-9.** **Medición propia del 19-11-2026, y confirma el juicio central de este informe con cifras que no teníamos: Qilin es la operación de extorsión más activa del año y la de mayor exposición chilena medida de toda esta cartera.** Sobre 1.221 víctimas reclamadas en 2026 en un rastreador público —**la cifra más alta de cualquier actor que hayamos medido**—, **122 son latinoamericanas (10,0 %)** y **veinte son chilenas**. El reparto regional completo: México 34, Argentina 27, **Chile 20**, Colombia 12, Brasil 10, Perú 9, Ecuador 2, Paraguay 2, Puerto Rico 2, y una cada uno en Uruguay, Costa Rica, Venezuela y Panamá. Alcanza **81 países** y **52 de sus registros llevan referencia de prensa**. Valoramos **casi con certeza** *(≥99 %)* las cifras medidas, con la salvedad de que **son reclamaciones de sitio de filtración y no brechas verificadas**. **Confianza: alta para el recuento; moderada para su interpretación como brechas.** *Y el dato que más cambia la postura:* **veinte víctimas chilenas es el doble que las nueve de `CTI-2026-014` y dos órdenes de magnitud más que las de los ocho actores de la serie `046`–`053`** — de los cuales el de mayor exposición chilena tiene **una**. **Para una organización chilena, Qilin no es una amenaza del panorama: es la amenaza del panorama.**
+**KJ-9.** **Qilin es la operación de extorsión más activa del año y la de mayor exposición chilena medida: veinte víctimas chilenas sobre 1.221 reclamaciones de 2026.** Sobre 1.221 víctimas reclamadas en 2026 en un rastreador público —**la cifra más alta de cualquier actor que hayamos medido**—, **122 son latinoamericanas (10,0 %)** y **veinte son chilenas**. El reparto regional completo: México 34, Argentina 27, **Chile 20**, Colombia 12, Brasil 10, Perú 9, Ecuador 2, Paraguay 2, Puerto Rico 2, y una cada uno en Uruguay, Costa Rica, Venezuela y Panamá. Alcanza **81 países** y **52 de sus registros llevan referencia de prensa**. Valoramos **casi con certeza** *(≥99 %)* las cifras medidas, con la salvedad de que **son reclamaciones de sitio de filtración y no brechas verificadas**. **Confianza: alta para el recuento; moderada para su interpretación como brechas.** *Y el dato que más cambia la postura:* **veinte víctimas chilenas es el doble que las nueve de `CTI-2026-014` y dos órdenes de magnitud más que las de los ocho actores de la serie `046`–`053`** — de los cuales el de mayor exposición chilena tiene **una**. **Para una organización chilena, Qilin no es una amenaza del panorama: es la amenaza del panorama.**
 
 **KJ-10.** **Y tiene el inventario de capacidades más amplio de los 426 grupos que el rastreador sigue: 71 técnicas en 15 tácticas.** Entre lo que ese inventario añade a este informe hay tres elementos que merecen nombre propio: **Evilginx**, un marco de suplantación con intermediación que **sirve para derrotar el segundo factor**; **el actualizador del sensor en la nube de un producto de seguridad conocido, `upd.exe`, usado como herramienta**; y un **controlador de gestión de energía de un fabricante de portátiles empleado como controlador vulnerable firmado**. Valoramos **alta** la confianza en el inventario como dato publicado, y **no lo verificamos**. *Consecuencia, y es la que reordena las medidas de este expediente:* **si usa Evilginx, el segundo factor basado en códigos no protege el acceso inicial**, y la medida correcta es **segundo factor resistente a suplantación** —claves de paso o certificados de dispositivo—, no cualquier segundo factor (`E-2.1`).
 

@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR, con el av
 |---|---|
 | Identificador | `CTI-2026-034` |
 | Versión / fecha | `1.0` — 2026-11-17 (emisión inicial) |
-| Tipo de producto | Perfil de **actor estatal operado por una empresa con ánimo de lucro** —el modelo de *hacking* por contrato, documentado con sanciones y con un aviso conjunto—, más evaluación del eje de selección regional, más **identificación de un patrón que atraviesa tres informes de esta cartera**: el geoespacial |
+| Tipo de producto | Perfil de actor estatal |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Paraguay, confirmado y por partida doble** (noviembre de 2024 y julio de 2026), anunciado por el propio Gobierno paraguayo. **Y una corrección**: la actividad contra Perú y Chile que afirmaba el requisito no está sostenida por ninguna fuente pública localizada |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

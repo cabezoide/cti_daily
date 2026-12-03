@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. Se leyero
 |---|---|
 | Identificador | `CTI-2026-041` |
 | Versión / fecha | `1.0` — 2026-11-19 (emisión inicial) |
-| Tipo de producto | Perfil de **operación de extorsión con capacidad de borrado**, más **estudio de caso nacional** sobre el incidente de Copec, más **método para leer dos relatos compatibles del mismo incidente** cuando uno lo publica el extorsionador y el otro la víctima, más desambiguación de cuatro objetos homónimos |
+| Tipo de producto | Perfil de operación de extorsión |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Es el único informe de este lote cuya afirmación regional se confirma con una víctima nombrada.** (1) **Chile**: Anubis publicó a **Empresas Copec S.A.** en su sitio de fugas en **enero de 2026**, con comunicado oficial de la compañía y entrevista del atacante — material de estudio poco frecuente. (2) **Perú** figura entre los cuatro países con víctima del análisis de Trend Micro de **junio de 2025**, cuando el sitio de fugas sólo tenía siete entradas. (3) Y el contexto: un recuento de terceros sitúa **trece organizaciones chilenas atacadas por extorsión en el primer trimestre de 2026** |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

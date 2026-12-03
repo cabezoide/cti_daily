@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-032"
 version: "1.1"
-tipo: "Perfil de bloque de actores"
+tipo: "Perfil de actor estatal"
 foco_regional: "Chile · región andina · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "APT38 · BlueNoroff · TraderTraitor · Sapphire Sleet · Lazarus Group · G0082"
@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. Fuente pr
 |---|---|
 | Identificador | `CTI-2026-032` |
 | Versión / fecha | `1.0` — 2026-11-17 (emisión inicial) |
-| Tipo de producto | Perfil de **bloque** de actores —no de un actor—, más **separación explícita de tres modelos operativos que la prensa y buena parte de la industria tratan como uno**, más evaluación de exposición regional, más corrección de una afirmación del requisito que originó el informe |
+| Tipo de producto | Perfil de actor estatal |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Chile y región andina, con una conclusión incómoda:** el expediente regional confirmado es de 2018 y el expediente de 2026 no es regional. La exposición propia de 2026 **no está donde el requisito la situaba** |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

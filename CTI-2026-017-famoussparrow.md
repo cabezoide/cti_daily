@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-017"
 version: "1.2"
-tipo: "Perfil de actor"
+tipo: "Perfil de actor estatal"
 foco_regional: "Latinoamérica · Chile"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "FamousSparrow · SparroWocky"
@@ -31,7 +31,7 @@ distribucion: "Actualizado a v1.2 el 2026-11-17 con la investigación de Check P
 |---|---|
 | Identificador | `CTI-2026-017` |
 | Versión / fecha | `1.2` — 2026-11-17 (emisión original: 2026-09-21) |
-| Tipo de producto | Perfil de actor + informe de campaña |
+| Tipo de producto | Perfil de actor estatal |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Latinoamérica · Chile |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

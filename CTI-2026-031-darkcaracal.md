@@ -17,7 +17,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR, con el in
 
 ## Un servicio de inteligencia libanés lleva cinco años contra el mundo hispanohablante, con mando y control en Ethereum
 
-### La primera pieza de infraestructura adversaria de esta cartera que nadie puede dar de baja, ni el propio adversario
+### Una pieza de infraestructura adversaria que nadie puede dar de baja, ni el propio adversario
 
 > **Regla de oro del producto:** todo párrafo debe responder a un requisito de
 > inteligencia (PIR) y habilitar una decisión. Si un párrafo no cambia lo que
@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR, con el in
 |---|---|
 | Identificador | `CTI-2026-031` |
 | Versión / fecha | `1.0` — 2026-11-17 (emisión inicial) |
-| Tipo de producto | Perfil de actor estatal con comportamiento de mercenario, más **evaluación de una técnica de resiliencia de mando y control que invalida parcialmente el modelo de retirada de infraestructura**, más **corrección de cuatro afirmaciones del requisito que originó el informe** |
+| Tipo de producto | Perfil de actor estatal |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Latinoamérica hispanohablante, con una gradación que hay que respetar.** (a) **Confirmado con investigación de respuesta a incidentes:** una organización de comunicaciones en Venezuela, junio de 2026. (b) **Confianza moderada, sin víctima nombrada:** artefactos e infraestructura asociados a Brasil, Ecuador, Chile, Colombia, El Salvador y Uruguay. (c) **Histórico, febrero de 2026:** Venezuela principalmente, con componentes de la cadena reutilizados contra Chile y Brasil |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

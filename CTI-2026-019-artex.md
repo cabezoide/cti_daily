@@ -31,7 +31,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 |---|---|
 | Identificador | `CTI-2026-019` |
 | Versión / fecha | `1.2` — 2026-11-21 |
-| Tipo de producto | Evaluación estratégica + perfil de capacidad adversaria (no es un perfil de actor: el sujeto es una herramienta compartida) |
+| Tipo de producto | Evaluación estratégica |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Global, con lectura específica para Latinoamérica y Chile |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:WHITE` |

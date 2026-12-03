@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-030"
 version: "1.1"
-tipo: "Perfil de actor"
+tipo: "Perfil de actor estatal"
 foco_regional: "Global · Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "Salt Typhoon · OPERATOR PANDA · RedMike · UNC5807 · GhostEmperor"
@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR, con el av
 |---|---|
 | Identificador | `CTI-2026-030` |
 | Versión / fecha | `1.0.3` — 2026-11-17 (tres correcciones de verificación, una de ellas de fondo y otra por aplicación incompleta de la anterior: véase Anexo G) |
-| Tipo de producto | Perfil de actor, más **documentación del estado de una disputa de alias que sigue sin resolverse** y que `CTI-2026-017` dejó abierta, más **evaluación de exposición en infraestructura de red de operador**. **No resuelve la disputa: establece que nadie la ha resuelto y quién afirma qué** |
+| Tipo de producto | Perfil de actor estatal |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Doble, y conviene distinguirlo.** (a) **Exposición real**: el actor ataca el equipamiento de red que operan las telecomunicaciones, el Estado y el transporte de cualquier país, y el aviso lo sitúa en «otras áreas a nivel global». (b) **Atribución regional en disputa**: varias coberturas de septiembre de 2026 publicaron con su nombre la campaña latinoamericana que ESET atribuye al actor de `CTI-2026-017`. **Este informe no decide quién tiene razón: documenta que nadie lo ha decidido y quién afirma qué** |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |
