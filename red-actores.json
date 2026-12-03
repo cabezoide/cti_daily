@@ -2723,6 +2723,16 @@
    "d": "Las seis vulnerabilidades de las olas: Accellion FTA 2021, GoAnywhere MFT 2023, MOVEit Transfer 2023, Cleo 2024, Oracle E-Business Suite 2025 y PTC Windchill 2026. Solo la de MOVEit esta en el aviso oficial con el nombre del actor en el titulo.",
    "a": "oficial",
    "af": "La de MOVEit, del aviso oficial AA23-158A. Las otras cinco, de cobertura especializada con grado C/3; dos de ellas con discrepancia de fecha entre fuentes."
+  },
+  {
+   "id": "silentransom",
+   "l": "SILENT RANSOM GROUP · Luna Moth",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-069",
+   "d": "Extorsion sin cifrado por suplantacion del soporte informatico: una llamada y, si falla, una persona enviada a la sede a insertar un dispositivo. 222 reclamaciones, 140 estadounidenses de 152 con pais, cero latinoamericanas. El vector exige idioma y presencia fisica, y no escala.",
+   "a": "oficial",
+   "af": "Dos documentos del FBI leidos en original: aviso 20250523-001 de 23-05-2025 y alerta FLASH-20260526-01 de 26-05-2026, que dan los alias Luna Moth, Chatty Spider y UNC3753 y describen el vector. El recuento regional es medicion propia."
   }
  ],
  "aristas": [
