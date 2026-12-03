@@ -194,7 +194,10 @@ El segundo: estos actores **eligen la herramienta de administración remota seg�
 
 ## E-1. Qué representa esta operación, y la frase que lo cambia todo
 
-Esta cartera ya tiene cuatro informes de operaciones de extorsión y el patrón común es conocido: entrada por el perímetro o por credenciales, escalada, exfiltración, cifrado, doble extorsión. Medusa encaja en ese patrón sin aportar nada nuevo **excepto una cosa**, y esa cosa justifica el informe entero.
+Cuatro operaciones de extorsión ya documentadas comparten un patrón conocido: entrada por el
+perímetro o por credenciales, escalada, exfiltración, cifrado, doble extorsión. Medusa encaja
+en ese patrón sin aportar nada nuevo **excepto una cosa**, y esa cosa justifica el informe
+entero.
 
 **La frase.** El aviso afirma que estos actores aprovechan los exploits recién anunciados **en menos de veinticuatro horas** y que **se les ha observado usar exploits hasta una semana antes de la divulgación pública de la vulnerabilidad**; que **no hay indicio de que desarrollen sus propios días cero o n-días**; y que prefieren **obtener acceso anticipado a exploits de fuentes desconocidas**.
 

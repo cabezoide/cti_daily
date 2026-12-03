@@ -99,7 +99,7 @@ Valoramos **probable** *(55–80 %)* que la equivalencia **no esté establecida 
 
 ## 2. Resumen ejecutivo
 
-Este informe hace dos cosas, y la primera es un ajuste de cuentas con nuestro propio producto.
+Hay que empezar por un ajuste de cuentas con nuestro propio producto.
 
 En septiembre de 2026, `CTI-2026-017` advirtió que fusionar FamousSparrow con Salt Typhoon «parece un detalle de nomenclatura y no lo es», y que hacerlo produciría «una cobertura nominal alta y una cobertura real nula». Ese informe dejó el asunto consignado como juicio `KJ-7`: la disputa seguía sin resolverse y tenía consecuencias.
 

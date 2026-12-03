@@ -121,7 +121,14 @@ Para la región, el cuadro tiene una **asimetría dura**: los objetivos están a
 
 Frente a eso hay algo que la cartera no suele poder decir: **existe una capacidad defensiva regional, es gratuita, está desplegada y se opera desde Chile.** `botnet.cl` publica un feed BGP de agujero negro con las direcciones de mando y control, con comunidades que permiten filtrar por familia y por antigüedad, dos puntos de presencia y plantillas listas para cuatro fabricantes de enrutadores. Su operador afirmaba más de cien ISP suscritos en dos meses; nuestra medición del 19 de noviembre contó **176 pares establecidos**, con Brasil al 71,6 % y Chile al 12,5 %. Es decir: **el país más atacado es también el que más se ha suscrito**, y la defensa está siguiendo a la amenaza con un retardo medible.
 
-Este informe aporta, además de la medición, dos cosas de método. La primera es una advertencia de higiene que invierte la de `CTI-2026-040`: aquí las direcciones de control **sí** son indicadores legítimos y entran en los agregados, pero **los prefijos objetivo no deben entrar jamás**, porque son redes de operadores brasileños legítimos que están siendo atacados. Una ingesta ingenua de esta fuente **bloquearía a las víctimas**. La segunda es el `Anexo D`: cinco controles para usar un canal de telemetría continua como fuente de inteligencia, escritos porque **la interfaz de esta fuente nos devolvió, en silencio, una respuesta a una pregunta que no habíamos hecho**, y estuvimos a punto de publicarla.
+Además de la medición, hay dos cosas de método. La primera es una advertencia de higiene que
+invierte la de `CTI-2026-040`: aquí las direcciones de control **sí** son indicadores legítimos
+y entran en los agregados, pero **los prefijos objetivo no deben entrar jamás**, porque son
+redes de operadores brasileños legítimos que están siendo atacados. Una ingesta ingenua de esta
+fuente **bloquearía a las víctimas**. La segunda es el `Anexo D`: cinco controles para usar un
+canal de telemetría continua como fuente de inteligencia, escritos porque **la interfaz de esta
+fuente nos devolvió, en silencio, una respuesta a una pregunta que no habíamos hecho**, y
+estuvimos a punto de publicarla.
 
 ---
 

@@ -99,7 +99,16 @@ El requisito pedía el perfil de BlackSuit, con su linaje desde Royal y Conti, y
 
 Los hechos. El 24 de julio de 2025, en una operación del grupo conjunto de acción contra el cibercrimen de Europol con el Departamento de Justicia de Estados Unidos y dieciséis agencias más de nueve países, se incautaron los sitios de filtración y los portales de negociación de BlackSuit, junto con cuatro servidores, nueve dominios y más de un millón de dólares en criptomoneda. **No hubo detenciones.** Y ese mismo día, Cisco Talos publicó el análisis de un grupo de extorsión como servicio llamado `Chaos`, que su equipo de respuesta a incidentes había estado investigando, que se promociona en un foro de habla rusa buscando afiliados, y que **había surgido ya en febrero de 2025**. Cinco meses antes de que cayera la infraestructura de su predecesor.
 
-Talos valora, con confianza moderada, que `Chaos` es una reconversión de BlackSuit o está operado por antiguos miembros suyos, y lo apoya en tres similitudes: la metodología de cifrado, la estructura de la nota de rescate y el conjunto de herramientas. **Este informe aporta el mecanismo concreto de la primera, que Talos no detalla y que hace la valoración auditable.** El aviso oficial del FBI y CISA describe que BlackSuit usaba «un enfoque de cifrado parcial único que permite al actor elegir un porcentaje específico de datos de un fichero a cifrar», bajándolo en los ficheros grandes para ganar velocidad y evadir detección. Y el cifrador de `Chaos` recibe ese porcentaje **como un parámetro de línea de órdenes**, `/encrypt_step`, con treinta por ciento por omisión. No es un parecido difuso: es el mismo mecanismo, expuesto como opción del operador, y está en dos documentos públicos.
+Talos valora, con confianza moderada, que `Chaos` es una reconversión de BlackSuit o está
+operado por antiguos miembros suyos, y lo apoya en tres similitudes: la metodología de cifrado,
+la estructura de la nota de rescate y el conjunto de herramientas. **El mecanismo concreto de
+la primera, que Talos no detalla, es lo que hace auditable la valoración.** El aviso oficial
+del FBI y CISA describe que BlackSuit usaba «un enfoque de cifrado parcial único que permite al
+actor elegir un porcentaje específico de datos de un fichero a cifrar», bajándolo en los
+ficheros grandes para ganar velocidad y evadir detección. Y el cifrador de `Chaos` recibe ese
+porcentaje **como un parámetro de línea de órdenes**, `/encrypt_step`, con treinta por ciento
+por omisión. No es un parecido difuso: es el mismo mecanismo, expuesto como opción del
+operador, y está en dos documentos públicos.
 
 Hay un segundo elemento de continuidad que tampoco se ha conectado. El aviso oficial anota, en 2024, un aumento de casos en que las víctimas de BlackSuit recibían **llamadas telefónicas** de los actores sobre el compromiso y el rescate. Y el vector de acceso inicial de `Chaos` es, directamente, una llamada: se inunda a la víctima de correo basura para que llame a un número, y entonces el operador **se hace pasar por personal de seguridad informática** y le pide que abra `Quick Assist` de Windows y se conecte a su sesión. Un equipo que ya había normalizado hablar por teléfono con sus víctimas para cobrar lo usa después para entrar. La consecuencia es que el control que detiene esta cadena no está en la red: está en el procedimiento con el que la mesa de ayuda verifica quién llama, y ese procedimiento no es propiedad de Seguridad en casi ninguna organización.
 
@@ -219,7 +228,7 @@ Este expediente permite responder una pregunta que esta cartera no había tenido
 
 **Y el dato que lo demuestra es cronológico.** El sucesor surgió en **febrero de 2025**; la incautación fue el **24 de julio de 2025**. Cinco meses de solapamiento. Dicho de otro modo: cuando llegó la intervención, **la mudanza ya estaba hecha**.
 
-**Esta cartera tiene ya tres casos del mismo patrón, y los tres son de familias de adversario distintas:**
+**Ya hay tres casos del mismo patrón, y los tres son de familias de adversario distintas:**
 
 | Informe | Intervención | Cuándo apareció el reemplazo | Diferencia |
 |---|---|---|---|
@@ -327,17 +336,15 @@ El sucesor declara en su anuncio de reclutamiento que **evita expresamente colab
 | **`Chaos`** | Cisco Talos | **El sucesor**, y **no es un alias de BlackSuit**: es un grupo distinto que Talos valora con **confianza moderada** como su continuación o como obra de antiguos miembros |
 | `Chaos` *(constructor)* | Uso histórico | ⚠ **Colisión de nombre deliberada.** Talos declara expresamente que el grupo nuevo **no tiene relación** con las variantes producidas por la herramienta constructora llamada Chaos ni con sus desarrolladores, y que el grupo **usa el mismo nombre para crear confusión** |
 
-> ⚠ **La última fila es una advertencia operativa, no una curiosidad
-> taxonómica.** Talos lo dice con claridad: «para ocultar su identidad, estos
-> actores han explotado la confusión en la comunidad de seguridad respecto al
-> nombre "Chaos" y sus variantes y herramientas constructoras asociadas». Es
-> decir, **el adversario eligió un nombre ya ocupado a propósito**, para que
-> una búsqueda de «Chaos ransomware» devuelva material de otra cosa y para
-> que los indicadores se mezclen. Esta cartera tiene tres informes
-> —`CTI-2026-017`, `022` y `030`— que existen porque alguien compuso cosas
-> distintas con el mismo nombre; aquí la composición **es un objetivo del
-> adversario**, y es la primera vez que esta cartera documenta una colisión
-> de nombres **intencionada**. `CTI-2026-035` desambiguó cuatro cosas
+> ⚠ **La última fila es una advertencia operativa, no una curiosidad taxonómica.** Talos lo
+> dice con claridad: «para ocultar su identidad, estos actores han explotado la confusión en
+> la comunidad de seguridad respecto al nombre "Chaos" y sus variantes y herramientas
+> constructoras asociadas». Es decir, **el adversario eligió un nombre ya ocupado a
+> propósito**, para que una búsqueda de «Chaos ransomware» devuelva material de otra cosa y
+> para que los indicadores se mezclen. Tres de los actores documentados —`CTI-2026-017`,
+> `022` y `030`— que existen porque alguien compuso cosas distintas con el mismo nombre; aquí
+> la composición **es un objetivo del adversario**, y es la primera vez que esta cartera
+> documenta una colisión de nombres **intencionada**. `CTI-2026-035` desambiguó cuatro cosas
 > llamadas «Medusa» que coincidían por accidente; esto no es un accidente.
 
 ## O-2. Estructura y atribución
@@ -630,11 +637,10 @@ Marco: **ATT&CK v18**. **(G)** aviso gubernamental; **(P)** proveedor; **▲** p
 | **Herramientas** | **Alto, y con una advertencia** | `Mimikatz`, `Impacket`, `SharpShares`, `NetWorx`, `PowerTool`, `GMER`, `Chisel`, `RClone`, `GoodSync` y **cinco productos de administración remota**. La advertencia: **casi todas son legítimas**, de modo que el criterio no es el binario sino la aprobación y el contexto |
 | **TTP** | **El máximo, y hay tres que el adversario no puede abandonar** | **(1)** La **llamada** como vector: es su diferencial, y renunciar a ella es renunciar a su acceso inicial. **(2)** El **cifrado parcial con porcentaje elegible**: es su ventaja de velocidad, y es la base del vínculo de `KJ-4`. **(3)** El **borrado de copias de sombra**: sin él, la víctima restaura y no paga |
 
-> **La consecuencia de inversión.** Este expediente tiene una lista de
-> indicadores que **es activamente peligrosa de ingerir sin filtrar** y un
-> conjunto de artefactos de anfitrión que es excelente. Un equipo que cargue
-> el aviso oficial en un bloqueo automático se habrá hecho daño; uno que
-> despliegue las cinco reglas de `X-3` tendrá cobertura real contra las dos
+> **La consecuencia de inversión.** Hay una lista de indicadores que **es activamente
+> peligrosa de ingerir sin filtrar** y un conjunto de artefactos de anfitrión que es
+> excelente. Un equipo que cargue el aviso oficial en un bloqueo automático se habrá hecho
+> daño; uno que despliegue las cinco reglas de `X-3` tendrá cobertura real contra las dos
 > generaciones, porque las dos comparten la mayor parte de la cadena.
 
 ## T-4. Hipótesis de caza prioritarias

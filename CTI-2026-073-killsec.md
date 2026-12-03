@@ -47,7 +47,14 @@ distribucion: "Elaborado con SEIS MEDICIONES PROPIAS fechadas el 02-12-2026: el 
 
 **KJ-1.** **La telemetría viva corrobora la incautación, y lo hace de una forma que ninguna cobertura puede.** El catálogo que alimenta nuestra vigilancia registra dos espejos de esta marca. Uno figura como **disponible**, y el título de la página que devuelve es **«This site has been seized»**. El otro, rotulado con el nombre de la segunda versión de la marca, figura como **no disponible**. Valoramos **muy probable** *(80–95 %)* que la infraestructura esté bajo control de un tercero y no del actor, porque un operador no publica ese título sobre su propio sitio. **Confianza: alta.** *Base:* §X-2, consulta propia al catálogo el 02-12-2026. *Consecuencia:* **es la primera incautación de esta cartera corroborada por medición y no por nota de prensa**, y el mecanismo es reproducible por cualquiera en una consulta.
 
-**KJ-2.** **Y de ahí sale una regla de método que es el reverso exacto de la que ya teníamos.** Esta cartera tenía escrito que **la ausencia en el feed no es retirada**. Este expediente añade la simétrica: **la presencia en el feed no es operación.** Un control automático de disponibilidad habría puntuado este sitio como **vivo** el 02-12-2026, porque responde. Valoramos **casi con certeza** *(≥99 %)* que el indicador de disponibilidad del catálogo mida *que algo contesta*, no *que el actor publique*. **Confianza: alta.** *Base:* §X-2. *Consecuencia:* el campo de disponibilidad **no sirve solo para decidir si un actor opera**; hay que leer el título, y por eso `I-2` pide incorporarlo a la vigilancia diaria.
+**KJ-2.** **Su sitio de filtración responde, y un control automático de disponibilidad lo
+habría puntuado como vivo.** De la telemetría viva ya se sabía que **la ausencia en el feed no
+es retirada**; esta marca demuestra la simétrica: **la presencia en el feed no es operación.**
+Un control automático de disponibilidad habría puntuado este sitio como **vivo** el 02-12-2026,
+porque responde. Valoramos **casi con certeza** *(≥99 %)* que el indicador de disponibilidad
+del catálogo mida *que algo contesta*, no *que el actor publique*. **Confianza: alta.** *Base:*
+§X-2. *Consecuencia:* el campo de disponibilidad **no sirve solo para decidir si un actor
+opera**; hay que leer el título, y por eso `I-2` pide incorporarlo a la vigilancia diaria.
 
 **KJ-3.** **El silencio de esta marca es del actor y no del recolector, y eso hubo que comprobarlo.** Su última entrada es del **18-09-2026**. En la ventana posterior, el mismo recolector ingirió **43** entradas de una de las marcas de este lote, **16** de otra y **1** de la tercera; **de esta, cero**. Valoramos **casi con certeza** *(≥99 %)* que el cese sea real y no un fallo de colección. **Confianza: alta.** *Base:* §O-3, control propio sobre los cuatro históricos del lote. *Consecuencia:* la regla de la cartera —la ausencia en el feed no es retirada— **no se abandona: se satisface con un control**, y el control cuesta una consulta.
 
@@ -85,11 +92,11 @@ disponible**, y el título de la página que devuelve es **«This site has been 
 otro, el de la segunda versión de la marca, no responde. Un operador no pone ese título sobre
 su propio sitio.
 
-**Y de ahí sale lo más útil del informe, que es una regla.** Esta cartera tenía escrito, desde
-que empezó a usar telemetría viva como fuente, que **la ausencia en el feed no es retirada**.
-Este expediente aporta la simétrica: **la presencia en el feed no es operación.** Cualquier
-comprobación automática de disponibilidad habría marcado este sitio como vivo hoy, porque
-contesta. Lo que hay que leer no es si contesta: es qué dice.
+**Y de ahí sale lo más útil del informe, que es una regla.** De la telemetría viva ya se sabía
+que **la ausencia en el feed no es retirada**. KILLSEC demuestra la simétrica: **la presencia
+en el feed no es operación.** Cualquier comprobación automática de disponibilidad habría
+marcado este sitio como vivo hoy, porque contesta. Lo que hay que leer no es si contesta: es
+qué dice.
 
 **El silencio, por su parte, se comprobó en vez de suponerse.** La última entrada de esta
 marca es del 18 de septiembre de 2026. En la ventana posterior, el mismo recolector ingirió
@@ -103,14 +110,14 @@ operación. Las dos cosas son ciertas —la incautación ocurrió y el actor dej
 pero **atribuir el cese a la incautación sobreestima su efecto**: lo que se cerró era una
 operación ya menguante.
 
-**Y hay un hallazgo contra nuestro propio instrumental.** Hace dos días esta cartera publicó
-su tercer instrumento de fechado: la fracción de un racimo cuyos dominios ya había publicado
-antes la misma marca. **Este expediente le encuentra un falso positivo de clase.** De las
-17.958 entradas del censo, **193 llevan en el campo de dominio algo que no es un dominio**: un
-punto suelto, marcadores literales como «none», el nombre reservado de documentación
-`example.com` —que esta marca aporta tres veces— y **103 nombres enmascarados con asteriscos**,
-que es el actor destapando a medias. Víctimas distintas colapsan en la misma cadena y el
-instrumento lee republicación donde hay dos víctimas distintas.
+**Y hay un hallazgo contra nuestro propio instrumental.** Hace dos días esta cartera publicó su
+tercer instrumento de fechado: la fracción de un racimo cuyos dominios ya había publicado antes
+la misma marca. **Y esta marca destapa un falso positivo de clase.** De las 17.958 entradas del
+censo, **193 llevan en el campo de dominio algo que no es un dominio**: un punto suelto,
+marcadores literales como «none», el nombre reservado de documentación `example.com` —que esta
+marca aporta tres veces— y **103 nombres enmascarados con asteriscos**, que es el actor
+destapando a medias. Víctimas distintas colapsan en la misma cadena y el instrumento lee
+republicación donde hay dos víctimas distintas.
 
 **La otra mitad del hallazgo es la que importa para no alarmar: está acotada.** Afecta a 26 de
 228 marcas y produce 12 pares dentro de una misma marca. En este expediente cambia la cifra
@@ -183,8 +190,8 @@ del censo. **Apareció un falso positivo de clase.** Es el mismo procedimiento c
 hay que reeditar informes es si algún veredicto se voltea. Se midió: **cero**. Se publica el
 número junto al defecto, porque un defecto sin alcance medido asusta sin informar.
 
-**Se comprobó el silencio con un control en vez de suponerlo.** La cartera tenía la regla
-escrita; esta vez se ejecutó.
+**Se comprobó el silencio con un control en vez de suponerlo.** La regla estaba escrita; esta
+vez se ejecutó.
 
 **Y se separó lo que la incautación explica de lo que no.** §E-2 dice las dos cosas: ocurrió,
 y el declive la precede.
@@ -570,12 +577,12 @@ reservado por la RFC 2606, **contenga un asterisco** o no contenga ningún punto
 <!-- cti:note type="info" -->
 
 > **Esto es el mismo procedimiento que `CTI-2026-069` aplicó al primer instrumento, y la
-> tercera vez que esta cartera encuentra un defecto en su propio instrumental a los pocos días
-> de publicarlo.**
+> tercera vez que esta cartera encuentra un defecto en su propio instrumental a los pocos
+> días de publicarlo.**
 >
 > Conviene extraer la regla general, porque las tres veces el hallazgo salió del mismo sitio:
-> **revisar el CAMPO del que depende el instrumento, en todo el censo, antes de apoyarse en él
-> una tercera vez.** El primer instrumento falló por la hora; el segundo por la fecha de
+> **revisar el CAMPO del que depende el instrumento, en todo el censo, antes de apoyarse en
+> él una tercera vez.** La primera señal falló por la hora; la segunda por la fecha de
 > ataque; el tercero por el dominio. **Son los tres campos sobre los que mide.**
 >
 > Y la segunda mitad de la regla es igual de importante: **medir el alcance del defecto antes
@@ -599,13 +606,13 @@ reservado por la RFC 2606, **contenga un asterisco** o no contenga ningún punto
 > Esta cartera tenía escrito: **la ausencia en el feed no es retirada** (`KJ-3` la usa y la
 > satisface con un control).
 >
-> Este expediente añade la simétrica: **la presencia en el feed no es operación.** El campo de
+> Esta marca añade la simétrica: **la presencia en el feed no es operación.** El campo de
 > disponibilidad mide *que algo contesta en esa dirección*, no *que el actor publique*. **Un
 > control automático de disponibilidad habría marcado esta marca como viva el 02-12-2026.**
 >
 > **La contramedida es leer el título junto con el estado**, que el catálogo ya proporciona y
-> nuestra vigilancia diaria no estaba usando. Es `I-2`, y vale para cualquier actor: un título
-> que diga incautación, suspensión o error no es un sitio de filtración operativo.
+> nuestra vigilancia diaria no estaba usando. Es `I-2`, y vale para cualquier actor: un
+> título que diga incautación, suspensión o error no es un sitio de filtración operativo.
 
 ## X-3. Los cuatro instrumentos sobre este expediente
 

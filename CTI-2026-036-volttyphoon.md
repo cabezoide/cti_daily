@@ -98,7 +98,16 @@ Hay dos maneras de equivocarse con este actor, y la segunda es nueva.
 
 **La lógica de esa elección es la parte que hay que llevar a Dirección**, porque es un cambio de modelo de riesgo. Un atacante normal entra por un sitio y luego tiene que recorrer la red, encontrar administradores, localizar sistemas clave y establecer varios puntos de apoyo; cada uno de esos pasos genera autenticaciones, procesos, artefactos. **Una plataforma de gestión ya tiene todo eso**: visibilidad del inventario, acceso administrativo a miles de equipos, relaciones de confianza con las redes de los clientes. Comprometerla da el alcance de una intrusión completa **sin movimiento lateral**. Para un adversario cuyo rasgo definitorio es el sigilo, no es una vía más: es la vía que mejor encaja con lo que es.
 
-**Y hay un dato que reordena esta cartera.** `CTI-2026-034` describió a Flax Typhoon como el actor estatal menos sofisticado del expediente —ocho vulnerabilidades públicas de 2014 a 2023, ningún día cero, escaneo masivo— y concluyó que contra él *toda la defensa cabe en el ciclo de parcheo*. Este informe describe lo contrario. Y Dragos, al dar de alta en febrero de 2026 un grupo nuevo que **solapa con Flax Typhoon**, añade una línea que vale más que varias páginas: **probablemente tiene el mismo cliente que este actor**. Si eso es así, no estamos ante dos actores chinos que hacen cosas distintas: estamos ante **un comprador con dos proveedores y dos modelos** —uno industrial y barato que encuentra víctimas por barrido, y uno artesanal y caro que elige plataformas de gestión y gasta días cero en ellas—. Para un defensor eso significa que **las dos defensas son necesarias y ninguna sustituye a la otra**.
+**Y hay un dato que reordena esta cartera.** `CTI-2026-034` describió a Flax Typhoon como el
+actor estatal menos sofisticado del expediente —ocho vulnerabilidades públicas de 2014 a 2023,
+ningún día cero, escaneo masivo— y concluyó que contra él *toda la defensa cabe en el ciclo de
+parcheo*. Volt Typhoon es lo contrario. Y Dragos, al dar de alta en febrero de 2026 un grupo
+nuevo que **solapa con Flax Typhoon**, añade una línea que vale más que varias páginas:
+**probablemente tiene el mismo cliente que este actor**. Si eso es así, no estamos ante dos
+actores chinos que hacen cosas distintas: estamos ante **un comprador con dos proveedores y dos
+modelos** —uno industrial y barato que encuentra víctimas por barrido, y uno artesanal y caro
+que elige plataformas de gestión y gasta días cero en ellas—. Para un defensor eso significa
+que **las dos defensas son necesarias y ninguna sustituye a la otra**.
 
 **Sobre la región, la respuesta al requisito es un no, y conviene decirlo con todas las letras.** Ninguna fuente pública localizada documenta una sola víctima de este actor en Perú, Chile, Colombia, Ecuador o cualquier otro país latinoamericano. Los documentos gubernamentales circunscriben las víctimas a Estados Unidos y sus territorios, Guam incluido; la selección que Lumen observó se concentra en **Hawái, California y Texas**, y la explicación que el propio informe propone es coherente: lo que este actor quiere es acceso a los ecosistemas de comunicaciones, defensa y logística que sostienen las operaciones estadounidenses **en el Indo-Pacífico**. La región no está en esa ruta.
 
@@ -209,7 +218,9 @@ Hay dos maneras de equivocarse con este actor, y la segunda es nueva.
 
 ## E-1. Qué representa un adversario que no quiere nada de nosotros hoy
 
-Esta cartera tiene actores que roban dinero, actores que roban información y actores que extorsionan. Este no hace ninguna de las tres cosas, y por eso rompe tres supuestos que están incorporados en casi todas las matrices de riesgo que existen.
+Hay actores que roban dinero, actores que roban información y actores que extorsionan. Este no
+hace ninguna de las tres cosas, y por eso rompe tres supuestos que están incorporados en casi
+todas las matrices de riesgo que existen.
 
 **El primero: el daño no está correlacionado con lo que se llevan.** La evaluación gubernamental es explícita en que la conducta observada no es consistente con espionaje; el propio aviso recoge que la industria observó al actor **quedarse silencioso en la red tras volcar credenciales**, hacer reconocimiento para entender el entorno **y no exfiltrar datos**. Una organización con un programa de seguridad orientado a prevenir fugas —que son la mayoría, porque las fugas son lo que genera multas y titulares— **no tiene ningún indicador que se active ante esto**. El activo que se llevan es el conocimiento de cómo está construida la red y un juego de credenciales válidas, y los dos son invisibles en cualquier cuadro de mando de pérdida de datos.
 
@@ -379,7 +390,9 @@ Las ocho capacidades acumuladas de la serie son: proxy sobre equipos domésticos
 
 ## O-1. Identificación y alias
 
-Este expediente tiene **tres clases de nombre** y confundirlas produce errores concretos, así que la tabla las separa en columna propia: nombres del **actor**, nombres de **infraestructura** y nombres de **clúster de actividad que no son el actor**.
+Hay **tres clases de nombre** en juego, y confundirlas produce errores concretos, así que la
+tabla las separa en columna propia: nombres del **actor**, nombres de **infraestructura** y
+nombres de **clúster de actividad que no son el actor**.
 
 | Designación | Origen | Qué designa | Grado de equivalencia |
 |---|---|---|---|
@@ -1362,7 +1375,10 @@ level: high
 
 ### B.1 — Una fuente con marcado de propiedad, y la decisión tomada
 
-Esta cartera tiene una regla de higiene con precedente: **una fuente marcada por su autor como de distribución restringida no se reproduce en un informe `TLP:CLEAR`, aunque sea accesible por una URL pública**. Se aplicó en `CTI-2026-031` con un documento de proveedor, que se consignó como consultado y no reproducido.
+Hay una regla de higiene con precedente: **una fuente marcada por su autor como de distribución
+restringida no se reproduce en un informe `TLP:CLEAR`, aunque sea accesible por una URL
+pública**. Se aplicó en `CTI-2026-031` con un documento de proveedor, que se consignó como
+consultado y no reproducido.
 
 El informe anual de Dragos de febrero de 2026 **no es ese caso, y conviene explicar por qué para que la diferencia quede escrita**:
 

@@ -326,7 +326,12 @@ Devman afirmó, en una entrevista publicada en octubre de 2025, haber desarrolla
 | Causa **daño físico al hardware** como se describe | Reclamación del actor | **Poco probable** *(20–45 %)* |
 | **Se ha empleado** contra una víctima real | Reclamación del actor, sin incidente público asociado | **Poco probable** *(20–45 %)* |
 
-**Y por qué, aun con esa valoración, esto no se puede ignorar: sería un cruce de categoría.** Esta cartera documenta capacidad de daño a procesos físicos en dos informes, y los dos son de **actores estatales**: `CTI-2026-029`, cuyo propósito es la destrucción, y `CTI-2026-036`, cuyo propósito es el preposicionamiento para una perturbación futura. **Un actor criminal con capacidad de daño físico sería una categoría nueva**, y lo sería por una razón que no es técnica:
+**Y por qué, aun con esa valoración, esto no se puede ignorar: sería un cruce de categoría.**
+La capacidad de daño a procesos físicos está documentada en dos casos, y los dos son de
+**actores estatales**: `CTI-2026-029`, cuyo propósito es la destrucción, y `CTI-2026-036`, cuyo
+propósito es el preposicionamiento para una perturbación futura. **Un actor criminal con
+capacidad de daño físico sería una categoría nueva**, y lo sería por una razón que no es
+técnica:
 
 | | Actor estatal con capacidad destructiva | **Actor criminal con capacidad destructiva** |
 |---|---|---|

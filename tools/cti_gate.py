@@ -935,6 +935,77 @@ RE_APORTACION = re.compile("|".join([
     r"\b(?:primer|segund|tercer|cuart)[oa]?\s+instrumento\b",
 ]), re.I)
 
+# ── El informe como SUJETO de la frase
+#
+# En el cuerpo, una mención no es un defecto: «el `Anexo A` de este informe» o
+# «§X-2 de este informe» son referencias internas y hacen falta. Medido sobre
+# la cartera, el patrón amplio daba **1.929 marcas** y la inmensa mayoría eran
+# de esa clase — habría sido una regla inservible.
+#
+# Lo que se vigila es más estrecho y es el defecto de verdad: que el informe,
+# el expediente o la cartera sean el **sujeto** de la oración, porque entonces
+# el predicado es un acto nuestro y no del adversario. «Este informe existe
+# para explicar esa contradicción», «Esta cartera tiene desde `CTI-2026-055`
+# un método de tres ejes», «Los tres informes anteriores de esta cartera
+# terminaron sin nada que parchear». Así medido: **27 casos en resúmenes
+# ejecutivos y 139 en el resto del cuerpo**, que ya es una lista de trabajo.
+RE_SUJETO_PROPIO = re.compile(
+    r"(?:^|[.;:!?]\s+|\*\*|—\s*|\n)\s*\*{0,2}"
+    r"(Este informe|Este expediente|Esta cartera|La cartera"
+    r"|Los (?:dos |tres )?informes anteriores|El informe anterior"
+    r"|Nuestro (?:propio )?m[eé]todo"
+    r"|El (?:primer|segundo|tercer|cuarto|quinto) "
+    r"(?:instrumento|discriminante|dominio de validez))"
+    r"\s+(?!de\b|y\b)", re.M)
+
+# Las excepciones, que son dos, y las dos son la misma idea: no se puede
+# reprochar a una frase aquello para lo que la frase existe —el razonamiento
+# con que `G10d` dejó fuera «Relación con otros informes»—.
+#
+#  1. La advertencia de no reproducción: «Este informe NO reproduce ninguno de
+#     esos datos personales» (`CTI-2026-049`, `059`). Tiene que nombrar el
+#     documento, porque es el compromiso del documento.
+#  2. La declaración de lo que el informe NO tiene: «Este expediente no tiene
+#     hashes ni direcciones utilizables, por una limitación de nuestra
+#     colección» (`CTI-2026-039`), «Este informe no contiene ni una dirección
+#     de tercero» (`CTI-2026-066`). Declarar el límite de la propia colección
+#     no es presumir de método — **`G3` lo exige**, y una regla que lo
+#     penalizara empujaría a callarlo.
+# El criterio acabó siendo más simple que la lista de verbos con que empezó, y
+# es el que separa de verdad: **si la cláusula autorreferente es NEGATIVA, es
+# una declaración de límite o un resultado negativo** —«este informe no puede
+# responder si estamos expuestos», «no incorpora datos de la organización»,
+# «no elige entre las dos», «no añade un caso geoespacial: se buscó y no
+# hay»—, y `G3` obliga a decirlo. **Si es AFIRMATIVA, es presunción de
+# método**: «esta cartera tiene tres informes», «este informe aporta». Se mira
+# sólo la propia cláusula, no la frase entera, para que un «no» posterior de
+# otra oración no la absuelva.
+RE_LIMITE_PROPIO = re.compile(r"^[^.;:]{0,60}?\bno\b", re.I)
+
+# Secciones cuyo propósito declarado ES hablar del método, de los límites del
+# propio producto o del ciclo de inteligencia. Reprocharles autorreferencia
+# sería pedirles que no hagan su trabajo. Los anexos de léxico, de paquete
+# legible por máquina y de realimentación están aquí por eso: el `Anexo H`
+# evalúa el propio informe, es literalmente su función.
+RE_SEC_DE_METODO = re.compile(
+    r"(anexo\s+[cdfgh]\b|qu[eé]\s+pregunta\s+responde|limitacion|sesgo"
+    r"|m[eé]todo|control\s+de\s+cambios|procedencia|qu[eé]\s+cambiar[ií]a"
+    r"|higiene|advertencia|disparador|realimentaci|l[eé]xico"
+    r"|paquete\s+legible|por\s+qu[eé]\s+(?:este\s+)?(?:informe|expediente)"
+    r"|cabecera\s+de\s+control)", re.I)
+
+
+def _secciones(texto):
+    """Trocea el informe en (encabezado, cuerpo) por sus `##` y `###`."""
+    partes = re.split(r"^(#{2,3}\s+.+)$", texto, flags=re.M)
+    sec = "(cabecera)"
+    for trozo in partes:
+        if re.match(r"^#{2,3}\s+", trozo or ""):
+            sec = trozo
+            continue
+        if trozo and trozo.strip():
+            yield sec, trozo
+
 def g10_autorreferencia(inf):
     """Lo que el informe aporta al método no es el titular del informe.
 
@@ -1016,6 +1087,39 @@ def g10_autorreferencia(inf):
                               "al método. La procedencia sí va aquí; el "
                               "relato de las aportaciones, no."
                % (rot, n, "" if n == 1 else "es"))
+
+    # ── el cuerpo: bloquea en el resumen ejecutivo, avisa en el resto
+    #
+    # El resumen ejecutivo es escaparate igual que el titular —es lo único que
+    # muchos lectores leen— y por eso bloquea. `CTI-2026-070` abría con cuatro
+    # párrafos sobre el método antes de nombrar al actor, y lo encontró el
+    # usuario leyendo, no la compuerta: de ahí esta regla.
+    resto = 0
+    for sec, trozo in _secciones(t):
+        if RE_SEC_DE_METODO.search(sec):
+            continue
+        es_resumen = bool(re.match(r"^##\s*2\.", sec))
+        for h in RE_SUJETO_PROPIO.finditer(trozo):
+            frase = trozo[h.start():h.start() + 160]
+            # La excepción se mide desde el final del sujeto: el fragmento
+            # empieza en el separador que precede al sujeto, y un `^` ahí
+            # choca con el punto de la frase anterior.
+            if RE_LIMITE_PROPIO.search(trozo[h.end():h.end() + 70]):
+                continue          # cláusula negativa: declara un límite
+            if es_resumen:
+                ap("G10e", True, "en el **resumen ejecutivo**, «%s» es el "
+                                 "SUJETO de la frase, así que el predicado es "
+                                 "un acto nuestro y no del adversario. El "
+                                 "resumen abre con el actor."
+                   % h.group(1), re.sub(r"\s+", " ", frase).strip()[:110])
+            else:
+                resto += 1
+    if resto:
+        ap("G10f", False, "el cuerpo tiene %d frase%s cuyo sujeto es el propio "
+                          "informe o la cartera, fuera de las secciones de "
+                          "método. Revisa si el predicado es un acto nuestro "
+                          "en sitio del adversario."
+           % (resto, "" if resto == 1 else "s"))
     return H
 
 

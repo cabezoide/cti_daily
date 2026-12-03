@@ -65,25 +65,22 @@ distribucion: "Elaborado con medición propia sobre el histórico de reclamacion
 
 ## 2. Resumen ejecutivo
 
-Este expediente empieza por una tarea de desambiguación y acaba corrigiendo al
-consenso publicado sobre el actor, con los datos que esta cartera ya tenía.
+Hay primero una tarea de desambiguación, y al final el consenso publicado sobre el actor queda
+corregido con datos que ya estaban medidos. **La desambiguación.** Un mapa comercial de actores
+sitúa una marca llamada «Global Ransomware Group» entre los quinientos veintisiete puntos que
+grafica. En los agregadores públicos hay **dos** candidatos con ese nombre y nadie los separa:
+`global`, de alta en junio de 2025, y `Global Secret Group`, de alta en julio de 2026. Se
+separan en una tarde y de forma concluyente: **cero víctimas comunes, cero infraestructura
+común y actividad simultánea** (§O-1). La etiqueta del mapa es `global`, que es la que tiene
+literatura con ese nombre exacto.
 
-**La desambiguación.** Un mapa comercial de actores sitúa una marca llamada
-«Global Ransomware Group» entre los quinientos veintisiete puntos que grafica.
-En los agregadores públicos hay **dos** candidatos con ese nombre y nadie los
-separa: `global`, de alta en junio de 2025, y `Global Secret Group`, de alta en
-julio de 2026. Se separan en una tarde y de forma concluyente: **cero víctimas
-comunes, cero infraestructura común y actividad simultánea** (§O-1). La etiqueta
-del mapa es `global`, que es la que tiene literatura con ese nombre exacto.
-
-**La corrección.** La lectura publicada de `global` es que es **el cambio de
-marca de BlackLock**, que a su vez era el de Eldorado. Esta cartera tiene desde
-`CTI-2026-055` un método de tres ejes para decidir esa clase de pregunta, y lo
-aplicamos sin modificarlo. El resultado es que **la cadena se rompe en el último
-eslabón**: `eldorado` → `blacklock` da la firma de sucesión con libro de texto
-—48 víctimas comunes, dirección unánime, 183 días—, y `blacklock` → `global` da
-**cero víctimas comunes y dos meses de solapamiento** (§O-2). Es la misma firma
-con la que aquel informe refutó una hipótesis de proveedor sobre otro par.
+**La corrección.** La lectura publicada de `global` es que es **el cambio de marca de
+BlackLock**, que a su vez era el de Eldorado. El método de tres ejes de `CTI-2026-055` decide
+esa clase de pregunta, y se aplica sin modificarlo. El resultado es que **la cadena se rompe en
+el último eslabón**: `eldorado` → `blacklock` da la firma de sucesión con libro de texto —48
+víctimas comunes, dirección unánime, 183 días—, y `blacklock` → `global` da **cero víctimas
+comunes y dos meses de solapamiento** (§O-2). Es la misma firma con la que aquel informe refutó
+una hipótesis de proveedor sobre otro par.
 
 **Pero la corrección es más estrecha de lo que parece, y eso es lo que más vale
 del informe.** Lo que hemos medido es la herencia del catálogo. Lo que la
@@ -262,12 +259,11 @@ de adversarios.**
 
 ## E-4. Qué significa que la literatura y la medición discrepen
 
-Esta cartera ha tenido seis ocasiones en que su propia medición corrigió una
-afirmación publicada, y **todas menos ésta eran correcciones de hecho**: una
-dirección declarada retirada que no lo estaba, una técnica declarada viva que
-estaba revocada, un recuento inflado. Ésta es de otra clase. **Aquí la
-afirmación publicada y la medición propia no se contradicen: miden cosas
-distintas y una de las dos está mal etiquetada.**
+Son seis las ocasiones en que una medición propia corrigió una afirmación publicada, y **todas
+menos ésta eran correcciones de hecho**: una dirección declarada retirada que no lo estaba, una
+técnica declarada viva que estaba revocada, un recuento inflado. Ésta es de otra clase. **Aquí
+la afirmación publicada y la medición propia no se contradicen: miden cosas distintas y una de
+las dos está mal etiquetada.**
 
 La palabra «rebranding» se usa en la literatura abierta para al menos tres cosas
 que no son la misma:
@@ -731,10 +727,9 @@ anterior del mismo linaje. El nombre está en el `Anexo A` con tipo `pattern`.
 | **X-3.4** | **Cifrado masivo con extensión uniforme y nota de rescate en cada directorio** | Servidor de ficheros | Bajos, y **demasiado tarde para servir de algo** |
 | **X-3.5** | **Detención de servicios de copia de seguridad y borrado de instantáneas de volumen** | Extremo y servidor | Bajos. Es el precursor inmediato del cifrado y **la última ventana útil** |
 
-> **Sobre `X-3.4`, que es el que más se implementa y el que menos vale:**
-> detectar el cifrado es detectar el final. Esta cartera lo consigna en varios
-> expedientes y conviene repetirlo: **la ventana que importa es `X-3.5` y la que
-> de verdad decide es `X-3.2`.**
+> **Sobre `X-3.4`, que es el que más se implementa y el que menos vale:** detectar el cifrado
+> es detectar el final. Queda consignado en varios expedientes y conviene repetirlo: **la
+> ventana que importa es `X-3.5` y la que de verdad decide es `X-3.2`.**
 
 ## X-4. Mitigaciones
 

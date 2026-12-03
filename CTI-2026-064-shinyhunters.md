@@ -265,10 +265,10 @@ mide al observador, no al observado**.
 
 ## E-2. La marca como activo separable, que es la novedad de este expediente
 
-Esta cartera ha documentado ya rebranding (`CTI-2026-047`), cese frente a migración
+Ya están documentados el rebranding (`CTI-2026-047`), el cese frente a migración
 (`CTI-2026-058`) y reclamaciones cruzadas entre actores (`CTI-2026-055`). Lo de ahora es
-distinto y conviene nombrarlo bien: **no es que un grupo se cambie de nombre, es que un
-nombre se queda sin dueño determinable y varios lo usan a la vez.**
+distinto y conviene nombrarlo bien: **no es que un grupo se cambie de nombre, es que un nombre
+se queda sin dueño determinable y varios lo usan a la vez.**
 
 La estructura que lo hace posible la describe la propia fuente primaria: el operador del
 sitio de filtración **tenía relación con varios operadores de intrusión a la vez**

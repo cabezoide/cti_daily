@@ -224,7 +224,12 @@ Sectores: Manufactura 14, Sanidad 13, **Servicios financieros 12**, Construcció
 | Táctica declarada | **«Inflación de víctimas»** | **Perfil de proveedor — confirmada** (`KJ-3`) |
 | Sitios | **1, activo** | Medición propia |
 
-**Advertencia sobre el nombre.** «Storm» es también el prefijo que un fabricante de sistemas operativos emplea en su nomenclatura de actores no atribuidos —del tipo `Storm-NNNN`—, y el agregador CTIWatch lista una entidad `Storm-3358` distinta de ésta. **No deben confundirse.** Este expediente se refiere exclusivamente al actor cuyo sitio se titula «Storm Blog» y cuyas 86 entradas se midieron. Es la clase de colisión de nombres que `CTI-2026-054` `§O-8.3` documentó y que el correctivo 8 de su `Anexo D` exige comprobar.
+**Advertencia sobre el nombre.** «Storm» es también el prefijo que un fabricante de sistemas
+operativos emplea en su nomenclatura de actores no atribuidos —del tipo `Storm-NNNN`—, y el
+agregador CTIWatch lista una entidad `Storm-3358` distinta de ésta. **No deben confundirse.**
+Lo que sigue se refiere exclusivamente al actor cuyo sitio se titula «Storm Blog» y cuyas 86
+entradas se midieron. Es la clase de colisión de nombres que `CTI-2026-054` `§O-8.3` documentó
+y que el correctivo 8 de su `Anexo D` exige comprobar.
 
 ## O-2. El catálogo
 

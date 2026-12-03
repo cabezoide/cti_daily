@@ -89,7 +89,8 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR: el análi
 
 Los dos informes anteriores de este lote llegaron a la misma conclusión por caminos distintos: el primer y el segundo actor del ranking de prevalencia de noviembre de 2026 están ahí por ser ruidosos, no por ser capaces. Uno porque todo su arsenal son scripts sin compilar; el otro porque generó sus implantes con inteligencia artificial y le salieron mal.
 
-**Este informe existe, en parte, para impedir que esa conclusión se generalice**, porque el tercer actor de la misma lista es genuinamente peligroso y la lista no lo distingue de los otros dos.
+**Esa conclusión no se puede generalizar**: el tercer actor de la misma lista es genuinamente
+peligroso, y la lista no lo distingue de los otros dos.
 
 Mustang Panda lleva al menos doce años operando para los intereses del Estado chino. En enero de 2025, el Departamento de Justicia de Estados Unidos reveló que el FBI, usando una técnica que había desarrollado la policía francesa, había borrado una variante de su malware `PlugX` de 4 258 ordenadores en territorio estadounidense, con autorización judicial. Los documentos del caso contienen la afirmación de atribución más fuerte de todo este lote: que **el gobierno chino pagó a este grupo por servicios de intrusión informática**. Y los objetivos que el tribunal enumera incluyen empresas navieras europeas, varios gobiernos europeos, grupos de disidentes chinos y gobiernos del Indo-Pacífico.
 
@@ -348,7 +349,13 @@ La serie de dos años tiene una forma clara: desmantelamiento, rearme, y escalad
 
 A eso se añade coherencia de doce años: un linaje de herramientas trazable, una victimología consistente con las prioridades de recolección estratégica de un Estado —diplomacia, política exterior, logística marítima, energía, disidencia— y ninguna monetización en doce años pese a tener gusanos capaces de propagarse indiscriminadamente.
 
-*Contraargumento, y es importante no pasarlo por alto.* **No hay personas acusadas y no hay servicio designado.** La diferencia con el expediente de Gamaredon en `CTI-2026-025` es instructiva: allí hay cinco personas identificadas nominalmente por un servicio de seguridad nacional y una unidad concreta señalada; aquí hay una afirmación en un escrito judicial sin imputación. Y las fuentes secundarias discrepan sobre qué estableció exactamente el tribunal: una lo presenta como hecho probado, otra subraya que la acción fue técnica. **Este informe recoge la versión conservadora** y marca la discrepancia como brecha `G-3`.
+*Contraargumento, y es importante no pasarlo por alto.* **No hay personas acusadas y no hay
+servicio designado.** La diferencia con el expediente de Gamaredon en `CTI-2026-025` es
+instructiva: allí hay cinco personas identificadas nominalmente por un servicio de seguridad
+nacional y una unidad concreta señalada; aquí hay una afirmación en un escrito judicial sin
+imputación. Y las fuentes secundarias discrepan sobre qué estableció exactamente el tribunal:
+una lo presenta como hecho probado, otra subraya que la acción fue técnica. **Se recoge la
+versión conservadora** y la discrepancia queda como brecha `G-3`.
 
 *Observación sobre el método de atribución de 2026.* La vinculación de `SHARDLOADER`, `MINIRECON` y `ZOHOMURK` descansa en solapamiento de código con `TONESHELL` y en **una falta de ortografía compartida entre los implantes**. Es un indicio de autoría legítimo y de uso corriente en la disciplina: una errata idiosincrásica reutilizada sugiere un mismo desarrollador o una misma base de código. Pero es también **exactamente el tipo de artefacto que se puede plantar**, y la fuente no discute esa posibilidad. Se recoge en `KJ-9` con confianza moderada por ese motivo.
 
@@ -1062,21 +1069,20 @@ level: high
 
 ## Anexo A — Indicadores de compromiso
 
-> ⚠ **Leer antes de usar.** Este expediente es el inverso del de
-> `CTI-2026-026`: **rico en análisis y pobre en indicadores publicados.** Las
-> fuentes de mayor valor —el análisis del rootkit y la investigación del portal
-> cautivo— describen mecanismos con detalle y publican pocos valores concretos.
+> ⚠ **Leer antes de usar.** La documentación de este actor es la inversa de la de
+> `CTI-2026-026`: **rico en análisis y pobre en indicadores publicados.** Las fuentes de
+> mayor valor —el análisis del rootkit y la investigación del portal cautivo— describen
+> mecanismos con detalle y publican pocos valores concretos.
 >
-> **Por eso el Anexo A de este informe es corto y el §X-3 es largo**, y eso es
-> lo correcto: contra un actor con un componente de núcleo que filtra lo que el
-> sistema informa, una lista de indicadores es el peor instrumento posible,
-> porque **el adversario controla la respuesta a la pregunta que el indicador
-> hace**. Lo utilizable de este anexo es la sección A.2: nombres de artefacto,
-> rangos de certificado y patrones de conducta.
+> **Por eso el Anexo A de este informe es corto y el §X-3 es largo**, y eso es lo correcto:
+> contra un actor con un componente de núcleo que filtra lo que el sistema informa, una lista
+> de indicadores es el peor instrumento posible, porque **el adversario controla la respuesta
+> a la pregunta que el indicador hace**. Lo utilizable de este anexo es la sección A.2:
+> nombres de artefacto, rangos de certificado y patrones de conducta.
 >
-> El valor más alto de todo el anexo es **una sola fila**: el rango de validez
-> del certificado que firma el rootkit. No es un indicador de este actor; es la
-> descripción de una clase de exposición.
+> El valor más alto de todo el anexo es **una sola fila**: el rango de validez del
+> certificado que firma el rootkit. No es un indicador de este actor; es la descripción de
+> una clase de exposición.
 
 ### A.1 — Artefactos del componente de núcleo y de la firma de código
 

@@ -102,7 +102,14 @@ Esa atribución política, viniendo de parte interesada, hay que tomarla con la 
 
 **Por último, el hallazgo que no estaba en el requisito y que probablemente sea lo más útil de este documento.** La persistencia más duradera que se ha documentado de este actor no fue un *rootkit* ni un implante: fue **una extensión de un servidor de información geográfica**. Entró con credenciales válidas de administrador en un ArcGIS expuesto a Internet, convirtió una extensión legítima en una consola de administración remota, le puso una clave fija para que ningún otro pudiera usarla, y se quedó **más de un año** — sobreviviendo a restauraciones completas del sistema, porque la plataforma incluye sus extensiones en las copias de seguridad. No hubo vulnerabilidad: hubo una credencial y un diseño.
 
-Y eso completa un patrón que esta cartera ya tiene a medias. `CTI-2026-023` describe un actor que roba cartografía militar andina. `CTI-2026-033` describe una víctima colombiana comprometida por un GeoServer sin parchear. Este informe añade un año de persistencia en un ArcGIS. **Tres informes, tres actores sin relación entre sí, un mismo tipo de plataforma** — y una explicación organizativa simple: en casi toda la administración y la gran empresa de la región, los sistemas de información geográfica los administra el área de cartografía, de catastro, de minería o de ambiente, **no el área de sistemas**, y por eso no están en el inventario de aplicaciones ni en el ciclo de parcheo de nadie.
+Y eso completa un patrón que esta cartera ya tiene a medias. `CTI-2026-023` describe un actor
+que roba cartografía militar andina. `CTI-2026-033` describe una víctima colombiana
+comprometida por un GeoServer sin parchear. Flax Typhoon añade un año de persistencia en un
+ArcGIS. **Tres informes, tres actores sin relación entre sí, un mismo tipo de plataforma** — y
+una explicación organizativa simple: en casi toda la administración y la gran empresa de la
+región, los sistemas de información geográfica los administra el área de cartografía, de
+catastro, de minería o de ambiente, **no el área de sistemas**, y por eso no están en el
+inventario de aplicaciones ni en el ciclo de parcheo de nadie.
 
 <!-- cti:cards -->
 
@@ -194,7 +201,9 @@ Y eso completa un patrón que esta cartera ya tiene a medias. `CTI-2026-023` des
 
 ## E-1. Qué representa un actor estatal que es una empresa
 
-Esta cartera tiene varios actores estatales y un solo suministrador nombrado hasta ahora. Aquí el suministrador **es** el expediente, y eso cambia tres cosas que normalmente se dan por supuestas.
+Hasta ahora sólo un suministrador había sido nombrado, frente a varios actores estatales. Aquí
+el suministrador **es** el expediente, y eso cambia tres cosas que normalmente se dan por
+supuestas.
 
 **La primera: la motivación es doble y no coincide.** Un servicio de inteligencia ataca lo que le interesa a su Estado. Una empresa que vende acceso ataca **lo que puede vender**, que incluye lo que le interesa al Estado pero no se limita a ello. Esa diferencia explica por sí sola la forma del expediente: mil trescientos guiones de escaneo, nueve herramientas públicas, puertos genéricos, y una aplicación web para dar a terceros acceso al correo robado. Nada de eso tiene sentido como operación de inteligencia dirigida; todo lo tiene como **inventario de mercancía**. Y el aviso recoge la consecuencia con precisión: los actores habilitados por la empresa **también pueden realizar actividad no asociada a la empresa**. Es decir, el proveedor y sus clientes no son lo mismo, y la actividad de unos contamina la atribución de los otros.
 

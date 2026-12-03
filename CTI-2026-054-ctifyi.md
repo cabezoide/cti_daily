@@ -70,7 +70,10 @@ distribucion: "Evaluación de una fuente de terceros incorporada a la cartera el
 
 ## 2. Resumen ejecutivo
 
-El 19 de noviembre de 2026 se incorporó a la cartera una fuente nueva: la API pública de **cti.fyi**, con licencia de nivel «community» —30 peticiones por minuto, 1.000 diarias, sin exportación masiva— y condiciones de uso no comercial. Este informe es su evaluación, y la conclusión es que **sirve, con seis correcciones obligatorias**.
+El 19 de noviembre de 2026 se incorporó a la cartera una fuente nueva: la API pública de
+**cti.fyi**, con licencia de nivel «community» —30 peticiones por minuto, 1.000 diarias, sin
+exportación masiva— y condiciones de uso no comercial. La fuente **sirve, con seis correcciones
+obligatorias**.
 
 La pregunta que motivó la incorporación era sencilla: **qué grupos de extorsión han estado activos en los últimos seis meses**. La respuesta ingenua que la fuente permite construir es «sesenta y ocho grupos nuevos». La respuesta correcta es **catorce**, y la diferencia entre las dos cifras es el hallazgo principal.
 
@@ -251,7 +254,9 @@ El desenmascaramiento progresivo es la palanca de presión, y hasta ahora la car
 | Catálogo | 425 grupos · 141 activos · 35.879 entradas |
 | Última exploración declarada | 2026-11-19T21:08:11Z |
 
-**La condición de licencia es una restricción operativa, no una nota al pie.** El contenido es de uso no comercial; cualquier empleo corporativo del material derivado exige licencia del proveedor. Este informe se emite con esa condición en su cabecera de distribución.
+**La condición de licencia es una restricción operativa, no una nota al pie.** El contenido es
+de uso no comercial; cualquier empleo corporativo del material derivado exige licencia del
+proveedor. Esa condición queda escrita en la cabecera de distribución.
 
 ### O-1.1 Las tres bases temporales
 
@@ -263,7 +268,10 @@ Es la característica que distingue a esta fuente, y la que hace posible `KJ-1`:
 | `published` | Qué fecha declara el sitio de filtración | 3.806 / 5.144 (74 %) |
 | `updated` | Cuándo cambió la entrada después | 865 / 5.144 (17 %) |
 
-La cartera llegó a la distinción entre las dos primeras por medición propia y con esfuerzo, en `CTI-2026-046` y `CTI-2026-047`, donde documentamos que los recuentos de siete días divergen hasta un factor de 8,3 según la base elegida. **Esta fuente las expone separadas de fábrica**, y añade una tercera. Es su mayor aportación estructural.
+La distinción entre las dos primeras costó medición propia y esfuerzo, en `CTI-2026-046` y
+`CTI-2026-047`, donde documentamos que los recuentos de siete días divergen hasta un factor de
+8,3 según la base elegida. **Esta fuente las expone separadas de fábrica**, y añade una
+tercera. Es su mayor aportación estructural.
 
 ## O-2. Defecto 2 — El campo de separación entre reclamaciones
 
@@ -319,7 +327,10 @@ El campo **sí** separa los registros vacíos de los poblados, y eso es útil. P
 
 Uso correcto: filtro binario para descartar registros sin resolver. Uso incorrecto: priorizar víctimas o graduar fiabilidad.
 
-> **Corrección interna.** Este informe partió de una sospecha más fuerte —que la puntuación fuera arbitraria— apoyada en un registro con nombre canónico «Redacted Redacted» y puntuación 0,95. La medición la refutó: los registros con nombre anónimo son **cinco en 5.144**, de modo que el caso es anecdótico y la correlación con los campos duros es real.
+> **Corrección interna.** La sospecha de partida era más fuerte —que la puntuación fuera
+> arbitraria— y se apoyaba en un registro con nombre canónico «Redacted Redacted» y
+> puntuación 0,95. La medición la refutó: los registros con nombre anónimo son **cinco en
+> 5.144**, de modo que el caso es anecdótico y la correlación con los campos duros es real.
 
 ## O-6. Defecto 6 — La hora de publicación
 

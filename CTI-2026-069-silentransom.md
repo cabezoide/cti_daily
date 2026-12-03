@@ -77,10 +77,8 @@ distribucion: "Elaborado con DOS documentos oficiales del FBI leídos en origina
 
 <!-- cti:detalle -->
 
-Este expediente salió de la lista de huecos con la etiqueta más sosa posible: 219
-víctimas, cero latinoamericanas, prioridad chilena nula. La razón para escribirlo era el
-volumen. La razón por la que acabó siendo útil es otra, y aparece en los primeros diez
-minutos de medición.
+SILENT RANSOM GROUP se presenta con la etiqueta más sosa posible: 219 víctimas, cero
+latinoamericanas, prioridad chilena nula. Lo interesante aparece a los diez minutos de medir.
 
 **El instrumento que esta cartera publicó esta misma tarde no detecta el relleno de este
 actor.** `CTI-2026-068` estableció que una ráfaga de escritura del agregador se delata por
@@ -271,10 +269,9 @@ Las consecuencias, en orden de importancia defensiva:
 | Rusia | 1 |
 | **Toda Latinoamérica** | **0** |
 
-Noventa y dos por ciento en un solo país. Esta cartera ha publicado muchos ceros
-latinoamericanos y casi todos venían con la misma salvedad: *un cero medido es ausencia de
-hallazgo, no prueba de ausencia*. **Este lleva una salvedad más débil, y la diferencia está
-en el vector.**
+Noventa y dos por ciento en un solo país. Se han publicado muchos ceros latinoamericanos, y
+casi todos venían con la misma salvedad: *un cero medido es ausencia de hallazgo, no prueba de
+ausencia*. **Este lleva una salvedad más débil, y la diferencia está en el vector.**
 
 <!-- cti:stages -->
 
@@ -338,10 +335,9 @@ cualquier imitador hispanohablante, que es el riesgo chileno real.
 
 <!-- cti:detalle -->
 
-Esta cartera ha pasado tres informes seguidos demostrando que los recuentos de sitios de
-filtración **sobran**: `CTI-2026-067` midió 43 entradas que eran 36 víctimas,
-`CTI-2026-068` midió 1.304 entradas que eran 1.268 dominios. Aquí ocurre lo contrario y hay
-que decirlo con la misma claridad.
+Tres informes seguidos han demostrado que los recuentos de sitios de filtración **sobran**:
+`CTI-2026-067` midió 43 entradas que eran 36 víctimas, `CTI-2026-068` midió 1.304 entradas que
+eran 1.268 dominios. Aquí ocurre lo contrario y hay que decirlo con la misma claridad.
 
 <!-- cti:stats -->
 

@@ -63,10 +63,10 @@ distribucion: "Elaborado con fuentes abiertas TLP:CLEAR más DOS MEDICIONES PROP
 
 ## 2. Resumen ejecutivo
 
-Este expediente existe por una pregunta mal planteada. La pregunta habitual ante un actor
-de nexo estatal sin víctimas en la región es si merece atención, y la respuesta por
-victimología es que no: no hay ninguna organización chilena ni latinoamericana entre las
-víctimas publicadas de este actor, en tres años de actividad y en cuatro países.
+La pregunta habitual ante un actor de nexo estatal sin víctimas en la región —si merece
+atención— está mal planteada. y la respuesta por victimología es que no: no hay ninguna
+organización chilena ni latinoamericana entre las víctimas publicadas de este actor, en tres
+años de actividad y en cuatro países.
 
 **La pregunta correcta es otra, y la cartera ya tiene el método para hacerla.** El
 `Anexo D` de `CTI-2026-036` establece que cuando la respuesta a «¿nos atacan?» es un no
@@ -201,12 +201,12 @@ delante.
 
 Esa es la razón del expediente. **Para un actor que selecciona así, la pregunta «¿tenemos
 víctimas?» es la pregunta equivocada, y hay una correcta que sí se puede responder con un
-número.** La cartera ya formalizó este razonamiento: el `Anexo D` de `CTI-2026-036` lo
-escribió para un adversario que no tenía a la región por objetivo, y su primera pregunta
-—«¿somos infraestructura?»— es exactamente la que aquí se responde que sí. El `Anexo D`
-de `CTI-2026-034`, sobre plataformas que no son de nadie, aporta la segunda mitad: un
-autómata expuesto no pertenece a la superficie que alguien vigila, porque está en la
-frontera entre el área de operaciones y el área de sistemas, y es de ambas y de ninguna.
+número.** El razonamiento ya está formalizado: el `Anexo D` de `CTI-2026-036` lo escribió para
+un adversario que no tenía a la región por objetivo, y su primera pregunta —«¿somos
+infraestructura?»— es exactamente la que aquí se responde que sí. El `Anexo D` de
+`CTI-2026-034`, sobre plataformas que no son de nadie, aporta la segunda mitad: un autómata
+expuesto no pertenece a la superficie que alguien vigila, porque está en la frontera entre el
+área de operaciones y el área de sistemas, y es de ambas y de ninguna.
 
 ### E-1.1 Lo que hace el actor, en una frase por etapa
 
@@ -872,8 +872,8 @@ concreto, la higiene basta para el acceso inicial.
 
 ## O-9. Comparación con los expedientes de efecto físico de la cartera
 
-Esta cartera tiene dos expedientes previos que tocan infraestructura con efecto potencial
-sobre procesos físicos, y el contraste sitúa a éste.
+Hay dos actores previos que tocan infraestructura con efecto potencial sobre procesos físicos,
+y el contraste sitúa a éste.
 
 <!-- cti:table highlight="CTI-2026-065" -->
 
@@ -1145,10 +1145,9 @@ expediente.
 julio de ese año, la primera exfiltración de ficheros de proyecto y los dieciocho meses de
 campaña que el análisis de noviembre documenta son todos **posteriores** a la designación.
 
-Esta cartera ya tiene el precedente y la lección: `CTI-2026-015` registró la detención de un
-miembro de un operador de extorsión **que no cambió nada medible** en su cadencia de
-publicación. El patrón se repite aquí con una acción de naturaleza distinta, y la
-generalización es la misma:
+El precedente y la lección ya están: `CTI-2026-015` registró la detención de un miembro de un
+operador de extorsión **que no cambió nada medible** en su cadencia de publicación. El patrón
+se repite aquí con una acción de naturaleza distinta, y la generalización es la misma:
 
 > **Una acción de aplicación contra personas no reduce la capacidad de un programa
 > patrocinado por un Estado, porque las personas son sustituibles y el patrocinio no está
@@ -1502,10 +1501,10 @@ esta lista un lector no puede saber si algo falta por inexistencia o por falta d
 
 > **Nota sobre el método de búsqueda.** Dos de estas ausencias —el alias no verificado y el
 > nombre de la familia de implante— se dieron **inicialmente por inexistentes con una
-> búsqueda estándar y aparecieron al repetirla en profundidad**. Esta cartera ya tiene esa
-> lección registrada: tres afirmaciones dadas por improbables se corroboraron al
-> comprobarlas, y la comprobación cuesta dos minutos. **Las ausencias de esta tabla son las
-> que sobrevivieron a la segunda pasada**, no a la primera.
+> búsqueda estándar y aparecieron al repetirla en profundidad**. Esa lección registrada: tres
+> afirmaciones dadas por improbables se corroboraron al comprobarlas, y la comprobación
+> cuesta dos minutos. **Las ausencias de esta tabla son las que sobrevivieron a la segunda
+> pasada**, no a la primera.
 
 ## Anexo C — Léxico de probabilidad y confianza
 
@@ -1660,11 +1659,11 @@ candidatos del mundo, no entre los del país.
 
 ### D.5.4 Dónde se aplica fuera de este informe
 
-A cualquier expediente que afirme «hay N dispositivos vulnerables en el país». Esta cartera
-tiene al menos dos candidatos inmediatos —`CTI-2026-036` y `CTI-2026-029`, que describieron
-condiciones técnicas sin medir la exposición regional (`I-8`)— y un precedente de método en
-el `Anexo D` de `CTI-2026-051`, que usó cardinalidades como huella para otra cosa y del que
-esta prueba es la contrapartida defensiva.
+A cualquier expediente que afirme «hay N dispositivos vulnerables en el país». Hay al menos dos
+candidatos inmediatos —`CTI-2026-036` y `CTI-2026-029`, que describieron condiciones técnicas
+sin medir la exposición regional (`I-8`)— y un precedente de método en el `Anexo D` de
+`CTI-2026-051`, que usó cardinalidades como huella para otra cosa y del que esta prueba es la
+contrapartida defensiva.
 
 ## Anexo D.6 — Lista de comprobación antes de publicar una cifra de exposición
 

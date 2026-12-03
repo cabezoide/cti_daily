@@ -85,7 +85,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. Fuente pr
 
 Hay una cosa que conviene entender antes de cualquier dato, porque de ella depende que el resto sirva: **«Lazarus» es una etiqueta de origen, no una descripción de comportamiento**. Designa la actividad cibernética ofensiva de un Estado, atribuida públicamente al Buró General de Reconocimiento de la RPDC, dentro de la cual conviven equipos con misiones, métodos y víctimas que no tienen nada en común. Confundirlos tiene una consecuencia práctica inmediata: un banco que lea un informe sobre la campaña de 2026 e ingiera sus indicadores habrá cargado en sus controles la infraestructura de una operación de ingeniería social contra directivos de empresas de criptoactivos, que no tocará nunca su sala de pagos.
 
-**Este informe separa tres modelos y dice qué defensa corresponde a cada uno.**
+**Son tres modelos de operación distintos, y a cada uno le corresponde otra defensa.**
 
 **El primero es el de APT38**, y es el que tiene precedente en Chile. En mayo de 2018 el Banco de Chile sufrió la destrucción de unos nueve mil puestos de trabajo y quinientos servidores. Durante el caos, cuatro transferencias SWIFT fraudulentas salieron hacia una cuenta en Hong Kong por unos diez millones de dólares. La destrucción no era el ataque: era el señuelo. Esa es la innovación operativa que importa, porque invierte la lógica de la respuesta: la organización gasta sus primeras horas —las únicas en que una transferencia internacional puede retrocederse— restaurando ordenadores.
 
@@ -1157,7 +1157,12 @@ level: critical
 
 El documento completo de la fuente principal es público —su propio pie lo marca «Classification: Public»— y su cuerpo se lee sin dificultad. **Su anexo de indicadores, en cambio, está maquetado como imagen**: las tablas de dominios, los hashes, las reglas YARA y el mapeo ATT&CK no existen como texto dentro del fichero. Se intentó la extracción con tres métodos distintos, incluida la reconstrucción de los mapas de codificación de las fuentes tipográficas del documento, y el resultado fue el mismo: el cuerpo se recupera, el anexo no.
 
-**Por qué no se transcriben a mano.** Porque un dominio o un hash transcrito desde una captura de pantalla va a un control automático, y un carácter mal leído produce dos daños a la vez: un indicador que no detecta nada y una entrada que nadie volverá a verificar. Esta cartera documentó en `CTI-2026-031` un caso real de hash que circula truncado en cobertura secundaria, y en `CTI-2026-030` uno de cadena de búsqueda publicada con una letra de menos en el propio aviso oficial. **El modo correcto de usar una lista de indicadores es ingerirla, no copiarla.**
+**Por qué no se transcriben a mano.** Porque un dominio o un hash transcrito desde una captura
+de pantalla va a un control automático, y un carácter mal leído produce dos daños a la vez: un
+indicador que no detecta nada y una entrada que nadie volverá a verificar. `CTI-2026-031`
+documentó un caso real de hash que circula truncado en cobertura secundaria, y en
+`CTI-2026-030` uno de cadena de búsqueda publicada con una letra de menos en el propio aviso
+oficial. **El modo correcto de usar una lista de indicadores es ingerirla, no copiarla.**
 
 **Qué queda, entonces, y no es poco.** Queda el dato estructural, que es el que de verdad orienta una decisión: **73 de los 98 dominios no se habían reportado antes del informe de noviembre**, siete meses después del anterior. Esa proporción es más útil que la lista, porque no caduca y porque dice algo que la lista no dice: cualquier programa de defensa que descanse en la capa de infraestructura de esta campaña estará permanentemente por detrás, y la fecha de su última actualización marcará su obsolescencia. De ahí que todo el esfuerzo de detección de este informe esté en `T-3`/cima y en `X-3`, y que el Anexo A sea corto sin pedir disculpas.
 
