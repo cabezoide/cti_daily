@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-064"
 version: "1.1"
-tipo: "Perfil de actor y evaluacion de continuidad de marca"
+tipo: "Perfil de actor"
 foco_regional: "Global · lectura para Latinoamérica y Chile"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "ShinyHunters, INCEPTION y el clúster de intrusión O-UNC-053"
@@ -31,7 +31,7 @@ distribucion: "Elaborado sobre tres fuentes de primera mano leídas en original 
 |---|---|
 | Identificador | `CTI-2026-064` |
 | Versión / fecha | `1.0` — 2026-11-24 |
-| Tipo de producto | Perfil de actor y evaluación de continuidad de marca |
+| Tipo de producto | Perfil de actor |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Global, con lectura para Latinoamérica y Chile |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:WHITE` |
@@ -67,7 +67,7 @@ distribucion: "Elaborado sobre tres fuentes de primera mano leídas en original 
 
 **KJ-5.** **La reivindicación de «día cero» contra el FBI no se sostiene si el identificador que la cobertura asigna es correcto.** `CVE-2026-35273` —PeopleSoft Enterprise PeopleTools 8.61 y 8.62, toma de control sin autenticar— figura en el NVD **publicada el 11-06-2026**, con **CVSS 9.8** y estado *Analyzed*: medición propia del 24-11-2026. La reivindicación es de **septiembre de 2026**, tres meses después. Valoramos **probable** *(55–80 %)* que lo ocurrido fuese un parche crítico no aplicado por un tercero y **improbable** *(20–45 %)* que hubiera día cero. **Confianza: moderada**, porque el identificador lo aporta cobertura secundaria y no la fuente primaria. *Base:* §O-4.2. *Consecuencia:* es exactamente el patrón de `CTI-2026-063`, y la decisión que habilita es de gestión de parches en terceros, no de capacidad adversaria.
 
-**KJ-6.** **Chile no aparece en este expediente como víctima, sino como un dato de registrante en el WHOIS de la infraestructura de señuelo, y eso no es corroborable desde fuera.** De las 161 entradas del catálogo, **ninguna** tiene país `CL`; hay dos latinoamericanas, una colombiana y una mexicana. En cambio, ReversingLabs declara que los dominios de señuelo registrados en NICENIC repiten **tres perfiles de ubicación de registrante: Carolina del Norte, Chile y Bermudas**. Comprobamos el WHOIS público de tres de esos dominios el 24-11-2026 y **el campo de registrante viene redactado o vacío en los tres**: el dato existe para quien tiene acceso a WHOIS histórico o no redactado, y **nosotros no podemos confirmarlo**. Valoramos **probable** *(55–80 %)* que el perfil chileno sea un dato de registro falso y no un indicio de operación en el país. **Confianza: baja.** *Base:* afirmación de proveedor no corroborable con los medios de esta célula, §E-4 y brecha `G-3`.
+**KJ-6.** **Chile no aparece entre sus víctimas, sino como un dato de registrante en el WHOIS de la infraestructura de señuelo, y eso no es corroborable desde fuera.** De las 161 entradas del catálogo, **ninguna** tiene país `CL`; hay dos latinoamericanas, una colombiana y una mexicana. En cambio, ReversingLabs declara que los dominios de señuelo registrados en NICENIC repiten **tres perfiles de ubicación de registrante: Carolina del Norte, Chile y Bermudas**. Comprobamos el WHOIS público de tres de esos dominios el 24-11-2026 y **el campo de registrante viene redactado o vacío en los tres**: el dato existe para quien tiene acceso a WHOIS histórico o no redactado, y **nosotros no podemos confirmarlo**. Valoramos **probable** *(55–80 %)* que el perfil chileno sea un dato de registro falso y no un indicio de operación en el país. **Confianza: baja.** *Base:* afirmación de proveedor no corroborable con los medios de esta célula, §E-4 y brecha `G-3`.
 
 **KJ-7.** **El sitio de filtración cayó, pero los prefijos que lo alojaban siguen anunciados y en manos del mismo alojador.** Medición propia del 24-11-2026: las cuatro direcciones que los agregadores asocian al sitio están en **`PROSPERO OOO` (`AS200593`)** y **`Proton66 OOO` (`AS198953`)**; `91.202.233.0/24` lo anuncia `AS200593` con **313 de 322** pares RIS viéndolo y `176.120.22.0/24` lo anuncia `AS198953` con **311 de 322**, ambos con última observación de **hoy a las 08:00 UTC**. Valoramos **muy probable** *(80–95 %)* que el bloque `/24` del alojador sobreviva a cualquier marca que opere sobre él. **Confianza: alta.** *Base:* RDAP y RIPEstat, §X-2. *Consecuencia:* el indicador duradero es el prefijo, no la dirección de servicio oculto, que no se resuelve por DNS y cuyo bloqueo no produce efecto alguno.
 

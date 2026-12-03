@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-014"
 version: "1.7"
-tipo: "Perfil de actor"
+tipo: "Perfil de operación de extorsión"
 foco_regional: "Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "TheGentlemen · Storm-2697"
@@ -27,7 +27,7 @@ distribucion: "Revalidado el 2026-12-01 (v1.7): el cifrador autopropagante en Go
 |---|---|
 | Identificador | `CTI-2026-014` |
 | Versión / fecha | `1.5` — 2026-11-21 |
-| Tipo de producto | Perfil de actor + informe de campaña |
+| Tipo de producto | Perfil de operación de extorsión |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Chile · Latinoamérica |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

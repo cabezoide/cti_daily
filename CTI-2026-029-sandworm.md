@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-029"
 version: "1.1"
-tipo: "Perfil de actor"
+tipo: "Perfil de actor estatal"
 foco_regional: "Ucrania · Polonia · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "Sandworm · APT44 · Seashell Blizzard · TeleBots · G0034"
@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR: los infor
 |---|---|
 | Identificador | `CTI-2026-029` |
 | Versión / fecha | `1.1` — 2026-11-21 |
-| Tipo de producto | Perfil de actor destructivo más **evaluación de recuperabilidad**. La segunda mitad es lo que distingue este informe de los cinco anteriores de la cartera: contra un actor que destruye, las preguntas útiles son de continuidad y de respaldo, no de detección |
+| Tipo de producto | Perfil de actor estatal |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Sin víctimas latinoamericanas documentadas.** El informe se escribe por dos razones concretas: su **vector de distribución es la directiva de grupo de Active Directory**, que tenemos; y su **victimología sectorial incluye el agroalimentario exportador y la logística**, que es la columna de la economía chilena |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

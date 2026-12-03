@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-044"
 version: "1.6"
-tipo: "Perfil de ecosistema"
+tipo: "Perfil de red de bots"
 foco_regional: "Brasil · Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "Redes de bots de DDoS y de proxy residencial · 33 familias"
@@ -28,7 +28,7 @@ distribucion: "Actualizado el 2026-12-01 con tres bloques nuevos de `CXFJ` en tr
 | Identificador | `CTI-2026-044` |
 | Versión | **1.3 — 2026-11-22** *(emisión inicial 1.0 — 2026-11-19)* |
 | Clasificación | `TLP:CLEAR` · `PAP:WHITE` *(con una excepción expresa: ver `A.4`)* |
-| Tipo | Evaluación estratégica de ecosistema + medición propia + evaluación de fuente + método de colección |
+| Tipo | Perfil de red de bots |
 | Objeto | **No es un perfil de actor.** Es el ecosistema de 33 familias de redes de bots en seguimiento activo, la estructura económica que las separa en dos negocios distintos, y la fuente que permite medirlas |
 | Foco regional | **Brasil** como objetivo dominante (80,2 % del flujo medido) · **Chile** como origen de la capacidad defensiva y como alojamiento residual de infraestructura adversaria |
 | Horizonte | Estratégico 6–18 meses · táctico días |

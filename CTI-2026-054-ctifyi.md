@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-054"
 version: "1.1"
-tipo: "Evaluación de fuentes"
+tipo: "Método analítico"
 foco_regional: "Global · Latinoamérica como submuestra"
 niveles: ["Estratégico", "Operacional"]
 autor: "Célula CTI"
@@ -29,7 +29,7 @@ distribucion: "Evaluación de una fuente de terceros incorporada a la cartera el
 |---|---|
 | Identificador | `CTI-2026-054` |
 | Versión | 1.0 |
-| Tipo | Evaluación de fuente |
+| Tipo | Método analítico |
 | Clasificación | `TLP:CLEAR` · `PAP:WHITE` |
 | Fecha de emisión | 2026-11-19 |
 | Caducidad | 2027-02-19 |
@@ -57,7 +57,7 @@ distribucion: "Evaluación de una fuente de terceros incorporada a la cartera el
 
 **KJ-6.** **La hora de publicación es inutilizable para inferir husos horarios, y no hay filtro que lo arregle.** En veinte grupos el campo de publicación es una fecha sin hora en el 90 % o más de los casos —en akira, 189 de 189; en nightspire, 97 de 97—, lo que genera un pico falso a medianoche que concentra el **35,7 % de todas las publicaciones, 8,6 veces la media horaria**. Excluir esos veinte grupos reduce el pico a **20,8 %, 5,0 veces la media**, pero **no lo elimina**, porque hay grupos que declaran hora unas veces y no otras. Valoramos **casi con certeza** *(≥99 %)* que el artefacto es irrecuperable mediante filtrado agregado. **Confianza: alta.** *Consecuencia:* una publicación genuina a las 00:00 es **indistinguible** de una fecha sin hora, de modo que el análisis de huso horario sólo es legítimo grupo a grupo y sólo en los que declaran hora de forma consistente (`O-6`).
 
-**KJ-7.** **Y pese a los seis defectos, la fuente aporta tres datos que no da ninguna otra de la cartera, y uno de ellos vale por sí solo la incorporación.** Primero, **838 entradas con marca de revisión** (16,3 % del semestre), que permiten ver que un sitio de filtración se edita después de publicar. Segundo, **41 entradas con historial de título**, que registran el instante exacto en que el extorsionador **desenmascara a la víctima**: `AuditTeam` reveló cuatro nombres el 9 de noviembre **entre las 08:04:06 y las 08:04:33**, y `nightspire` reveló uno y **volvió a ocultarlo siete segundos después**. Tercero, el inventario de infraestructura por actor, con FQDN, estado y versión de cada sitio. Valoramos **casi con certeza** *(≥99 %)* la existencia y el contenido de los tres. **Confianza: alta.** *Consecuencia:* **el desenmascaramiento progresivo es una fase medible de la extorsión**, y hasta hoy la cartera no tenía ninguna fuente que lo fechara (`E-3`, `O-7`).
+**KJ-7.** **Y pese a los seis defectos, la fuente aporta tres datos que no da ninguna otra, y uno de ellos vale por sí solo la incorporación.** Primero, **838 entradas con marca de revisión** (16,3 % del semestre), que permiten ver que un sitio de filtración se edita después de publicar. Segundo, **41 entradas con historial de título**, que registran el instante exacto en que el extorsionador **desenmascara a la víctima**: `AuditTeam` reveló cuatro nombres el 9 de noviembre **entre las 08:04:06 y las 08:04:33**, y `nightspire` reveló uno y **volvió a ocultarlo siete segundos después**. Tercero, el inventario de infraestructura por actor, con FQDN, estado y versión de cada sitio. Valoramos **casi con certeza** *(≥99 %)* la existencia y el contenido de los tres. **Confianza: alta.** *Consecuencia:* **el desenmascaramiento progresivo es una fase medible de la extorsión**, y hasta hoy la cartera no tenía ninguna fuente que lo fechara (`E-3`, `O-7`).
 
 **KJ-8.** **El juicio de conjunto: fuente de valor alto y uso condicionado, no sustituto de las que ya teníamos.** Sus 425 grupos y 35.879 entradas son del mismo orden que los del rastreador que la cartera ya usa, pero **ninguna de las dos es un patrón de la otra**: donde pudimos comparar el mismo actor, los recuentos no coinciden —SoulGroup 27 frente a 26, Vortex 29 frente a 35—. Valoramos **muy probable** *(80–95 %)* que la discrepancia proceda de ciclos de sondeo distintos y de criterios distintos de deduplicación, y **no** de que una de las dos esté equivocada. **Confianza: moderada**, porque no tenemos acceso al criterio de ninguna de las dos. *Consecuencia:* **se incorpora como fuente de corroboración y de los tres datos únicos, con los seis correctivos de `Anexo D` aplicados antes de cualquier cita** (`E-4`).
 

@@ -17,7 +17,7 @@ distribucion: "Elaborado con fuentes abiertas el mismo día en que el objeto fue
 
 ## SoulGroup apareció hoy con veintiséis entradas publicadas en trece minutos, y no hay una sola fuente independiente sobre él
 
-### Este informe no es un perfil: es el registro de línea base que permitirá, en dos semanas, saber si esto fue una operación o un escaparate
+### Veintiséis entradas en trece minutos y ni una fuente independiente: la línea base para saber, en dos semanas, si fue una operación o un escaparate
 
 ---
 

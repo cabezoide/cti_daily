@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. Difusión
 |---|---|
 | Identificador | `CTI-2026-022` |
 | Versión / fecha | `1.1` — 2026-11-21 |
-| Tipo de producto | Perfil de actor **en disputa de atribución** más evaluación de transferibilidad del método. **No es un perfil cerrado:** el sujeto es un conjunto de actividad que un proveedor sigue como actor propio y otro vincula a un actor mayor sin resolver la relación |
+| Tipo de producto | Perfil de actor |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Colombia como objetivo documentado.** Chile entra por transferibilidad del método, no por victimología observada |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

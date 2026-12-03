@@ -14,7 +14,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR, incluidas
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-021
-## La única amenaza de esta cartera donde Chile es objetivo primario, y la que menos atención recibe
+## La única amenaza donde Chile es objetivo primario, y la que menos atención recibe
 ### El CSIRT Nacional ha alertado de Mekotio al menos cinco veces desde 2023
 
 > **Regla de oro del producto:** todo párrafo debe responder a un requisito de
@@ -31,7 +31,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR, incluidas
 |---|---|
 | Identificador | `CTI-2026-021` |
 | Versión / fecha | `1.1` — 2026-11-21 |
-| Tipo de producto | Perfil de ecosistema de malware + evaluación regional. **No es un perfil de actor:** el sujeto son seis familias con operadores distintos que comparten mercado, técnicas y proveedores |
+| Tipo de producto | Perfil de ecosistema |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Chile como objetivo primario**, con el ecosistema regional como contexto |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

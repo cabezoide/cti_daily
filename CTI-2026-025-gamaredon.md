@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-025"
 version: "1.0"
-tipo: "Perfil de actor"
+tipo: "Perfil de actor estatal"
 foco_regional: "Ucrania · Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "Gamaredon · Primitive Bear · Shuckworm · Aqua Blizzard · G0047"
@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR: el whitep
 |---|---|
 | Identificador | `CTI-2026-025` |
 | Versión / fecha | `1.0` — 2026-11-17 |
-| Tipo de producto | Perfil de actor más **evaluación de pertinencia regional**. La segunda mitad es la que justifica el producto: el actor es irrelevante para nuestra geografía como amenaza directa y muy relevante como fuente de método |
+| Tipo de producto | Perfil de actor estatal |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Ninguno documentado en la región.** El informe se escribe por tres razones: el actor encabeza el ranking de telemetría que alimenta las herramientas de priorización del mercado; su modelo de infraestructura ya está en uso por actores que sí operan aquí; y explota una vulnerabilidad de WinRAR que nos afecta igual que a cualquiera |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

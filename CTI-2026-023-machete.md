@@ -15,7 +15,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. Difusión
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-023
 
-## El único actor de esta cartera que roba documentos y no dinero
+## El único actor que roba documentos y no dinero
 
 ### Lleva seis años sin que nadie publique nada de primera mano
 
@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. Difusión
 |---|---|
 | Identificador | `CTI-2026-023` |
 | Versión / fecha | `1.0` — 2026-11-16 |
-| Tipo de producto | Perfil de actor de espionaje más **evaluación de vigencia**. Una parte sustancial de este producto consiste en declarar qué no sabemos y qué haría falta para saberlo: es, deliberadamente, tanto un perfil como un requisito de colección |
+| Tipo de producto | Perfil de actor |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Victimología documentada: Venezuela, Ecuador, Colombia, Perú, Nicaragua, Cuba, España, Rusia (embajadas).** Chile aparece como **ausencia documentada**, lo que es un hallazgo y no una omisión |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

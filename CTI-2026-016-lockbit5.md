@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-016"
 version: "1.3"
-tipo: "Perfil de actor"
+tipo: "Perfil de operación de extorsión"
 foco_regional: "Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "LockBit 5.0 · ChuongDong"
@@ -31,7 +31,7 @@ distribucion: "Revalidado el 2026-12-01 con medición propia sobre el censo del 
 |---|---|
 | Identificador | `CTI-2026-016` |
 | Versión / fecha | `1.2` — 2026-11-21 |
-| Tipo de producto | Perfil de actor + informe de campaña |
+| Tipo de producto | Perfil de operación de extorsión |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Chile · Latinoamérica |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |

@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-063"
 version: "1.0"
-tipo: "Perfil de campaña contra proveedor de servicios gestionados"
+tipo: "Perfil de operación sin atribuir"
 foco_regional: "Global · lectura para Latinoamérica y Chile"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "SCKit · conjunto de herramientas sobre ConnectWise ScreenConnect"
@@ -31,7 +31,7 @@ distribucion: "Elaborado sobre el aviso de Microsoft Threat Intelligence del 13-
 |---|---|
 | Identificador | `CTI-2026-063` |
 | Versión / fecha | `1.0` — 2026-11-21 |
-| Tipo de producto | Perfil de campaña contra proveedor de servicios gestionados |
+| Tipo de producto | Perfil de operación sin atribuir |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Global, con lectura para Latinoamérica y Chile |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:WHITE` |

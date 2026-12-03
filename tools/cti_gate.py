@@ -36,6 +36,19 @@ que los indicadores lleven acción permitida.
 víctima no es un indicador, un bloque con máscara no es una dirección, una
 herramienta legítima no entra en un agregado plano.
 
+**G9 · TAXONOMÍA CERRADA.** El campo `tipo` llegó a tener 22 valores para 60
+informes porque cada uno le pegaba su aportación metodológica. Una píldora por
+informe no clasifica nada, y el grafo pinta la función de cada nodo buscando
+cadenas literales en ese campo. Ocho valores, y la cabecera de control no
+puede decir otro.
+
+**G10 · EL INFORME HABLA DEL ACTOR.** *«No me importa mucho cómo llegamos al
+informe, sino el actor»* — el usuario, 03-12-2026. Catorce títulos y cuarenta
+y siete enunciados de juicio clave predicaban sobre el método propio. La
+procedencia sigue siendo obligatoria (`G3`); lo que cambia es el predicado:
+el juicio afirma algo del adversario, y la limitación del método viaja en su
+`*Base:*` o su `*Consecuencia:*`.
+
 CÓMO SE USA
 ===========
 
@@ -834,6 +847,178 @@ def g8_atribucion():
     return H
 
 
+
+# ──────────────── G9 · la taxonomía del campo `tipo` es cerrada
+
+def g9_taxonomia(inf):
+    """El campo `tipo` clasifica; no es donde se cuenta lo que el informe aporta.
+
+    **Encontrado el 03-12-2026 a petición del usuario**, que pidió simplificar
+    las píldoras de la portada porque había demasiadas. Había **22 valores
+    distintos para 60 informes**, y la causa estaba medida: desde
+    `CTI-2026-062` cada informe nuevo le pegaba al campo su propia aportación
+    metodológica —«Perfil de cifrador compartido con infraestructura en cadena
+    de bloques + el cuarto discriminante de fechado»—, de modo que doce
+    informes tenían un valor que no compartían con ningún otro. **Una píldora
+    por informe no clasifica nada**, y la portada mostraba una taxonomía que
+    había dejado de serlo.
+
+    Que el campo se infló no se descubre leyendo un informe: hay que contar la
+    cartera. Por eso la regla es de máquina y no de criterio — es exactamente
+    el tipo de deriva que nadie ve de uno en uno.
+
+    Y no es sólo cosmética: el grafo pinta la función de cada nodo buscando
+    cadenas literales en este campo (`red(es)? de bots`, `extorsi`,
+    `actor estatal`), así que un valor inventado deja al actor sin color.
+    """
+    H = []
+    ap = lambda r, b, m, d="": H.append(Hallazgo(inf["id"], "taxonomía", r, b, m, d))
+    tipo = (inf["fm"].get("tipo") or "").strip()
+    if not tipo:
+        ap("G9", True, "no declara `tipo` en el frontmatter. La portada lo usa "
+                       "para agrupar y el grafo para pintar la función.")
+        return H
+    if tipo not in B.TAXONOMIA:
+        ap("G9", True, "declara `tipo` igual a «%s», que **no es uno de los "
+                       "ocho valores canónicos**. Lo que este informe aporta "
+                       "va en su título y en sus juicios clave; el campo "
+                       "`tipo` sólo clasifica. Valores admitidos: %s."
+           % (tipo, ", ".join("«%s»" % v for v in B.TAXONOMIA)))
+    # La cabecera de control repite el tipo a mano, y repetir a mano es
+    # desincronizar más tarde: trece informes lo tenían descompasado.
+    for rot in ("Tipo", "Tipo de producto"):
+        m = re.search(r"^\| %s \| ([^|]*?) \|\s*$" % rot, inf["texto"], re.M)
+        if m and m.group(1).strip() != tipo:
+            ap("G9b", True, "la fila «%s» de la cabecera dice «%s» y el "
+                            "frontmatter dice «%s». Son el mismo dato escrito "
+                            "dos veces." % (rot, m.group(1).strip()[:60], tipo))
+    return H
+
+
+# ──────────────── G10 · el informe habla del actor, no de su propia construcción
+
+# Autorreferencia al producto y al método propio. La prueba es la misma que
+# usa `G6` para el grafo, trasladada al texto: **¿lo HACE el adversario, o lo
+# CONCLUIMOS nosotros?** Un título que dice «el relleno que mi instrumento de
+# ayer no detecta» informa sobre el instrumento; el lector vino por el actor.
+RE_AUTORREF = re.compile("|".join([
+    r"\beste informe\b", r"\beste expediente\b",
+    r"\besta cartera\b", r"\bde la cartera\b",
+    r"\b(?:el|los) (?:dos )?informes? anteriores?\b",
+    r"\bmi instrumento\b", r"\bnuestro (?:propio )?m[eé]todo\b",
+    r"\bm[eé]todo propio\b",
+    r"\bla (?:primera|segunda|tercera|cuarta|quinta) aportaci[oó]n\b",
+    r"\baportaci[oó]n de m[eé]todo\b",
+    r"\b(?:primer|segund|tercer|cuart|quint)[oa]?\s+"
+    r"(?:instrumento|discriminante|dominio de validez)\b",
+    r"\b(?:los )?tres instrumentos\b",
+    r"\binstrumento de (?:medici[oó]n|detecci[oó]n|fechado)\b",
+    r"\bfalso positivo de clase\b",
+]), re.I)
+
+# Referencia cruzada a otro informe. En el cuerpo es correcta y necesaria —es
+# cómo se encadena la cartera—; en el titular ocupa el sitio del actor.
+RE_REF_CRUZADA = re.compile(r"`?CTI-20\d\d-\d\d\d`?", re.I)
+
+
+# El relato de lo que el informe aporta al método, que es lo que se acumulaba
+# en `distribucion`: hasta siete marcas en un solo campo, numeradas una por
+# una. Es más estrecho que `RE_AUTORREF` a propósito — aquí la procedencia es
+# obligatoria y conviven en el mismo párrafo.
+RE_APORTACION = re.compile("|".join([
+    r"\bla (?:primera|segunda|tercera|cuarta|quinta) aportaci[oó]n\b",
+    r"\bel aporte (?:central|de m[eé]todo|principal)\b",
+    r"\baportaci[oó]n (?:central|de m[eé]todo)\b",
+    r"\bes el primer (?:caso|expediente|actor|informe) de (?:esta cartera|la cartera)\b",
+    r"\b(?:de|en) esta cartera\b", r"\bde la cartera\b",
+    r"\b(?:los |las )?(?:tres|cuatro) instrumentos\b",
+    r"\b(?:primer|segund|tercer|cuart)[oa]?\s+instrumento\b",
+]), re.I)
+
+def g10_autorreferencia(inf):
+    """Lo que el informe aporta al método no es el titular del informe.
+
+    **Pedido por el usuario el 03-12-2026**, con la frase que fija el
+    criterio: «no me importa mucho cómo llegamos al informe, sino el actor».
+    Medido antes de escribir la regla: **catorce títulos o subtítulos** y
+    **quince campos de cabecera** predicaban sobre el método y no sobre el
+    adversario, concentrados en el bloque `066`–`073`.
+
+    Esto NO es un ataque al rigor ni a la procedencia. La declaración de
+    fuentes sigue siendo obligatoria (`G3`) y la fila «Origen de los datos»
+    es el sitio donde va. Lo que la regla mueve es el PREDICADO: el juicio
+    afirma algo del actor o del mundo, y la limitación del método viaja en
+    su `*Base:*` o su `*Consecuencia:*`, que es donde el lector la busca
+    cuando ya sabe por qué le importa.
+
+        mal:  **El censo de exposición de esta cartera SÍ funciona aquí.**
+        bien: **Entre 2.369 y 4.308 aparatos del producto están expuestos
+              en Chile.** … *Base:* censo propio; vale con aparato que
+              publica cadena de producto y no con aplicación web.
+
+    Bloquea en el titular y en el enunciado de apertura de cada `KJ-n`, que
+    son el escaparate. En `distribucion` y en las filas de cabecera **avisa**
+    y no bloquea: ahí conviven la procedencia legítima y la autorreferencia,
+    y separarlas es juicio, no patrón.
+    """
+    H = []
+    ap = lambda r, b, m, d="": H.append(
+        Hallazgo(inf["id"], "autorreferencia", r, b, m, d))
+    t = inf["texto"]
+
+    tit = re.search(r"^## (.+)$", t, re.M)
+    sub = re.search(r"^### (.+)$", t, re.M)
+    for rot, m in (("título", tit), ("subtítulo", sub)):
+        if not m:
+            continue
+        frase = m.group(1)
+        hit = RE_AUTORREF.search(frase)
+        if hit:
+            ap("G10", True, "el %s habla de la construcción del informe y no "
+                            "del actor: «…%s…». El lector vino por el "
+                            "adversario." % (rot, hit.group(0)), frase[:120])
+        ref = RE_REF_CRUZADA.search(frase)
+        if ref:
+            ap("G10b", True, "el %s cita otro informe (`%s`). En el cuerpo es "
+                             "correcto; en el titular ocupa el sitio del "
+                             "actor." % (rot, ref.group(0).strip("`")), frase[:120])
+
+    # El enunciado de apertura de cada juicio clave: lo que va en negrita
+    # inmediatamente detrás de `**KJ-n.**`.
+    for m in re.finditer(r"^\*\*(KJ-\d+)\.\*\*\s+\*\*(.+?)\*\*", t, re.M):
+        hit = RE_AUTORREF.search(m.group(2))
+        if hit:
+            ap("G10c", True, "el enunciado de `%s` predica sobre el método y "
+                             "no sobre el adversario: «…%s…». La limitación "
+                             "del método va en su `*Base:*` o su "
+                             "`*Consecuencia:*`."
+               % (m.group(1), hit.group(0)), m.group(2)[:120])
+
+    # Procedencia y autorreferencia conviven en `distribucion` y en «Lo que la
+    # distingue», así que aquí se avisa y no se bloquea — y se busca algo más
+    # estrecho que `RE_AUTORREF`.
+    #
+    # Dos campos quedan FUERA, y por la misma razón: la regla no puede avisar
+    # de aquello para lo que el campo existe. «Relación con otros informes»
+    # relaciona informes por definición. Y «este informe» dentro de una
+    # advertencia de contenido —«este informe NO reproduce ningún dato
+    # personal», `CTI-2026-041`, `049`, `059`— es el uso correcto del
+    # pronombre: la advertencia tiene que decir de qué documento habla.
+    # Avisar de las dos cosas era ruido permanente de veinte líneas.
+    for rot, m in (("distribucion", re.search(r'^distribucion: "(.*)"$', t, re.M)),
+                   ("Lo que la distingue",
+                    re.search(r"^\| Lo que la distingue \| (.*?) \|\s*$", t, re.M))):
+        if not m:
+            continue
+        n = len(RE_APORTACION.findall(m.group(1)))
+        if n:
+            ap("G10d", False, "«%s» cuenta %d vez%s lo que el informe aporta "
+                              "al método. La procedencia sí va aquí; el "
+                              "relato de las aportaciones, no."
+               % (rot, n, "" if n == 1 else "es"))
+    return H
+
+
 # ──────────────────────────────── G7 · alineamiento con MITRE ATT&CK
 
 RE_FILA_TTP = re.compile(
@@ -886,8 +1071,19 @@ def g7_attack(inf):
     filas = RE_FILA_TTP.findall(texto)
     sueltos = set(RE_ID_SUELTO.findall(texto))
 
-    # ── G7.1 · todo informe declara sus TTP
+    # ── G7.1 · todo informe de adversario declara sus TTP
+    #
+    # Exento el informe cuyo `tipo` no tiene adversario del que extraer TTP.
+    # Un «Método analítico» —`CTI-2026-054` evalúa un rastreador,
+    # `CTI-2026-055` mide reclamaciones cruzadas— no observa a nadie
+    # ejecutando una técnica, y exigirle una tabla ATT&CK sólo produce tablas
+    # inventadas para pasar la compuerta, que es peor que no tenerla. La
+    # exención es posible desde que `G9` cerró la taxonomía: antes el `tipo`
+    # era texto libre y no se podía decidir por máquina.
+    SIN_ADVERSARIO = ("Método analítico",)
     if not filas and not sueltos:
+        if (inf["fm"].get("tipo") or "").strip() in SIN_ADVERSARIO:
+            return H
         ap("G7.1", True, "el informe **no declara ni una técnica ATT&CK**. Un "
                          "producto de inteligencia sin TTP no es accionable "
                          "para detección: la tabla `| Táctica | ID | Técnica | "
@@ -1028,6 +1224,8 @@ def ejecutar(patrones=None, hoy=None, todo=False):
         H += g3_atribucion(inf)
         H += g4_higiene(inf)
         H += g7_attack(inf)
+        H += g9_taxonomia(inf)
+        H += g10_autorreferencia(inf)
     H += g5_agregados()
     H += g6_grafo()
     H += g8_atribucion()

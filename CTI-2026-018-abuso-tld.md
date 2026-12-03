@@ -31,7 +31,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas y datos primarios pu
 |---|---|
 | Identificador | `CTI-2026-018` |
 | Versión / fecha | `1.1` — 2026-11-21 |
-| Tipo de producto | Evaluación estratégica (infraestructura y ecosistema, no actor) |
+| Tipo de producto | Evaluación estratégica |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Global, con lectura específica para Latinoamérica y Chile |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:WHITE` |

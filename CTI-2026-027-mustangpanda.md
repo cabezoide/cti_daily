@@ -3,7 +3,7 @@ tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-027"
 version: "1.1"
-tipo: "Perfil de actor"
+tipo: "Perfil de actor estatal"
 foco_regional: "Global · Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "Mustang Panda · Earth Preta · RedDelta · Twill Typhoon · G0129"
@@ -15,7 +15,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR: el análi
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-027
 
-## El tercero del ranking global sí es tan peligroso como su puesto sugiere, y eso desmonta los dos informes anteriores
+## El tercero del ranking global sí es tan peligroso como su puesto sugiere, y es el primero de los tres que lo merece
 
 ### El FBI le borró el malware de 4 258 ordenadores, se rearmó en meses, y en 2026 firmó un rootkit con certificado válido
 
@@ -33,7 +33,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR: el análi
 |---|---|
 | Identificador | `CTI-2026-027` |
 | Versión / fecha | `1.1` — 2026-11-21 |
-| Tipo de producto | Perfil de actor, más **evaluación de capacidad** —el actor con mayor capacidad técnica demostrada de este lote— y **evaluación de resiliencia a la acción policial**: es el único de la cartera que sobrevivió a un desmantelamiento judicial documentado |
+| Tipo de producto | Perfil de actor estatal |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Sin víctimas latinoamericanas documentadas, pero con victimología global real**: Europa, Estados Unidos, Indo-Pacífico, y sectores que sí tenemos (marítimo-portuario, hidroeléctrico, diplomático). **Es el primer actor de este lote cuya exposición indirecta no es hipotética** |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |
