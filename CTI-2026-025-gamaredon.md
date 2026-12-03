@@ -88,7 +88,15 @@ Si alguien de esta organización consulta en noviembre de 2026 cuál es el grupo
 
 La respuesta es, para nuestros fines, engañosa. El mismo actor tiene un whitepaper anual dedicado, de 47 páginas, publicado por ESET en junio de 2026, y ese documento afirma sin matices que en 2025 Gamaredon atacó **exclusivamente** instituciones gubernamentales y militares ucranianas. No hay un segundo país. Ni uno.
 
-**Este informe existe para explicar esa contradicción y extraer de ella algo utilizable**, porque la contradicción no es un error de una de las dos fuentes: es lo que ocurre cuando se confunde volumen de detección con alcance de amenaza. Gamaredon es, con casi total seguridad, el actor estatal más ruidoso del planeta. Todo su arsenal —veintiséis herramientas documentadas— está escrito en VBScript y PowerShell, sin un solo binario compilado. Envía 35 campañas de correo dirigido al año. Infecta pendrives y unidades de red compartidas creando accesos directos falsos con nombres en ucraniano. Reemplaza instaladores de software legítimos en los discos que encuentra. Cada una de esas acciones genera detecciones, y las detecciones son lo que el ranking cuenta. Un actor sigiloso con diez víctimas de altísimo valor no aparece en esa lista; Gamaredon la encabeza.
+**La contradicción se explica, y de ella sale algo utilizable**, porque no es un error de una
+de las dos fuentes: es lo que ocurre cuando se confunde volumen de detección con alcance de
+amenaza. Gamaredon es, con casi total seguridad, el actor estatal más ruidoso del planeta. Todo
+su arsenal —veintiséis herramientas documentadas— está escrito en VBScript y PowerShell, sin un
+solo binario compilado. Envía 35 campañas de correo dirigido al año. Infecta pendrives y
+unidades de red compartidas creando accesos directos falsos con nombres en ucraniano. Reemplaza
+instaladores de software legítimos en los discos que encuentra. Cada una de esas acciones
+genera detecciones, y las detecciones son lo que el ranking cuenta. Un actor sigiloso con diez
+víctimas de altísimo valor no aparece en esa lista; Gamaredon la encabeza.
 
 La lección es de procedimiento y vale para toda la cartera: **un ranking ordenado por prevalencia de telemetría no es un orden de prioridad defensiva.** Quien lo use como tal pondrá a un actor sin una sola víctima documentada en nuestro hemisferio por delante de los cuatro actores con víctimas chilenas o regionales confirmadas que ya tenemos perfilados.
 

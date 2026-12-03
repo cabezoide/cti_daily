@@ -72,7 +72,11 @@ distribucion: "Informe de cierre: la marca está extinta desde marzo de 2024 y e
 
 ## 2. Resumen ejecutivo
 
-**ALPHV —también llamado BlackCat y Noberus— no existe desde marzo de 2024.** Fue una de las operaciones de extorsión como servicio más activas de su época, el Departamento de Justicia le atribuye *«más de 1.000 víctimas»* en conjunto, y terminó de la forma menos épica posible: desapareciendo con el dinero de sus propios afiliados. Este informe no describe una amenaza vigente. Describe un cierre, y lo hace porque **el cierre sigue produciendo errores**.
+**ALPHV —también llamado BlackCat y Noberus— no existe desde marzo de 2024.** Fue una de las
+operaciones de extorsión como servicio más activas de su época, el Departamento de Justicia le
+atribuye *«más de 1.000 víctimas»* en conjunto, y terminó de la forma menos épica posible:
+desapareciendo con el dinero de sus propios afiliados. ALPHV no es una amenaza vigente, y aun
+así **su cierre sigue produciendo errores**.
 
 El primero es de fechas. El catálogo público que esta cartera usa para medir victimología devuelve, para este actor, 731 entradas con fechas de ataque que llegan hasta **el 3 de junio de 2025**. Si uno se detiene ahí, concluye que la operación siguió golpeando quince meses después de su desaparición. **No es cierto, y la prueba está en el propio registro:** las cinco entradas con fecha posterior a mayo de 2024 fueron todas **descubiertas por el rastreador el 26 de julio de 2023**. Una reclamación no se descubre once meses antes de que exista. Restando las dos fechas —el primero de los ocho correctivos que `CTI-2026-054` dejó escritos— la actividad real termina el 3 de marzo de 2024, que es exactamente cuando la operación se derrumbó.
 

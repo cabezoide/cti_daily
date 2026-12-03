@@ -171,7 +171,10 @@ La operación Akira: su curva de actividad medida, su victimología global y reg
 
 ## E-1. Dónde encaja Akira en el lote de ocho, y por qué la comparación es el aporte
 
-Este informe abre una serie de ocho construida sobre el top 10 de actividad de siete días de un rastreador público, excluidos los dos actores que esta cartera ya tenía. **Los ocho no son comparables, y tratarlos como si lo fueran sería el error que `CTI-2026-042` documentó.** Aplicando los criterios de su `Anexo D`:
+Akira encabeza una serie de ocho actores tomada del top 10 de actividad de siete días de un
+rastreador público, excluidos los dos actores que esta cartera ya tenía. **Los ocho no son
+comparables, y tratarlos como si lo fueran sería el error que `CTI-2026-042` documentó.**
+Aplicando los criterios de su `Anexo D`:
 
 <!-- cti:table highlight="Akira|INC Ransom|sembrado" -->
 

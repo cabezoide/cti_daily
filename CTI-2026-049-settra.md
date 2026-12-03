@@ -226,7 +226,8 @@ La operación `settra`: la estructura y verificabilidad de su catálogo, **el mo
 
 ## E-3. Lo que su catálogo tiene de sólido, y por qué conviene decirlo
 
-Este informe es duro con el modelo de este actor y tiene que ser justo con su catálogo, porque la diferencia con los otros nuevos del lote es grande y es medible:
+El modelo de este actor merece dureza, y su catálogo merece justicia, porque la diferencia con
+los otros nuevos del lote es grande y es medible:
 
 | Medida | `settra` | `n0n` | `pixelleaks` | `curious worm` |
 |---|---|---|---|---|

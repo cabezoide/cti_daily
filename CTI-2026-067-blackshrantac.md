@@ -79,12 +79,10 @@ meses de silencio**. Un mapa comercial de actores fechado el 01-12-2026 la
 sigue listando como actor vivo, y ese desajuste es por sí mismo un dato para
 quien consuma ese mapa.
 
-**Este informe no existe por el actor. Existe por el instrumento que el actor
-dejó accidentalmente a la vista.** Los dos sitios de filtración de
-BLACKSHRANTAC numeran sus objetivos en la propia dirección de la
-reclamación —`…onion/targets/40`—, y ese número es **una regla de medir que no
-depende de nuestra colección ni de la del agregador**: la escribió el
-adversario.
+**Lo más aprovechable de este actor no es su perfil: es el contador que dejó accidentalmente a
+la vista.** Los dos sitios de filtración de BLACKSHRANTAC numeran sus objetivos en la propia
+dirección de la reclamación —`…onion/targets/40`—, y ese número es **una regla de medir que no
+depende de nuestra colección ni de la del agregador**: la escribió el adversario.
 
 **Aplicada, dice tres cosas que se contradicen sólo en apariencia.** Primera:
 las cuarenta y tres entradas que el agregador publica son **treinta y seis
@@ -730,12 +728,11 @@ identidad o servicios remotos expuestos—, que es la lista de las tres
 posibilidades por defecto de cualquier operación de extorsión y por tanto **no
 informa nada sobre ésta**. Queda como `G-2`.
 
-**Y una consecuencia de esto que vale para toda la cartera.** Un expediente
-puede ser valioso sin capa técnica, **si dice con precisión qué hueco tiene**.
-Lo que no puede hacer es **rellenar el hueco con el perfil del género** y
-presentarlo como caracterización del actor, porque entonces el lector recibe
-una ficha que parece específica y es un promedio. **Este informe prefiere la
-tabla de dos filas.**
+**Y una consecuencia de esto que vale para toda la cartera.** Un expediente puede ser valioso
+sin capa técnica, **si dice con precisión qué hueco tiene**. Lo que no puede hacer es
+**rellenar el hueco con el perfil del género** y presentarlo como caracterización del actor,
+porque entonces el lector recibe una ficha que parece específica y es un promedio. **Se
+prefiere la tabla de dos filas.**
 
 ---
 
@@ -932,11 +929,11 @@ extorsión seleccionó dos reguladores sectoriales del Estado en Perú en el mis
 trimestre**, y eso es contexto, no advertencia sobre ellas. **El requisito
 incluye no exagerarlo.**
 
-**`I-3`. Comprobar la última fecha de ataque de todas las entradas del mapa
-comercial de actores antes de volver a usarlo para priorizar.** Este expediente
-demuestra que el mapa puede listar una marca con diez meses y medio de
-silencio, y **el mapa no publica ese campo** (`E-4`). La consulta es una por
-marca y el ciclo de vigilancia ya la hace para la cartera propia.
+**`I-3`. Comprobar la última fecha de ataque de todas las entradas del mapa comercial de
+actores antes de volver a usarlo para priorizar.** Esta marca demuestra que el mapa puede
+listar a quien lleva diez meses y medio en silencio, y **el mapa no publica ese campo**
+(`E-4`). La consulta es una por marca y el ciclo de vigilancia ya la hace para la cartera
+propia.
 
 **`I-4`. Buscar archivo del sitio A entre el 10-10 y el 13-11-2025**, que es
 donde están dieciocho de los cuarenta y seis objetivos perdidos. Es el único

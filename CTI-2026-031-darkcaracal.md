@@ -75,7 +75,16 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR, con el in
 
 **KJ-5.** La afirmación de que en 2026 este actor atacó **«entidades gubernamentales»** en la región andina **no está corroborada por ninguna fuente pública de 2026**. Históricamente sí: el informe de 2018 documenta gobiernos, militares, instituciones financieras y activistas entre los objetivos. Pero el expediente de 2026 nombra **un** sector —comunicaciones— y **un** país —Venezuela—, con señuelos financieros y fiscales en español como único indicio de la selección. Valoramos **posibilidad real** *(45–55 %)* de que haya objetivos gubernamentales regionales en 2026 no publicados. **Confianza: baja.** *Base:* precedente histórico sólido más ausencia total de evidencia contemporánea. Es brecha de colección `G-1`, no hallazgo.
 
-**KJ-6.** La cadena de linaje «Poco RAT → AsioGate → GoCaracal» **no está establecida, y la fuente primaria la niega explícitamente en su tramo final**. Arctic Wolf afirma que **no ha identificado evidencia de que GoCaracal sea un sucesor directo de AsioGate a nivel de código**, y que lo que comparten es un papel funcional dentro de ecosistemas de entrega e infraestructura solapados. La idea de que AsioGate sucede a Poco RAT procede de un agregador, no de Kaspersky. Valoramos **poco probable** *(20–45 %)* que exista una relación de sucesión de código entre estas tres familias. **Confianza: moderada.** *Base:* negación explícita de la fuente que hizo el análisis de código. Esta cartera tiene tres informes que existen porque alguien compuso un solapamiento con una equivalencia (`CTI-2026-017`, `CTI-2026-022`, `CTI-2026-030`): no se añade un cuarto por comodidad narrativa.
+**KJ-6.** La cadena de linaje «Poco RAT → AsioGate → GoCaracal» **no está establecida, y la
+fuente primaria la niega explícitamente en su tramo final**. Arctic Wolf afirma que **no ha
+identificado evidencia de que GoCaracal sea un sucesor directo de AsioGate a nivel de código**,
+y que lo que comparten es un papel funcional dentro de ecosistemas de entrega e infraestructura
+solapados. La idea de que AsioGate sucede a Poco RAT procede de un agregador, no de Kaspersky.
+Valoramos **poco probable** *(20–45 %)* que exista una relación de sucesión de código entre
+estas tres familias. **Confianza: moderada.** *Base:* negación explícita de la fuente que hizo
+el análisis de código. Tres actores de esta serie se documentaron porque alguien confundió un
+solapamiento con una equivalencia (`CTI-2026-017`, `CTI-2026-022`, `CTI-2026-030`): no se añade
+un cuarto por comodidad narrativa.
 
 **KJ-7.** Veintitrés de las veinticuatro direcciones de C2 de GoCaracal están en redes operadas por **Aeza Group**, proveedor designado por la OFAC del Tesoro de EE. UU. el 1 de julio de 2025. Las de Bandook están en **AlexHost**, que la misma fuente describe como proveedor previamente asociado a Dark Caracal. Valoramos **casi con certeza** *(≥99 %)* que la concentración de alojamiento sea una preferencia deliberada y estable del actor, y **muy probable** *(80–95 %)* que el bloqueo por prefijo de esas redes sea defendible en una red corporativa. **Confianza: alta** para la concentración —es un recuento, no un juicio—, **moderada** para la recomendación de bloqueo, que depende del inventario propio. *Base:* anexo de la fuente primaria más el comunicado de designación del Tesoro.
 

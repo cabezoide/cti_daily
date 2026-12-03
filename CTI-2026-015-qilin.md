@@ -1299,19 +1299,51 @@ level: critical
 
 ## 14. Brechas de inteligencia y nuevos requisitos de colección
 
-| # | Brecha | Impacto en el juicio | Requisito propuesto | Prioridad |
-|---|---|---|---|---|
-| G-1 | Sin telemetría propia incorporada | §O-4 sin evaluar; todos los juicios sobre riesgo propio son condicionales | Ejecutar el cuestionario de §O-4 y reemitir como v2.0 con exposición evaluada | **Crítica** |
-| G-2 | Sin visibilidad del vector de acceso inicial en las víctimas chilenas publicadas | KJ-6 no puede precisar si el vector regional coincide con el global o si predomina la fuerza bruta contra VPN | Solicitar al CSIRT Nacional/ANCI, por los canales de intercambio sectorial, el detalle técnico agregado de los incidentes atribuidos a Qilin en Chile | Alta |
-| G-3 | Cifras de víctimas derivadas exclusivamente del sitio de filtración adversario | Sesgo sistemático a la baja: las víctimas que pagan no se publican. Todas las cifras del §E-3 son suelos, no totales | Contrastar con datos de aseguradoras, de firmas de respuesta a incidentes y de notificaciones regulatorias a la ANCI | Alta |
-| G-4 | Sin dato propio de permanencia (tiempo entre acceso e impacto) | KJ-5 descansa en medianas de proveedor de otras geografías y sectores | Instrumentar la medición de permanencia en los próximos ejercicios de respuesta y en simulacros de mesa | Media |
-| G-5 | Discrepancia no resuelta entre trackers (338 vs. 342 en el primer trimestre; 71 vs. 78 en junio) | Impide fijar una serie única con precisión mejor que ±5 % | Fijar Breachsense como serie de referencia por continuidad mensual y documentar el criterio de corte en el procedimiento de la célula | Baja |
-| G-6 | Sin visibilidad de la economía interna del actor ni del volumen real de afiliados | KJ-7 depende de una interpretación económica no corroborada | Colección CLOSINT dirigida en foros y canales donde el actor recluta | Media |
-| G-7 | Cobertura de detección de WSL y de carga de controladores no verificada en nuestra flota | KJ-4 se formula como hipótesis sobre nosotros y no como hecho | Prueba de emulación adversaria (purple team) de las técnicas T1211, T1562.001 y T1202 contra la pila actual | Alta |
-| G-8 | IOC del Anexo A limitados y de 2025 | El Anexo A tiene valor casi nulo como bloqueo preventivo | Suscripción a la fuente de IOC de proveedor con actualización continua; integración en TIP con caducidad automática a 30 días | Media |
-| **G-9** | **No se conoce la fecha de ningún incidente chileno de este actor.** Las 21 reclamaciones chilenas traen la fecha de ataque igual al día de observación, y ese campo es derivado (`CTI-2026-046` §O-3.2) | **`KJ-11`, §E-2.2, §O-6.** Ninguna fecha del expediente sirve para situar un incidente en los plazos de la Ley 21.663, y la cronología regional sólo mide ritmo de publicación | Pedir a la ANCI, por los canales de intercambio sectorial, **las fechas de conocimiento declaradas** de los incidentes notificados y atribuidos a este actor; y en cada reclamación nueva, comprobar si el sitio de filtración publica una fecha propia distinta de la del rastreador | **Alta** |
-| **G-10** | **Siete grupos con reclamación chilena en 2026 no tienen informe en esta cartera**, y entre ellos sólo `Deadlock` tiene más de una víctima (§E-2.2) | No afecta a los juicios de este informe. La cartera cubre **38 de las 46 reclamaciones chilenas del año (82,6 %)**; las ocho restantes (17,4 %) están repartidas en siete grupos, seis de ellos con una sola | Aplicar el triaje del `Anexo D` de `CTI-2026-042` a **`Deadlock`** en la próxima jornada, por ser el único sin informe con dos víctimas chilenas. Los otros seis **no justifican expediente** por ahora: una línea en la lista de vigilancia | **Media** |
-| **G-11** *(nueva en 1.5)* | **No hemos leído en origen el catálogo de vulnerabilidades explotadas de CISA** para confirmar que la vulnerabilidad de VPN de Check Point entró en él por actividad atribuida a este actor | `KJ-2` se revalida apoyándose en la mención de un agregador. Si la entrada del catálogo no cita a Qilin, la revalidación de `KJ-2` queda en una sola fuente | Consultar el catálogo KEV directamente por `CVE-2026-50751` y por `CVE-2026-0257`, y leer la nota de Arctic Wolf en original | Alta |
+| # | Brecha | Impacto en el juicio | Requisito propuesto | Prioridad | |---|---|---|---|---| |
+G-1 | Sin telemetría propia incorporada | §O-4 sin evaluar; todos los juicios sobre riesgo
+propio son condicionales | Ejecutar el cuestionario de §O-4 y reemitir como v2.0 con exposición
+evaluada | **Crítica** | | G-2 | Sin visibilidad del vector de acceso inicial en las víctimas
+chilenas publicadas | KJ-6 no puede precisar si el vector regional coincide con el global o si
+predomina la fuerza bruta contra VPN | Solicitar al CSIRT Nacional/ANCI, por los canales de
+intercambio sectorial, el detalle técnico agregado de los incidentes atribuidos a Qilin en
+Chile | Alta | | G-3 | Cifras de víctimas derivadas exclusivamente del sitio de filtración
+adversario | Sesgo sistemático a la baja: las víctimas que pagan no se publican. Todas las
+cifras del §E-3 son suelos, no totales | Contrastar con datos de aseguradoras, de firmas de
+respuesta a incidentes y de notificaciones regulatorias a la ANCI | Alta | | G-4 | Sin dato
+propio de permanencia (tiempo entre acceso e impacto) | KJ-5 descansa en medianas de proveedor
+de otras geografías y sectores | Instrumentar la medición de permanencia en los próximos
+ejercicios de respuesta y en simulacros de mesa | Media | | G-5 | Discrepancia no resuelta
+entre trackers (338 vs. 342 en el primer trimestre; 71 vs. 78 en junio) | Impide fijar una
+serie única con precisión mejor que ±5 % | Fijar Breachsense como serie de referencia por
+continuidad mensual y documentar el criterio de corte en el procedimiento de la célula | Baja |
+| G-6 | Sin visibilidad de la economía interna del actor ni del volumen real de afiliados |
+KJ-7 depende de una interpretación económica no corroborada | Colección CLOSINT dirigida en
+foros y canales donde el actor recluta | Media | | G-7 | Cobertura de detección de WSL y de
+carga de controladores no verificada en nuestra flota | KJ-4 se formula como hipótesis sobre
+nosotros y no como hecho | Prueba de emulación adversaria (purple team) de las técnicas T1211,
+T1562.001 y T1202 contra la pila actual | Alta | | G-8 | IOC del Anexo A limitados y de 2025 |
+El Anexo A tiene valor casi nulo como bloqueo preventivo | Suscripción a la fuente de IOC de
+proveedor con actualización continua; integración en TIP con caducidad automática a 30 días |
+Media | | **G-9** | **No se conoce la fecha de ningún incidente chileno de este actor.** Las 21
+reclamaciones chilenas traen la fecha de ataque igual al día de observación, y ese campo es
+derivado (`CTI-2026-046` §O-3.2) | **`KJ-11`, §E-2.2, §O-6.** Ninguna fecha del expediente
+sirve para situar un incidente en los plazos de la Ley 21.663, y la cronología regional sólo
+mide ritmo de publicación | Pedir a la ANCI, por los canales de intercambio sectorial, **las
+fechas de conocimiento declaradas** de los incidentes notificados y atribuidos a este actor; y
+en cada reclamación nueva, comprobar si el sitio de filtración publica una fecha propia
+distinta de la del rastreador | **Alta** | | **G-10** | **Siete grupos con reclamación chilena
+en 2026 no tienen informe en esta cartera**, y entre ellos sólo `Deadlock` tiene más de una
+víctima (§E-2.2) | No afecta a los juicios de este informe. **38 de las 46 reclamaciones
+chilenas del año (82,6 %)** quedan cubiertas; las ocho restantes (17,4 %) están repartidas en
+siete grupos, seis de ellos con una sola | Aplicar el triaje del `Anexo D` de `CTI-2026-042` a
+**`Deadlock`** en la próxima jornada, por ser el único sin informe con dos víctimas chilenas.
+Los otros seis **no justifican expediente** por ahora: una línea en la lista de vigilancia |
+**Media** | | **G-11** *(nueva en 1.5)* | **No hemos leído en origen el catálogo de
+vulnerabilidades explotadas de CISA** para confirmar que la vulnerabilidad de VPN de Check
+Point entró en él por actividad atribuida a este actor | `KJ-2` se revalida apoyándose en la
+mención de un agregador. Si la entrada del catálogo no cita a Qilin, la revalidación de `KJ-2`
+queda en una sola fuente | Consultar el catálogo KEV directamente por `CVE-2026-50751` y por
+`CVE-2026-0257`, y leer la nota de Arctic Wolf en original | Alta |
 
 ---
 

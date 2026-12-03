@@ -1583,10 +1583,9 @@ vecinas. **Bloquear la IP exacta, nunca el rango.**
 - **1** confirmada por otras fuentes · **2** probablemente cierta · **3** posiblemente cierta · **4** dudosa · **5** improbable · **6** no evaluable.
 
 > ⚠ **Advertencia sobre la base de fuentes.** Tres de las nueve fuentes son el mismo emisor y
-> cuatro reproducen a ese emisor sin verificarlo. **Este informe tiene una única fuente
-> primaria real.** La convergencia aparente entre medios no es corroboración: es difusión.
-> Todo juicio de nivel técnico hereda esa fragilidad, y por eso G-2 está marcada como brecha
-> crítica en §14.
+> cuatro reproducen a ese emisor sin verificarlo. **Hay una única fuente primaria real.** La
+> convergencia aparente entre medios no es corroboración: es difusión. Todo juicio de nivel
+> técnico hereda esa fragilidad, y por eso G-2 está marcada como brecha crítica en §14.
 
 **Fuente añadida en la revisión v1.2**
 

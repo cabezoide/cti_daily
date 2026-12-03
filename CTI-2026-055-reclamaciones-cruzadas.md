@@ -69,7 +69,9 @@ distribucion: "Método para separar los cuatro fenómenos que se esconden detrá
 
 La fuente evaluada en `CTI-2026-054` ofrece una capacidad que ninguna otra de la cartera tiene: localizar víctimas reclamadas por más de un grupo de extorsión, con la promesa de identificar corredores de acceso compartidos, afiliados operando en varias marcas a la vez y reventa de datos. Devuelve **1.895 agrupaciones** y destaca **706 colisiones en menos de veinticuatro horas**.
 
-Este informe sostiene que la cifra agregada no es interpretable, y no porque la fuente mienta, sino porque **la pregunta está mal planteada**. «Dos grupos reclamaron la misma víctima» describe cuatro situaciones que exigen respuestas distintas y que, mezcladas, se anulan.
+La cifra agregada no es interpretable, y no porque la fuente mienta, sino porque **la pregunta
+está mal planteada**. «Dos grupos reclamaron la misma víctima» describe cuatro situaciones que
+exigen respuestas distintas y que, mezcladas, se anulan.
 
 La primera es la más abundante y la menos interesante: **el mismo sitio de filtración está indexado dos veces** bajo nombres distintos. `hive` y `hiveleak` aparecen juntos en 193 víctimas; `killsec` y `killsecurity` en 141. No hay dos grupos: hay un expediente duplicado. La segunda es el **rebranding sucesivo**, donde un actor se renombra y arrastra su catálogo: `eldorado` se convierte en `blacklock`. La tercera es la **reventa o republicación**, donde un tercero publica parte de lo que otro ya había publicado: `dispossessor` lleva años haciéndolo con material de `lockbit3`. Y la cuarta, la única que corresponde a la promesa del endpoint, es la **colisión genuina**: dos operaciones independientes extorsionando a la misma organización.
 

@@ -59,7 +59,15 @@ distribucion: "Elaborado con el análisis de malware de un fabricante de sistema
 
 **KJ-7.** **El cero de solape con los dos ecosistemas que el fabricante nombra NO refuta su afirmación: es la firma que cabe esperar.** El fabricante dice que el cifrador *«lo despliegan varios grupos, entre ellos un afiliado de los ecosistemas de Lynx e INC»*. Medido contra los catálogos de esas dos marcas —291 y 695 dominios—: **cero víctimas comunes**. Valoramos **probable** *(55–80 %)* que el cero sea **compatible y no contradictorio**, porque un afiliado que despliega un segundo cifrador lo hace **sobre víctimas distintas**: si usara las mismas, estaría cobrando dos veces por la misma intrusión. **Confianza: moderada.** *Base:* §O-5. *Consecuencia de método, y es el tercer sentido del cero de solape que esta cartera registra:* ya no son sólo «no hay sucesión de catálogo» y «marca nueva del mismo operador». El tercero es **«el mismo afiliado con dos cifradores»**, y los tres producen el mismo cero. **El cero de solape no distingue entre ellos y nunca debe leerse como ausencia de relación.**
 
-**KJ-8.** **Los veredictos de gravedad caducan, y hay uno medible.** En junio de 2026, con el sitio recién estrenado y unas ochenta entradas, un proveedor calificó la amenaza de **probablemente baja**. Cinco meses después el expediente tiene **116 entradas**, dos víctimas chilenas, la mayor proporción latinoamericana del lote y un análisis de fabricante de sistema operativo dedicado a su cifrador. Valoramos **casi con certeza** *(≥99 %)* el contraste de cifras. **Confianza: alta.** *Base:* §E-5. *Consecuencia:* un veredicto de gravedad emitido en el **primer mes** de un sitio de filtración mide el sitio, no al actor —que llevaba once meses operando (`KJ-2`)—. Esta cartera fija su caducidad en sesenta días por esta razón, y el caso da la medida de por qué.
+**KJ-8.** **Los veredictos de gravedad caducan, y hay uno medible.** En junio de 2026, con el
+sitio recién estrenado y unas ochenta entradas, un proveedor calificó la amenaza de
+**probablemente baja**. Cinco meses después el expediente tiene **116 entradas**, dos víctimas
+chilenas, la mayor proporción latinoamericana del lote y un análisis de fabricante de sistema
+operativo dedicado a su cifrador. Valoramos **casi con certeza** *(≥99 %)* el contraste de
+cifras. **Confianza: alta.** *Base:* §E-5. *Consecuencia:* un veredicto de gravedad emitido en
+el **primer mes** de un sitio de filtración mide el sitio, no al actor —que llevaba once meses
+operando (`KJ-2`)—. La caducidad se fija en sesenta días por esta razón, y el caso da la medida
+de por qué.
 
 **KJ-9.** **El recuento público se queda corto y las tres cifras de proveedor están por debajo de nuestro histórico.** Las fuentes consultadas dan «más de 80» (julio de 2026), 96 (agosto) y entre 111 y 115 (otoño). Nuestro histórico por grupo del 02-12-2026 tiene **116 entradas y 109 dominios distintos**, con sólo **6** entradas sin dominio y **5** sin país —la mejor completitud de los cuatro expedientes del lote—. Valoramos **casi con certeza** *(≥99 %)* las cifras propias. **Confianza: alta.** *Base:* medición propia del 02-12-2026 sobre el histórico por grupo, frente a tres cifras de cobertura de grado `C3`. *Consecuencia:* por una vez el recuento no plantea problema de duplicados —la duplicación interna es de **una** entrada sobre 110, el 0,9 %— y el intervalo de víctimas distintas es estrecho: **entre 109 y 115**.
 
@@ -73,13 +81,12 @@ distribucion: "Elaborado con el análisis de malware de un fabricante de sistema
 
 <!-- cti:detalle -->
 
-Este expediente llegó a la mesa con un problema de medición antes que con un actor: **el
-55 % de sus entradas se publicó el mismo día**, y los tres instrumentos que esta cartera ha
-construido en cuarenta y ocho horas para decidir si un bloque así es del adversario o del
-agregador **no dicen nada**. El de la tasa no se activa porque el bloque tardó veintitrés
+DEADLOCK trae un problema de medición antes que un perfil: **el 55 % de sus entradas se publicó
+el mismo día**, y las tres señales que distinguen un bloque del adversario de uno del agregador
+**no dicen nada** sobre él. El de la tasa no se activa porque el bloque tardó veintitrés
 minutos. El de las fechas es ciego porque las sesenta y cuatro entradas llevan la fecha de
-ataque al valor por omisión. El de los duplicados da cero porque los sesenta y cuatro
-dominios son nuevos. Es, exactamente, la brecha que el informe de ayer declaró indetectable.
+ataque al valor por omisión. El de los duplicados da cero porque los sesenta y cuatro dominios
+son nuevos. Es, exactamente, la brecha que el informe de ayer declaró indetectable.
 
 **Lo que lo decide no está en el censo.** Está en una pregunta que ningún instrumento hacía:
 **¿cuándo existió el sitio de filtración?** La fuente abierta sitúa la primera observación

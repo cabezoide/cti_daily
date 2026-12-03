@@ -73,53 +73,46 @@ distribucion: "Elaborado con CINCO MEDICIONES PROPIAS fechadas el 02-12-2026: el
 
 <!-- cti:detalle -->
 
-Los tres informes anteriores de esta cartera terminaron, cada uno a su manera, sin nada que
-parchear. Uno midió un actor cuyo vector era un escáner contra aplicaciones web y descubrió
-que el censo de exposición no sirve para eso. El siguiente midió un actor cuyo vector era una
-llamada telefónica y concluyó que no había superficie técnica que contar. **Éste sí la tiene,
-y por eso el informe es, antes que un perfil de actor, el cierre de un método propio.**
+**NIGHTSPIRE es una operación de extorsión doble con cifrador propio escrito en Go, extensión
+`.nspire` y programa de afiliados**, viva desde marzo de 2025 y con veinte meses de actividad
+continua: la última reclamación es del 30-11-2026. Su histórico tiene **369 entradas**, de las
+que 100 no traen dominio, de modo que las víctimas distintas están entre **261 y 361** sin que
+el intervalo pueda estrecharse. La ficha descriptiva que el propio agregador publica de él
+—«más de 250 víctimas»— se queda un 48 % corta respecto de su propio histórico.
 
-El censo de exposición de `CTI-2026-065` llevaba dos informes sin poder aplicarse. Aquí se
-aplica, con ocho huellas distintas para el mismo aparato de red y el control obligatorio de
-país inexistente a cero en las ocho. **Las cuatro huellas que identifican el aparato dan
-entre 2.369 y 4.308 anfitriones en Chile: una dispersión de 1,8.** Frente a los 27, 3, 0, 1,
-0 que dio una aplicación web en el informe de hace dos días, eso es la diferencia entre un
-instrumento y una anécdota.
+**Entra por un aparato de red perimetral, y eso lo convierte en uno de los pocos actores contra
+los que la defensa es parchear algo concreto.** La vía que la fuente abierta le atribuye es la
+explotación de una omisión de autenticación con puntuación **9,6**, incorporada al catálogo
+oficial de vulnerabilidades explotadas el **14-01-2025** y usada como día cero desde noviembre
+de 2024. En Chile hay **entre 2.369 y 4.308 anfitriones alcanzables** de ese producto, contados
+con ocho huellas distintas de las que las cuatro que identifican el aparato convergen en una
+dispersión de 1,8.
 
-De modo que el método tiene ahora tres dominios medidos y la regla se puede escribir con
-precisión: **vale cuando el propio servicio se nombra en su anuncio**, y el banner de un
-aparato se nombra aunque hable por HTTP. No vale cuando la huella es texto en una página.
+**Esa cifra son aparatos alcanzables, no aparatos vulnerables, y la diferencia no se puede
+acotar.** El campo de versión del buscador está **vacío en todo el mundo** para este producto,
+y su filtro por identificador de vulnerabilidad da **cero global**: un cero mundial no es
+ausencia local, es campo inexistente. Conviene subrayarlo porque es justo donde una cifra como
+4.308 se convierte en alarmismo si nadie lo dice. Lo que se mide es superficie de ataque, y
+nunca estado de parche.
 
-**Y tiene un cuarto dominio que es imposible, con el negativo medido y no supuesto.** El
-censo no puede decir cuántos de esos aparatos están al día: el campo de versión del buscador
-está **vacío en todo el mundo** para este producto, y el filtro por identificador de
-vulnerabilidad da **cero global**. Un cero mundial no es ausencia local: es campo
-inexistente. Conviene subrayarlo porque es donde una cifra como 4.308 se convierte en
-alarmismo si nadie lo dice: **son aparatos alcanzables, no aparatos vulnerables**, y el
-subconjunto vulnerable esta cartera no lo puede acotar.
+**Para Chile hay dos víctimas, las dos de 2025 y las dos en servicio esencial**: una de energía
+y servicios públicos, publicada el 10-06-2025, y una de transporte, publicada el 13-04-2025.
+Ninguna en 2026.
 
-**Sobre el actor, lo primero fue comprobar que sus cifras se pueden usar.** Esta cartera ha
-publicado en cuarenta y ocho horas tres instrumentos para detectar cuándo el censo público
-está fechado por el agregador y no por el adversario. Aplicados los tres a este expediente,
-**ninguno se activa**: ningún racimo escribe a más de una entrada por segundo, ninguno
-declara ataques viejos, ninguno republica dominios. Y hay una comprobación independiente que
-lo cierra: **la fecha en que el agregador dio de alta la marca coincide con el día en que la
-fuente abierta dice que se estrenó el sitio de filtración**, así que no había nada anterior
-que rellenar. Es el primer expediente de la cartera que puede declarar su fechado limpio con
-los tres instrumentos a la vez.
+Lo demás de su perfil es ordinario, con dos detalles que merecen nota. **Uno: tiene programa de
+afiliados, y lo dice el título que él mismo puso a uno de sus servicios ocultos**, hoy caído.
+Eso importa porque un programa de afiliados reparte vectores por operador, y explica sin
+suponer mala fe que tres fuentes den tres vías de acceso distintas. **Dos: no es un
+republicador.** Comparte tres víctimas con otras dos de las doscientas veintisiete marcas del
+censo, y en las tres publicó primero; su duplicación interna es del **2,2 %**.
 
-Lo que queda del actor es un perfil de extorsión doble ordinario con dos detalles que
-merecen nota. **Uno: tiene programa de afiliados, y lo dice el título que él mismo puso a uno
-de sus servicios ocultos**, hoy caído. Eso importa porque un programa de afiliados reparte
-vectores por operador y explica sin suponer mala fe que tres fuentes den tres vías de acceso
-distintas. **Dos: no es un republicador.** Comparte tres víctimas con otras dos marcas de las
-doscientas veintisiete del censo, y en las tres publicó primero; su duplicación interna es
-del 2,2 %. En el mismo lote hay un actor cuyo bloque republica el 38 % de su propio catálogo
-viejo, y tener los dos extremos medidos es lo que convierte la observación en escala.
-
-**Para Chile hay dos víctimas, las dos de 2025, en energía y en transporte.** Ninguna en
-2026. Y por una vez la consecuencia defensiva no es un procedimiento sino un parche con
-identificador, fecha de catálogo oficial y dos ramas de producto concretas, que §E-4
+**Sus fechas son suyas y no del agregador, lo que hubo que comprobar antes de usar cualquiera
+de las cifras anteriores.** Ningún racimo de publicación escribe a más de una entrada por
+segundo, ninguno declara ataques de más de noventa días antes y ninguno republica dominios; y
+la fecha en que el agregador dio de alta la marca —12-03-2025— coincide con el día en que la
+fuente abierta dice que se estrenó el sitio de filtración, así que no había nada anterior que
+rellenar. Con eso, la consecuencia defensiva por una vez no es un procedimiento sino un parche
+con identificador, fecha de catálogo oficial y dos ramas de producto concretas, que §E-4
 desarrolla.
 
 ---

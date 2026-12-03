@@ -85,7 +85,13 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR, con el in
 
 ## 2. Resumen ejecutivo
 
-Este informe trata de algo que normalmente no se escribe: **un conjunto de intrusiones sin dueño**. Kaspersky investigaba un incidente en una organización diplomática de Indonesia, encontró un cargador que nadie había documentado, y al buscar más instancias descubrió que lo que parecía un caso aislado era una campaña con víctimas en Taiwán, Hong Kong, Líbano, Siria, Macedonia del Norte, Nepal, Serbia y **Colombia**. Lo llamó StrikeShark, al cargador SharkLoader, y **declaró explícitamente que no lo atribuye a ningún grupo conocido** y que sus objetivos finales siguen bajo investigación.
+Lo que hay aquí es algo que normalmente no se escribe: **un conjunto de intrusiones sin
+dueño**. Kaspersky investigaba un incidente en una organización diplomática de Indonesia,
+encontró un cargador que nadie había documentado, y al buscar más instancias descubrió que lo
+que parecía un caso aislado era una campaña con víctimas en Taiwán, Hong Kong, Líbano, Siria,
+Macedonia del Norte, Nepal, Serbia y **Colombia**. Lo llamó StrikeShark, al cargador
+SharkLoader, y **declaró explícitamente que no lo atribuye a ningún grupo conocido** y que sus
+objetivos finales siguen bajo investigación.
 
 Hay dos cosas que hacen que esto merezca un informe propio, y una de ellas es regional.
 
@@ -293,7 +299,13 @@ No hay serie temporal. La fuente publica una vez, en junio de 2026, y declara se
 
 *Razonamiento de la fuente, en sus términos:* no hay solapamiento de código ni de infraestructura con ningún actor existente, y las técnicas empleadas tampoco encajan con las de actores conocidos. Lo único que apunta a algún sitio es que varias herramientas de reconocimiento —FScan, Searchall, Pillager— fueron desarrolladas por personas identificadas como hablantes de chino en GitHub. **Y la fuente añade la salvedad que convierte su propia valoración en provisional:** subsiste la posibilidad de que otros actores estén utilizando esas mismas herramientas.
 
-*Contraargumento, que aquí no hace falta construir porque la fuente ya lo construyó:* la autoría de una herramienta pública no dice nada sobre quién la usa. FScan es un escáner de red con módulos de explotación, de uso extendidísimo en pruebas de intrusión y en actividad criminal; inferir el idioma del operador a partir del idioma del autor del escáner equivale a inferir la nacionalidad de un conductor a partir de la del fabricante del coche. Esta cartera ya hizo exactamente esta advertencia con Mythic y Poseidon en `CTI-2026-026`, y la hereda aquí literalmente: **la presencia de la herramienta no atribuye**.
+*Contraargumento, que aquí no hace falta construir porque la fuente ya lo construyó:* la
+autoría de una herramienta pública no dice nada sobre quién la usa. FScan es un escáner de red
+con módulos de explotación, de uso extendidísimo en pruebas de intrusión y en actividad
+criminal; inferir el idioma del operador a partir del idioma del autor del escáner equivale a
+inferir la nacionalidad de un conductor a partir de la del fabricante del coche. `CTI-2026-026`
+ya hizo exactamente esta advertencia con Mythic y Poseidon, y se hereda aquí literalmente: **la
+presencia de la herramienta no atribuye**.
 
 ### O-2.1 — Una inflación de confianza, documentada
 

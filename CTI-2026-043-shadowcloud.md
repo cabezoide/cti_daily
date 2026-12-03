@@ -342,7 +342,9 @@ Lo que cada fuente afirma, literalmente:
 
 Son dos bases de atribución **de calidad distinta y ninguna de las dos fuerte**. La concentración horaria es un indicio real pero compatible con una franja que incluye China continental, Taiwán, Hong Kong, Singapur, Malasia, Filipinas y Australia Occidental. El solapamiento geográfico de objetivos es el indicio más débil de todos, porque los objetivos de interés para un servicio son objetivos de interés para varios. Y la coexistencia en la misma víctima que documenta Kaspersky admite al menos tres lecturas, que `O-6` desarrolla.
 
-**Este informe añade una tercera base, independiente de las dos anteriores, y es `KJ-6`.** No es más fuerte que las otras, pero es de otra naturaleza —lingüística y de artefacto de desarrollo, no de telemetría— y por eso suma:
+**Hay una tercera base, independiente de las dos anteriores, y es `KJ-6`.** No es más fuerte
+que las otras, pero es de otra naturaleza —lingüística y de artefacto de desarrollo, no de
+telemetría— y por eso suma:
 
 | Artefacto | Dónde aparece | Lectura |
 |---|---|---|
@@ -353,14 +355,13 @@ Son dos bases de atribución **de calidad distinta y ninguna de las dos fuerte**
 | `C:/Users/user/Desktop/pythonrat/proxytest/Erfrp-0.1/frpc.go` | Ruta de compilación dentro del cliente de proxy en Go | Carpeta de desarrollo llamada `pythonrat` para un proyecto escrito en Go. Sugiere **un banco de trabajo reutilizado** entre proyectos, y el nombre del directorio padre nombra la función: RAT |
 | `C:\src\Dll1\WhatsAppCS\x64\Release\WhatKeyCPP.pdb` | Ruta PDB del módulo extractor de la clave de WhatsApp | `Dll1` es el nombre por omisión que Visual Studio da a un proyecto de DLL. **Indica desarrollo poco disciplinado en los módulos periféricos**, en contraste con la ofuscación cuidada del núcleo |
 
-> ⚠ **El margen que no hay que cruzar.** Todo lo anterior sostiene, como mucho,
-> que **quien escribió este código habla chino y trabaja en una franja horaria
-> compatible con Asia oriental**. No sostiene qué Estado lo patrocina, ni si
-> hay patrocinio, ni qué servicio lo dirige. La cobertura secundaria que titula
-> «hackers vinculados a China» está añadiendo un eslabón que ninguna de las dos
-> fuentes pone. Esta cartera documenta en `CTI-2026-033` un caso idéntico de
-> ascenso de confianza en la cobertura secundaria, y el remedio es el mismo:
-> citar el grado que declara la fuente, no el que resulta más legible.
+> ⚠ **El margen que no hay que cruzar.** Todo lo anterior sostiene, como mucho, que **quien
+> escribió este código habla chino y trabaja en una franja horaria compatible con Asia
+> oriental**. No sostiene qué Estado lo patrocina, ni si hay patrocinio, ni qué servicio lo
+> dirige. La cobertura secundaria que titula «hackers vinculados a China» está añadiendo un
+> eslabón que ninguna de las dos fuentes pone. `CTI-2026-033` documenta un caso idéntico de
+> ascenso de confianza en la cobertura secundaria, y el remedio es el mismo: citar el grado
+> que declara la fuente, no el que resulta más legible.
 
 ### O-2.3 — La tensión con `CTI-2026-017`, y por qué se deja abierta
 
