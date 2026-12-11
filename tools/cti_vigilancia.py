@@ -737,9 +737,14 @@ def escribir_parte(p, ruta_md):
     L.append("| Actores nuevos sin informe | %d |" % len(p["actores_sin_informe"]))
     L.append("| Informes caducados | %d |" % sum(
         1 for r in p["inventario"] if r["vigencia"] == "caducado"))
+    # `por caducar` ES el estado de catorce días o menos: lo define
+    # `cti_build.vigencia()`, que devuelve `vigente` sólo por encima de ese
+    # umbral. Comparar con `vigente` y además filtrar por <= 14 era un cero
+    # estructural: los dos requisitos se excluyen entre sí y el contador no
+    # podía dar otra cosa. Mismo predicado que la sección de abajo, y el 14
+    # deja de estar escrito dos veces.
     L.append("| Informes que caducan en 14 días | %d |" % sum(
-        1 for r in p["inventario"]
-        if r["vigencia"] == "vigente" and (r["dias"] or 999) <= 14))
+        1 for r in p["inventario"] if r["vigencia"] == "por caducar"))
     L.append("")
 
     urg = _lineas_urgente(p)
@@ -842,8 +847,7 @@ def escribir_parte(p, ruta_md):
             L.append("*(y %d más en el JSON)*" % (len(p["actores_sin_informe"]) - 40))
         L.append("")
 
-    prox = [r for r in p["inventario"]
-            if r["vigencia"] in ("vigente", "por caducar") and (r["dias"] or 999) <= 14]
+    prox = [r for r in p["inventario"] if r["vigencia"] == "por caducar"]
     if prox:
         L.append("## Informes que caducan en catorce días o menos")
         L.append("")
