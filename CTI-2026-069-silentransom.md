@@ -2,9 +2,9 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-069"
-version: "1.0"
+version: "1.1"
 tipo: "Perfil de operación de extorsión"
-foco_regional: "Estados Unidos · Latinoamérica y Chile por ausencia estructural, no por azar"
+foco_regional: "Estados Unidos en víctimas · **CORREGIDO en v1.1: Latinoamérica está en este expediente, pero como INFRAESTRUCTURA DE RETRANSMISIÓN y no como víctima** — cinco de las diez direcciones que sirven el sitio de filtración son líneas residenciales de AR, EC, MX y PA · el cero de víctimas sigue siendo estructural"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 autor: "Célula CTI"
 actor: "SILENT RANSOM GROUP · SRG · Luna Moth · Chatty Spider · UNC3753 · `SilentRansomGroup`"
@@ -68,6 +68,12 @@ distribucion: "Elaborado con DOS documentos oficiales del FBI leídos en origina
 **KJ-11.** **Hay TRES marcas distintas en el catálogo cuyo nombre contiene «silent», y la prueba de catálogo las separa sin ambigüedad.** `SilentRansomGroup` (222 entradas, viva), `silent` (6 entradas, del 23-04 al 21-06-2025, muerta) y `SilentVault` (15 entradas, del 19-11 al 25-11-2026, una semana). Aplicada la prueba de `CTI-2026-055`: **cero víctimas comunes en las tres parejas**. Y `silent` **se solapa en el tiempo** con `SilentRansomGroup` —abril a junio de 2025—, que es la firma de operaciones simultáneas distintas y no de sucesión. Valoramos **casi con certeza** *(≥99 %)* que sean tres operaciones sin relación de catálogo. **Confianza: alta** para la separación de catálogo, **no evaluada** para identidad de operador, que es el límite que `CTI-2026-066` `KJ-3` puso al método. *Base:* §O-1.
 
 **KJ-12.** **Su sitio de filtración está en la Internet abierta, sin Tor, y aun así el censo sólo registra el enlace en 58 de 222 entradas.** Las 58 reclamaciones con enlace apuntan todas al mismo dominio, **sin ni un servicio oculto**. Un sitio accesible sin Tor debería recolectarse mejor que uno oculto, no peor. Valoramos **probable** *(55–80 %)* que la carencia sea del agregador y no del actor, y **posible** *(40–60 %)* que refleje la inconsistencia de publicación que declara el FBI. **Confianza: baja-moderada**, y por eso es `G-4` y no un juicio firme. *Base:* medición propia del 02-12-2026 sobre los 222 enlaces de reclamación del histórico, más el nombre del sitio en `FLASH-20260526-01`. *Consecuencia:* el instrumento contador de `CTI-2026-067` tampoco alcanza aquí, porque el enlace no numera, y **la vía de la paginación propia sí sería posible en este caso precisamente porque el sitio es abierto**. Es `I-3`.
+
+**KJ-13 (nuevo en v1.1).** **El sitio de filtración no ha caído: está detrás de flujo rápido de DNS, y por eso un catálogo que lo consulta una vez lo declara caído.** El parte del 09-12-2026 registró `business-data-leaks.com` como «sitio que ha caído». Medido el mismo día: el dominio **responde HTTP 200 con el título `LEAKED DATA`** y 3.222 octetos, su estado registral es `ok`, y resuelve a **diez direcciones `A` simultáneas con TTL de 110 segundos**, cuyo orden rota en cada consulta sobre un conjunto estable —tres consultas separadas devolvieron las mismas diez—. Valoramos **casi con certeza** *(≥99 %)* las mediciones y **muy probable** *(80–95 %)* que la declaración de caída del catálogo sea artefacto de una resolución única contra un conjunto rotatorio. **Confianza: alta.** *Base:* §O-5.1, medición propia reproducible. *Consecuencia:* **es el séptimo modo en que un canal de telemetría de tercero no mide lo que parece**, y el inverso exacto del de `CTI-2026-073`: allí el catálogo decía «disponible» y el título de la página decía que había sido incautada; **aquí el catálogo dice «caído» y la página sirve su catálogo de filtraciones**. El control es el mismo en los dos casos —**leer el título junto con el estado**— y aquí hay que añadirle uno: **reintentar antes de declarar caído un sitio con TTL corto y respuesta múltiple**.
+
+**KJ-14 (nuevo en v1.1). CORRIGE EL ENCUADRE REGIONAL DE ESTE INFORME.** **Latinoamérica sí está en este expediente, pero del lado de la infraestructura: cinco de las diez direcciones que sirven el sitio de filtración son líneas residenciales de la región.** La versión 1.0 concluyó que el cero latinoamericano era estructural y se predecía desde el vector, y **ese juicio sobre las víctimas no se mueve**. Lo que se añade es otra cosa: de las diez direcciones, **`181.46.198.86` (AR) está en un rango cuyo objeto de registro se llama literalmente `Telecentro S.A. - Clientes Residenciales`**, **`186.101.193.110` (EC) en `Clientes NETLIFE Quito gepon - zona 1`** —una red de acceso de fibra al hogar—, **`187.223.233.9` (MX) en espacio de consumo de `Uninet`**, **`190.31.157.41` (AR)** y **`190.141.201.76` (PA, `Cable Onda`)**; fuera de la región, **`176.45.161.71` está en `Riyadh-Residential-Fixed-Broadband` (SA)**, más `212.112.110.243` (KG), `63.143.98.185` (JM), `95.86.30.3` (MK) y `211.202.224.10` (KR). **Y no son sólo respuestas de DNS: las tres latinoamericanas comprobadas sirven el sitio.** Con la cabecera `Host` del dominio, las tres devuelven **HTTP 200 y los mismos 3.222 octetos** que el dominio. Valoramos **casi con certeza** *(≥99 %)* la titularidad y las respuestas, y **muy probable** *(80–95 %)* que sean equipos de consumo comprometidos y no servidores contratados, porque **tres de los diez objetos de rango declaran «residencial» en su propio nombre**. **Confianza: alta.** *Base:* §O-5.1, registro regional más petición con cabecera `Host`. *Consecuencia:* este expediente entra en **el eje del trayecto** de esta cartera —la región como infraestructura de retransmisión y no como objetivo—, y es el caso más limpio de ese eje, porque **el registro lo dice solo**.
+
+**KJ-15 (nuevo en v1.1).** **Las diez direcciones NO son bloqueables, y el dominio sí: es la regla `R1` en su forma más pura.** Bloquear esas diez direcciones **no corta al adversario** —el conjunto rota con TTL de 110 segundos— y **sí corta a hogares y a abonados de fibra de cuatro países de la región**, que son terceros damnificados y no parte de la operación. El indicador útil sigue siendo **el nombre de dominio**, que `A.1` ya publica con bloqueo autorizado y que no cambia. Valoramos **casi con certeza** *(≥99 %)* el razonamiento, porque descansa en la titularidad medida y en la rotación medida. **Confianza: alta.** *Base:* §A.5. *Consecuencia:* las diez van al `Anexo A` con tipo `artefacto` y **prohibición expresa de bloqueo**, igual que los prefijos objetivo de `CTI-2026-044` §X-4; **ninguna entra en `ioc_ipv4.txt`**. Y la detección correcta no es una lista: es **la pregunta de si un equipo de la red resuelve ese dominio**, que `X-4` ya tenía planteada en forma de pregunta.
 
 > **Qué cambiaría estos juicios.** Cuatro falsadores: **(1)** que aparezca una víctima latinoamericana o chilena, lo que no refutaría `KJ-6` —un caso aislado cabe— pero sí obligaría a reabrir `KJ-7` si llega acompañada de llamada en español; **(2)** que se encuentre en el censo un racimo con la firma completa de `KJ-2` que sea demostrablemente publicación real del adversario y no ingesta, lo que refutaría el instrumento; **(3)** que el agregador publique su método de alta de marca y contradiga la lectura de `KJ-4`; **(4)** que el actor empiece a cifrar, lo que invalidaría la clasificación de §E-1 y el modelo de extorsión entero.
 
@@ -683,6 +689,60 @@ muchas víctimas del censo nunca tuvieron página —**posible** *(40–60 %)*�
 > accesible con una petición ordinaria. Es `I-3`, y es el único actor de los 55 del que se
 > puede decir.
 
+## O-5.1 La medición del 9 de diciembre de 2026: el sitio no cayó, y quién lo sirve *(añadida en la versión 1.1)*
+
+El parte del día registró el dominio como **sitio caído**. Lo que se midió a continuación dice
+otra cosa.
+
+<!-- cti:stats -->
+
+| Magnitud | Valor |
+|---|---|
+| Respuesta del dominio | **HTTP 200**, 3.222 octetos |
+| **Título de la página** | **`LEAKED DATA`** |
+| Estado registral | `ok` |
+| Direcciones `A` simultáneas | **10** |
+| **TTL** | **110 segundos** |
+| Conjunto en tres consultas separadas | **el mismo; sólo rota el orden** |
+| Latinoamericanas de las diez | **5** |
+
+### O-5.1.1 Quién sirve el sitio
+
+<!-- cti:table highlight="Clientes Residenciales" -->
+
+| Dirección | País | Objeto de registro | ¿Sirve el sitio? |
+|---|---|---|---|
+| `181.46.198.86` | **AR** | **`Telecentro S.A. - Clientes Residenciales`** | **HTTP 200, 3.222 octetos** |
+| `186.101.193.110` | **EC** | **`Clientes NETLIFE Quito gepon - zona 1`** | **HTTP 200, 3.222 octetos** |
+| `187.223.233.9` | **MX** | `Uninet S.A. de C.V.`, espacio de consumo | **HTTP 200, 3.222 octetos** |
+| `190.31.157.41` | **AR** | `Apolo - Gold Telecom` | no comprobada |
+| `190.141.201.76` | **PA** | `Cable Onda` | no comprobada |
+| `176.45.161.71` | SA | **`Riyadh-Residential-Fixed-Broadband`** | no comprobada |
+| `212.112.110.243` | KG | `AKNET Educational and Science` | no comprobada |
+| `63.143.98.185` | JM | `DIGICEL` | no comprobada |
+| `95.86.30.3` | MK | `INEL` | no comprobada |
+| `211.202.224.10` | KR | sin respuesta del registro | no comprobada |
+
+**Tres de los diez objetos de registro declaran «residencial» en su propio nombre**, y es la
+clase de dato que no admite interpretación: no lo deduce el analista, lo escribió el operador al
+registrar el rango.
+
+<!-- cti:note type="warn" -->
+
+> **Lo que esto prohíbe.** Bloquear estas diez direcciones **no corta al adversario**, porque el
+> conjunto rota con 110 segundos de TTL, **y sí corta a hogares y abonados de fibra de cuatro
+> países de la región**. Van al `Anexo A.5` con prohibición expresa. **El indicador bloqueable
+> sigue siendo el nombre de dominio**, que no ha cambiado.
+
+### O-5.1.2 Qué queda del disparador `I-3`
+
+`I-3` pedía intentar la paginación propia del sitio, por ser el único de los cincuenta y seis
+accesible sin Tor. **Queda parcialmente ejecutado y mejor acotado:** el sitio responde a una
+petición ordinaria, de modo que la vía **es practicable**; y ahora se sabe por qué cualquier
+recolección contra él será intermitente —**el flujo rápido hace fallar una fracción de los
+intentos**—, de modo que el procedimiento necesita reintento y no una sola pasada. `G-2` y `G-4`
+siguen abiertas.
+
 ---
 
 # NIVEL TÁCTICO
@@ -733,6 +793,8 @@ muchas víctimas del censo nunca tuvieron página —**posible** *(40–60 %)*�
 | Exfiltración | T1567 | Exfiltration Over Web Service | `FLASH-20260526-01`, verificada vigente |
 | Exfiltración | T1052.001 | Exfiltration over USB | `FLASH-20260526-01`, verificada vigente |
 | Impacto | T1657 | Financial Theft | `FLASH-20260526-01`, verificada vigente |
+| **Mando y control** | **T1568.001** | **Dynamic Resolution: Fast Flux DNS** | **Medición propia del 09-12-2026** (`KJ-13`): diez direcciones `A` simultáneas con TTL de 110 s sobre un conjunto estable que rota. Verificada vigente en v20.1 |
+| **Mando y control** | **T1090.002** | **Proxy: External Proxy** | **Medición propia del 09-12-2026** (`KJ-14`): tres direcciones residenciales sirven el sitio con la cabecera `Host`, HTTP 200 y 3.222 octetos idénticos. Verificada vigente en v20.1 |
 
 <!-- cti:note type="info" -->
 
@@ -967,6 +1029,24 @@ Dado que no hay indicadores bloqueables, la detección se escribe como preguntas
 |---|---|---|---|---|---|
 | `business-data-leaks[.]com` | `domain` | 2026-05-26 | 2026-12-02 | **Bloqueo y vigilancia autorizados.** Es el sitio de filtración del actor, nombrado por el aviso oficial, y sigue recibiendo reclamaciones | `FLASH-20260526-01`; 58 de las 222 reclamaciones del censo apuntan a él, medición propia del 02-12-2026 |
 
+### A.5 Las diez direcciones que sirven el sitio · ⚠ **NINGUNA ES BLOQUEABLE** *(añadido en la versión 1.1)*
+
+> **Se publican como inventario y como pivote de caza, no como lista de bloqueo.** Tres de los
+> diez objetos de registro dicen «residencial» en su propio nombre: son terceros damnificados.
+> **El indicador bloqueable de este actor sigue siendo el dominio de `A.1`.**
+
+<!-- cti:ioc -->
+
+| Indicador | Tipo | Primera obs. | Última obs. | Acción permitida | Base |
+|---|---|---|---|---|---|
+| `181.46.198.86` · `190.31.157.41` | `artefacto` | 2026-12-09 | 2026-12-09 | ⚠ **NUNCA bloqueo.** Líneas residenciales argentinas; la primera en un rango llamado `Clientes Residenciales`. **Sólo inventario y notificación al operador** | Medición propia, `KJ-14` |
+| `186.101.193.110` | `artefacto` | 2026-12-09 | 2026-12-09 | ⚠ **NUNCA bloqueo.** Rango `Clientes NETLIFE Quito gepon - zona 1`, fibra al hogar en Ecuador. **Sólo inventario y notificación** | Medición propia, `KJ-14` |
+| `187.223.233.9` | `artefacto` | 2026-12-09 | 2026-12-09 | ⚠ **NUNCA bloqueo.** Espacio de consumo de `Uninet` en México. **Sólo inventario y notificación** | Medición propia, `KJ-14` |
+| `190.141.201.76` | `artefacto` | 2026-12-09 | 2026-12-09 | ⚠ **NUNCA bloqueo.** `Cable Onda`, Panamá. **Sólo inventario** | Medición propia, `KJ-14` |
+| `176.45.161.71` · `212.112.110.243` · `63.143.98.185` · `95.86.30.3` · `211.202.224.10` | `artefacto` | 2026-12-09 | 2026-12-09 | ⚠ **NUNCA bloqueo.** Las cinco de fuera de la región; la primera en un rango llamado `Riyadh-Residential-Fixed-Broadband`. **Sólo inventario** | Medición propia, `KJ-14` |
+| **Resolución a diez direcciones con TTL de 110 s** | `pattern` | 2026-12-09 | 2026-12-09 | **El indicador de conducta, y el duradero**: respuesta múltiple con TTL corto sobre conjunto rotatorio. **Caza en registros de DNS recursivo**, que es donde se ve sin depender de ninguna dirección | Medición propia, `KJ-13` |
+| **Una resolución única que falla NO es un sitio caído** | `pattern` | 2026-12-09 | — | **Control de colección obligatorio**: reintentar antes de declarar caído un sitio con TTL corto y respuesta múltiple. El catálogo lo declaró caído el mismo día en que servía su portada | Medición propia, `KJ-13` |
+
 ### A.2 Herramientas legítimas — NO BLOQUEABLES
 
 <!-- cti:ioc -->
@@ -1090,6 +1170,7 @@ de proveedor sin fuente primaria.
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| **1.1** | **2026-12-09** | **El sitio que el catálogo dio por caído está vivo, y quien lo sirve son líneas residenciales de la región.** `KJ-13`: el parte del día registró `business-data-leaks.com` como sitio caído y el dominio **responde HTTP 200 con el título `LEAKED DATA`**, estado registral `ok` y **diez direcciones `A` simultáneas con TTL de 110 segundos** que rotan sobre un conjunto estable; **es el séptimo modo en que un canal de telemetría de tercero no mide lo que parece, y el inverso exacto del de `CTI-2026-073`** —allí «disponible» con título de incautación, aquí «caído» sirviendo su portada—, con el control nuevo de **reintentar antes de declarar caído un sitio con TTL corto y respuesta múltiple**. `KJ-14` **corrige el encuadre regional del propio informe**: el cero de víctimas latinoamericanas sigue siendo estructural y no se toca, **pero cinco de las diez direcciones que sirven el sitio son líneas residenciales de AR, EC, MX y PA**, y **tres de los diez objetos de registro dicen «residencial» en su propio nombre** —`Telecentro S.A. - Clientes Residenciales`, `Clientes NETLIFE Quito gepon - zona 1` y `Riyadh-Residential-Fixed-Broadband`—; **las tres latinoamericanas comprobadas sirven el sitio**, con la cabecera `Host` devuelven HTTP 200 y los mismos 3.222 octetos, de modo que son retransmisión y no sólo respuesta de DNS, y el expediente entra en **el eje del trayecto** de la cartera. `KJ-15`: **las diez NO son bloqueables y el dominio sí** —bloquearlas no corta al adversario, porque el conjunto rota cada 110 segundos, y sí corta a hogares de cuatro países—, de modo que van a `A.5` con prohibición expresa y **ninguna entra en `ioc_ipv4.txt`**. Se añaden §O-5.1 con sus dos apartados, `A.5` y **dos filas a la matriz ATT&CK, `T1568.001` y `T1090.002`, las dos verificadas vigentes en v20.1**. El disparador **`I-3` queda parcialmente ejecutado**: el sitio es accesible con petición ordinaria, de modo que la paginación propia es practicable, y ahora se sabe que exige reintento; `G-2` y `G-4` siguen abiertas. **Caducidad NO extendida**, sigue en 2027-02-01: se corrige un encuadre y se añade infraestructura, **y no se revalida ningún juicio de capacidad** |
 | **1.0** | **2026-12-02** | Primera emisión. Doce juicios. Segundo instrumento de detección de relleno del censo, con calibración sobre 238 racimos y control positivo recuperado de `CTI-2026-064`. Autocorrección del alcance del instrumento de `CTI-2026-068`, publicado el mismo día. Medida de que 21 de 227 marcas tienen su mayor día de publicación en su fecha de alta. Desambiguación de las tres marcas con «silent». Lectura estructural del cero latinoamericano a partir del vector. Contraste de higiene entre dos avisos del mismo emisor oficial. Tercer modo de desviación de un mapa ATT&CK: la asignación de táctica no canónica, en tres de las nueve filas del aviso |
 
 ## Anexo H — Relación con el resto de la cartera

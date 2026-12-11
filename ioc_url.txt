@@ -123,6 +123,8 @@ email.gov.in.indiangov.download
 email.gov.in.ministryofdefenceindia.org
 email.gov.in.modindia.link
 emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion
+emprdr4p7iwlhpky33tswt3k2qdeljyjcdpoysabudmmrz4z32laexad.onion
+emprdrcfhpvym7uwqvxky6ympquibzxfxuor6qeexk7lz3sxz5t2ubqd.onion
 envio01.ddns.net
 envio07.duckdns.org
 envio1010.duckdns.org
@@ -322,6 +324,7 @@ mod.gov.in.modpersonnel.support
 modgovindia.space
 molejo.online
 monday.report
+morke.ru
 moscovatech.com
 ms-record.com
 ms-record.top

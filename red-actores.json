@@ -2250,9 +2250,9 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-044",
-   "d": "La red de bots con el récord mundial de DDoS publicado: 31,4 Tbps —las fuentes discrepan entre noviembre y diciembre de 2025—, de clase TurboMirai, con estimaciones de 1 a 4 millones de dispositivos. Kimwolf es la variante para Android que usa su funcionalidad de DDoS.",
+   "d": "Red de bots del récord mundial de DDoS publicado, 31,4 Tbps, de clase TurboMirai, con estimaciones de 1 a 4 millones de dispositivos. Kimwolf es su variante para Android. Una operación policial internacional desarticuló su mando y control en marzo de 2026.",
    "a": "proveedor",
-   "af": "CONTRASTE MEDIDO: a la red del récord mundial le medimos sólo 792 eventos acumulados, frente a los 444.728 de Liso."
+   "af": "RECONSTITUIDA: nueve meses después de la operación policial se le miden veinte direcciones de mando y control nuevas en un día, en el mismo sistema autónomo y con el mismo reparto, ni un bloque /24 repetido."
   },
   {
    "id": "akira",
@@ -2783,6 +2783,63 @@
    "d": "Colectivo hacktivista que giro a extorsion en 2023 y abrio plataforma de afiliados con reparto del 88 %. Incautada a finales de septiembre de 2026. Su espejo responde y el titulo de la pagina es que ha sido incautado. Una chilena, en sanidad. La India es su segundo pais con el 17,5 %.",
    "a": "propio",
    "af": "Medicion propia del 02-12-2026: 286 entradas frente a 151 del fichero anual, cese el 18-09-2026 con control de recolección viva, y el declive precede a la operacion policial: 14,8 entradas al mes en 2024 y 3,1 en 2026."
+  },
+  {
+   "id": "emperador",
+   "l": "Emperador · Imperialis",
+   "t": "crimen",
+   "p": "ru",
+   "r": "CTI-2026-074",
+   "d": "Extorsion por cifrado aparecida en agosto de 2026. 70 reclamaciones en cuatro meses, cero chilenas y 20 % latinoamericanas con Brasil 8. Cifrador en Rust con ChaCha20 y clave fija por compilacion. Contacta por correo y mensajeria anonima, sin portal de victima.",
+   "a": "-",
+   "af": "Origen CEI de BAJA confianza: su cifrador excluye doce paises de la region, y su dominio de contacto mas usado es un .ru propio registrado el 17-08-2025, un año antes de su primera victima. Dos indicios baratos no suman uno caro."
+  },
+  {
+   "id": "systemkiller",
+   "l": "SystemKiller",
+   "t": "herramienta",
+   "p": "ru",
+   "r": "CTI-2026-074",
+   "d": "Matador de defensas. Lleva un controlador firmado por Microsoft cifrado con XOR en su seccion de datos, lo carga como servicio de nucleo y termina procesos desde modo nucleo. Tabla de 1.210 objetivos por FNV-1a de 64 bits, de la que se conoce el 11,4 %. Bucle de cinco segundos.",
+   "a": "proveedor",
+   "af": "Medicion propia del 09-12-2026: sus dos hashes publicados NO tienen expediente en VirusTotal."
+  },
+  {
+   "id": "defenderkiller",
+   "l": "DefenderKiller",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-074",
+   "d": "Proyecto publico que convirtio el abuso del controlador en herramienta, con el controlador dentro del repositorio. Creado el 29-06-2026. SystemKiller es una extension suya: mismo controlador, misma carga, mismo montaje de registro. Hasta el bucle es su sugerencia escrita.",
+   "a": "proveedor"
+  },
+  {
+   "id": "ksldriver",
+   "l": "KSLDriver.sys",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-074",
+   "d": "Controlador de apoyo de Microsoft Defender, LEGITIMO y con firma valida de Microsoft, version 1.1.0013.0 de 2011. Se abusa redirigiendo su comprobacion de proceso autorizado en el registro. NO es un indicador de bloqueo: 67 de 69 motores no lo señalan.",
+   "a": "oficial",
+   "af": "Firma verificada en consulta propia a VirusTotal del 09-12-2026: Microsoft Corporation, Microsoft Code Signing PCA, Microsoft Root Authority. Producto Microsoft Malware Protection."
+  },
+  {
+   "id": "chisel",
+   "l": "Chisel",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-074",
+   "d": "Herramienta publica de tunelizacion sobre HTTP, de uso legitimo en administracion y pruebas de intrusion. Desplegada en las dos organizaciones del incidente. Su hash figura en la lista de indicadores y NO es un artefacto del adversario.",
+   "a": "proveedor"
+  },
+  {
+   "id": "netbird",
+   "l": "NetBird",
+   "t": "servicio",
+   "p": "-",
+   "r": "CTI-2026-074",
+   "d": "Red privada virtual de malla sobre WireGuard, producto comercial legitimo, usada como acceso remoto persistente. No se bloquea el servicio sin decision de politica: puede estar en uso legitimo.",
+   "a": "proveedor"
   }
  ],
  "aristas": [
@@ -4819,6 +4876,42 @@
    "lynxactor",
    "vinculado",
    "inferido"
+  ],
+  [
+   "emperador",
+   "systemkiller",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "emperador",
+   "chisel",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "emperador",
+   "netbird",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "systemkiller",
+   "ksldriver",
+   "abusa",
+   "proveedor"
+  ],
+  [
+   "systemkiller",
+   "defenderkiller",
+   "deriva",
+   "proveedor"
+  ],
+  [
+   "defenderkiller",
+   "ksldriver",
+   "abusa",
+   "proveedor"
   ]
  ],
  "_evidencia": {

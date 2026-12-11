@@ -2,20 +2,20 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-071"
-version: "1.0"
+version: "1.1"
 tipo: "Perfil de operación de extorsión"
-foco_regional: "Chile con DOS víctimas medidas · Latinoamérica 15 de 116, la mayor proporción del lote"
+foco_regional: "Chile con CERO víctimas medidas, corregido el 06-12-2026 · Latinoamérica 13 de 116, la SEGUNDA proporción del lote"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 autor: "Célula CTI"
 actor: "DEADLOCK · DeadLock · `Deadlock`"
 fecha: "2026-12-02"
 caduca: "2027-01-31"
-distribucion: "Elaborado con el análisis de malware de un fabricante de sistema operativo del 10-08-2026 leído en original, más CUATRO MEDICIONES PROPIAS fechadas el 02-12-2026: el histórico completo por grupo (116 entradas), las tres señales de fechado habituales aplicadas a la vez, el solape cruzado contra las 227 marcas del censo y los históricos de otros tres actores, y la telemetría viva de espejos. **Este actor operó once meses antes de tener sitio donde publicar —cifrador visto en julio de 2025, sitio estrenado en junio de 2026—, de modo que su primer bloque grande es acumulado por construcción, y ninguna de las tres señales de relleno habituales decide ese día.** **La frase geográfica del fabricante —«más de la mitad de las víctimas en Europa»— describe ese volcado y no la operación en curso: el bloque es 59 % europeo y el resto de sus reclamaciones el 33 %.** **El catálogo público declara DOS espejos donde el fabricante publica CINCO: la telemetría de tercero está incompleta en un 60 % para este actor.** **Y su cero de solape con los dos ecosistemas que el fabricante nombra NO refuta esa afirmación: es la firma esperada de un afiliado que despliega un segundo cifrador.** La colección se disparó al revisar un mapa de priorización de un proveedor comercial de inteligencia; ese mapa NO se cita como fuente y ninguna afirmación se apoya en él, conforme a `CTI-2026-031` §B.1, y el nombre propietario con que ese proveedor rotula a este actor NO se reproduce. **ADVERTENCIA: las dos direcciones de contrato y los seis puntos de acceso a la cadena de bloques del `Anexo A` NO son bloqueables: los puntos de acceso son infraestructura pública compartida por toda la red.** Difusión libre, conservando la atribución y las salvedades de §3."
+distribucion: "**CORRECCIÓN MAYOR del 06-12-2026 (v1.1): este actor NO tiene víctimas chilenas. Las dos que la v1.0 publicaba en su título, en su `KJ-5` y en su veredicto de relevancia describen, según el campo de descripción de la MISMA entrada del censo que las etiqueta de chilenas, una empresa de Bucaramanga (Colombia) y un fabricante de tuberías de Indonesia.** La proporción latinoamericana baja de 15 de 116 (12,9 %) a 13 de 116 (11,2 %), y con ella cae la afirmación de que es la mayor del lote: `CTI-2026-072` mide 14,6 % y es la mayor. **La misma lectura refuerza `KJ-3`: una tercera entrada etiquetada de argentina es española, de modo que el bloque del 10-07-2026 es 61 % europeo y no 59 %, y la frase del fabricante que `KJ-3` corrige queda aún mejor descrita como instantánea del volcado.** Se añade `KJ-11` con el alcance medido del defecto en el censo entero. Caducidad NO extendida: no se han revalidado los juicios técnicos. Elaborado con el análisis de malware de un fabricante de sistema operativo del 10-08-2026 leído en original, más CUATRO MEDICIONES PROPIAS fechadas el 02-12-2026: el histórico completo por grupo (116 entradas), las tres señales de fechado habituales aplicadas a la vez, el solape cruzado contra las 227 marcas del censo y los históricos de otros tres actores, y la telemetría viva de espejos. **Este actor operó once meses antes de tener sitio donde publicar —cifrador visto en julio de 2025, sitio estrenado en junio de 2026—, de modo que su primer bloque grande es acumulado por construcción, y ninguna de las tres señales de relleno habituales decide ese día.** **La frase geográfica del fabricante —«más de la mitad de las víctimas en Europa»— describe ese volcado y no la operación en curso: el bloque es 59 % europeo y el resto de sus reclamaciones el 33 %.** **El catálogo público declara DOS espejos donde el fabricante publica CINCO: la telemetría de tercero está incompleta en un 60 % para este actor.** **Y su cero de solape con los dos ecosistemas que el fabricante nombra NO refuta esa afirmación: es la firma esperada de un afiliado que despliega un segundo cifrador.** La colección se disparó al revisar un mapa de priorización de un proveedor comercial de inteligencia; ese mapa NO se cita como fuente y ninguna afirmación se apoya en él, conforme a `CTI-2026-031` §B.1, y el nombre propietario con que ese proveedor rotula a este actor NO se reproduce. **ADVERTENCIA: las dos direcciones de contrato y los seis puntos de acceso a la cadena de bloques del `Anexo A` NO son bloqueables: los puntos de acceso son infraestructura pública compartida por toda la red.** Difusión libre, conservando la atribución y las salvedades de §3."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-071
 ## DEADLOCK: el cifrador que guarda su sitio en una cadena de bloques pública, y el volcado de sesenta y cuatro que ningún instrumento decidía
-### Dos víctimas chilenas, la mayor proporción latinoamericana del lote, y once meses operando antes de tener sitio donde publicar
+### Ninguna víctima chilena —las dos que se le atribuían son colombiana e indonesia—, la segunda proporción latinoamericana del lote, y once meses operando antes de tener sitio donde publicar
 
 ---
 
@@ -26,14 +26,14 @@ distribucion: "Elaborado con el análisis de malware de un fabricante de sistema
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-071` |
-| Versión | **1.0 — 2026-12-02** |
+| Versión | **1.1 — 2026-12-06** |
 | Clasificación | `TLP:CLEAR` · `PAP:WHITE` |
 | Tipo | Perfil de operación de extorsión |
 | Actor | **`DEADLOCK`**. El catálogo no le declara alias. **Y no es exactamente un grupo:** el fabricante que lo analizó dice que su cifrador *«lo despliegan varios grupos»*, de modo que la marca designa un **programa de cifrado compartido** y no un equipo |
 | Lo que la distingue | **Guarda la dirección de su servidor de conversación y el contenido de su blog de filtraciones en dos contratos de una cadena de bloques pública.** No hay dominio que incautar: el contenido se lee con una llamada de sólo lectura a cualquiera de seis puntos de acceso públicos. En este mismo lote hay un actor cuyo sitio **sí** fue incautado, y los dos juntos son el argumento de §E-4 |
-| Foco regional | **Chile: DOS víctimas medidas**, tecnología y manufactura, las dos de julio de 2026. **Latinoamérica: 15 de 116 (12,9 %), la mayor proporción de los cuatro actores del lote.** Y el cifrador **se autodestruye en sistemas con idioma ruso, de la Comunidad de Estados Independientes y algunos de Oriente Medio: el español NO está excluido** |
+| Foco regional | **Chile: CERO víctimas medidas.** Las dos que la v1.0 contaba son, por la descripción de su propia entrada, colombiana e indonesia (`KJ-5`, `KJ-11`). **Latinoamérica: 13 de 116 (11,2 %), la SEGUNDA proporción del lote tras el 14,6 % de `CTI-2026-072`.** Y el cifrador **se autodestruye en sistemas con idioma ruso, de la Comunidad de Estados Independientes y algunos de Oriente Medio: el español NO está excluido** |
 | Horizonte | **Operativo: campaña viva y joven.** Primera entrada el 15-06-2026, última el 01-12-2026. **Cinco meses y medio de sitio**, sobre once meses previos de operación sin él |
-| Caducidad | **2027-01-31 (60 días).** Las dos direcciones de contrato de §X-3 son permanentes por naturaleza de la cadena; lo que caduca es el reparto geográfico de §O-4 |
+| Caducidad | **2027-01-31 (60 días), NO extendida por la v1.1:** la corrección es de victimología y no revalida ningún juicio técnico. Las dos direcciones de contrato de §X-3 son permanentes por naturaleza de la cadena; lo que caduca es el reparto geográfico de §O-4 |
 | Origen de los datos | **Análisis de malware de un fabricante de sistema operativo del 10-08-2026, leído en original**, más **cuatro mediciones propias del 02-12-2026**: histórico por grupo (116 entradas), los tres instrumentos a la vez, solape cruzado contra 227 marcas más tres históricos completos, y telemetría de espejos |
 | Relación con otros informes | **Aporta el cuarto discriminante de fechado**, que decide lo que `CTI-2026-068`, `CTI-2026-069` y `CTI-2026-070` dejaban indecidible. **Conecta con `CTI-2026-047`**: el fabricante atribuye el despliegue a un afiliado de los dos ecosistemas que aquel informe cubre, y §O-5 mide qué se espera de eso. Comparte una víctima con `CTI-2026-014`, una con `CTI-2026-042` y una con `CTI-2026-046` |
 | Paquete legible por máquina | Las tablas `cti:ioc` del `Anexo A` alimentan `ioc_index.csv`. **Dos direcciones de contrato con tipo `artefacto` y acción «prohibido bloquear»**, cinco dominios y espejos, un `sha256`, los nombres de nota como `filename` y las conductas del cifrador como `pattern`. **Los seis puntos de acceso a la cadena van con prohibición expresa de bloqueo** y se explica por qué en §A.5 |
@@ -53,7 +53,7 @@ distribucion: "Elaborado con el análisis de malware de un fabricante de sistema
 
 **KJ-4.** **No hay dominio que incautar, y eso está diseñado así.** El fabricante documenta **dos contratos** en una cadena de bloques pública: uno guarda la dirección del servidor de conversación con la víctima y otro **guarda las entradas del blog de filtraciones del actor**. La página de recuperación que se deja en el equipo cifrado lee los dos con llamadas de **sólo lectura** contra **seis puntos de acceso públicos**, sin necesidad de monedero. Su propia frase es que así evita *«infraestructura basada en dominios que puede ser incautada o retirada»*. Valoramos **casi con certeza** *(≥99 %)* el diseño, porque las direcciones de contrato están publicadas y son verificables por cualquiera. **Confianza: alta.** *Base:* §X-3. *Consecuencia:* **la contramedida clásica —incautar el sitio— no se puede aplicar a la parte del sistema que está en la cadena**, y §E-4 desarrolla qué queda.
 
-**KJ-5.** **Hay dos víctimas chilenas, y el cifrador no excluye el español.** `www.hasltda.com`, clasificada en tecnología, publicada el 27-07-2026; y `vinilon.com`, manufactura, el 25-07-2026. Las dos dentro del mes del volcado. Y el análisis del fabricante documenta que el cifrador **se autodestruye** al detectar identificadores de idioma ruso, de la Comunidad de Estados Independientes y algunos de Oriente Medio: **el español no figura en la lista de exclusión**. Valoramos **casi con certeza** *(≥99 %)* las dos reclamaciones y la lista de exclusión, **no evaluada** la veracidad de las reclamaciones. **Confianza: alta.** *Base:* §O-4 y §T-1. *Consecuencia:* la proporción latinoamericana de este actor —**12,9 %, la mayor del lote**— es coherente con un cifrador que no tiene ninguna razón programada para evitar la región.
+**KJ-5.** **Este actor no ha reclamado ninguna víctima chilena, y su cifrador sigue sin excluir el español.** Las dos entradas que la v1.0 de este informe daba por chilenas describen, en el campo de descripción de la misma entrada que las etiqueta de Chile, **una empresa de Bucaramanga (Colombia)** y **un fabricante de tuberías de Indonesia**; ninguna de las dos lleva dominio `.cl`. El reparto corregido deja Chile en **cero** y Colombia en **dos**. Lo que no cambia es el programa: el análisis del fabricante documenta que el cifrador **se autodestruye** al detectar identificadores de idioma ruso, de la Comunidad de Estados Independientes y algunos de Oriente Medio, y **el español no figura en la lista de exclusión**. Valoramos **casi con certeza** *(≥99 %)* que las dos reclamaciones no sean chilenas, porque las dos descripciones son explícitas y proceden de la propia fuente que las etiquetó mal, y **casi con certeza** *(≥99 %)* la lista de exclusión, que es del análisis en original. **Confianza: alta.** *Base:* §O-4.1 y §T-1, remedición propia del 06-12-2026. *Consecuencia:* la región sigue dentro del alcance por diseño del programa —nada en él la evita—, pero **esa afirmación ya no se apoya en ninguna víctima chilena, sino sólo en la lista de exclusión y en el 11,2 % latinoamericano**, y la relevancia chilena de §3.5 baja de MEDIO a BAJO.
 
 **KJ-6.** **El catálogo público declara dos espejos donde el fabricante publica cinco: la telemetría de tercero está incompleta en un 60 % para este actor.** El catálogo registra un servicio oculto y un dominio de Internet abierta. El análisis del fabricante nombra esos dos **más tres dominios de Internet abierta que el catálogo no tiene**. Valoramos **casi con certeza** *(≥99 %)* la discrepancia, porque son dos listas publicadas y comparables. **Confianza: alta.** *Base:* §X-4. *Consecuencia:* quien vigile a este actor **sólo** por la telemetría del agregador está ciego a tres quintas partes de sus puntos de publicación. Es una medida concreta de un límite que esta cartera venía afirmando en general.
 
@@ -61,8 +61,8 @@ distribucion: "Elaborado con el análisis de malware de un fabricante de sistema
 
 **KJ-8.** **Los veredictos de gravedad caducan, y hay uno medible.** En junio de 2026, con el
 sitio recién estrenado y unas ochenta entradas, un proveedor calificó la amenaza de
-**probablemente baja**. Cinco meses después el expediente tiene **116 entradas**, dos víctimas
-chilenas, la mayor proporción latinoamericana del lote y un análisis de fabricante de sistema
+**probablemente baja**. Cinco meses después el expediente tiene **116 entradas**, la segunda
+proporción latinoamericana del lote y un análisis de fabricante de sistema
 operativo dedicado a su cifrador. Valoramos **casi con certeza** *(≥99 %)* el contraste de
 cifras. **Confianza: alta.** *Base:* §E-5. *Consecuencia:* un veredicto de gravedad emitido en
 el **primer mes** de un sitio de filtración mide el sitio, no al actor —que llevaba once meses
@@ -71,9 +71,11 @@ de por qué.
 
 **KJ-9.** **El recuento público se queda corto y las tres cifras de proveedor están por debajo de nuestro histórico.** Las fuentes consultadas dan «más de 80» (julio de 2026), 96 (agosto) y entre 111 y 115 (otoño). Nuestro histórico por grupo del 02-12-2026 tiene **116 entradas y 109 dominios distintos**, con sólo **6** entradas sin dominio y **5** sin país —la mejor completitud de los cuatro expedientes del lote—. Valoramos **casi con certeza** *(≥99 %)* las cifras propias. **Confianza: alta.** *Base:* medición propia del 02-12-2026 sobre el histórico por grupo, frente a tres cifras de cobertura de grado `C3`. *Consecuencia:* por una vez el recuento no plantea problema de duplicados —la duplicación interna es de **una** entrada sobre 110, el 0,9 %— y el intervalo de víctimas distintas es estrecho: **entre 109 y 115**.
 
-**KJ-10.** **El cifrador está diseñado para no llamar la atención de la vigilancia de rendimiento, y eso es una pérdida de detección.** El análisis documenta **limitación por recursos**: el cifrado se pausa cuando el uso de memoria pasa del **29 %** o la carga de procesador del **70 %**. Valoramos **casi con certeza** *(≥99 %)* el dato, que es del análisis en original. **Confianza: alta.** *Consecuencia defensiva:* la señal clásica de un cifrado en curso —un equipo al cien por cien de procesador— **este cifrador la evita a propósito**. Quien dependa de alertas de rendimiento para detectar cifrado no verá este. Lo que sí deja: borrado de registros de sucesos, vaciado de la papelera y **desactivación de los servicios de copia de seguridad y de instantáneas**, que son tres señales anteriores al cifrado.
+**KJ-10.** **El cifrador está diseñado para no llamar la atención de la vigilancia de rendimiento, y eso es una pérdida de detección.** El análisis documenta **limitación por recursos**: el cifrado se pausa cuando el uso de memoria pasa del **29 %** o la carga de procesador del **70 %**. Valoramos **casi con certeza** *(≥99 %)* el dato, que es del análisis en original. **Confianza: alta.** *Base:* §T-1, análisis del fabricante leído en original. *Consecuencia defensiva:* la señal clásica de un cifrado en curso —un equipo al cien por cien de procesador— **este cifrador la evita a propósito**. Quien dependa de alertas de rendimiento para detectar cifrado no verá este. Lo que sí deja: borrado de registros de sucesos, vaciado de la papelera y **desactivación de los servicios de copia de seguridad y de instantáneas**, que son tres señales anteriores al cifrado.
 
-> **Qué cambiaría estos juicios.** Cuatro falsadores: **(1)** que aparezca una víctima compartida con cualquiera de los dos ecosistemas nombrados, lo que convertiría `KJ-7` en afirmación positiva en vez de compatibilidad; **(2)** que la fecha de primera observación del cifrador se corrija y resulte posterior al estreno del sitio, lo que derrumbaría `KJ-2` y con él el cuarto discriminante; **(3)** que los contratos de la cadena dejen de responder, lo que indicaría que la infraestructura sí era alcanzable; **(4)** que la proporción latinoamericana caiga a cero en los próximos dos meses, lo que haría de `KJ-5` una coincidencia del volcado.
+**KJ-11.** **Dos de cada veinticinco reclamaciones que este actor y sus pares presentan como de un país prioritario describen una organización de otro país.** Medido sobre el censo de 2026 completo: de **661 entradas etiquetadas con uno de los seis países prioritarios, 57 —el 8,6 %— llevan una descripción que nombra un país distinto**. El reparto: México 11,6 %, Perú 11,6 %, Argentina 9,3 %, **Chile 8,3 %**, Colombia 7,7 %, Brasil 6,0 %. Para Chile son **al menos 6 de 48**, y dos de esas seis son las de este expediente. El discriminante más barato es el cruce de dos campos: de las 48 entradas etiquetadas de Chile, **13 tienen a la vez dominio `.cl` y descripción que nombra Chile** —y ninguna de ésas ha fallado—, mientras que **17 no tienen ni lo uno ni lo otro** y es en ese cuadrante donde están todas las fallidas encontradas. Valoramos **casi con certeza** *(≥99 %)* las seis de Chile, porque cada una se lee en su propia descripción, y **probable** *(55–80 %)* que el 8,6 % sea un suelo y no el valor verdadero: la prueba sólo busca una lista cerrada de gentilicios y no vio a Indonesia hasta que se amplió. **Confianza: alta para los casos, moderada para la tasa.** *Base:* §X-6, medición propia del 06-12-2026 sobre las 10.155 entradas del censo de 2026. *Consecuencia de método:* **antes de usar una reclamación como nacional hay que leer la descripción de la misma entrada, y no sólo su campo de país** — y esta cartera lo había hecho mal en dos informes publicados, éste y `CTI-2026-014`.
+
+> **Qué cambiaría estos juicios.** Cuatro falsadores: **(1)** que aparezca una víctima compartida con cualquiera de los dos ecosistemas nombrados, lo que convertiría `KJ-7` en afirmación positiva en vez de compatibilidad; **(2)** que la fecha de primera observación del cifrador se corrija y resulte posterior al estreno del sitio, lo que derrumbaría `KJ-2` y con él el cuarto discriminante; **(3)** que los contratos de la cadena dejen de responder, lo que indicaría que la infraestructura sí era alcanzable; **(4)** que la proporción latinoamericana caiga a cero en los próximos dos meses, lo que haría de `KJ-5` una coincidencia del volcado; **(5)** que alguna de las seis entradas chilenas descartadas en `KJ-11` resulte ser de una filial chilena de la empresa extranjera que su descripción nombra, lo que devolvería la reclamación al país sin que la descripción estuviera mal.
 
 ---
 
@@ -113,11 +115,13 @@ dos mitades de un argumento: la incautación de infraestructura funciona contra 
 infraestructura que incautar, y hay quien ya ha dejado de tenerla. §E-4 desarrolla qué queda
 cuando la contramedida clásica no aplica, y la respuesta no es cómoda.
 
-**Para Chile hay dos víctimas, en tecnología y manufactura, las dos de julio de 2026.** Y un
-dato de diseño que conviene leer despacio: el cifrador **se autodestruye** al detectar
-idioma ruso, de la Comunidad de Estados Independientes y algunos de Oriente Medio. **El
-español no está en esa lista.** La proporción latinoamericana de este actor es del 12,9 %,
-la mayor de los cuatro del lote, y no hay nada en el programa que lo desaliente.
+**Para Chile este actor no tiene ninguna víctima.** Las dos que la versión anterior de este
+informe le atribuía resultaron ser colombiana e indonesia al leer la descripción de su propia
+entrada (`KJ-5`, `KJ-11`). Queda un dato de diseño que conviene leer despacio: el cifrador
+**se autodestruye** al detectar idioma ruso, de la Comunidad de Estados Independientes y
+algunos de Oriente Medio. **El español no está en esa lista.** La proporción latinoamericana
+de este actor es del 11,2 %, la segunda de los cuatro del lote, y no hay nada en el programa
+que desaliente a la región.
 
 Queda un apunte sobre fiabilidad de fuentes que esta cartera tendrá que recordar. **El
 catálogo público que alimenta nuestra vigilancia declara dos puntos de publicación de este
@@ -135,14 +139,14 @@ trabajando.
 1. **¿Qué decide un bloque que los tres instrumentos no deciden?** El hueco entre la primera
    observación del actor y el estreno de su sitio. §O-3.1.
 2. **¿Qué se hace contra un actor sin infraestructura incautable?** §E-4.
-3. **¿Cuántas víctimas chilenas y con qué perfil regional?** §O-4.
+3. **¿Cuántas víctimas chilenas y con qué perfil regional, una vez descontadas las que el censo etiqueta mal?** §O-4 y §X-6.
 4. **¿Qué fiabilidad tiene la telemetría de espejos que usamos a diario?** §X-4.
 
 ### 3.2 Qué NO responde
 
 - **No da vector de acceso inicial.** El análisis del fabricante no lo trata y ninguna otra
   fuente de grado suficiente lo da. `G-1`. Es la brecha más grave del informe.
-- **No verifica ninguna reclamación de víctima**, chilenas incluidas. `G-3`.
+- **No verifica ninguna reclamación de víctima.** Y las dos que daba por chilenas no lo son: `KJ-5`, `G-3`.
 - **No decide si hay un grupo detrás o varios.** El fabricante dice que el cifrador lo
   despliegan varios; cuántos y cuáles, no se sabe. `G-2`.
 - **No publica dirección IP alguna**: el análisis del fabricante no publica ninguna.
@@ -185,8 +189,8 @@ publicación.
 
 | Dimensión | Veredicto | Base |
 |---|---|---|
-| **Relevancia para Chile — victimología** | **MEDIO** | Dos víctimas medidas, tecnología y manufactura, julio de 2026. `KJ-5` |
-| **Relevancia para Latinoamérica** | **MEDIO-ALTO** | **12,9 %, la mayor proporción del lote**, y sin exclusión de idioma español en el programa. `KJ-5` |
+| **Relevancia para Chile — victimología** | **BAJO** *(era MEDIO en la v1.0)* | **Cero víctimas chilenas medidas:** las dos que se contaban son colombiana e indonesia. `KJ-5`, `KJ-11` |
+| **Relevancia para Latinoamérica** | **MEDIO-ALTO** *(sin cambio)* | **11,2 %, la segunda proporción del lote** tras `CTI-2026-072`, y sin exclusión de idioma español en el programa. El descuento de dos entradas no cambia la casilla. `KJ-5` |
 | **Actividad actual** | **ALTA** | Última entrada el 01-12-2026, cinco meses y medio de sitio |
 | **Resistencia a la incautación** | **ALTA, y por diseño** | Contenido del blog y dirección del servidor en contratos de cadena pública. `KJ-4` |
 | **Detectabilidad del cifrado por rendimiento** | **BAJA, y por diseño** | Limitación deliberada al 29 % de memoria y 70 % de procesador. `KJ-10` |
@@ -217,7 +221,7 @@ todo lo demás:
   de afiliados de `CTI-2026-070`.
 - **El reparto geográfico puede cambiar sin que cambie nada técnico**, por entrada de un
   operador nuevo con su propia cartera de objetivos.
-- **La víctima chilena y la víctima polaca pueden no tener nada que ver entre sí** más que
+- **La víctima colombiana y la víctima polaca pueden no tener nada que ver entre sí** más que
   el programa que les cifró los ficheros.
 - **Y la atribución a un afiliado de otros dos ecosistemas no se refuta con el solape de
   catálogo** (`KJ-7`, §O-5).
@@ -313,13 +317,14 @@ Cinco medidas, ordenadas por lo que efectivamente queda alcanzable:
 | **10-07-2026** | Volcado de **64 entradas** en 23 minutos | El 55 % del expediente, de golpe |
 | **Julio de 2026** | ~80 entradas | Análisis de fabricante: *«más de la mitad en Europa»* — cierto **del volcado** |
 | **Agosto de 2026** | 96 entradas | Análisis técnico del cifrador publicado |
-| **02-12-2026** | **116 entradas, 109 dominios, 2 chilenas** | Mayor proporción latinoamericana del lote |
+| **02-12-2026** | **116 entradas, 109 dominios, 2 dadas por chilenas** | Se publicó como la mayor proporción latinoamericana del lote |
+| **06-12-2026** | **Las 2 chilenas resultan colombiana e indonesia** | **Chile queda en cero; la proporción latinoamericana baja al 11,2 % y pasa a ser la segunda** |
 
 **El veredicto de junio no estaba equivocado: estaba fechado.** Medía un sitio de un mes de
 antigüedad, y el actor llevaba once meses trabajando sin él. Es la razón estructural por la
 que esta cartera pone caducidad explícita a cada informe, y el caso da el orden de magnitud:
-**cinco meses bastaron para pasar de «probablemente baja» a dos víctimas chilenas y un
-análisis de fabricante dedicado.**
+**cinco meses bastaron para pasar de «probablemente baja» a 116 entradas y un
+análisis de fabricante dedicado** — aunque ninguna de esas entradas sea chilena.
 
 ---
 
@@ -356,8 +361,8 @@ cifrador es de julio de 2025**, once meses antes, y ahí está la clave de todo 
 | Sin país | **5** |
 | Duplicación interna | **1 entrada (0,9 %)** |
 | **Víctimas distintas: intervalo** | **entre 109 y 115** |
-| Latinoamérica | **15 (12,9 %)** |
-| Chile | **2** |
+| Latinoamérica | **13 (11,2 %)** *(15 etiquetadas, 2 descontadas por `KJ-11`)* |
+| Chile | **0** *(2 etiquetadas, las 2 descontadas)* |
 | Espejos: catálogo / fabricante | **2 / 5** |
 
 ## O-3. El bloque de sesenta y cuatro, y los tres instrumentos que callan
@@ -411,28 +416,49 @@ Y tres señales propias del censo lo corroboran, cada una descartando una altern
 | | Bloque del 10-07-2026 | Los cinco meses siguientes |
 |---|---|---|
 | Entradas | 64 | 52 |
-| **Europa** | **38 (59 %)** | **17 (33 %)** |
-| Estados Unidos | 3 | **8** |
-| Latinoamérica | 10 | 5 |
-| Resto del mundo | 10 | 20 |
+| **Europa** | **39 (61 %)** | **17 (33 %)** |
+| Estados Unidos | 3 (5 %) | **8 (15 %)** |
+| Latinoamérica | 9 (14 %) | 4 (8 %) |
+| Resto del mundo | 13 (20 %) | 23 (44 %) |
 
 **La afirmación del fabricante —«más de la mitad en Europa», a julio de 2026— describe la
 columna izquierda.** Es correcta sobre el acumulado volcado e incorrecta sobre los cinco
 meses posteriores, donde Europa cae al tercio y Estados Unidos se multiplica por dos y medio.
 
-### O-4.1 Chile
+> **Esta tabla cambió con la v1.1, y en dos sentidos opuestos.** La misma lectura del campo de
+> descripción que vacía la casilla chilena mueve `www.optimalcaresa.com` de Argentina a España:
+> es europea, está en el bloque, y por tanto **el bloque sube de 38 a 39 europeas, del 59 % al
+> 61 %**. La corrección que destruye `KJ-5` **refuerza `KJ-3`**. Las filas de la v1.0 además no
+> sumaban los totales —61 de 64 y 50 de 52, porque las entradas sin país quedaban fuera de las
+> cuatro categorías—; ahora suman, con las cinco sin país contadas en «resto del mundo».
 
-| Publicación | Dominio | Sector declarado | Verificación propia |
+### O-4.1 Chile: ninguna, y por qué la v1.0 dijo dos
+
+Este actor **no ha reclamado ninguna organización chilena**. El censo etiquetaba dos
+entradas como chilenas y las dos lo son por error de la fuente, que su propia descripción
+desmiente:
+
+| Dominio | Etiqueta del censo | Lo que dice la descripción de **esa misma entrada** | Dominio nacional |
 |---|---|---|---|
-| 2026-07-25 | `vinilon.com` | Manufactura | **ninguna** |
-| 2026-07-27 | `www.hasltda.com` | Tecnología | **ninguna** |
+| `vinilon.com` | Chile · manufactura | *«one of the leading manufacturers and distributors of pipe systems in **Indonesia**»* | no, `.com` |
+| `www.hasltda.com` | Chile · tecnología | *«a technology provider based in **Bucaramanga, Colombia**»* | no, `.com` |
 
-Las dos **fuera** del bloque del día 10 y en la misma semana de julio. Ninguna verificada con
-la organización afectada (`G-3`).
+No hace falta ninguna fuente externa para verlo: **la contradicción está dentro de la misma
+entrada del mismo fichero**. El reparto latinoamericano corregido queda así: México 4,
+Brasil 3, Argentina 3, **Colombia 2**, Uruguay 1 — **trece de 116, el 11,2 %**. Dejan de ser
+latinoamericanas `vinilon.com` (Indonesia) y `www.optimalcaresa.com` (España, etiquetada
+de Argentina), y cambian de país `www.hasltda.com` (a Colombia) y `coopebis.coop` (de
+Costa Rica a Colombia).
 
-Y el reparto latinoamericano completo: México 4, Argentina 4, Brasil 3, **Chile 2**, Costa
-Rica 1, Uruguay 1. **Quince de 116, el 12,9 %: la mayor proporción de los cuatro actores de
-este lote**, y coherente con un cifrador que no excluye el idioma español (§T-1).
+> **Y cae una segunda afirmación, que ya era falsa antes de esta corrección.** La v1.0
+> decía «la mayor proporción latinoamericana del lote». **`CTI-2026-072` mide 14,6 % y se
+> publicó el mismo día diciendo lo mismo de sí mismo**: dos informes del mismo lote
+> reclamaban el primer puesto, y 14,6 % era mayor que 12,9 % ya entonces. Con el 11,2 %
+> corregido, el orden del lote es `CTI-2026-072` 14,6 %, **este informe 11,2 %**,
+> `CTI-2026-073` 8,7 % y `CTI-2026-070` 8,1 %.
+
+Ninguna reclamación de este expediente está verificada con la organización afectada
+(`G-3`), y eso sigue valiendo para las once que sí son latinoamericanas.
 
 ## O-5. El tercer sentido del cero de solape
 
@@ -522,8 +548,9 @@ Nada de esto sostiene una relación: es el ruido de fondo normal del censo.
 >
 > **La lista de exclusión de idiomas sitúa a Latinoamérica dentro del alcance por diseño.**
 > No es que el actor prefiera la región: es que **no hay nada en el programa que la evite**,
-> al contrario de lo que ocurre con los idiomas excluidos. Con el 12,9 % medido, las dos
-> cosas encajan.
+> al contrario de lo que ocurre con los idiomas excluidos. Con el 11,2 % medido, las dos
+> cosas encajan — y encajan igual de bien sin ninguna víctima chilena, porque la lista de
+> exclusión es una propiedad del programa y no del reparto de víctimas.
 
 ## T-2. Mapa MITRE ATT&CK
 
@@ -677,6 +704,56 @@ este actor, el **40 %** de sus puntos de publicación conocidos.
 
 ---
 
+## X-6. La prueba de los dos campos, en forma reproducible
+
+<!-- cti:detalle -->
+
+El censo da, para cada entrada, un campo `country` y un campo `description` escrito por
+quien recolecta. **Los dos se pueden contradecir, y cuando lo hacen el que miente es el
+campo de país.** La prueba cuesta una lectura del fichero que ya se descarga a diario:
+
+```
+1 · tomar las entradas cuyo campo de país es uno de los seis prioritarios
+2 · buscar en su descripción el nombre del país etiquetado; si aparece, la entrada pasa
+3 · si no aparece, buscar el nombre de CUALQUIER otro país
+4 · si aparece otro y no el propio, la entrada está en disputa: decide la descripción
+5 · comprobar el dominio: un dominio nacional del país etiquetado la devuelve al país
+```
+
+| Medida sobre el censo de 2026 | Valor |
+|---|---|
+| Entradas del censo | **10.155** |
+| Etiquetadas con uno de los seis países prioritarios | **661** |
+| **En disputa por su propia descripción** | **57 (8,6 %)** |
+| Por país: México | 19 de 164 (**11,6 %**) |
+| Perú | 5 de 43 (**11,6 %**) |
+| Argentina | 10 de 107 (**9,3 %**) |
+| **Chile** | **4 de 48 (8,3 %)** |
+| Colombia | 5 de 65 (**7,7 %**) |
+| Brasil | 14 de 234 (**6,0 %**) |
+
+**El cruce de dos campos para Chile**, que es el instrumento barato:
+
+| | La descripción nombra Chile | No lo nombra |
+|---|---|---|
+| **Dominio `.cl`** | **13 — ninguna ha fallado** | 16 — descripción vacía o `N/A`, el dominio las sostiene |
+| **Otro dominio** | 2 — aceptables | **17 — el cuadrante de riesgo** |
+
+**Las seis del cuadrante de riesgo que se pudieron resolver, y las seis están mal etiquetadas:**
+una empresa de Bucaramanga, un fabricante indonesio de tuberías, una distribuidora de
+Dosquebradas, una corporación española de logística, un operador de franquicias con sede en
+Tampa y un condominio de Honolulú. **Dos son de este expediente y una de `CTI-2026-014`.**
+Las once restantes del cuadrante tienen la descripción vacía y **no se pueden decidir con
+esta prueba** (`G-9`).
+
+> **Los dos errores de la prueba, declarados.** *Falso positivo:* una descripción puede
+> nombrar otro país sin que la entrada esté mal etiquetada —`syachile.cl` menciona el origen
+> peruano de su fundador y es chilena; `diviso.pe` es limeña y menciona Chile por sus
+> operaciones—. **El discriminante es si el gentilicio califica a la organización o a una
+> persona o a una operación.** *Falso negativo:* la prueba sólo encuentra los países que
+> lleva en la lista, y la primera versión de esta medición **no vio a `vinilon.com` porque
+> no tenía Indonesia**. De ahí que el 8,6 % se publique como suelo.
+
 ## 14. Brechas y necesidades de información
 
 ### 14.1 Brechas (G-*)
@@ -685,12 +762,14 @@ este actor, el **40 %** de sus puntos de publicación conocidos.
 |---|---|---|
 | **G-1** | **El vector de acceso inicial es desconocido.** El análisis del fabricante no lo trata y ninguna otra fuente de grado suficiente lo da. **No hay ni una técnica de acceso inicial, de ejecución ni de movimiento lateral en §T-2** | Es la brecha más grave. Sin ella, la defensa de §E-4 sólo puede actuar **después** del acceso |
 | **G-2** | **No se sabe cuántos grupos despliegan este cifrador ni quiénes.** El fabricante dice «varios» y nombra uno por su ecosistema de origen | `KJ-7`. Afecta a toda lectura del reparto geográfico y sectorial |
-| **G-3** | **Las dos víctimas chilenas no están verificadas** con la organización afectada ni por fuente independiente | `KJ-5`. Registramos la reclamación, no el hecho |
+| **G-3** | **Ninguna reclamación de víctima está verificada** con la organización afectada ni por fuente independiente | `KJ-5`. Registramos la reclamación, no el hecho. Las dos que se daban por chilenas ni siquiera eran chilenas |
 | **G-4** | **La fecha de primera observación del cifrador —el dato del que depende `KJ-2`— es de grado `C3` y las fuentes discrepan** | Si esa fecha se corrige, el cuarto discriminante se cae con ella. Es el eslabón débil del informe |
 | **G-5** | **No se ha consultado el contenido de los dos contratos.** Las direcciones están publicadas y la consulta es trivial, pero esta cartera no la ha hecho | Dejaría medir el número real de publicaciones del actor **independientemente del agregador**, y cerraría `KJ-9` de verdad |
 | **G-6** | **Los tres espejos que el catálogo no tiene no se han comprobado** por nosotros | `KJ-6`. Sabemos que faltan en la telemetría, no si responden |
 | **G-7** | **La muestra no se ha examinado.** Todo §T-1 es del análisis publicado | Grado `B2` declarado. Las diez asignaciones ATT&CK son nuestras y opinables |
-| **G-8** | **No se sabe si el silencio latinoamericano posterior al volcado es real.** Diez de las quince latinoamericanas están en el bloque | Si las cinco posteriores en cinco meses son el ritmo verdadero, la proporción del 12,9 % está inflada por el acumulado |
+| **G-8** | **No se sabe si el silencio latinoamericano posterior al volcado es real.** Nueve de las trece latinoamericanas están en el bloque | Si las cuatro posteriores en cinco meses son el ritmo verdadero, la proporción del 11,2 % está inflada por el acumulado |
+
+| **G-9** | **De las 48 entradas chilenas del censo de 2026, 17 no tienen ni dominio `.cl` ni descripción que nombre Chile, y sólo 6 de ellas se han podido resolver.** Las once restantes tienen la descripción vacía o un `N/A` | `KJ-11`. El 8,6 % medido es un suelo: no se sabe cuántas de esas once son chilenas de verdad |
 
 ### 14.2 Necesidades de información (I-*)
 
@@ -700,7 +779,8 @@ este actor, el **40 %** de sus puntos de publicación conocidos.
 | **I-2** | **Consultar los dos contratos de la cadena** y contar las publicaciones reales del actor | `G-5`. Es la única vía de recuento **independiente del agregador** que esta cartera ha encontrado en 58 informes, y el sustrato no se puede caer |
 | **I-3** | **Buscar un informe de respuesta a incidentes que dé el acceso inicial** | `G-1`. Sin él, la mitad del expediente falta |
 | **I-4** | **Cruzar sistemáticamente los espejos que publique cualquier análisis de fabricante contra el catálogo que vigilamos, y anotar los que falten** | `KJ-6`: para este actor falta el 60 %. La vigilancia diaria no los encuentra sola |
-| **I-5** | **Remedir la proporción latinoamericana en febrero de 2027**, excluyendo el bloque | `G-8`. Decide si el 12,9 % es el ritmo o el acumulado |
+| **I-5** | **Remedir la proporción latinoamericana en febrero de 2027**, excluyendo el bloque | `G-8`. Decide si el 11,2 % es el ritmo o el acumulado |
+| **I-9** | **Pasar la prueba de dos campos de `KJ-11` por las reclamaciones nacionales de los 60 informes de la cartera**, empezando por los que apoyan un juicio en una sola víctima chilena | `KJ-11`. Dos informes publicados ya la habían usado mal; no se sabe cuántos más |
 | **I-6** | **Revisar toda referencia a `T1070.001` en los 57 informes anteriores** | Está **revocada** en v20.1 y es una de las escrituras más comunes en informes de extorsión. Ya apareció en nuestra propia asignación de §T-2 |
 | **I-7** | **Vigilar si otras marcas adoptan publicación en cadena de bloques** | §E-3. Si el diseño se copia, la incautación de infraestructura pierde eficacia de forma general |
 | **I-8** | **Comprobar si la limitación por recursos aparece en otros cifradores** de la cartera | `KJ-10`. Si se generaliza, hay que retirar las alertas de rendimiento de la lista de detecciones útiles |
@@ -798,8 +878,8 @@ este actor, el **40 %** de sus puntos de publicación conocidos.
 | **Hueco sin sitio de filtración** | **once meses** |
 | Alta de la marca en el catálogo | 2026-06-15 |
 | Bloque mayor | **64 entradas (55 %) el 10-07-2026** |
-| Latinoamérica | 15 (12,9 %) |
-| Chile | **2** |
+| Latinoamérica | 13 (11,2 %) *(15 etiquetadas)* |
+| Chile | **0** *(2 etiquetadas, las 2 descontadas en §X-6)* |
 | Espejos: catálogo / fabricante | **2 / 5** |
 
 ## Anexo C — Latinoamérica
@@ -807,15 +887,20 @@ este actor, el **40 %** de sus puntos de publicación conocidos.
 | País | Entradas | ¿En el bloque del 10-07? |
 |---|---|---|
 | México | 4 | 3 |
-| Argentina | 4 | 3 |
-| Brasil | 3 | 2 |
-| **Chile** | **2** | **0** |
-| Costa Rica | 1 | 1 |
+| Brasil | 3 | 3 |
+| Argentina | 3 | 2 |
+| **Colombia** | **2** | **0** |
 | Uruguay | 1 | 1 |
-| **Total** | **15** | **10** |
+| **Chile** | **0** | **0** |
+| **Total** | **13** | **9** |
 
-**Diez de las quince están en el volcado**, que es la base de la brecha `G-8`: las cinco
+**Nueve de las trece están en el volcado**, que es la base de la brecha `G-8`: las cuatro
 restantes en cinco meses pueden ser el ritmo verdadero.
+
+> **Esta tabla es la corregida de la v1.1.** La v1.0 publicaba quince entradas con Chile 2 y
+> Costa Rica 1. Se descuentan `vinilon.com` (Indonesia) y `www.optimalcaresa.com` (España), y
+> cambian de país `www.hasltda.com` (Chile → Colombia) y `coopebis.coop` (Costa Rica →
+> Colombia). El método está en §X-6.
 
 ## Anexo D — Glosario de probabilidad y grados de fuente
 
@@ -871,6 +956,7 @@ Grados OTAN: credibilidad **A** (fiable) a **F** (no evaluable); información **
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| **1.1** | **2026-12-06** | **CORRECCIÓN MAYOR: este actor no tiene víctimas chilenas.** La vigilancia del 06-12-2026 leyó el campo de descripción de las dos entradas que la v1.0 publicaba como chilenas en su título, su `KJ-5`, su cabecera, su veredicto de §3.5 y sus anexos B y C: una se describe como empresa de Bucaramanga (Colombia) y la otra como fabricante de tuberías de Indonesia, y ninguna lleva dominio `.cl`. **La contradicción estaba dentro de la misma entrada del mismo fichero y la v1.0 no leyó ese campo.** Chile pasa de 2 a 0 y la relevancia chilena de §3.5 de MEDIO a BAJO. La proporción latinoamericana pasa de 15 de 116 (12,9 %) a 13 de 116 (11,2 %) al descontar además `www.optimalcaresa.com` (España, etiquetada de Argentina) y recolocar `coopebis.coop` (Costa Rica → Colombia). **Cae también la afirmación «la mayor proporción latinoamericana del lote», que ya era falsa el día de la emisión: `CTI-2026-072` mide 14,6 % y se publicó el mismo 02-12-2026 afirmando lo mismo de sí mismo.** En sentido contrario, la misma lectura **refuerza `KJ-3`**: el bloque del 10-07-2026 sube del 59 % al 61 % europeo, y las filas de §O-4 ahora suman sus totales, que en la v1.0 no sumaban. Se añaden `KJ-11` con el alcance del defecto medido sobre las 10.155 entradas del censo —57 de 661 entradas de país prioritario, el 8,6 %, un suelo—, §X-6 con la prueba reproducible de dos campos y sus dos errores declarados, la brecha `G-9` y la necesidad `I-9`. **Caducidad NO extendida:** no se revalidó ningún juicio técnico |
 | **1.0** | **2026-12-02** | Primera emisión. Diez juicios. **Cuarto discriminante de fechado**, que decide un bloque del 55 % del expediente que los tres instrumentos anteriores declaran indecidible, y que exige un dato ajeno al censo. Tercer sentido del cero de solape: el mismo afiliado con dos cifradores. Medición de la cobertura de nuestra propia telemetría: dos espejos de cinco. Corrección medida de la frase geográfica del fabricante: el volcado es 59 % europeo y los cinco meses posteriores el 33 %. Diez asignaciones ATT&CK propias, con `T1070.001` cazada revocada en la verificación |
 
 ## Anexo H — Relación con el resto de la cartera
@@ -883,10 +969,12 @@ Grados OTAN: credibilidad **A** (fiable) a **F** (no evaluable); información **
 | **`CTI-2026-047`** | El fabricante atribuye el despliegue a un afiliado de los dos ecosistemas que aquel informe cubre. **§O-5 mide cero solape y explica por qué eso no lo refuta** |
 | `CTI-2026-055` y `CTI-2026-066` | Aportan la prueba de catálogo y su límite; este informe añade el **tercer** sentido del cero |
 | `CTI-2026-046`, `CTI-2026-042`, `CTI-2026-014` | Comparten una víctima cada uno; primacía dos a uno en contra de este actor |
+| **`CTI-2026-014`** | **Y además comparte el defecto de `KJ-11`:** una de sus nueve reclamaciones chilenas describe una empresa colombiana. Las dos correcciones salieron de la misma lectura el 06-12-2026 |
+| **`CTI-2026-072`** | **Es quien de verdad tiene la mayor proporción latinoamericana del lote** —14,6 % frente al 11,2 % de este informe—, y su única reclamación chilena **sí** pasa la prueba de los dos campos de §X-6 |
 
 ---
 
-*Fin de `CTI-2026-071` v1.0. `TLP:CLEAR` · `PAP:WHITE`. Diez juicios. El cuarto discriminante
+*Fin de `CTI-2026-071` v1.1. `TLP:CLEAR` · `PAP:WHITE`. Diez juicios. El cuarto discriminante
 de fechado de la cartera, y el primero cuyo dato decisivo no está en el censo sino en
 preguntar cuándo existió el sitio. Un actor que guarda su blog de filtraciones en una cadena
 de bloques pública y por tanto no tiene sitio que apagar — y en el mismo lote, otro al que se

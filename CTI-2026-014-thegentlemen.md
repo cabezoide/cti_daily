@@ -2,20 +2,20 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-014"
-version: "1.7"
+version: "1.8"
 tipo: "Perfil de operación de extorsión"
-foco_regional: "Chile · Latinoamérica"
+foco_regional: "Chile con ONCE víctimas medidas, una de ellas generación eléctrica · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 actor: "TheGentlemen · Storm-2697"
 fecha: "2026-09-15"
 caduca: "2027-02-01"
 autor: "Célula CTI"
-distribucion: "Revalidado el 2026-12-01 (v1.7): el cifrador autopropagante en Go queda confirmado por el análisis de un fabricante de mayo de 2026, no se ha identificado capacidad de día cero —lo que hace del parcheo una medida eficaz contra este actor—, y se añaden el alias GOLD SHERWOOD y la suite GentleKiller (§O-2.2, KJ-12). Caducidad extendida a 2027-02-01 con revalidación PARCIAL declarada. Actualizado el 2026-12-01 con la campaña en tanda del 30-11-2026 —27 reclamaciones en nueve minutos, catorce países y cinco latinoamericanas, corroborada de forma independiente por una segunda fuente que describe 37 en menos de 48 horas— y con el delta de victimología: 1.066 víctimas de 2026 y 132 latinoamericanas (§E-2.4, `KJ-11`). Actualizado el 2026-11-19 con medición propia de victimología (§E-2.3: 1.020 víctimas reclamadas en 2026 y 129 latinoamericanas, 9 de ellas chilenas) y con las dos reivindicaciones de alto perfil del mes (§E-2.2): la de NVIDIA, listada sin prueba y negada por la compañía, y la de DirecTV, que no aparece en ninguna fuente. Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
+distribucion: "Actualizado el 2026-12-06 (v1.8) con la SEGUNDA tanda masiva en cinco días —**44 reclamaciones en catorce minutos y cuarenta y cinco segundos el 04-12-2026**, veinticuatro países y nueve latinoamericanas, con 33 de las 44 declarando el mismo 02-12-2026 como fecha de ataque— y, sobre todo, con la **corrección del recuento chileno en las dos direcciones**. El censo etiquetaba nueve víctimas chilenas: una de ellas se describe a sí misma como empresa colombiana de Dosquebradas, y en cambio **dos organizaciones chilenas estaban escondidas bajo etiqueta de México y de Alemania**. Una de las dos es **una generadora eléctrica de unos 260 MW**, y el Coordinador Eléctrico Nacional registró el 27-08-2026 la indisponibilidad de dos centrales térmicas en Los Vilos por «pérdida de supervisión y telecontrol» a causa de ataque cibernético, comunicada por un centro de control cuyo nombre coincide con el de la empresa reclamada; **ninguna fuente une las dos cosas y este informe tampoco las une**. El recuento chileno pasa de 9 a 11, y la reclamación chilena nueva de la tanda es un despacho contable de Providencia. Se añaden `KJ-14`, `KJ-15`, `KJ-16`, §E-2.5, §O-6.2 y la hipótesis de caza `H-15`. **Caducidad NO extendida:** la revalidación técnica sigue siendo la del 01-12-2026. Revalidado el 2026-12-01 (v1.7): el cifrador autopropagante en Go queda confirmado por el análisis de un fabricante de mayo de 2026, no se ha identificado capacidad de día cero —lo que hace del parcheo una medida eficaz contra este actor—, y se añaden el alias GOLD SHERWOOD y la suite GentleKiller (§O-2.2, KJ-12). Caducidad extendida a 2027-02-01 con revalidación PARCIAL declarada. Actualizado el 2026-12-01 con la campaña en tanda del 30-11-2026 —27 reclamaciones en nueve minutos, catorce países y cinco latinoamericanas, corroborada de forma independiente por una segunda fuente que describe 37 en menos de 48 horas— y con el delta de victimología: 1.066 víctimas de 2026 y 132 latinoamericanas (§E-2.4, `KJ-11`). Actualizado el 2026-11-19 con medición propia de victimología (§E-2.3: 1.020 víctimas reclamadas en 2026 y 129 latinoamericanas, 9 de ellas chilenas) y con las dos reivindicaciones de alto perfil del mes (§E-2.2): la de NVIDIA, listada sin prueba y negada por la compañía, y la de DirecTV, que no aparece en ninguna fuente. Reclasificado a TLP:CLEAR el 2026-11-16 por decisión del emisor. Elaborado sin telemetría propia ni datos de cliente: no contiene información identificable de la organización emisora ni de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas del informe. Se mantiene PAP:AMBER: los indicadores del Anexo A llevan acción permitida individual y no deben cargarse en bloqueo automático sin verificación previa contra telemetría propia."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-014
 ## TheGentlemen: RaaS de alto volumen con cifrador auto-propagante y acceso por borde de red
-### Con evaluación de actividad confirmada en Chile y Latinoamérica
+### Once víctimas chilenas una vez corregido el campo de país del censo, y una de ellas genera electricidad
 
 ---
 
@@ -131,6 +131,12 @@ para el uso.** *Consecuencia:* se añade la hipótesis de caza `H-13` (`T-4`) so
 
 
 ---
+
+**KJ-14 (nuevo en v1.8).** **Publicó 44 reclamaciones en catorce minutos y cuarenta y cinco segundos el 04-12-2026, su segunda tanda masiva en cinco días, y 33 de las 44 declaran el mismo día de ataque.** La tanda entró entre las **19:23:59 y las 19:38:44 UTC** del 04-12-2026 —**0,050 entradas por segundo**, frente a las 0,050 de la tanda de 27 del 30-11-2026—, con **24 países** y **nueve latinoamericanas**: Brasil 3, México 3, Argentina 2 y **una chilena**. **Treinta y tres de las 44 declaran el 02-12-2026 como fecha de ataque**, el mismo patrón de fecha común que `KJ-11` midió para el 25-11-2026. Valoramos **casi con certeza** *(≥99 %)* las cifras de la tanda, que son medición propia sobre el histórico por grupo, y **muy probable** *(80–95 %)* que las 33 con fecha común correspondan a una campaña comprimida y no a 33 intrusiones independientes, por la misma razón que `KJ-11`: este actor rellena el campo de fecha de forma informativa. **Confianza: alta para el recuento, moderada para la lectura de la fecha** — ninguna fuente ha identificado todavía la vía de acceso de esta tanda, igual que con la anterior. *Base:* §E-2.5, medición propia del 06-12-2026. *Consecuencia operativa:* **el 02-12-2026 es una segunda fecha de caza concreta**, y la cadencia de dos tandas masivas en cinco días dice que la ventana entre campañas de este actor se ha acortado (`H-15`).
+
+**KJ-15 (nuevo en v1.8).** **Tiene once víctimas chilenas y no nueve, y el error no era de más sino de menos: dos organizaciones chilenas estaban archivadas bajo etiqueta de México y de Alemania.** El censo etiqueta como chilenas **diez** entradas con fecha de ataque en 2026, de las que **una no lo es** —`encisoltda.com`, que su propia descripción presenta como *«a trusted Colombian company»* de Dosquebradas—. Y en sentido contrario, dos entradas que el censo **no** etiqueta de Chile describen organizaciones chilenas: **`espinos.energy`, etiquetada de México**, descrita como *«a Chilean power generation company operating under the Potencia Chile brand»* con unos **260 MW instalados**; y **`verbux.com`, etiquetada de Alemania**, descrita como empresa chilena de servicios informáticos de Providencia, Santiago, con un dominio `.cl` que el propio censo no usó. El recuento corregido es **once**. Valoramos **casi con certeza** *(≥99 %)* las tres reasignaciones, porque cada una se lee en la descripción de su propia entrada y dos de las tres se confirman por el dominio, y **no evaluada** la veracidad de cualquiera de las once reclamaciones. **Confianza: alta para la nacionalidad, ninguna para el hecho.** *Base:* §E-2.5 y §O-6.2, medición propia del 06-12-2026. *Consecuencia:* la comparación con Qilin que §E-2.3 establece **se estrecha pero no se invierte** —once frente a veintiuna—, y la lección de método es que **un filtro por país sobre este censo pierde víctimas nacionales además de inventarlas**, de modo que las dos direcciones del defecto hay que medirlas por separado.
+
+**KJ-16 (nuevo en v1.8).** **Una de sus once víctimas chilenas es una generadora eléctrica, y el operador del sistema registró en esas fechas la pérdida de telecontrol de dos centrales térmicas; nadie ha unido las dos cosas y este informe no las une.** Este actor reclamó `espinos.energy` el **26-08-2026**, y un tercero de inteligencia la identifica como energética chilena ese mismo día. Por separado, una publicación sectorial que revisó 360 de los 365 informes diarios del **Coordinador Eléctrico Nacional** del año documenta que el **27-08-2026 a las 21:30** las centrales térmicas **Olivos y Espinos, en Los Vilos (Coquimbo)**, quedaron indisponibles para despacho por **«pérdida de supervisión y telecontrol»** y con causa comunicada **«a causa de ataque cibernético»**, declarada por el centro de control rotulado **«Espinos (Potencia)»**. La misma revisión registra ese año **un solo otro episodio** atribuido a ciberataque en los informes diarios: un parque solar de 103 MW y su batería de 98 MW / 312 MWh, desconectados desde el **27-08-2026 a las 13:10** y todavía al **0 % de disponibilidad dos meses después**, más un transformador de 220/23 kV desconectado a la misma hora. Valoramos **casi con certeza** *(≥99 %)* que los registros de indisponibilidad existen y dicen lo que dicen, y **probable** *(55–80 %)* que la empresa reclamada y el centro de control que declaró la pérdida de telecontrol sean la misma, por coincidencia de nombre de central, de localidad y de fecha. **No evaluada** cualquier relación causal entre la reclamación de este actor y la indisponibilidad: **la fuente sectorial no atribuye el incidente a ningún grupo y dice expresamente que no consta comunicación pública sobre su origen**, y el episodio del parque solar no está atribuido a nadie. **Confianza: alta para los registros, moderada para la identidad de la empresa, ninguna para la causalidad.** *Base:* §O-6.2. *Consecuencia:* **es el primer caso de esta cartera en que una reclamación de extorsión contra una organización chilena coincide en nombre, lugar y semana con una pérdida de telecontrol registrada por el operador del sistema eléctrico**, y la brecha que lo cierra o lo descarta es documental y está nombrada en `G-12`: pedir al Coordinador las dos solicitudes de desconexión de curso forzoso citadas.
 
 ## 2. Resumen ejecutivo
 
@@ -344,7 +350,7 @@ La emisión original de este informe situaba ~868 víctimas acumuladas a septiem
 | **México** | **24** | | Belice | 3 |
 | **Argentina** | **18** | | Paraguay | 2 |
 | Colombia | 11 | | Bolivia · Nicaragua · Guatemala · Panamá · R. Dominicana | 1 cada uno |
-| **Chile** | **9** | | | |
+| **Chile** | **9** → **11** *(corregido en v1.8, §E-2.5)* | | | |
 | Perú | 8 | | **Total** | **129** |
 | Ecuador | 5 | | | |
 | Venezuela | 4 | | | |
@@ -408,7 +414,7 @@ Tres elementos del inventario publicado no estaban en las versiones anteriores:
 | Víctimas latinoamericanas | 129 | **132** | +3 |
 | **Brasil** | 36 | **38** | El mayor de la región para este actor |
 | México · Colombia | 24 · 11 | **26 · 13** | +2 cada uno |
-| **Chile** | **9** | **9** | **Sin cambio: ninguna víctima chilena nueva** |
+| **Chile** | **9** | **9** | Sin cambio entonces. **La v1.8 corrige esta casilla a once: véase §E-2.5** |
 | Países alcanzados | 90 | **89** | Medido de nuevo sobre el censo del año |
 
 **La lectura regional no cambia, y conviene repetirla porque es contraintuitiva:**
@@ -487,6 +493,111 @@ es simplemente el día de observación (`CTI-2026-046` §O-3.2).
 > roten. No es una recomendación genérica de higiene: es una ventana de siete
 > días que se cierra.
 
+
+## E-2.5 La tanda del 4 de diciembre y la corrección del recuento chileno *(añadida en la versión 1.8)*
+
+> **Esta sección se añade en la versión 1.8.** Trae dos cosas: la segunda tanda masiva de
+> este actor en cinco días, y una corrección del recuento chileno que va en las dos
+> direcciones y que obliga a cambiar cómo esta cartera lee el campo de país del censo.
+
+### La tanda del 04-12-2026
+
+<!-- cti:stats -->
+
+| Medida | 30-11-2026 (`KJ-11`) | **04-12-2026** |
+|---|---|---|
+| Reclamaciones | 27 | **44** |
+| Ventana | 9 min 2 s | **14 min 45 s** |
+| Entradas por segundo | 0,050 | **0,050** |
+| Países | 14 | **24** |
+| Latinoamericanas | 5 | **9** |
+| Chilenas | 0 | **1** |
+| Con fecha de ataque común | 23 de 27 (25-11) | **33 de 44 (02-12)** |
+
+**La cadencia es el hallazgo, no el volumen.** Dos tandas masivas separadas por **cinco
+días**, a un ritmo de publicación idéntico hasta la tercera cifra decimal, y con el mismo
+patrón de una fecha de ataque común para tres cuartas partes del lote. El ritmo constante
+entre tandas de tamaño distinto apunta a **un proceso de publicación automatizado**: 44
+entradas no se teclean en catorce minutos.
+
+**Y una advertencia de recuento que esta cartera tiene que repetirse.** Un tercero fechó
+el **26-10-2026** el «récord» de este actor en **41 reclamaciones en un día**. Nuestro
+propio histórico lo desmiente dos veces: **el 31-10-2026 publicó 50** —cinco días después
+de aquel artículo— y el 04-12-2026 publicó 44. **La tanda de hoy es la segunda mayor del
+expediente, no la mayor**, y la cifra de récord de un tercero caducó en menos de una
+semana. La cifra que aguanta es la serie y no el máximo: un máximo caduca con la tanda
+siguiente, y aquí ha caducado dos veces en seis semanas.
+
+| Las cinco mayores tandas del expediente, por día de observación | Entradas |
+|---|---|
+| 2026-10-31 | **50** |
+| **2026-12-04** | **44** |
+| 2026-07-01 | 41 |
+| 2026-05-06 | 40 |
+| 2026-10-09 | 37 |
+
+### La reclamación chilena de la tanda
+
+Una de las nueve latinoamericanas es chilena: **`gajardoconsultores.cl`**, servicios
+profesionales, publicada el **04-12-2026** con fecha de ataque declarada el
+**02-12-2026** —dentro del lote de 33 que comparten ese día—. La descripción del censo la
+presenta como un **despacho contable y tributario muy pequeño de Providencia, Santiago**,
+activo desde 1993 y de **uno a unos pocos empleados**.
+
+> **Lo que este informe no reproduce, y por qué.** La entrada del censo trae la
+> **identificación fiscal de la sociedad y el nombre del profesional que la dirige**. No
+> se reproducen, ni censurados: la regla de higiene de esta cartera (`CTI-2026-048` §E-4,
+> `CTI-2026-049` Anexo D) excluye la identificación fiscal y los datos de personas
+> físicas, y aquí no aportan nada al juicio. El dominio sí se publica porque es el
+> identificador que permite a un tercero comprobar la reclamación.
+
+**Y hay una lectura de perfil que conviene no perder:** un despacho contable de uno a
+pocos empleados no es un objetivo elegido por su tamaño ni por su rescate esperable. Es
+coherente con el perfil de explotación masiva de dispositivo de borde de `KJ-2` y con la
+fecha común de `KJ-14`: **lo que selecciona a esta víctima es probablemente su perímetro,
+no su balance**. Para el tejido chileno de pequeña empresa, que es casi todo el tejido,
+eso significa que **el tamaño no protege**.
+
+### La corrección del recuento chileno, en las dos direcciones
+
+El censo etiqueta **diez** entradas de este actor como chilenas con fecha de ataque en
+2026. Leídas una por una contra la descripción de su propia entrada:
+
+| Dirección del error | Dominio | Etiqueta del censo | Lo que dice su propia descripción |
+|---|---|---|---|
+| **Sobra** | `encisoltda.com` | Chile | *«a trusted Colombian company»*, de Dosquebradas |
+| **Falta** | `espinos.energy` | **México** | *«a Chilean power generation company operating under the Potencia Chile brand»*, ~260 MW |
+| **Falta** | `verbux.com` | **Alemania** | empresa chilena de servicios informáticos de Providencia, Santiago, **con dominio `.cl` propio** |
+
+**Diez etiquetadas, menos una que no lo es, más dos que sí: once.** El reparto
+latinoamericano de §E-2.3 cambia en consecuencia —Chile 11, Colombia +1, México −1—, y
+la comparación con Qilin **se estrecha de 9 contra 21 a 11 contra 21 y no se invierte**.
+
+> **Las dos direcciones del defecto no se miden igual, y ésa es la lección.** Buscar
+> etiquetas chilenas falsas cuesta leer 48 descripciones. Buscar chilenas escondidas
+> obliga a leer **las 10.155 entradas del censo**, porque la víctima puede estar bajo
+> cualquier etiqueta —aquí aparecieron bajo México y bajo Alemania—. De las **siete** entradas del censo
+> de 2026 no etiquetadas de Chile cuya descripción las sitúa en Chile, **sólo dos
+> resisten el examen**: las otras cinco son multinacionales con una planta en Chile, una
+> operadora regional que lista Chile entre sus mercados, una transportista argentina con
+> ruta a Chile, una empresa israelí y **una descripción marcada `[AI generated]` que
+> llama «aerolínea chilena» a una empresa con dominio italiano**. El discriminante es si
+> el gentilicio califica **a la organización** o a una planta, una ruta o un mercado.
+
+**El estado del campo de descripción, medido sobre el censo de 2026 completo**, que es lo
+que fija hasta dónde llega el instrumento:
+
+| Medida | Entradas | Proporción |
+|---|---|---|
+| Censo de 2026 | 10.155 | |
+| Descripción vacía o `N/A` | **1.367** | **13,5 %** |
+| Descripción marcada **`[AI generated]`** | **863** | **8,5 %** |
+| Descripción utilizable y humana | ~7.925 | ~78 % |
+
+**Para el 22 % restante el campo de país es lo único que hay**, y ya se ha visto que se
+equivoca en las dos direcciones. El alcance del defecto en el conjunto de la cartera está
+medido en `CTI-2026-071` §X-6: **57 de 661 entradas de país prioritario, el 8,6 %, y es
+un suelo**.
 
 ## E-2.1 Foco regional: Chile y Latinoamérica
 
@@ -863,6 +974,54 @@ respaldos · restricción de SMB, RDP y SSH entre segmentos internos.
 > base de clientes. **No se resuelve con las fuentes disponibles**; se consigna
 > porque afecta a cómo se ponderan las recomendaciones.
 
+## O-6.2 La reclamación de la generadora, y lo que el operador del sistema registró *(añadida en la versión 1.8)*
+
+<!-- cti:note type="warn" -->
+
+> **Esta sección junta dos expedientes que ninguna fuente junta.** Se escribe así a
+> propósito: el valor está en la coincidencia, y el riesgo está en leerla como causalidad.
+> Cada fila dice quién lo afirma.
+
+| Cuándo | Qué | Quién lo afirma | Grado |
+|---|---|---|---|
+| **26-08-2026** | Este actor publica la reclamación de `espinos.energy` | El propio actor, en su sitio de filtración | reclamación, no verificada |
+| **26/27-08-2026** | Un tercero de inteligencia la identifica como **energética chilena** y reproduce el comunicado del actor: marca Potencia Chile, ~260 MW, central térmica en Los Vilos, hidroeléctricas, solares y una batería | Proveedor de inteligencia comercial; la descripción detallada es **texto del propio actor** reproducido | `C3`; el detalle es del adversario |
+| **27-08-2026, 13:10** | Un parque solar de **103 MW** y su batería de **98 MW / 312 MWh** entran en desconexión forzada. Causa comunicada: **«ciberataque a las instalaciones»**. Solicitud de desconexión de curso forzoso identificada | **Coordinador Eléctrico Nacional**, informes diarios, causa **comunicada por el operador** | `B2`; no es investigación técnica |
+| **27-08-2026, misma hora** | Un **transformador de 220/23 kV** de una subestación se desconecta **«debido a ciberataque»**, con su propia solicitud identificada | Igual | `B2` |
+| **27-08-2026, 21:30** | Las centrales térmicas **Olivos y Espinos, en Los Vilos (Coquimbo)**, quedan indisponibles para despacho por **«pérdida de supervisión y telecontrol»**, **«a causa de ataque cibernético»**. Lo comunica el centro de control rotulado **«Espinos (Potencia)»** | Igual | `B2` |
+| **27-10-2026** | El parque solar y su batería siguen al **0 % de disponibilidad**: **dos meses** | Igual | `B2` |
+
+### Lo que esto establece y lo que no
+
+**Establece** que el operador del sistema eléctrico chileno registró, en sus informes
+diarios, **indisponibilidad de generación y de transmisión con causa declarada de
+ciberataque**, y que en uno de los episodios el mecanismo declarado es **pérdida de
+supervisión y telecontrol**, que es un efecto sobre la capa de control y no sobre la
+ofimática. Y establece que la revisión de 360 de los 365 informes diarios del año no
+encontró **ningún otro** episodio atribuido a ciberataque: son excepcionales en el
+registro.
+
+**No establece**, y es importante decirlo con la misma fuerza:
+
+1. **Que este actor causara ninguna de las indisponibilidades.** La fuente sectorial **no
+   atribuye el incidente a ningún grupo** y afirma expresamente que no consta
+   comunicación pública sobre su origen. La única atribución existente es **la del propio
+   actor sobre su propia reclamación**.
+2. **Que la empresa reclamada y el centro de control que declaró la pérdida de
+   telecontrol sean la misma.** Coinciden el nombre de la central, la localidad y la
+   semana; **ninguna fuente afirma la identidad**. Lo valoramos **probable** y no más.
+3. **Que los tres episodios del 27-08 estén relacionados entre sí.** La propia fuente dice
+   que el documento no lo establece.
+4. **Que hubiera cifrado, extorsión consumada o filtración de datos** en ninguno de los
+   casos.
+
+> **Por qué esto entra en el informe aun sin estar cerrado.** Porque el camino por el que
+> se encontró es reproducible y porque **el coste de no mirarlo es asimétrico**: una
+> reclamación de extorsión contra una generadora chilena que el censo archivó bajo México
+> no habría aparecido en ninguna revisión regional, incluidas las seis anteriores de este
+> expediente. La pregunta que queda abierta es documental y barata: **pedir al operador
+> del sistema las dos solicitudes de desconexión citadas** (`G-12`).
+
 ## O-7. Hipótesis alternativas consideradas
 
 **H1 — Es un RaaS genuino con afiliados independientes.** *(Hipótesis retenida.)*
@@ -1096,6 +1255,16 @@ documentada en el escenario chileno.
 > perímetro es de treinta a noventa días. **Comprobarla en diciembre es posible;
 > en marzo, probablemente no.** Es el único elemento de esta revalidación que
 > pierde valor por esperar.
+
+### H-15 · El lote del 2 de diciembre de 2026 y la cadencia de cinco días *(añadida en la versión 1.8)*
+
+| Campo | Contenido |
+|---|---|
+| **Hipótesis** | Treinta y tres organizaciones de la tanda del 04-12-2026 declaran el **02-12-2026** como día de ataque. Si la vía fue explotación de dispositivo perimetral, hay actividad de explotación concentrada ese día |
+| **Por qué** | `KJ-14`: es el **segundo** lote con fecha común en cinco días, tras el del 25-11-2026 de `KJ-11`. Dos lotes con el mismo patrón y el mismo ritmo de publicación a cinco días de distancia hacen de la cadencia un objeto de caza, no una anécdota |
+| **Cómo se comprueba** | **Registros de autenticación, de VPN y de los dispositivos de borde del 1 al 3 de diciembre de 2026**, con la misma separación de variantes que `H-14`: ráfaga de explotación contra el mismo punto final frente a inicio de sesión válido sin fase previa. **Y la comprobación nueva: comparar la ventana del 24–26 de noviembre con la del 1–3 de diciembre** — si el patrón de acceso es el mismo en las dos, se trata de una campaña sostenida y cabe esperar la siguiente alrededor del **9 de diciembre de 2026** |
+| **Qué la refutaría** | Ausencia de actividad perimetral anómala en las dos ventanas, que devolvería el campo de fecha a la categoría de valor declarativo sin respaldo |
+| **Medidas** | Las de `H-14`, más **vigilancia reforzada en la ventana prevista de la siguiente tanda** y revisión del perímetro de las filiales regionales: nueve de las 44 son latinoamericanas |
 
 ## T-5. Brechas de visibilidad que hay que cerrar primero
 
@@ -1352,6 +1521,8 @@ DeviceEvents
 | G-8 | **Sin IOC técnicos asociados al caso chileno** (la alerta nacional es conductual, sin hashes ni IP) | No podemos hacer retrohunt específico del incidente regional | Solicitar al CSIRT Nacional / ANCI los IOC bajo el marcado que corresponda; explorar canal sectorial | **Alta** |
 | G-9 | **Cobertura desigual del resto de LATAM**: ausencia de datos ≠ ausencia de actividad | Subestimación del riesgo en la cadena de suministro regional | Monitorizar CERT de los países donde operamos o tenemos proveedores | Media |
 | G-10 | **Desconocemos si nuestras credenciales corporativas figuran en volcados de infostealers** | Es el vector de acceso documentado en Chile, y es previo a cualquier explotación | Contratar o activar vigilancia de credenciales filtradas | **Crítica** |
+| G-12 | **No se han pedido las solicitudes de desconexión de curso forzoso del operador del sistema eléctrico** que `KJ-16` y §O-6.2 citan de segunda mano | Es lo único que puede confirmar o descartar la identidad de la empresa reclamada y el alcance real del episodio | Solicitud documental al Coordinador Eléctrico Nacional, con los dos identificadores citados en §O-6.2 | **Alta** |
+| G-13 | **De las entradas del censo que usamos, el 13,5 % no tiene descripción y el 8,5 % la tiene generada por una máquina** | Para esas entradas el campo de país es la única fuente de nacionalidad, y `KJ-15` demuestra que se equivoca en las dos direcciones | Recontar la victimología nacional sobre el subconjunto con descripción humana y publicar los dos recuentos por separado | Media |
 | G-11 | Ámbito de aplicación de la Ley Marco y plazo exacto de reporte a la ANCI sin confirmar | Riesgo de incumplimiento en las primeras horas de un incidente | Consulta a Legal (decisión E-f) | **Alta** |
 
 ---
@@ -1520,6 +1691,7 @@ de A.3.
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| **1.8** | **2026-12-06** | **La segunda tanda masiva en cinco días, y la corrección del recuento chileno en las dos direcciones.** Se añaden §E-2.5, §O-6.2, `H-15` y tres juicios. **`KJ-14`: 44 reclamaciones en 14 min 45 s el 04-12-2026** —24 países, nueve latinoamericanas, 33 de las 44 con el 02-12-2026 como fecha de ataque común—, a un ritmo de publicación idéntico al de la tanda de 27 del 30-11-2026, lo que hace de la cadencia de cinco días un objeto de caza y da una segunda fecha concreta. **Y se desmiente de paso una cifra de récord de tercero**: un artículo del 26-10-2026 fijaba el máximo de este actor en 41 en un día, y nuestro propio histórico tiene 50 el 31-10-2026 y 44 el 04-12-2026, así que la tanda de hoy es la segunda y no la primera. **`KJ-15`: el recuento chileno pasa de 9 a 11, y el error iba en las dos direcciones** — `encisoltda.com`, contada como chilena, se describe como empresa colombiana de Dosquebradas; y dos organizaciones chilenas estaban archivadas bajo etiqueta de **México** (`espinos.energy`, generadora de ~260 MW) y de **Alemania** (`verbux.com`, informática de Providencia, con dominio `.cl` propio que el censo no usó). Buscar la segunda dirección obliga a leer las 10.155 entradas del censo y no sólo las 48 etiquetadas de Chile, y de las siete candidatas sólo dos resisten el examen. **`KJ-16`: una de las once es una generadora eléctrica, y el Coordinador Eléctrico Nacional registró el 27-08-2026 la indisponibilidad de las centrales térmicas Olivos y Espinos (Los Vilos) por «pérdida de supervisión y telecontrol» a causa de ataque cibernético, comunicada por el centro de control «Espinos (Potencia)»** — más un parque solar de 103 MW con su batería al 0 % durante dos meses y un transformador de 220/23 kV, ninguno de los dos atribuido a nadie. **La fuente sectorial no atribuye el incidente a ningún grupo y este informe no lo atribuye:** se publica la coincidencia de nombre, lugar y semana como **probable** identidad de empresa y **no evaluada** causalidad, con la brecha documental que lo resolvería nombrada en `G-12`. Se añade `G-13` con el estado medido del campo de descripción del censo. **Caducidad NO extendida:** esta versión añade victimología y no revalida ningún juicio técnico |
 | **1.7** | **2026-12-01** | **Revalidación para evitar la caducidad del 2026-12-15.** Se añade §O-2.2 con el alcance exacto de lo comprobado, y dos juicios. **`KJ-13`: el cifrador autopropagante —el juicio central de este informe— queda confirmado por el análisis de un fabricante de mayo de 2026** titulado «disección de un cifrador autopropagante en Go», con **XChaCha20 y mecanismos de clave Curve25519**, módulo de autopropagación e indicadores, y alcance **Windows, Linux, almacenamiento conectado en red y BSD con motor separado para ESXi**. Se añade al inventario del operador **`GentleKiller`, una suite centralizada de neutralización de EDR ofrecida como servicio a los afiliados**, y **un fondo compartido de dispositivos FortiGate comprometidos y credenciales de VPN validadas**: lo que el operador vende **no es el cifrador sino el conjunto**, de modo que un afiliado poco hábil obtiene aquí un resultado que no sabría construir. **`KJ-12`: no se le ha identificado capacidad de día cero** —explota vulnerabilidades publicadas con prueba de concepto disponible—, **y ése es el juicio más útil de la revalidación porque convierte la ventana de parcheo en una defensa eficaz contra este actor**; se consigna expresamente que es **ausencia de evidencia y no evidencia de ausencia**. Se añade **`GOLD SHERWOOD`** (Sophos) a la tabla de alias de `O-1` como equivalente. Curva medida: **1.066 en 2026, 110 en noviembre, 40 en los últimos siete días, sin declive** — lo contrario de `CTI-2026-046`. **Ninguna acción policial** contra este actor, a diferencia de Qilin. **`caduca` SE EXTIENDE a 2027-02-01 con revalidación PARCIAL declarada:** NO se han revalidado los indicadores del `Anexo A` —incluidos los de la alerta `AIA26-00012`, cuya caducidad efectiva es la de cada indicador—, ni `CVE-2025-7771` en `ThrottleStop.sys` ni el resto del BYOVD de `T-2`, ni `H-13`, ni el estado de las dos reivindicaciones de alto perfil de `E-2.2`. **Se añade la hipótesis de caza `H-14`** sobre el lote del 25-11-2026, que `KJ-11` dejaba planteado sin dueño, y que **no distingue** entre explotación masiva y lote de accesos comprado pero **sí dice qué señal separa las dos** —ráfaga de explotación frente a inicio de sesión válido sin fase previa—. Es **el único elemento de esta revalidación con caducidad real**: los registros de VPN del 24 al 26 de noviembre rotan en treinta a noventa días |
 | **1.6** | **2026-12-01** | **La campaña en tanda del 30-11-2026, corroborada por una segunda fuente, y el delta de victimología.** Se añade §E-2.4 y `KJ-11`: **27 reclamaciones observadas en nueve minutos y dos segundos** (08:18:23 → 08:27:25 UTC), **catorce países**, **27 de 27 con dominio**, **0 de 27 con captura**, y **23 de las 27 declarando la misma fecha de ataque, el 25-11-2026**; más una tanda menor de 13 entradas en cuatro minutos el 24-11. **Cinco de las veintisiete son latinoamericanas** —Brasil ×2, incluida una de gobierno y defensa; Colombia ×2, incluida una de salud; México ×1—, todas con dominio y **sin nombres reproducidos** conforme a `CTI-2026-048` §E-4. **Una fuente independiente describe la misma campaña como 37 víctimas en menos de 48 horas y nombra la víctima colombiana de salud**, de modo que la compresión temporal está corroborada por dos mediciones que no comparten datos. Delta del censo: **1.066 víctimas de 2026 y 132 latinoamericanas** (frente a 1.020 y 129 el 19-11), con **Chile sin cambio en 9** — el actor sigue ganando en amplitud y no en Chile. **Se añade la lectura nueva de dos filas de §E-2.3** a la luz de `CTI-2026-046` §O-3.2: la coincidencia del `41 %` deja de ser sólo una propiedad del actor y pasa a ser **la razón por la que su campo de fecha es informativo** —es el segundo actor menos relleno de la cartera tras `settra`—, y la divergencia `19 / 41` de ×2,2 se marca como **real y no artefacto** por ese mismo motivo. **No se extiende `caduca`:** sigue en 2026-12-15 —a catorce días—, porque esta versión añade victimología y una campaña, y no revalida los juicios técnicos de septiembre. **Queda pendiente la decisión de reemisión antes de esa fecha** |
 | **1.5** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1070.001` → `T1685.005`, `T1562.001` → `T1685`, `T1562.004` → `T1686`. **Y corrige dos errores de origen que la comprobación contra el catálogo destapó:** `T1548.008` **no existe en ATT&CK**, y el procedimiento que describía —CVE-2025-7771 en `ThrottleStop.sys`, un controlador firmado y vulnerable— es `T1068`; y `T1562.008` era *Disable Cloud Logs*, mientras que el procedimiento escrito (`wevtutil`, registro AutoLogger/GlobalLogger de WMI) es el de eventos de **Windows**, de modo que migra a `T1685.001` y no a `T1685.002` como indicaría la tabla de revocación. **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` | Célula CTI |
