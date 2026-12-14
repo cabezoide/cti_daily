@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-019"
-version: "1.2"
+version: "1.3"
 tipo: "Evaluación estratégica"
 foco_regional: "Global · Latinoamérica · Chile"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -85,6 +85,10 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 **KJ-6.** El patrón trasciende a ARTEX. GTIG documenta abuso de HexStrike, CAIRN y PentAGI en respuesta a incidentes, experimentación con AgentZero, y en noviembre apareció AntiFox vinculado al acceso a secretos de producción en AWS. Construir detección **contra ARTEX** en lugar de **contra la conducta agéntica** nos deja ciegos ante el siguiente framework, que llegará en semanas, no en años. Valoramos **muy probable** *(80–95 %)*. **Confianza: moderada.** *Base:* GTIG (30-oct), CERT-EU (5-nov), reportes de prensa técnica de noviembre sobre AntiFox.
 
 **KJ-7.** El vector de mayor impacto no es la explotación directa, sino el **abuso de relaciones de confianza ya establecidas**. Con las credenciales de una sola aplicación multiinquilino comprometida —ConnectWise Cloud Backup—, un clúster intentó autenticarse contra **más de 2.250 tenants** de Microsoft 365 aguas abajo, sin requerir inicio de sesión interactivo. Valoramos **probable** *(55–80 %)* que un compromiso de ese tipo, no una intrusión directa, sea la vía por la que esta capacidad nos alcance. **Confianza: alta.** *Base:* Microsoft (21-oct), confirmado por el FLASH del FBI.
+
+**KJ-8.** **Al menos seis actores estatales han integrado este framework en su utillaje, y uno de ellos es Salt Typhoon.** Microsoft Threat Intelligence publicó el **25-11-2026** una relación que, a los dos clústeres ya documentados, añade **cuatro**: `Onyx Sleet`, `Pearl Sleet`, `Crystal Typhoon` y **`Salt Typhoon`**, este último objeto de `CTI-2026-030`. Valoramos **probable** *(55–80 %)* que la relación sea sustancialmente correcta. **Confianza: moderada**, porque los nombres se leyeron literalmente de la fuente pero el artículo **no se pudo leer entero** por lectura programática y la parte que enumera técnicas quedó fuera del texto literal obtenido. *Base:* Microsoft Threat Intelligence, 25-11-2026, lectura parcial; grado `B2` degradado por la vía. *Consecuencia:* **un actor que vive en equipos de operador y que esta cartera ya perfila por separado dispone ahora de esta capacidad**, de modo que los dos expedientes deben leerse juntos y la detección de conducta agéntica aplica también a la infraestructura de red que `CTI-2026-030` cubre (`O-1`, `Anexo A.8`).
+
+**KJ-9.** **ARTEX ha dejado de ser un repositorio retirado para tener propietario declarado y oferta comercial.** La misma fuente consigna que en noviembre de 2026 una empresa china de seguridad **reclama la propiedad del framework** y comercializa su edición de pago junto a la de otro framework del mismo tipo. El proyecto original lo publicó en julio de 2026 un usuario de repositorio que lo retiró en octubre. Valoramos **probable** *(55–80 %)* que la reclamación de propiedad sea efectiva y no una apropiación de marca. **Confianza: baja**, porque es afirmación de un tercero sobre un hecho societario que no se ha verificado en registro alguno. *Base:* Microsoft Threat Intelligence, 25-11-2026, texto literal. *Consecuencia:* **refuerza `KJ-5`** —la retirada no redujo la disponibilidad— y añade un matiz que la cambia de signo: **la vía de distribución ya no es sólo la bifurcación, es la venta**, con soporte y continuidad de producto detrás (`E-3`, `Anexo D`).
 
 **Qué cambiaría estos juicios:** la publicación de un caso de intrusión con ARTEX operado a cadencia humana, con pausas de horas entre fases y volumen de registro indistinguible del tráfico normal, rompería KJ-3 y con él toda la estrategia de detección de §T-4 y §X-3. El análisis de laboratorio de Simbian —2 hallazgos en modo autónomo frente a 17 guiado por un plan experto— apunta en la dirección contraria y conviene vigilarlo: un operador competente que use ARTEX con disciplina de sigilo sería un adversario distinto y peor del que describe este informe.
 
@@ -496,15 +500,15 @@ Tres cosas, y conviene entenderlas porque cada una tiene un contraataque distint
 | Ejecución | T1651 | Cloud Administration Command | Uso de un rol de nube con permiso para emitir comandos administrativos sobre miles de instancias |
 | Escalamiento de privilegios | T1134.001 | Access Token Manipulation: Token Impersonation/Theft | Suplantación de token administrativo para leer buzones en el entorno objetivo |
 | Escalamiento de privilegios | T1484.002 | Domain or Tenant Policy Modification: Trust Modification | Abuso de delegación restringida basada en recursos (RBCD) para alcanzar privilegio de dominio |
-| Evasión de defensas | T1574.001 | Hijack Execution Flow: DLL | BLOODALCHEMY: binario legítimo GameHook renombrado a `svchost.exe` carga lateralmente `graphics-hook-filter64.dll`, que descifra `graphics-hook_config.bin` |
-| Evasión de defensas | T1036.005 | Masquerading: Match Legitimate Resource Name or Location | Renombrado del binario portador como `svchost.exe`; nombres de fichero y rutas que imitan recursos legítimos de captura de vídeo |
+| Sigilo | T1574.001 | Hijack Execution Flow: DLL | BLOODALCHEMY: binario legítimo GameHook renombrado a `svchost.exe` carga lateralmente `graphics-hook-filter64.dll`, que descifra `graphics-hook_config.bin` |
+| Sigilo | T1036.005 | Masquerading: Match Legitimate Resource Name or Location | Renombrado del binario portador como `svchost.exe`; nombres de fichero y rutas que imitan recursos legítimos de captura de vídeo |
 | Degradación de defensas | T1685 | Disable or Modify Tools | No se observó desactivación de EDR; en su lugar, **selección de hosts sin sensor** tras inventariar la cobertura (véase T1518.001) |
 | Descubrimiento | T1518.001 | Software Discovery: Security Software Discovery | Instrucción explícita del operador: localizar máquinas Windows del dominio sin el sensor de EDR, juzgando por `tasklist` y listados de carpetas |
 | Descubrimiento | T1087.002 | Account Discovery: Domain Account | Enumeración de más de 110.000 objetos de Active Directory desde un controlador de dominio, con recuperación del grupo Domain Admins; listado de cuentas de servicio administradas por grupo |
 | Movimiento lateral | T1550.003 | Use Alternate Authentication Material: Pass the Ticket | Intentos de Pass-the-Ticket contra controladores de dominio |
 | Movimiento lateral | T1550.002 | Use Alternate Authentication Material: Pass the Hash | Intentos de Pass-the-Hash **bloqueados por la protección de endpoint** donde el sensor estaba presente y operativo |
 | Movimiento lateral | T1021.006 | Remote Services: Windows Remote Management | Movimiento por WinRM hacia controladores de dominio |
-| Movimiento lateral | T1557.001 | Adversary in the Middle: LLMNR/NBT-NS Poisoning and SMB Relay | Relé Kerberos y envenenamiento para reutilizar material de autenticación |
+| Acceso a credenciales | T1557.001 | Adversary in the Middle: LLMNR/NBT-NS Poisoning and SMB Relay | Relé Kerberos y envenenamiento para reutilizar material de autenticación |
 | Recolección | T1530 | Data from Cloud Storage | Lectura masiva de blobs tras confirmar permisos de lectura con la prueba de escritura y borrado |
 | Recolección | T1005 | Data from Local System | Interrogación de bases de datos SQL de respaldo y extracción de ~400 KB de resultados en ~20 consultas |
 | Recolección | T1114.002 | Email Collection: Remote Email Collection | Lectura de buzones en servidor de correo comprometido, con token administrativo forjado |
@@ -989,6 +993,7 @@ level: critical
 | G-8 | Discrepancias sin resolver en los datos de origen: `178.16.54[.]129` frente a `178.15.54.129`; cuatro identificadores de aplicación mencionados y tres publicados | Dos indicadores del Anexo A pueden estar mal transcritos en su origen; una aplicación afectada puede quedar sin revisar | Consulta al proveedor o verificación contra una segunda fuente antes de usar esos indicadores en bloqueo | Media |
 | G-9 | Sin visibilidad sobre el uso de frameworks agénticos por nuestros propios proveedores y equipos de pruebas | H-14 puede producir hallazgos sin dueño identificable; riesgo de incidente autoinfligido | Cláusula de declaración en contratos de pruebas de penetración; registro interno de instancias autorizadas | Media |
 | G-10 | Sin seguimiento sistemático de los frameworks sucesores (AntiFox, HexStrike, PentAGI, CAIRN, AgentZero) | KJ-6 no es accionable: sabemos que vendrán pero no vigilamos cuáles | Añadir los cinco nombres y la categoría «framework ofensivo agéntico» al plan de colección permanente | Media |
+| G-11 | **Alerta oficial de finales de noviembre de 2026 no verificada en su fuente primaria.** Varias fuentes secundarias la fechan el 30-11-2026 y dicen que nombra ARTEX, Cairn, PentAGI, HexStrike y CyberStrikeAI | `KJ-6` y el `Anexo D` se apoyan en esa alerta por vía secundaria; si existe, es el primer respaldo oficial a la tesis de que el patrón trasciende a ARTEX | Localizar el documento por su identificador y leerlo en original; no citarlo como oficial mientras tanto | Alta |
 
 ---
 
@@ -1026,6 +1031,39 @@ level: critical
 > primera mano y la atribución es coherente— pero la acción `Bloqueo` debe
 > leerse con el aviso de arriba: **infraestructura observada históricamente**.
 > Es el caso que motivó la regla `N6` de `tools/cti_enriquecer.py`.
+
+<!-- cti:note type="warn" -->
+
+> ⚠ **Comprobación de vigencia del 14-12-2026, y lo que dice es que esta lista no se puede
+> corroborar desde fuera.** Se midieron las **dieciséis** direcciones con acción `Bloqueo` o
+> `Bloqueo tras verificación` contra tres fuentes independientes, con cuatro resultados:
+>
+> 1. **Ninguna de las treinta direcciones de este anexo figura entre las 814 direcciones de
+>    mando y control** de un feed de telemetría viva consultado ese día. **Cero coincidencias
+>    exactas.** No es un desmentido —ese feed cubre redes de bots, no frameworks ofensivos— pero
+>    **tampoco es la corroboración de vigencia que el `Anexo B` echaba en falta**.
+> 2. **Ninguna de las dieciséis está marcada como servicio legítimo** por el servicio de
+>    reputación consultado, y ninguna aparece como emisor de rastreo oportunista. **Cero falsos
+>    positivos del tipo que obligó a retirar seis direcciones de un aviso oficial en
+>    `CTI-2026-040`**: la higiene de esta lista, en ese aspecto concreto, está bien.
+> 3. **Catorce de las dieciséis no tienen ningún nombre en el registro histórico de DNS.** Las
+>    dos que sí lo tienen son `199.19.95.66` y `199.19.95.67`, y los nombres son de un comercio
+>    de réplicas de artículos de lujo. **Las fechas resuelven el conflicto: esos nombres dejan de
+>    observarse en enero de 2026 y la actividad de mando y control se fecha en noviembre de
+>    2026**, así que **hubo cambio de inquilino sin solapamiento** y el bloqueo de hoy no alcanza
+>    a un tercero. Lo que el dato sí acredita es que ese bloque **se reutiliza entre abusos
+>    sucesivos**, que es exactamente la advertencia con la que el FBI entrega su lista.
+> 4. **La única dirección vecina de rango que hoy está publicada como mando y control
+>    —`85.11.167.109`, en el mismo `/24` que `85.11.167.52` de este anexo— pertenece a una
+>    familia de red de bots ajena a este expediente.** El nexo es el proveedor de alojamiento,
+>    **no los actores**, y conviene decirlo porque el parecido invita a la conclusión contraria:
+>    diez direcciones más del mismo proveedor aparecidas esa semana pertenecen a otra familia
+>    distinta, y **ninguna de las once comparte `/24` con el indicador `31.77.229.35`** de este
+>    anexo.
+>
+> **Y los tres dominios de BLOODALCHEMY siguen sin reconfirmar veintisiete días después.** El
+> aviso de la nota anterior se remidió: `last_seen` continúa **vacío** en los tres, con
+> `first_seen` del 17-11-2026. Nadie los ha vuelto a observar desde que se publicaron.
 
 <!-- cti:ioc -->
 
@@ -1156,6 +1194,7 @@ level: critical
 | `AntiFox` | Plataforma de pentesting con IA, aparecida en noviembre de 2026 | Vinculada públicamente a ataques que accedieron a secretos de producción en AWS |
 | `ScopeWeaver` | Variante localizada y renombrada de ARTEX | Equivalente funcional presumido del original |
 | `ARTEX PRO` | Versión comercial de ARTEX ofrecida por terceros | Capacidades no verificadas públicamente |
+| `CyberStrikeAI` | Framework del mismo tipo, con edición «Enterprise» comercializada por la misma empresa que reclama la propiedad de ARTEX (`KJ-9`) | **Añadido en v1.3.** Nombrado junto a ARTEX, Cairn, PentAGI y HexStrike en una alerta oficial de finales de noviembre de 2026 que **no se ha podido verificar en su fuente primaria** (`G-11`) |
 | `HONESTCUE` · `PROMPTSPY` | No son frameworks: familias de malware con modelos de lenguaje embebidos | Categoría adyacente, mencionada por GTIG; vigilar como tendencia distinta |
 
 ## Anexo E — Marcos de referencia empleados
@@ -1176,6 +1215,7 @@ clave, pre-mortem` · `TLP 2.0` · `PAP` · `STIX 2.1 / TAXII 2.1` · `Admiralty
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.3** | **2026-12-14** | **Cuatro actores estatales más y un propietario comercial, y una comprobación de vigencia que no corrobora la lista de direcciones.** Añade `KJ-8` —`Onyx Sleet`, `Pearl Sleet`, `Crystal Typhoon` y **`Salt Typhoon`**, este último con expediente propio en `CTI-2026-030`, enlazados en el mapa de relaciones— y `KJ-9` —una empresa china de seguridad reclama la propiedad del framework y vende su edición de pago, lo que **refuerza `KJ-5` y le cambia el signo**: la distribución ya no es sólo bifurcación, es venta—. Añade al `Anexo A` la **comprobación de vigencia de las dieciséis direcciones de bloqueo contra tres fuentes**, cuyo resultado es que **cero se corroboran como activas y cero son falsos positivos de servicio legítimo**, con el cambio de inquilino de `199.19.95.66` y `.67` fechado y descartado como conflicto, y el control que **evita atribuir a este expediente once direcciones vecinas que son de dos familias de red de bots**. Remide los tres dominios de BLOODALCHEMY: **siguen sin reconfirmar veintisiete días después**. Añade `CyberStrikeAI` al `Anexo D` y la brecha `G-11`. **No se extiende `caduca`: se añaden actores, indicadores de vigencia y una brecha; no se ha revalidado ningún juicio sobre la capacidad del framework.** La lectura de la fuente de `KJ-8` fue **parcial** y la sección de técnicas quedó fuera del texto literal, de modo que **no se ha incorporado ninguna técnica ATT&CK nueva**. **Sí se corrigen tres tácticas desviadas** de la tabla de `T-2`: `T1574.001` y `T1036.005` pasan de «Evasión de defensas» a **«Sigilo»** —el renombrado de la v20, que el resto de la cartera ya aplica en 74 filas— y `T1557.001` pasa de «Movimiento lateral» a **«Acceso a credenciales»**, que no es un renombrado sino una táctica mal asignada | Célula CTI |
 | **1.2** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1562.001` → `T1685`. Son referencias que un `Tnnnn` bien formado no delata y que se copian de informes viejos. **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` contra el catálogo oficial | Célula CTI |
 | **1.1** | **2026-11-21** | **Comprueba contra terceros los tres dominios de BLOODALCHEMY del Anexo A, y el resultado es una salvedad, no un dato nuevo.** ThreatFox los conoce y **coincide** con la atribución de este informe (`BloodAlchemy`, `botnet_cc`), de modo que **no hay conflicto de atribución**; pero la referencia de los tres envíos es el mismo informe de CrowdStrike del 29-10-2026 que este informe ya cita, los firma `anonymous` y `last_seen` viene vacío en los tres. **La coincidencia es circular: no añade evidencia ni prueba vigencia.** Se anota en el Anexo A para que nadie la lea como segundo apoyo. El hallazgo originó la regla `N6` de la compuerta de enriquecimiento, y destapó que `N2` comparaba la familia del tercero sólo con el `actor` del frontmatter, ignorando la atribución fina de cada fila —que es donde un informe de herramienta compartida la escribe— | Célula CTI |
 | 1.0 | 2026-11-16 | Emisión inicial. Elaborado sobre el texto completo del FLASH FBI-20261113-001 y nueve informes de proveedor de primera mano. Sin telemetría propia: §O-4 sin evaluar | Célula CTI |

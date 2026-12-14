@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-056"
-version: "1.0"
+version: "1.1"
 tipo: "Perfil de operación de extorsión"
 foco_regional: "Sin relevancia regional medible"
 niveles: ["Estratégico", "Operacional"]
@@ -28,7 +28,7 @@ distribucion: "ADVERTENCIA PRINCIPAL: el recuento de 432 entradas que sitúa a e
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-056` |
-| Versión | 1.0 |
+| Versión | 1.1 — 2026-12-14 |
 | Tipo | Perfil de operación de extorsión |
 | Clasificación | `TLP:CLEAR` · `PAP:WHITE` |
 | Fecha de emisión | 2026-11-19 |
@@ -48,17 +48,17 @@ distribucion: "ADVERTENCIA PRINCIPAL: el recuento de 432 entradas que sitúa a e
 
 **KJ-1.** **Las 432 entradas que convierten a este actor en el segundo del semestre son, en el 99 % de los casos, nombres de fichero y no víctimas.** De 432 entradas, **429 llevan por título un nombre de archivo**: series como `aws.part07.rar` a `aws.part18.rar`, cadenas como `SQL` o rutas como `1.outlooks/`. Valoramos **casi con certeza** *(≥99 %)* la medición. **Confianza: alta**, y ahora **corroborada por una fuente independiente**: un segundo agregador consultado el mismo día atribuye a este actor **entre 64 y 110 víctimas en todo su historial** (`E-1.2`). *Consecuencia:* **el recuento de víctimas de este actor en el semestre es indeterminado y con casi total seguridad de dos cifras**, y cualquier comparación de volumen que incluya el 432 está contaminada (`E-1`).
 
-**KJ-2.** **El enriquecimiento automático de la fuente no detectó el problema: inventó víctimas a partir de los nombres de fichero, y una de ellas es Amazon.** A entradas tituladas `aws.partNN.rar` les asignó el dominio **`aws.amazon.com`**, país Estados Unidos y sector Tecnología, con puntuación de confianza **0,95**. El mismo mecanismo produjo otros cinco dominios inexistentes como víctimas: `officefiles.com` (8 entradas), `studiodata.com` (5), `eworldme.com` (5), `windiam.com` (4) y `managers-share.com` (3). Valoramos **casi con certeza** *(≥99 %)* que son falsos positivos. **Confianza: alta.** *Consecuencia, y es la más grave:* una consulta de víctimas de este actor por país y sector **devuelve a Amazon Web Services como organización comprometida**, y no hay nada en la respuesta que lo señale (`E-2`).
+**KJ-2.** **El enriquecimiento automático de la fuente no detectó el problema: inventó víctimas a partir de los nombres de fichero, y una de ellas es Amazon.** A entradas tituladas `aws.partNN.rar` les asignó el dominio **`aws.amazon.com`**, país Estados Unidos y sector Tecnología, con puntuación de confianza **0,95**. El mismo mecanismo produjo otros cinco dominios inexistentes como víctimas: `officefiles.com` (8 entradas), `studiodata.com` (5), `eworldme.com` (5), `windiam.com` (4) y `managers-share.com` (3). Valoramos **casi con certeza** *(≥99 %)* que son falsos positivos. **Confianza: alta.** *Base:* comprobación propia del 19-11-2026 de los seis dominios, ninguno de los cuales corresponde a una organización reclamada en el sitio. *Consecuencia, y es la más grave:* una consulta de víctimas de este actor por país y sector **devuelve a Amazon Web Services como organización comprometida**, y no hay nada en la respuesta que lo señale (`E-2`).
 
 **KJ-3.** **Lo que sí se puede afirmar del actor es que publica el contenido, no sólo el nombre de la víctima, y eso es una diferencia de modelo.** La estructura de las entradas —series de volúmenes de archivo numerados consecutivamente, nombres de tablas, rutas de buzones— indica que el sitio expone el **inventario de lo exfiltrado** fichero a fichero. Valoramos **muy probable** *(80–95 %)* esta lectura. **Confianza: moderada**, porque se infiere de los títulos y no de la lectura del sitio. *Consecuencia:* para una víctima de este actor, **el perjuicio no se negocia sobre una amenaza sino sobre un índice publicado** (`O-2`).
 
-**KJ-4.** **Su infraestructura es la más extensa de los seis actores de este lote y está casi toda muerta: cincuenta y cuatro sitios registrados, seis activos.** Las fechas de última exploración se agrupan en tandas —el 22 de agosto, el 24 de octubre, el 5 de noviembre, el 19 de noviembre—, lo que indica rotación por bloques y no caída progresiva. Ninguno de los cincuenta y cuatro lleva prefijo legible. Valoramos **casi con certeza** *(≥99 %)* los recuentos. **Confianza: alta.** *Consecuencia:* un bloqueo por dirección no sirve contra este actor; **la rotación por bloques es su contramedida y hay cuarenta y ocho direcciones conocidas inactivas que pueden volver** (`O-3`).
+**KJ-4.** **Su infraestructura es la más extensa de los seis actores de este lote y está casi toda muerta: cincuenta y cuatro sitios registrados, seis activos.** Las fechas de última exploración se agrupan en tandas —el 22 de agosto, el 24 de octubre, el 5 de noviembre, el 19 de noviembre—, lo que indica rotación por bloques y no caída progresiva. **La afirmación de que ninguno lleva prefijo legible queda REFUTADA en v1.1:** el inventario leído el 14-12-2026 contiene un portal de negociación con prefijo legible, y el perfil de la fuente lo declaraba desde 2025 (`CTI-2026-075` `KJ-5`). Valoramos **casi con certeza** *(≥99 %)* los recuentos de sitios **en su fecha**. **Confianza: alta** para el recuento, **y el juicio sobre el prefijo se retira.** *Consecuencia:* un bloqueo por dirección no sirve contra este actor; **la rotación por bloques es su contramedida y hay cuarenta y ocho direcciones conocidas inactivas que pueden volver** (`O-3`).
 
 **KJ-5.** **No tiene relevancia regional medible, y la ausencia está mal medida en origen.** Los campos de país sólo están poblados en **34 de 432 entradas (8 %)** y los seis países que aparecen son Estados Unidos, Reino Unido, Canadá, Italia, Países Bajos y Alemania. **Cero entradas latinoamericanas, cero chilenas.** Valoramos **probable** *(55–80 %)* que la ausencia regional sea real y no un hueco de datos, apoyándonos en que el perfil declarado del actor sitúa su origen operativo en el sudeste asiático. **Confianza: baja**, y es el juicio más débil del informe: con el 92 % de las entradas sin país, **la ausencia no es demostrable** (`E-3`).
 
 **KJ-6.** **El perfil que la fuente publica sobre este actor es extenso, afirmativo y no verificado, y conviene tratarlo como lo que es.** Declara derivación del constructor filtrado de LockBit 3.0, módulos de evasión con cifrado dinámico de nombres de API, terminación de Windows Defender, variante para Linux, uso de corredores de acceso inicial, adjuntos de suplantación dirigida y explotación de **CVE-2023-28252** en el controlador CLFS de Windows. Ninguna de esas afirmaciones lleva referencia, y el registro textual indica redacción automática. Valoramos **posible** *(40–60 %)* que el conjunto sea sustancialmente correcto —es coherente con lo publicado sobre este actor desde 2024— y **no lo damos por cierto en ningún punto**. **Confianza: baja.** *Consecuencia:* **el único elemento accionable del perfil es la CVE**, y se traslada al nivel técnico como hipótesis de caza, no como hecho (`X-1`).
 
-**KJ-7.** **El juicio de conjunto: detrás de las 432 entradas hay 429 nombres de fichero y muy poco actor, y un recuento correcto lo situaría fuera de los diez primeros del semestre.** Valoramos **muy probable** *(80–95 %)* que un recuento correcto situara a este actor fuera de los diez primeros del semestre. **Confianza: moderada.** *Consecuencia:* se emite para que la cifra de 432 **no se vuelva a citar**, y para dejar fijado el método de detección del `Anexo D`, que cuesta un minuto (`E-4`).
+**KJ-7.** **El juicio de conjunto: detrás de las 432 entradas hay 429 nombres de fichero y muy poco actor, y un recuento correcto lo situaría fuera de los diez primeros del semestre.** Valoramos **muy probable** *(80–95 %)* que un recuento correcto situara a este actor fuera de los diez primeros del semestre. **Confianza: moderada.** *Base:* los recuentos propios de `KJ-1` y la horquilla de 64 a 110 víctimas que una segunda fuente atribuye a todo su historial. **Confirmado en v1.1:** el histórico completo por grupo de una tercera fuente da **138 reclamaciones** y 136 dominios distintos (`CTI-2026-075` `O-1`). *Consecuencia:* se emite para que la cifra de 432 **no se vuelva a citar**, y para dejar fijado el método de detección del `Anexo D`, que cuesta un minuto (`E-4`).
 
 ---
 
@@ -307,6 +307,30 @@ Se traslada como **hipótesis de caza** por tres razones: es una vulnerabilidad 
 
 El resto del perfil declarado —cifrado dinámico de nombres de API, bloqueos antidepuración, terminación de Windows Defender, variante para Linux, uso de corredores de acceso inicial, adjuntos de suplantación dirigida— **no genera ninguna acción** porque no lleva ni un indicador asociado ni una referencia.
 
+## X-2. Mapa MITRE ATT&CK
+
+**Añadido en v1.1.** La versión 1.0 de este informe se emitió sin mapa, razonando que un
+perfil de proveedor sin referencias no es base suficiente. **Lo que ha cambiado no es la
+calidad de la fuente, que sigue siendo `D4`, sino que sus cinco técnicas se han verificado
+una a una contra el catálogo oficial**, y las cinco existen y están vigentes en la versión
+20.1. Publicarlas verificadas es más útil que omitirlas, porque el consumidor las va a
+encontrar igualmente en la fuente.
+
+<!-- cti:matrix -->
+
+| Táctica | ID | Técnica | Procedimiento declarado |
+|---|---|---|---|
+| Ejecución | T1204.002 | Malicious File | Ejecución de un fichero malicioso por el usuario. **Declarado por la fuente `D4`**, no observado. La fuente lo rotula con el nombre de la técnica padre |
+| Sigilo | T1070.004 | File Deletion | Autoborrado tras la ejecución. **Declarado `D4`**, no observado |
+| Descubrimiento | T1083 | File and Directory Discovery | Enumeración de directorios antes de cifrar. **Declarado `D4`**, no observado |
+| Degradación de defensas | T1685 | Disable or Modify Tools | Desactivación de la protección integrada de Windows. **Declarado `D4`**, no observado. Sustituye a la revocada `T1562.001` |
+| Impacto | T1486 | Data Encrypted for Impact | Cifrado como medio de extorsión. **Declarado `D4`**, no observado |
+
+**Ninguna de las cinco filas está corroborada por observación propia ni por fuente primaria**,
+y ninguna de ellas es de acceso inicial: esa brecha sigue abierta. La tabla no eleva la
+confianza del perfil de `KJ-6`, que permanece en **baja**.
+
+
 ---
 
 ## 14. Brechas de inteligencia y requisitos de colección
@@ -338,16 +362,16 @@ El resto del perfil declarado —cifrado dinámico de nombres de API, bloqueos a
 
 | Tipo | Valor | Contexto | Confianza | Caducidad | Acción permitida |
 |---|---|---|---|---|---|
-| domain | `6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion` | Activo. **El sitio que sirvió las 142 entradas del 05-09** | Alta | 90 días | Vigilancia |
-| domain | `dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion` | Activo al 2026-11-19 | Alta | 90 días | Vigilancia |
-| domain | `emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion` | Activo. **Campos de estado contradictorios** (`O-3.1`) | Moderada | 90 días | Vigilancia |
-| domain | `lhsxojxowgtwdqlryl72d2v5cpgqv3sll4d47yyqdisersigvfbl5uid.onion` | Activo. Campos contradictorios | Moderada | 90 días | Vigilancia |
-| domain | `mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion` | Activo | Alta | 90 días | Vigilancia |
-| domain | `rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion` | Activo, **última exploración 26-10**: el más dudoso de los seis | Baja | 30 días | Vigilancia |
-| domain | `nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion` | Sirvió 62 entradas. **Inactivo**, puede volver (`G-5`) | Alta como registro | 90 días | Vigilancia |
-| domain | `ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion` | Sirvió 47 entradas. Inactivo | Alta como registro | 90 días | Vigilancia |
-| domain | `vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion` | **«BrainCipher Dataleak»**, generación antigua. Estado indeterminable | Baja | 90 días | Vigilancia |
-| domain | `mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion` | **«Brain Cipher Client Area»**: el portal de negociación. Inactivo desde 08-2026 | Alta como registro | Histórico | Análisis |
+| artefacto | `6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion` | Activo. **El sitio que sirvió las 142 entradas del 05-09** | Alta | 90 días | **Vigilancia. NO bloquear: servicio oculto** |
+| artefacto | `dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion` | Activo al 2026-11-19 | Alta | 90 días | **Vigilancia. NO bloquear: servicio oculto** |
+| artefacto | `emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion` | Activo. **Campos de estado contradictorios** (`O-3.1`) | Moderada | 90 días | **Vigilancia. NO bloquear: servicio oculto** |
+| artefacto | `lhsxojxowgtwdqlryl72d2v5cpgqv3sll4d47yyqdisersigvfbl5uid.onion` | Activo. Campos contradictorios | Moderada | 90 días | **Vigilancia. NO bloquear: servicio oculto** |
+| artefacto | `mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion` | Activo | Alta | 90 días | **Vigilancia. NO bloquear: servicio oculto** |
+| artefacto | `rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion` | Activo, **última exploración 26-10**: el más dudoso de los seis | Baja | 30 días | **Vigilancia. NO bloquear: servicio oculto** |
+| artefacto | `nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion` | Sirvió 62 entradas. **Inactivo**, puede volver (`G-5`) | Alta como registro | 90 días | **Vigilancia. NO bloquear: servicio oculto** |
+| artefacto | `ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion` | Sirvió 47 entradas. Inactivo | Alta como registro | 90 días | **Vigilancia. NO bloquear: servicio oculto** |
+| artefacto | `vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion` | **«BrainCipher Dataleak»**, generación antigua. Estado indeterminable | Baja | 90 días | **Vigilancia. NO bloquear: servicio oculto** |
+| artefacto | `mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion` | **«Brain Cipher Client Area»**: el portal de negociación. Inactivo desde 08-2026 | Alta como registro | Histórico | **Análisis. NO bloquear: servicio oculto** |
 | artefacto | **54 direcciones registradas · 6 activas · rotación en 4 tandas** | `O-3.1`. **El bloqueo por dirección no sirve** | Alta | 90 días | Análisis |
 | pattern | **Ausencia de prefijo legible en las 54 direcciones** | Decisión opuesta a krybit. **No cazable por patrón** | Alta como observación | Sin caducidad | Análisis |
 
@@ -408,7 +432,7 @@ Un minuto de coste, y resuelve el caso.
 
 ## Anexo E — Marcos de referencia empleados
 
-ICD 203. Escala de Almirantazgo con los grados propios de la cartera. TLP 2.0 y PAP. Triaje de actor nuevo de `CTI-2026-042` `Anexo D`. Escala de prueba de ocho niveles de `CTI-2026-048` `Anexo D`, aplicada al perfil de proveedor de `KJ-6`. CVE y CVSS para `X-1`. **No se emite mapa ATT&CK**: no hay ni una técnica observada, y el perfil del proveedor no es base suficiente, por la misma razón que en `CTI-2026-048`.
+ICD 203. Escala de Almirantazgo con los grados propios de la cartera. TLP 2.0 y PAP. Triaje de actor nuevo de `CTI-2026-042` `Anexo D`. Escala de prueba de ocho niveles de `CTI-2026-048` `Anexo D`, aplicada al perfil de proveedor de `KJ-6`. CVE y CVSS para `X-1`. **En v1.0 no se emitió mapa ATT&CK**, por no haber ni una técnica observada. **En v1.1 se emite en `X-2`**, con las cinco técnicas que la fuente declara verificadas contra el catálogo oficial y marcadas una a una como no observadas.
 
 ## Anexo F — Paquete legible por máquina
 
@@ -424,6 +448,7 @@ ICD 203. Escala de Almirantazgo con los grados propios de la cartera. TLP 2.0 y 
 
 | Versión | Fecha | Qué cambió | Qué juicio se movió |
 |---|---|---|---|
+| 1.1 | 2026-12-14 | **Corrección y remisión.** `CTI-2026-075` remide a este actor sobre el histórico completo por grupo de otra fuente —138 reclamaciones frente a la ventana semestral de 432 entradas— y pasa a ser el expediente de referencia. **La caducidad NO se extiende: sigue en 2026-12-19, porque ningún juicio de esta versión se ha revalidado; han sido sustituidos** | **Se retira la afirmación de `KJ-4` sobre el prefijo legible**, refutada. **Se reinterpreta el recuento de sitios de `KJ-4`**: de los 70 que hoy figuran, 65 son almacenes de ficheros y uno solo es el sitio de filtración, lo que da la causa estructural de `KJ-1`. **Se refuerza `KJ-5`**, que pasa de confianza baja a alta al medirse sobre 137 dominios y no sobre un campo de país poblado al 8 % **Y se emite por primera vez el mapa ATT&CK en `X-2`**, con las cinco técnicas de la fuente verificadas vigentes en v20.1 y marcadas como no observadas **Y las diez direcciones de servicio oculto del `Anexo A` pasan de tipo `domain` a `artefacto`**: como `domain` llegaban a `ioc_url.txt`, que se consume como lista de bloqueo, y bloquear un servicio oculto no produce efecto porque no se resuelve por DNS |
 | 1.0 | 2026-11-19 | Emisión inicial. **El expediente se abrió para perfilar al segundo actor del semestre y acabó documentando por qué no lo es.** Incluye la corroboración independiente de `E-1.2`, incorporada el mismo día desde una cuarta fuente | — |
 
 ## Anexo H — Realimentación del consumidor
@@ -431,3 +456,5 @@ ICD 203. Escala de Almirantazgo con los grados propios de la cartera. TLP 2.0 y 
 Este informe se corrige si se recibe: un recuento de víctimas reales del semestre, que convertiría este expediente en un perfil (`I-1`); evidencia de que el sitio publica una ficha por fichero, lo que trasladaría el artefacto del rastreador al actor (`I-4`); una víctima latinoamericana en su catálogo, que invalidaría `KJ-5`; o un análisis primario con muestra, que permitiría emitir nivel técnico (`I-3`).
 
 El disparador más urgente es **`I-2`**, porque `KJ-5` es el juicio más débil del informe y el que una organización de la región usaría para despriorizar este actor.
+
+**Actualización de v1.1:** `I-2` queda atendido por `CTI-2026-075`, que mide la ausencia chilena por tres vías sobre un catálogo con dominio en el 99,3 % de sus entradas. **Para cualquier uso operativo de este actor, el expediente vigente es `CTI-2026-075`.**

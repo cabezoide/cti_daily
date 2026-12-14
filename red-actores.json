@@ -452,8 +452,9 @@
    "t": "marco",
    "p": "-",
    "r": "CTI-2026-019",
-   "d": "Framework ofensivo agéntico",
-   "a": "-"
+   "d": "Framework ofensivo agéntico publicado en julio de 2026 y retirado en octubre. Sigue disponible por bifurcaciones y, desde noviembre de 2026, por venta: una empresa de seguridad china reclama su propiedad y comercializa la edicion de pago.",
+   "a": "proveedor",
+   "af": "Microsoft Threat Intelligence, 25-11-2026, lectura parcial: enumera seis actores que lo han integrado, cuatro mas de los que recogia la version 1.2 del informe."
   },
   {
    "id": "softether",
@@ -2348,9 +2349,10 @@
    "l": "BrainCipher",
    "t": "crimen",
    "p": "-",
-   "r": "CTI-2026-056",
-   "d": "Publica el inventario de ficheros exfiltrados, no sólo el nombre de la víctima. 54 direcciones registradas, 6 activas, rotación por bloques.",
-   "a": "-"
+   "r": "CTI-2026-075",
+   "d": "Publica en una ventana diaria de quince horas y nunca de madrugada. Un único sitio de filtración con 65 almacenes de ficheros y 4 portales de negociación detrás. Tres reconstrucciones del sitio sobre la misma clave onion desde 2024. Cero víctimas chilenas por tres vías.",
+   "a": "propio",
+   "af": "Medición propia del 14-12-2026 sobre las 138 reclamaciones del histórico por grupo: una entrada nocturna frente a 24,1 esperadas según el censo completo. 94 de 138 son de 2026 y 23 de diciembre."
   },
   {
    "id": "krybitactor",
@@ -4629,7 +4631,7 @@
    "braincipher",
    "cve202328252",
    "explota",
-   "propio"
+   "inferido"
   ],
   [
    "soulgroupactor",
@@ -4911,6 +4913,12 @@
    "defenderkiller",
    "ksldriver",
    "abusa",
+   "proveedor"
+  ],
+  [
+   "salttyphoon",
+   "artex",
+   "usa",
    "proveedor"
   ]
  ],

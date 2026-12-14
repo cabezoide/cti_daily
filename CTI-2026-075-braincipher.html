@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CTI-2026-075 · BrainCipher · Brain Cipher</title>
+<style>
+/* ============================================================
+   CTI-2026-014 — Hoja de estilo
+   Paleta: #f7a400 · #4db99c · #375d9d · #5a7ebe
+   ============================================================ */
+:root{
+  --amber:#f7a400;
+  --mint:#4db99c;
+  --deep:#375d9d;
+  --sky:#5a7ebe;
+
+  --amber-soft:rgba(247,164,0,.14);
+  --mint-soft:rgba(77,185,156,.14);
+  --deep-soft:rgba(55,93,157,.18);
+  --sky-soft:rgba(90,126,190,.16);
+
+  --bg:#080c18;
+  --bg-2:#0b1225;
+  --surface:#0f1830;
+  --surface-2:#131e3a;
+  --line:rgba(90,126,190,.22);
+  --line-strong:rgba(90,126,190,.42);
+
+  --ink:#e9eefb;
+  --ink-2:#b9c6e2;
+  --ink-3:#8294b8;
+
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Fira Code",Menlo,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --r:14px;
+  --r-s:9px;
+  --shadow:0 18px 48px -22px rgba(0,0,0,.85);
+  --nav-w:286px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 12% -8%, rgba(55,93,157,.38), transparent 62%),
+    radial-gradient(760px 560px at 92% 4%, rgba(247,164,0,.10), transparent 60%),
+    radial-gradient(900px 700px at 60% 108%, rgba(77,185,156,.10), transparent 62%),
+    linear-gradient(180deg,#080c18 0%,#080c18 40%,#070a14 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42;
+  background-image:linear-gradient(rgba(90,126,190,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.055) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid rgba(90,126,190,.35);transition:color .18s,border-color .18s}
+a:hover{color:var(--mint);border-color:var(--mint)}
+
+/* ---------- Barra superior ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  padding-top:env(safe-area-inset-top,0px);
+  background:rgba(8,12,24,.82);backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:11px 20px;max-width:1560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.01em;font-size:14.5px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft);flex:none}
+.brand small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.topbar .spacer{flex:1}
+.tlp{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;
+  padding:5px 10px;border-radius:6px;background:var(--amber);color:#1a1200;white-space:nowrap
+}
+.pap{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;padding:5px 10px;border-radius:6px;
+  background:var(--amber-soft);color:var(--amber);border:1px solid rgba(247,164,0,.45);white-space:nowrap}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--sky),var(--mint),var(--amber));transition:width .1s linear}
+.navtoggle{
+  display:none;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);
+  border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)
+}
+
+/* ---------- Layout ---------- */
+.shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);gap:0;max-width:1560px;margin:0 auto}
+nav.toc{
+  position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;
+  padding:26px 14px 60px 22px;border-right:1px solid var(--line);scrollbar-width:thin
+}
+nav.toc::-webkit-scrollbar{width:7px}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(90,126,190,.3);border-radius:4px}
+nav.toc h6{
+  margin:20px 0 8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:700;
+  display:flex;align-items:center;gap:8px
+}
+nav.toc h6::before{content:"";width:16px;height:2px;border-radius:2px;background:currentColor;opacity:.5}
+nav.toc h6:first-child{margin-top:0}
+nav.toc a{
+  display:block;padding:6px 12px;margin:1px 0;border-radius:8px;font-size:13.4px;line-height:1.4;
+  color:var(--ink-2);border:0;border-left:2px solid transparent;transition:all .16s
+}
+nav.toc a:hover{background:rgba(90,126,190,.12);color:var(--ink)}
+nav.toc a.on{background:rgba(90,126,190,.16);color:#fff;border-left-color:var(--sky);font-weight:600}
+nav.toc .g-e h6{color:var(--deep)} nav.toc .g-e a.on{border-left-color:var(--deep)}
+nav.toc .g-o h6{color:var(--sky)}  nav.toc .g-o a.on{border-left-color:var(--sky)}
+nav.toc .g-t h6{color:var(--mint)} nav.toc .g-t a.on{border-left-color:var(--mint)}
+nav.toc .g-x h6{color:var(--amber)}nav.toc .g-x a.on{border-left-color:var(--amber)}
+
+main{padding:0 clamp(16px,3.2vw,52px) 120px;min-width:0}
+section{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto}
+
+/* ---------- Tipografía ---------- */
+h1,h2,h3,h4{letter-spacing:-.022em;line-height:1.18;margin:0}
+h2{font-size:clamp(25px,3.1vw,35px);font-weight:700;margin:0 0 6px}
+h3{font-size:clamp(19px,2.2vw,23px);font-weight:670;margin:44px 0 12px;color:#fff}
+h4{font-size:16.5px;font-weight:650;margin:28px 0 8px;color:var(--ink)}
+p{margin:0 0 16px;color:var(--ink-2)}
+strong{color:#fff;font-weight:650}
+em{color:var(--ink);font-style:italic}
+code{font-family:var(--mono);font-size:.875em;background:rgba(90,126,190,.15);border:1px solid var(--line);
+  padding:1.5px 6px;border-radius:5px;color:#cfe0ff;white-space:nowrap}
+ul,ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+li{margin:5px 0}
+li::marker{color:var(--sky)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+
+/* ---------- Encabezado de sección ---------- */
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin:0 0 26px;padding-top:8px}
+.sec-num{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;
+  padding:6px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line-strong);
+  color:var(--sky);flex:none;margin-top:6px
+}
+.sec-head p{margin:6px 0 0;font-size:15px;color:var(--ink-3)}
+
+/* Divisores de nivel */
+.level{
+  position:relative;margin:86px 0 40px;padding:30px 30px 28px;border-radius:var(--r);
+  border:1px solid var(--line);overflow:hidden;background:var(--surface)
+}
+.level::before{content:"";position:absolute;inset:0;opacity:.9;
+  background:linear-gradient(115deg,var(--lv-soft) 0%,transparent 58%)}
+.level::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lv)}
+.level>*{position:relative}
+.level .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lv);font-weight:700}
+.level h2{margin:8px 0 8px;color:#fff}
+.level .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--ink-3)}
+.level .meta b{color:var(--ink-2);font-weight:600}
+.lv-e{--lv:var(--deep);--lv-soft:var(--deep-soft)}
+.lv-o{--lv:var(--sky);--lv-soft:var(--sky-soft)}
+.lv-t{--lv:var(--mint);--lv-soft:var(--mint-soft)}
+.lv-x{--lv:var(--amber);--lv-soft:var(--amber-soft)}
+
+/* ---------- Tarjetas ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin:0 0 18px}
+.card.tight{padding:16px 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+
+/* Cifras */
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-34px;top:-34px;width:104px;height:104px;border-radius:50%;background:var(--c,var(--sky));opacity:.09}
+.stat .n{font-size:clamp(28px,4.2vw,38px);font-weight:750;letter-spacing:-.03em;line-height:1;color:var(--c,var(--sky));font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.44em;font-weight:600;letter-spacing:0;margin-left:3px;color:var(--ink-3)}
+.stat .l{margin-top:9px;font-size:13px;color:var(--ink-2);line-height:1.45}
+.stat .s{margin-top:5px;font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em}
+
+/* Notas */
+.note{
+  border-radius:var(--r);padding:16px 20px;margin:20px 0;border:1px solid var(--line);
+  background:var(--surface-2);position:relative;padding-left:22px
+}
+.note::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--nc,var(--sky))}
+.note p:last-child{margin-bottom:0}
+.note .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--nc,var(--sky));margin-bottom:8px}
+.note.warn{--nc:var(--amber);background:rgba(247,164,0,.07);border-color:rgba(247,164,0,.3)}
+.note.good{--nc:var(--mint);background:rgba(77,185,156,.07);border-color:rgba(77,185,156,.28)}
+.note.info{--nc:var(--sky)}
+.note.gap{--nc:#8294b8;background:rgba(130,148,184,.08)}
+
+/* ---------- Tablas ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:18px 0;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;min-width:520px}
+thead th{
+  text-align:left;padding:12px 15px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:700;background:rgba(90,126,190,.09);border-bottom:1px solid var(--line-strong);white-space:nowrap
+}
+tbody td{padding:11px 15px;border-bottom:1px solid rgba(90,126,190,.12);color:var(--ink-2);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(90,126,190,.06)}
+tbody td strong{color:#fff}
+table.mono td:nth-child(2){font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+
+/* ---------- Píldoras ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;letter-spacing:.03em;
+  padding:3px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;line-height:1.5}
+.p-amber{color:var(--amber);background:var(--amber-soft)}
+.p-mint{color:var(--mint);background:var(--mint-soft)}
+.p-sky{color:var(--sky);background:var(--sky-soft)}
+.p-deep{color:#7d9fdd;background:var(--deep-soft)}
+.p-grey{color:var(--ink-3);background:rgba(130,148,184,.1)}
+.p-red{color:#ff8b7a;background:rgba(255,139,122,.12)}
+
+/* ---------- Código ---------- */
+pre{
+  background:#060a14;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;overflow-x:auto;
+  font-family:var(--mono);font-size:12.6px;line-height:1.62;color:#c6d6f2;margin:16px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03)
+}
+pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
+.codewrap{position:relative;margin:16px 0}
+.codewrap pre{margin:0}
+.codehead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface-2);border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;
+  padding:8px 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase
+}
+.codewrap .codehead+pre{border-radius:0 0 var(--r) var(--r)}
+.copy{background:rgba(90,126,190,.16);border:1px solid var(--line-strong);color:var(--ink-2);border-radius:6px;
+  padding:3px 9px;font-size:11px;font-family:var(--mono);cursor:pointer;transition:.16s;letter-spacing:.04em}
+.copy:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+.copy.ok{background:var(--mint);color:#04140f;border-color:var(--mint)}
+.tok-k{color:var(--amber)} .tok-s{color:var(--mint)} .tok-c{color:#5f7296;font-style:italic} .tok-n{color:#d8a6ff}
+
+/* ---------- Animación de entrada ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  :root{--nav-w:0px}
+  .shell{grid-template-columns:1fr}
+  nav.toc{
+    position:fixed;top:0;left:0;bottom:0;width:284px;z-index:70;background:var(--bg-2);
+    height:100dvh;padding-top:calc(24px + env(safe-area-inset-top,0px));
+    transform:translateX(-102%);transition:transform .3s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow)
+  }
+  nav.toc.open{transform:none}
+  .navtoggle{display:block}
+  .scrim{position:fixed;inset:0;background:rgba(4,7,14,.66);z-index:69;backdrop-filter:blur(2px)}
+}
+@media (max-width:560px){
+  body{font-size:15.3px}
+  .card{padding:17px 15px}
+  .level{padding:22px 18px}
+  .topbar-in{padding:9px 14px;gap:9px}
+  .brand small{display:none}
+}
+
+/* ---------- Impresión ---------- */
+@media print{
+  body{background:#fff;color:#111}
+  body::before,body::after,nav.toc,.topbar,.scrim,.hero-3d,.fab{display:none!important}
+  .shell{display:block}
+  .card,.note,.tw,pre{break-inside:avoid;border-color:#ccc;background:#fff;color:#111}
+  a{color:#375d9d}
+  .rv{opacity:1;transform:none}
+}
+
+/* ============================================================
+   COMPONENTES ESPECIALES
+   ============================================================ */
+
+/* ---------- Portada ---------- */
+.hero{position:relative;padding:clamp(46px,8vw,92px) 0 46px;overflow:hidden}
+.hero .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:22px}
+.hero h1{font-size:clamp(33px,6.1vw,64px);font-weight:760;letter-spacing:-.036em;line-height:1.03;margin:0 0 6px;max-width:15ch}
+.hero h1 .hl{
+  background:linear-gradient(105deg,var(--amber) 0%,#ffd06b 42%,var(--mint) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero .sub{font-size:clamp(16px,2.1vw,20.5px);color:var(--ink-2);max-width:62ch;margin:16px 0 0;line-height:1.55}
+.hero .sub2{font-size:15px;color:var(--ink-3);max-width:58ch;margin:10px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+
+/* Escena 3D de portada: red que se auto-propaga */
+.hero-3d{position:relative;height:clamp(290px,38vw,392px);perspective:1100px;user-select:none}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-34deg);
+  transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.scene .plane{
+  position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;
+  border:1px solid rgba(90,126,190,.34);border-radius:10px;transform-style:preserve-3d;
+  background-image:linear-gradient(rgba(90,126,190,.1) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.1) 1px,transparent 1px);
+  background-size:37.5px 37.5px
+}
+.scene .plane.p1{transform:translateZ(0);background-color:rgba(55,93,157,.1)}
+.scene .plane.p2{transform:translateZ(62px);background-color:rgba(90,126,190,.07)}
+.scene .plane.p3{transform:translateZ(124px);background-color:rgba(247,164,0,.05);border-color:rgba(247,164,0,.3)}
+.scene .plabel{
+  position:absolute;left:308px;top:132px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);white-space:nowrap;transform:rotateZ(90deg) rotateY(0deg);transform-origin:0 0
+}
+.node{
+  position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:3px;
+  background:var(--sky);box-shadow:0 0 0 0 rgba(90,126,190,.5);transform-style:preserve-3d;transition:background .35s,box-shadow .35s
+}
+.node.host{background:rgba(90,126,190,.42)}
+.node.seed{background:var(--amber);box-shadow:0 0 14px 2px rgba(247,164,0,.6)}
+.node.hit{background:var(--amber);box-shadow:0 0 12px 1px rgba(247,164,0,.55)}
+.node.edr{background:var(--mint)}
+.hero-3d .legend{
+  position:absolute;left:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.3px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.03em
+}
+.hero-3d .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.hero-3d .hint{position:absolute;right:0;top:0;font-size:11px;color:var(--ink-3);font-family:var(--mono);opacity:.75}
+
+/* Metadatos de portada */
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:36px 0 0}
+.meta-grid div{background:var(--bg-2);padding:14px 16px}
+.meta-grid dt{font-size:10.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin:0 0 5px}
+.meta-grid dd{margin:0;font-size:14px;color:var(--ink);font-weight:600}
+.meta-grid dd.m{font-family:var(--mono);font-size:13px}
+
+/* ---------- Juicios clave ---------- */
+.kj{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
+  position:relative;overflow:hidden;transition:border-color .2s,transform .2s
+}
+.kj:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.kj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--kc,var(--sky))}
+.kj .id{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--kc,var(--sky))}
+.kj h4{margin:8px 0 10px;font-size:16.5px;line-height:1.38;color:#fff}
+.kj p{font-size:14.4px;margin:0 0 12px}
+.kj .base{font-size:12.6px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:10px;margin:12px 0 0}
+.kj .base b{color:var(--ink-2)}
+.kj-hi{--kc:var(--amber)} .kj-md{--kc:var(--sky)} .kj-lo{--kc:var(--ink-3)}
+
+/* Medidor de probabilidad */
+.gauge{margin:12px 0 6px}
+.gauge .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11.4px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.05em;margin-bottom:6px;gap:12px}
+.gauge .lab b{color:var(--kc,var(--sky));font-weight:700}
+.gauge .track{height:7px;border-radius:99px;background:rgba(90,126,190,.16);overflow:hidden;position:relative}
+.gauge .track i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.16,1,.3,1);
+  background:linear-gradient(90deg,var(--deep),var(--kc,var(--sky)))}
+.gauge .track::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 19px,rgba(8,12,24,.55) 19px 20px)}
+
+/* ---------- Gráfico de crecimiento ---------- */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 14px;margin:18px 0}
+.chart h4{margin:0 0 4px}
+.chart .cap{font-size:12.8px;color:var(--ink-3);margin:0 0 16px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.7s cubic-bezier(.22,1,.3,1)}
+.in .ln{stroke-dashoffset:0}
+.pt{cursor:pointer;transition:r .18s}
+.pt:hover{r:7}
+.gtxt{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3);letter-spacing:.04em}
+.gval{font-family:var(--mono);font-size:12px;font-weight:700;fill:#fff}
+
+/* Barras horizontales */
+.bars{display:grid;gap:9px;margin:14px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(96px,auto) 1fr minmax(38px,auto);gap:12px;align-items:center;font-size:13.4px}
+.bar .bn{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt{height:9px;border-radius:99px;background:rgba(90,126,190,.13);overflow:hidden}
+.bar .bt i{display:block;height:100%;width:0;border-radius:99px;background:var(--bc,var(--sky));
+  transition:width 1.05s cubic-bezier(.16,1,.3,1)}
+.bar .bv{font-family:var(--mono);font-size:12.4px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Cronología ---------- */
+.tl{position:relative;margin:22px 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--deep),var(--sky) 42%,var(--mint) 72%,var(--amber))}
+.tl .ev{position:relative;padding:0 0 20px 6px}
+.tl .ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2.4px solid var(--ec,var(--sky));box-shadow:0 0 0 4px rgba(8,12,24,.9)}
+.tl .ev.big::before{background:var(--ec,var(--amber));box-shadow:0 0 0 4px rgba(8,12,24,.9),0 0 14px 2px var(--ec)}
+.tl .d{font-family:var(--mono);font-size:11.6px;letter-spacing:.06em;color:var(--ec,var(--sky));font-weight:700}
+.tl .x{font-size:14.3px;color:var(--ink-2);margin-top:3px}
+.tl .x b{color:#fff}
+.tl .ev.cl{--ec:var(--amber)} .tl .ev.gl{--ec:var(--sky)} .tl .ev.ok{--ec:var(--mint)}
+.tlfilter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{
+  font-size:12.4px;font-weight:600;padding:5px 13px;border-radius:99px;cursor:pointer;
+  background:rgba(90,126,190,.1);border:1px solid var(--line);color:var(--ink-2);transition:.17s;font-family:var(--sans)
+}
+.chip:hover{border-color:var(--line-strong);color:#fff}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#06101f}
+.chip.on.a{background:var(--amber);border-color:var(--amber);color:#1a1200}
+
+/* ---------- Cadena de intrusión isométrica ---------- */
+.kill{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;overflow:hidden}
+.kill-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.kill-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:760px){.kill-stage{grid-template-columns:1fr}}
+.stage{
+  position:relative;border-radius:12px;padding:16px 16px 14px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--sc-soft),transparent 72%);transition:transform .22s,border-color .22s
+}
+.stage:hover,.stage.fixed{transform:translateY(-3px);border-color:var(--sc)}
+.stage.fixed{box-shadow:0 0 0 1px var(--sc),0 18px 40px -22px rgba(0,0,0,.9)}
+.stage .st{font-family:var(--mono);font-size:10.6px;letter-spacing:.15em;text-transform:uppercase;color:var(--sc);font-weight:700}
+.stage h5{margin:7px 0 10px;font-size:15.6px;color:#fff;font-weight:650;letter-spacing:-.01em}
+.stage ul{margin:0;padding-left:16px;font-size:13.2px}
+.stage li{margin:4px 0;color:var(--ink-2)}
+.stage li::marker{color:var(--sc)}
+.s-edge{--sc:var(--deep);--sc-soft:var(--deep-soft)}
+.s-dom{--sc:var(--sky);--sc-soft:var(--sky-soft)}
+.s-imp{--sc:var(--amber);--sc-soft:var(--amber-soft)}
+.dwell{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border-radius:10px;
+  background:rgba(247,164,0,.08);border:1px solid rgba(247,164,0,.26);font-size:13.6px;color:var(--ink-2)}
+.dwell b{color:var(--amber)}
+
+/* ---------- Pirámide del Dolor 3D ---------- */
+.pyr-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:20px 0}
+@media (max-width:820px){.pyr-wrap{grid-template-columns:1fr}}
+.pyr{perspective:900px;height:330px;position:relative;user-select:none}
+.pyr-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(64deg) rotateZ(0deg);
+  transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.slab{
+  position:absolute;left:50%;top:50%;border-radius:8px;transform-style:preserve-3d;cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,filter .3s;
+  display:flex;align-items:center;justify-content:center
+}
+.slab span{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none
+}
+.slab.act{box-shadow:0 0 0 2px #fff, 0 16px 40px -12px rgba(0,0,0,.8);filter:brightness(1.18)}
+.pyr-info{min-height:132px}
+.pyr-info .lv{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pc,var(--sky))}
+.pyr-info h4{margin:7px 0 8px;color:#fff}
+.pyr-info p{margin:0 0 10px;font-size:14.3px}
+.pyr-info .pv{font-size:13px;color:var(--ink-3)}
+
+/* ---------- Matriz ATT&CK ---------- */
+.attck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
+.search{
+  flex:1;min-width:190px;display:flex;align-items:center;gap:9px;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:9px 13px
+}
+.search input{
+  flex:1;background:none;border:0;outline:none;color:var(--ink);font-family:var(--sans);font-size:14px;min-width:0
+}
+.search input::placeholder{color:var(--ink-3)}
+.search svg{flex:none;opacity:.6}
+.count{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px;margin:12px 0}
+.mcol{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+.mcol h5{margin:0 0 9px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);font-weight:700;
+  display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mcol h5 i{font-style:normal;font-family:var(--mono);font-size:10.6px;color:var(--ink-3);
+  background:rgba(90,126,190,.14);border-radius:5px;padding:1px 6px}
+.tq{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:7px;
+  cursor:default;transition:.16s
+}
+.tq:hover{border-color:var(--mint);background:rgba(77,185,156,.08)}
+.tq .tid{font-family:var(--mono);font-size:10.8px;color:var(--amber);font-weight:700;letter-spacing:.04em}
+.tq .tn{font-size:13px;color:#fff;font-weight:600;margin:2px 0 3px;line-height:1.3}
+.tq .tp{font-size:11.8px;color:var(--ink-3);line-height:1.45}
+.tq .tp code{font-size:10.8px;white-space:normal}
+
+/* ---------- Acordeón de hipótesis ---------- */
+.acc{border:1px solid var(--line);border-radius:11px;background:var(--surface);margin-bottom:9px;overflow:hidden}
+.acc>button{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:none;border:0;cursor:pointer;
+  padding:14px 16px;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:620;line-height:1.4;transition:background .16s
+}
+.acc>button:hover{background:rgba(90,126,190,.08)}
+.acc .hid{font-family:var(--mono);font-size:11.6px;font-weight:700;color:var(--hc,var(--mint));flex:none;margin-top:2px;
+  background:var(--hc-soft,var(--mint-soft));border-radius:6px;padding:2px 7px;letter-spacing:.05em}
+.acc .ht{flex:1;min-width:0}
+.acc .ar{flex:none;transition:transform .25s;color:var(--ink-3);margin-top:3px}
+.acc.open .ar{transform:rotate(180deg)}
+.acc .body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.16,1,.3,1),padding .34s}
+.acc.open .body{padding:0 16px 16px;max-height:1400px}
+.acc .body p,.acc .body ul{font-size:14.1px;margin-bottom:10px}
+.acc .body p:last-child,.acc .body ul:last-child{margin-bottom:0}
+.h-crit{--hc:var(--amber);--hc-soft:var(--amber-soft)}
+.h-reg{--hc:#7d9fdd;--hc-soft:var(--deep-soft)}
+
+/* ---------- Detecciones ---------- */
+.det{border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden;margin-bottom:11px}
+.det .dh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,var(--dc-soft),transparent 60%)}
+.det .did{font-family:var(--mono);font-size:12.4px;font-weight:700;color:var(--dc);letter-spacing:.06em}
+.det .dn{font-size:14.4px;font-weight:620;color:#fff;flex:1;min-width:140px}
+.det pre{border:0;border-radius:0;margin:0;background:#060a14;font-size:12.2px}
+.det .act{padding:10px 15px;font-size:13.2px;color:var(--ink-2);border-top:1px solid var(--line);background:rgba(90,126,190,.05)}
+.det .act b{color:var(--dc)}
+.d-crit{--dc:var(--amber);--dc-soft:var(--amber-soft)}
+.d-high{--dc:var(--sky);--dc-soft:var(--sky-soft)}
+.d-med{--dc:var(--ink-3);--dc-soft:rgba(130,148,184,.1)}
+
+/* ---------- IOC ---------- */
+.ioc-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px;
+  border-bottom:1px solid rgba(90,126,190,.12);font-size:13.4px}
+.ioc-row:last-child{border-bottom:0}
+.ioc-row .ty{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.07em;text-transform:uppercase;
+  background:rgba(90,126,190,.12);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.ioc-row .vv{font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all;line-height:1.5}
+.ioc-row .vv em{display:block;font-family:var(--sans);font-style:normal;font-size:12.4px;color:var(--ink-3);margin-top:2px}
+
+/* ---------- Fuentes ---------- */
+.src{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:13px 15px;
+  border-bottom:1px solid rgba(90,126,190,.12)}
+.src:last-child{border-bottom:0}
+.src .rank{font-family:var(--mono);font-size:13px;font-weight:700;border-radius:7px;padding:4px 8px;white-space:nowrap;
+  background:var(--rc-soft,rgba(90,126,190,.14));color:var(--rc,var(--sky));border:1px solid currentColor}
+.src .sn{font-size:14.2px;color:#fff;font-weight:600;line-height:1.35}
+.src .sm{font-size:12.4px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+.r-a{--rc:var(--mint);--rc-soft:var(--mint-soft)}
+.r-b{--rc:var(--sky);--rc-soft:var(--sky-soft)}
+.r-c{--rc:var(--amber);--rc-soft:var(--amber-soft)}
+.r-d{--rc:var(--ink-3);--rc-soft:rgba(130,148,184,.12)}
+
+/* ---------- Botón flotante ---------- */
+.fab{
+  position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s,background .2s;transform:translateY(8px)
+}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+.fab:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+
+/* ---------- Pie ---------- */
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 10px;color:var(--ink-3);font-size:13.2px}
+footer .fg{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><button class="navtoggle" id="navToggle" aria-label="Abrir índice">&#9776; Índice</button><div class="brand"><span class="dot"></span><span>CTI-2026-075<small>BrainCipher · Brain Cipher</small></span></div><div class="spacer"></div><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div><div class="progress"><i id="prog"></i></div></header>
+<div class="shell">
+<nav class="toc" id="toc"><div class="g-top"><h6>Apertura</h6><a href="#portada">Portada y control</a><a href="#0-cabecera-de-control">0. Cabecera de control</a><a href="#1-juicios-clave">1. Juicios clave</a><a href="#2-resumen-ejecutivo">2. Resumen ejecutivo</a><a href="#3-alcance-fuentes-y-veredicto">3. Alcance, fuentes y veredicto</a></div><div class="g-e"><h6>Estratégico</h6><a href="#e-1-un-actor-al-que-la-literatura-publica-describe-mal-en-las-dos-direcciones">E-1. Un actor al que la literatura pública describe mal en las dos direcciones</a><a href="#e-2-que-tipo-de-operacion-es-y-por-que-la-distincion-cambia-la-respuesta">E-2. Qué tipo de operación es, y por qué la distinción cambia la respuesta</a><a href="#e-3-el-horario-como-dato-estrategico-y-hasta-donde-llega">E-3. El horario como dato estratégico, y hasta dónde llega</a><a href="#e-4-que-significa-para-chile-y-por-que-la-respuesta-tiene-dos-mitades">E-4. Qué significa para Chile, y por qué la respuesta tiene dos mitades</a><a href="#e-5-el-coste-de-creerse-una-fecha">E-5. El coste de creerse una fecha</a></div><div class="g-o"><h6>Operacional</h6><a href="#o-1-el-expediente-en-cifras">O-1. El expediente en cifras</a><a href="#o-2-la-cronologia-y-el-mes-que-la-literatura-se-perdio">O-2. La cronología, y el mes que la literatura se perdió</a><a href="#o-3-la-ventana-de-publicacion-medida-contra-su-propio-control">O-3. La ventana de publicación, medida contra su propio control</a><a href="#o-4-la-arquitectura-en-dos-capas">O-4. La arquitectura en dos capas</a><a href="#o-5-tres-reconstrucciones-sobre-la-misma-clave">O-5. Tres reconstrucciones sobre la misma clave</a><a href="#o-6-victimologia-donde-ataca-y-donde-no">O-6. Victimología: dónde ataca y dónde no</a></div><div class="g-t"><h6>Táctico</h6><a href="#t-1-lo-que-se-puede-decir-de-su-modo-de-operar">T-1. Lo que se puede decir de su modo de operar</a><a href="#t-2-mapa-mitre-att-ck">T-2. Mapa MITRE ATT&amp;CK</a><a href="#14-brechas-y-necesidades-de-informacion">14. Brechas y necesidades de información</a></div><div class="g-an"><h6>Anexos</h6><a href="#anexo-a-indicadores">Anexo A — Indicadores</a><a href="#anexo-b-el-expediente-en-bruto">Anexo B — El expediente en bruto</a><a href="#anexo-c-latinoamerica">Anexo C — Latinoamérica</a><a href="#anexo-d-que-hacer-con-un-campo-de-fecha-que-resulto-ser-el-reloj-del-observador">Anexo D — Qué hacer con un campo de fecha que resultó ser el reloj del observador</a><a href="#anexo-e-reproducibilidad">Anexo E — Reproducibilidad</a><a href="#anexo-f-como-comprobar-si-una-organizacion-figura-en-este-catalogo">Anexo F — Cómo comprobar si una organización figura en este catálogo</a><a href="#anexo-g-control">Anexo G — Control</a><a href="#anexo-h-relacion-con-el-resto-de-la-cartera">Anexo H — Relación con el resto de la cartera</a></div></nav>
+<main>
+<section id="portada" class="hero">
+<div class="wrap"><div class="hero-grid"><div><div class="eyebrow"><span class="pill p-amber">Perfil de operación de extorsión</span><span class="pill p-mint">Chile CERO comprobado por tres vías · Latinoamérica 12 de 137 dominios (8,8 %), con México 4 y Argentina 3</span><span class="pill p-sky">v1.0 · 2026-12-14</span></div><h1>BrainCipher · Brain Cipher</h1><p class="sub">BRAINCIPHER no ha publicado una sola víctima de madrugada en dos años y medio, y el horario que eso dibuja no es el del huso que su perfil le atribuye</p><p class="sub2">Tres reconstrucciones del sitio sobre la misma clave onion, una flota de sesenta y cinco almacenes de ficheros detrás de un único sitio de filtración, veintitrés reclamaciones en nueve días de diciembre mientras tres fichas comerciales lo dan por inactivo, y cero víctimas chilenas por tres vías</p></div><div class="hero-3d" id="hero3d">
+  <div class="scene" id="scene">
+    <div class="plane p1" id="plane1"></div>
+    <div class="plane p2" id="plane2"></div>
+    <div class="plane p3" id="plane3"></div>
+  </div>
+  <div class="hint">arrastra para girar &#8635;</div>
+  <div class="legend">
+    <span><i style="background:var(--amber)"></i>host comprometido</span>
+    <span><i style="background:var(--sky)"></i>alcanzable</span>
+    <span><i style="background:rgba(90,126,190,.42)"></i>no alcanzado</span>
+  </div>
+</div></div>
+<dl class="meta-grid rv"><div><dt>Identificador</dt><dd class="m">CTI-2026-075</dd></div><div><dt>Caducidad / revisión</dt><dd class="m">2027-02-12</dd></div><div><dt>Niveles cubiertos</dt><dd>Estratégico · Operacional · Táctico</dd></div><div><dt>Autor (analista)</dt><dd>Célula CTI</dd></div><div><dt>Marcado de difusión</dt><dd class="m" style="color:var(--amber)">TLP:CLEAR · PAP:WHITE</dd></div></dl></div>
+</section>
+<section id="0-cabecera-de-control" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">0</span><div><h2>Cabecera de control</h2></div></div>
+<dl class="meta-grid rv" style="margin-top:0"><div><dt>Identificador</dt><dd class="m"><code>CTI-2026-075</code></dd></div><div><dt>Versión</dt><dd><strong>1.0 — 2026-12-14</strong></dd></div><div><dt>Clasificación</dt><dd class="m"><code>TLP:CLEAR</code> · <code>PAP:WHITE</code></dd></div><div><dt>Tipo</dt><dd class="m">Perfil de operación de extorsión</dd></div><div><dt>Actor</dt><dd><strong><code>BrainCipher</code></strong>, también escrito <strong><code>Brain Cipher</code></strong>. Alta en el censo público el <strong>01-07-2024</strong></dd></div><div><dt>Lo que lo distingue</dt><dd><strong>Publica en una ventana diaria de quince horas y deja nueve vacías.</strong> En dos años y cinco meses, <strong>una</strong> de sus 138 reclamaciones entró entre las 00:00 y las 07:59 UTC, donde la proporción del censo predecía veinticuatro</dd></div><div><dt>Estado</dt><dd><strong>Activo y acelerando.</strong> 94 de las 138 reclamaciones son de 2026, y <strong>23 de los nueve primeros días de diciembre</strong>, con 19 en una sola jornada</dd></div><div><dt>Infraestructura</dt><dd><strong>70 servicios ocultos registrados, de los que 65 son almacenes de ficheros, 4 portales de negociación y UNO es el sitio de filtración.</strong> Las 138 reclamaciones apuntan a ese único sitio</dd></div><div><dt>Foco regional</dt><dd><strong>Chile: CERO</strong>, comprobado por país, por dominio y por texto. <strong>Latinoamérica: 12 de 137 dominios (8,8 %)</strong>, con México 4 y Argentina 3. El centro es Norteamérica: 67 entradas entre Estados Unidos y Canadá</dd></div><div><dt>Caducidad</dt><dd><strong>2027-02-12 (60 días).</strong> Lo que caduca antes es el ritmo de diciembre</dd></div><div><dt>Origen de los datos</dt><dd><strong>Siete mediciones propias del 14-12-2026</strong>, enumeradas en §3.3 y reproducibles con el <code>Anexo E</code></dd></div><div><dt>Relación con otros informes</dt><dd><strong>Sustituye como expediente de referencia a <code>CTI-2026-056</code></strong>, que midió a este actor sobre otra fuente y otra ventana, y cuyo juicio sobre el prefijo legible queda <strong>refutado</strong> aquí. La relación completa, en el <code>Anexo H</code></dd></div><div><dt>Paquete legible por máquina</dt><dd>Las tablas <code>cti:ioc</code> del <code>Anexo A</code> alimentan <code>ioc_index.csv</code>. <strong>Ninguna dirección entra en un agregado de bloqueo</strong>, porque no hay ninguna: el expediente no tiene un solo indicador de red</dd></div><div><dt>Autor</dt><dd class="m">Célula CTI</dd></div></dl>
+</section>
+<section id="1-juicios-clave" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">1</span><div><h2>Juicios clave</h2></div></div>
+<div class="grid g2">
+<div class="kj kj-hi rv"><div class="id">KJ-1</div>
+<h4>El actor concentra sus publicaciones en una ventana diaria de quince horas y no publica de madrugada. De 138 reclamaciones repartidas en dos años y cinco meses, una sola entró en la franja de las 00:00 a las 07:59 UTC; la proporción de esa franja en el censo completo de 2026 predecía 24,1</h4><p>Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que el vacío nocturno no lo explica el ritmo de la fuente.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Medición propia del 14-12-2026 sobre las 138 entradas del histórico por grupo, con control sobre las 10.551 del censo anual; prueba binomial de una cola, <strong>p ≈ 9·10⁻¹¹</strong>. <em>Consecuencia:</em> <strong>la ventana de publicación acota el huso horario del operador, y el resultado no es compatible con una jornada diurna en el sudeste asiático</strong>, que es el origen que su perfil comercial declara (<code>E-3</code>, <code>O-3</code>).</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-2</div>
+<h4>La operación sigue viva y acelerando, en contra de lo que publican tres de las cinco fichas comerciales que la describen. El actor acumula 94 de sus 138 reclamaciones en 2026 y 23 en los nueve primeros días de diciembre, con 19 el día 8</h4><p>Una ficha lo da por inactivo desde principios de octubre, otra fija su primera aparición en enero de 2026 y una tercera cierra su recuento el 12 de octubre. Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que está activo.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Histórico por grupo leído el 14-12-2026, con la reclamación más reciente fechada el 09-12-2026. <em>Consecuencia:</em> <strong>despriorizar a este actor por una ficha de proveedor es despriorizarlo en su mes más activo</strong> (<code>E-1</code>, <code>O-2</code>).</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-3</div>
+<h4>Su infraestructura no es un enjambre de sitios de filtración: es un único sitio con una flota de almacenes detrás. De los 70 servicios ocultos que el censo le atribuye, 65 están clasificados como almacenes de ficheros, 4 como portales de negociación y UNO como sitio de filtración, y las 138 reclamaciones apuntan sin excepción a ese único sitio</h4><p>Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> el reparto.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Inventario de sitios del censo público y recuento propio de los puntos de reclamación de las 138 entradas. <em>Consecuencia:</em> <strong>el adversario separa la publicación de la entrega</strong>, de modo que retirar un almacén no borra la reclamación y retirar el sitio no borra los datos (<code>O-4</code>, <code>E-2</code>).</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-4</div>
+<h4>El operador es el mismo desde julio de 2024, y lo prueba la clave del servicio oculto por encima de tres reconstrucciones del sitio. El esquema de las direcciones de reclamación cambia por completo tres veces —un formato en 2024, otro distinto en 2025 y un tercero en 2026— mientras las 138 entradas resuelven al mismo servicio oculto</h4><p>Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que haya continuidad de operador y no cesión de marca. , porque la posesión de la clave privada acredita control del servicio y no identidad de las personas.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> Extracción propia de los puntos de reclamación de las 138 entradas, agrupados por año. <em>Consecuencia:</em> <strong>es una señal positiva de continuidad del tipo que esta cartera venía echando en falta</strong>, y se obtiene sin tocar el catálogo de víctimas (<code>T-1</code>, <code>O-5</code>).</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-5</div>
+<h4>El actor mantiene un portal de negociación cuya dirección lleva un prefijo escogido para leerse como el nombre de su marca. Es uno de los cuatro portales, el prefijo ocupa sus cuatro primeros caracteres y el perfil del censo lo declara desde 2025</h4><p>Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> su existencia.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Inventario de sitios leído el 14-12-2026, en el que ese portal figura con rótulo propio y estado no disponible. <em>Consecuencia:</em> <strong>el actor invierte en que su marca se reconozca en la propia dirección</strong>, lo que no hacía al empezar y encaja con el relanzamiento de 2025; queda con ello refutado el juicio contrario de <code>CTI-2026-056</code> (<code>T-2</code>, <code>Anexo G</code>).</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-6</div>
+<h4>Chile no aparece en su catálogo, y esta vez la ausencia está medida y no supuesta. Cero entradas con país Chile, cero dominios bajo el dominio de primer nivel chileno y cero menciones del país en descripciones y rótulos, sobre un catálogo en el que 137 de 138 entradas sí traen dominio</h4><p>Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que la ausencia sea real. , frente a la confianza baja del expediente anterior, que midió sobre un campo de país poblado en el 8 % de las entradas.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Tres cruces propios sobre el histórico completo. <em>Consecuencia:</em> <strong>para una organización chilena este actor es prioridad baja por victimología</strong>, lo que no cambia su exposición por los sectores que sí ataca (<code>O-6</code>).</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-7</div>
+<h4>Su victimología es de servicios profesionales y sanidad en Norteamérica, no un reparto indiscriminado. 38 de 138 entradas son servicios profesionales —con bufetes de abogados en cabeza— y 18 sanidad, y 67 de 138 están en Estados Unidos o Canadá</h4><p>Valoramos <strong>probable</strong> <em>(55–80 %)</em> que la concentración refleje selección y no sesgo de la fuente. , porque el sector lo asigna el agregador por enriquecimiento automático y <strong>89 de 138 descripciones vienen vacías o con el valor nulo</strong>.</p><div class="gauge" data-p="68"><div class="lab"><span>Probable</span><b>55–80 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> Recuento propio por sector y país sobre el histórico. <em>Consecuencia:</em> <strong>el perfil de riesgo chileno pasa por el sector y no por el país</strong>: un bufete o una clínica de la región comparte categoría con el 41 % de su catálogo (<code>O-6</code>, <code>E-4</code>).</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-8</div>
+<h4>El actor publica dos magnitudes contables distintas, y por eso se le atribuyen a la vez 432 entradas y 138: la primera cifra cuenta los ficheros que expone y la segunda las víctimas que reclama. La diferencia la produce su propia arquitectura de dos capas, la de KJ-3, y no un error de ninguna de las dos fuentes</h4><p>Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> esa reconciliación. , porque la fuente del recuento mayor no se ha podido releer hoy por falta de credencial y la reconciliación se apoya en la clasificación de sitios de la otra fuente.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> Comparación de los dos expedientes y del inventario de sitios. <em>Consecuencia:</em> <strong>ninguna de las dos cifras es el número de víctimas del actor</strong>, y la que se acerca por abajo es 136, el número de dominios distintos de su catálogo (<code>O-1</code>, <code>Anexo H</code>).</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-9</div>
+<h4>La operación no deja artefactos públicos: ninguna de las grandes fuentes abiertas de indicadores tiene un solo valor atribuido a este actor. La consulta por término y el lote de siete días —15.979 indicadores— devuelven cero</h4><p>Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> la ausencia en esa fuente.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Consulta propia del 14-12-2026, con las cuatro coincidencias por subcadena examinadas una a una y descartadas por pertenecer a familias distintas. <em>Consecuencia:</em> <strong>contra este actor no hay detección por indicador de red</strong>, y el nivel técnico de este expediente se omite por esa razón y no por falta de búsqueda (<code>G-1</code>, <code>T-1</code>).</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-10</div>
+<h4>Lo que el censo publica como fecha de ataque de este actor es la hora en que el recolector escribió la entrada. En 127 de 133 entradas con las dos fechas, la de ataque precede a la de descubrimiento en menos de dos minutos, con mediana de 16,2 segundos y ningún valor exactamente igual a cero</h4><p>Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que ese campo no procede del adversario en este expediente.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> Medición propia sobre el histórico, con control sobre las 10.165 entradas del censo de 2026, donde el fenómeno alcanza al <strong>41,3 %</strong> y se reparte de forma bimodal por marca —catorce marcas al 100 % y ocho al 0 % entre las de veinte entradas o más—. <em>Consecuencia:</em> <strong>cualquier retardo entre ataque y publicación calculado para este actor mide el reloj del agregador</strong>, y el defecto alcanza a nueve expedientes más de esta cartera (<code>E-5</code>, <code>I-1</code>).</p></div></div>
+</section>
+<section id="2-resumen-ejecutivo" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">2</span><div><h2>Resumen ejecutivo</h2></div></div>
+<p class="rv"><strong>BrainCipher es una operación de extorsión por publicación de datos que lleva activa desde julio de 2024 y que en diciembre de 2026 está en su momento de mayor actividad.</strong> Reclama 138 víctimas en el censo público, de las que 94 corresponden a 2026 y 23 a los nueve primeros días de diciembre. Su catálogo se concentra en servicios profesionales y sanidad de Estados Unidos y Canadá, y <strong>no incluye ninguna organización chilena</strong>.</p>
+<p class="rv"><strong>Su rasgo más característico es un horario.</strong> El actor publica entre las nueve de la mañana y las once de la noche UTC, con máximo entre las seis y las siete de la tarde, y <strong>deja vacía toda la madrugada</strong>: una sola de sus 138 reclamaciones entró entre medianoche y las ocho de la mañana UTC, cuando la proporción de esa franja en el conjunto del censo predecía veinticuatro. El vacío no lo explica el ritmo del recolector, porque el recolector sí ingiere de madrugada para otras marcas. Un horario de oficina tan marcado <strong>acota el huso del operador y no encaja con el origen que le atribuye su propio perfil comercial</strong>, que lo sitúa en el sudeste asiático.</p>
+<p class="rv"><strong>Su infraestructura está organizada en dos capas, y eso explica una confusión de recuento que arrastraba esta cartera.</strong> El censo le atribuye setenta servicios ocultos, pero sólo uno es el sitio de filtración: los otros son sesenta y cinco almacenes de ficheros y cuatro portales de negociación. Las ciento treinta y ocho reclamaciones apuntan todas al mismo sitio. Cuando una fuente cuenta lo que hay publicado en los almacenes obtiene cientos de entradas, porque cuenta ficheros; cuando otra cuenta reclamaciones obtiene ciento treinta y ocho. <strong>Ninguna de las dos cifras es el número de víctimas, y la más cercana es ciento treinta y seis, los dominios distintos.</strong></p>
+<p class="rv"><strong>El operador es el mismo desde el principio.</strong> El formato de las direcciones con que publica cada reclamación cambia por completo tres veces —2024, 2025 y 2026 tienen esquemas distintos e incompatibles—, y sin embargo las ciento treinta y ocho resuelven al mismo servicio oculto. Reconstruir el sitio conservando la dirección exige conservar su clave privada, de modo que <strong>las tres reconstrucciones acreditan control continuado</strong>. Es la clase de señal positiva de continuidad que no depende del catálogo de víctimas.</p>
+<p class="rv"><strong>Para una organización chilena, la conclusión es doble y conviene no quedarse en la primera mitad.</strong> Por victimología, el actor es prioridad baja: Chile no aparece en su catálogo por ninguna de las tres vías con que se ha comprobado, y Latinoamérica apenas suma doce de ciento treinta y siete dominios. Por sector, en cambio, <strong>el 41 % de su catálogo son servicios profesionales y sanidad</strong>, dos categorías en las que la región tiene organizaciones del mismo tamaño y perfil que las que sí ataca. La exposición no viene del país.</p>
+<p class="rv"><strong>Lo que no se puede ofrecer es detección técnica.</strong> La mayor fuente abierta de indicadores no tiene un solo valor atribuido a este actor —cero sobre un lote de 15.979—, no hay muestra pública analizada con hashes publicados y el único elemento accionable que su perfil comercial declara es una vulnerabilidad del controlador de registro común de Windows con parche desde abril de 2023, que se traslada como hipótesis de verificación y no como explotación observada. <strong>El actor no deja, por tanto, superficie de detección técnica</strong>, y este expediente lo registra así en lugar de rellenarlo.</p>
+<p class="rv"><strong>Una advertencia de lectura, porque afecta a cualquiera que vuelva a los datos de origen.</strong> El campo que el censo publica como fecha de ataque de este actor no es del adversario: en ciento veintisiete de ciento treinta y tres entradas está escrito a menos de dos minutos del instante de ingesta, con mediana de dieciséis segundos. Medido sobre las 10.165 entradas de 2026, el fenómeno alcanza al 41,3 % y se reparte de forma bimodal por marca. <strong>Quien calcule con ese campo el tiempo que el actor tardó en publicar a una víctima estará midiendo el reloj del recolector.</strong></p>
+</section>
+<section id="3-alcance-fuentes-y-veredicto" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">3</span><div><h2>Alcance, fuentes y veredicto</h2></div></div>
+<h3 class="rv">3.1 Qué pregunta responde este informe</h3><ol class="rv"><li><strong>¿Está activo este actor y con qué ritmo?</strong> Sí, y en aceleración: <code>KJ-2</code>, <code>O-2</code>.</li><li><strong>¿Afecta a Chile y a Latinoamérica?</strong> Chile no, por tres vías; Latinoamérica el 8,8 %: <code>KJ-6</code>, <code>O-6</code>.</li><li><strong>¿Qué se puede saber de su operador sin muestra ni atribución?</strong> Su horario y la continuidad de su clave: <code>KJ-1</code>, <code>KJ-4</code>, <code>O-3</code>, <code>T-1</code>.</li><li><strong>¿Cuántas víctimas tiene realmente?</strong> Entre 136 y 138 reclamaciones; ninguna de las cifras mayores que circulan es un recuento de víctimas: <code>KJ-8</code>, <code>O-1</code>.</li><li><strong>¿Hay algo que detectar o bloquear?</strong> No en red: <code>KJ-9</code>, <code>T-1</code>, <code>Anexo A</code>.</li></ol>
+<h3 class="rv">3.2 Qué NO responde</h3><ul class="rv"><li><strong>No dice si cifra, con qué, ni cómo entra.</strong> No hay muestra pública con hash publicado al alcance de esta colección, y el vector de acceso que circula es una sospecha sin referencia (<code>G-1</code>, <code>G-2</code>).</li><li><strong>No atribuye nacionalidad.</strong> La ventana horaria <strong>acota</strong> el huso y no lo determina, y un huso no es un país: ver <code>O-3</code>, donde se da el rango y se dice lo que excluye y lo que no.</li><li><strong>No confirma ni una sola víctima.</strong> Las 138 son reclamaciones del adversario; <strong>ninguna lleva rescate ni volumen de datos declarado</strong>, y sólo cinco tienen referencia de prensa (<code>G-3</code>).</li><li><strong>No reverifica el recuento de 432 entradas</strong> del expediente anterior: la fuente que lo produjo exige una credencial que hoy no está en el entorno (<code>G-5</code>).</li><li><strong>No evalúa a <code>CipherForce</code></strong>, una marca con nombre parecido dada de alta en febrero de 2026. Se consultó y <strong>no se encontró ninguna base para relacionarlas</strong>; no se afirma ni relación ni ausencia de relación.</li></ul>
+<h3 class="rv">3.3 Fuentes y grados</h3>
+<div class="tw rv"><table><thead>
+<tr><th>#</th><th>Fuente</th><th>Qué aporta</th><th>Grado</th></tr></thead><tbody>
+<tr><td>F-1</td><td>Censo público de extorsión · histórico por grupo</td><td>Las <strong>138 reclamaciones</strong> con sus dos fechas, dominio, país, sector y punto de publicación</td><td><strong>B2</strong></td></tr>
+<tr><td>F-2</td><td>Censo público de extorsión · inventario de sitios</td><td>Los <strong>70 servicios ocultos</strong> con tipo, rótulo y estado</td><td><strong>B2</strong></td></tr>
+<tr><td>F-3</td><td>Censo público de extorsión · fichero anual de 2026</td><td><strong>10.551 entradas</strong> usadas como control para el horario y para el campo de fecha</td><td><strong>B2</strong></td></tr>
+<tr><td>F-4</td><td>Perfil del actor publicado por la misma fuente</td><td>Derivación del constructor filtrado, variante para Linux, horquilla de rescate, moneda y <strong>el portal con prefijo legible</strong></td><td><strong>D4</strong> — prosa sin referencias; el portal <strong>sí</strong> se corrobora contra <code>F-2</code></td></tr>
+<tr><td>F-5</td><td>Mayor repositorio abierto de indicadores</td><td><strong>Cero</strong> valores atribuidos al actor en consulta por término y en lote de 15.979</td><td><strong>B2</strong></td></tr>
+<tr><td>F-6</td><td>Catálogo MITRE ATT&amp;CK v20.1, en caché local</td><td>Verificación de las cinco técnicas que <code>F-4</code> declara</td><td><strong>A1</strong></td></tr>
+<tr><td>F-7</td><td>Cinco fichas comerciales de actor localizadas por búsqueda</td><td>El estado de la literatura pública, y su contradicción</td><td><strong>D4</strong> — tres de las cinco declaran su prosa generada automáticamente</td></tr></tbody></table></div>
+<p class="rv"><strong>Lo que no se ha podido usar:</strong> el rastreador con el que se construyó <code>CTI-2026-056</code> requiere una clave de licencia que no está en el entorno de hoy, y respondió con <code>A license key is required.</code> Eso impide reverificar las 432 entradas (<code>G-5</code>).</p>
+<h3 class="rv">3.4 Las siete mediciones propias de este expediente</h3><ol class="rv"><li><strong>Histórico completo por grupo</strong> —138 entradas— frente a la ventana semestral del expediente anterior.</li><li><strong>Reparto horario y por minuto</strong> de las 138, con <strong>control sobre las 10.551 del censo anual</strong> y prueba binomial.</li><li><strong>Diferencia en segundos</strong> entre las dos fechas de cada entrada, con control sobre <strong>10.165</strong> y desglose por marca.</li><li><strong>Clasificación de los 70 servicios ocultos</strong> por tipo, estado y rótulo, y recuento de los puntos de reclamación de las 138.</li><li><strong>Esquema de las direcciones de reclamación por año</strong>, que es lo que revela las tres reconstrucciones.</li><li><strong>Cruce chileno por tres vías</strong> —país, dominio de primer nivel y texto— y recuento latinoamericano por dominio distinto.</li><li><strong>Consulta de indicadores</strong> por término y por lote, con examen individual de las coincidencias por subcadena.</li></ol>
+<h3 class="rv">3.5 Veredicto</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Lo que se afirmaba de este actor</th><th>Quién</th><th>Veredicto</th></tr></thead><tbody>
+<tr><td>«Inactivo desde principios de octubre de 2026»</td><td>Ficha comercial de actor</td><td><strong>REFUTADO.</strong> 23 reclamaciones en los nueve primeros días de diciembre</td></tr>
+<tr><td>«Primera aparición en enero de 2026»</td><td>Ficha comercial de actor</td><td><strong>REFUTADO.</strong> 26 reclamaciones en 2024, la primera el 01-07-2024</td></tr>
+<tr><td>«94 incidentes, el último el 12-10-2026»</td><td>Ficha comercial de actor</td><td><strong>DESFASADO.</strong> El recuento es verosímil para su fecha de corte; hay 29 reclamaciones posteriores</td></tr>
+<tr><td>«Ninguna de sus direcciones lleva prefijo legible»</td><td><strong><code>CTI-2026-056</code> <code>KJ-4</code>, de esta cartera</strong></td><td><strong>REFUTADO.</strong> Uno de los cuatro portales lo lleva (<code>KJ-5</code>)</td></tr>
+<tr><td>«54 sitios registrados, 6 activos»</td><td><strong><code>CTI-2026-056</code> <code>KJ-4</code>, de esta cartera</strong></td><td><strong>SUPERADO.</strong> Hoy son 70 y 10, y la cifra sin el reparto por tipo induce a error (<code>KJ-3</code>)</td></tr>
+<tr><td>«Sin relevancia regional medible, con la ausencia mal medida en origen»</td><td><strong><code>CTI-2026-056</code> <code>KJ-5</code>, de esta cartera</strong></td><td><strong>CONFIRMADO Y REFORZADO.</strong> La ausencia chilena se sostiene ahora sobre 137 dominios y no sobre un campo poblado al 8 % (<code>KJ-6</code>)</td></tr>
+<tr><td>«429 de 432 entradas son nombres de fichero»</td><td><strong><code>CTI-2026-056</code> <code>KJ-1</code>, de esta cartera</strong></td><td><strong>NO REVERIFICADO, Y EXPLICADO.</strong> La fuente no es accesible hoy (<code>G-5</code>), pero el reparto de sitios de <code>KJ-3</code> da la causa estructural</td></tr>
+<tr><td>«Deriva del constructor filtrado de LockBit Black»</td><td>Perfil de proveedor sin referencias</td><td><strong>NO CORROBORADO.</strong> Ninguna fuente primaria consultada lo sostiene; no se publica como hecho</td></tr>
+<tr><td>«Explota la vulnerabilidad del controlador CLFS de Windows»</td><td>Perfil de proveedor sin referencias</td><td><strong>NO CORROBORADO.</strong> Se traslada como hipótesis de verificación de parche (<code>T-2</code>)</td></tr>
+<tr><td>«Rescates de 150.000 a 1.000.000 de dólares en Monero»</td><td>Perfil de proveedor sin referencias</td><td><strong>NO CORROBORADO, y contradicho por el catálogo:</strong> <strong>0 de 138 entradas declaran rescate</strong></td></tr>
+<tr><td>«El origen operativo está en el sudeste asiático»</td><td>Perfil de proveedor sin referencias</td><td><strong>EN TENSIÓN CON LA MEDICIÓN.</strong> La ventana horaria no es compatible con una jornada diurna en ese huso (<code>O-3</code>)</td></tr></tbody></table></div>
+</section>
+<div class="level lv-e rv" id="nivel-e"><div class="kicker">Nivel 01</div><h2>Estratégico</h2></div>
+<section id="e-1-un-actor-al-que-la-literatura-publica-describe-mal-en-las-dos-direcciones" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-1</span><div><h2>Un actor al que la literatura pública describe mal en las dos direcciones</h2></div></div>
+<p class="rv">La pregunta que abre este expediente no es si BrainCipher existe —lleva dos años y medio publicando— sino <strong>por qué cinco fuentes comerciales que lo describen no coinciden en nada medible</strong>. Una lo da por inactivo desde octubre; otra fija su primera aparición en enero de 2026; una tercera cierra su recuento el 12 de octubre con 94 incidentes; una cuarta lo sitúa con 82 víctimas en doce meses y pico de 17 en noviembre; la quinta fecha su primera observación el 1 de julio de 2024.</p>
+<p class="rv">Las cinco se equivocan de forma distinta y <strong>las dos primeras se equivocan en direcciones opuestas</strong>: una lo apaga cinco meses antes de tiempo, la otra le borra año y medio de historia. La reclamación más reciente del catálogo es del <strong>9 de diciembre de 2026</strong> y la más antigua del <strong>1 de julio de 2024</strong>.</p>
+<p class="rv">Esto importa estratégicamente por una razón concreta: <strong>las fichas de actor son el instrumento con el que se despriorizan adversarios</strong>, y tres de las cinco declaran en su propia página que su prosa la genera una tubería automática. Un responsable que consulte la primera ficha en diciembre concluirá que el actor cesó; estará mirando a un adversario que acaba de publicar diecinueve víctimas en una jornada.</p>
+<p class="rv">La lección operativa es la misma que esta cartera ya había enunciado para los mapas comerciales de actores: <strong>comprobar la última fecha de reclamación antes de usar una ficha para priorizar</strong>. Cuesta una consulta.</p>
+</section>
+<section id="e-2-que-tipo-de-operacion-es-y-por-que-la-distincion-cambia-la-respuesta" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-2</span><div><h2>Qué tipo de operación es, y por qué la distinción cambia la respuesta</h2><p>BrainCipher se presenta como extorsión por cifrado —su perfil declara variantes para Windows y Linux— pero <strong>lo que se puede observar es una operación de publicación de datos</strong>. La distinción no es académica: decide quién responde y con qué.</p></div></div>
+<p class="rv">El dato que la sostiene es el de <code>KJ-3</code>. La infraestructura que el censo le atribuye no son setenta sitios de filtración sino <strong>un sitio de filtración, cuatro portales de negociación y sesenta y cinco almacenes de ficheros</strong>. Una operación que mantiene sesenta y cinco puntos de entrega y uno solo de publicación ha invertido su infraestructura <strong>en que los datos se puedan descargar</strong>, no en que la reclamación se pueda leer en muchos sitios.</p>
+<p class="rv">Las consecuencias para una organización afectada son tres:</p><ul class="rv"><li><strong>Retirar el sitio de filtración no retira los datos.</strong> Los ficheros no están ahí.</li><li><strong>Retirar un almacén no retira la reclamación</strong>, ni los demás almacenes.</li><li><strong>La negociación tiene su propio canal</strong>, con cuatro portales, uno de ellos rotulado con la marca.</li></ul>
+<p class="rv">Y hay una consecuencia de medición, que es la que explica el desacuerdo entre los dos expedientes de esta cartera: <strong>quien cuente el contenido de los almacenes contará ficheros</strong>, y obtendrá cientos. Es exactamente lo que ocurrió en noviembre con la cifra de 432.</p>
+</section>
+<section id="e-3-el-horario-como-dato-estrategico-y-hasta-donde-llega" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-3</span><div><h2>El horario como dato estratégico, y hasta dónde llega</h2><p>El hallazgo de <code>KJ-1</code> merece que se diga con precisión lo que permite y lo que no.</p></div></div>
+<p class="rv"><strong>Lo que permite.</strong> Que el adversario tiene un ritmo de trabajo humano y regular. Con 138 observaciones repartidas en dos años y cinco meses, <strong>una sola</strong> cae en la franja de ocho horas que va de medianoche a las ocho de la mañana UTC. La misma franja recoge el 17,5 % de las 10.551 entradas del censo anual, de modo que el valor esperado era 24,1. No es una fluctuación: la probabilidad de observar uno o menos, si el actor siguiera el ritmo del censo, es de nueve diezmilmillonésimas.</p>
+<p class="rv"><strong>Lo que acota.</strong> Un operador que trabaja de las nueve de la mañana a las once de la noche UTC y descansa de medianoche a las ocho está, casi con seguridad, en un huso en el que ese tramo es noche cerrada. Eso es compatible con Europa, África occidental y la franja atlántica americana, y <strong>es difícil de conciliar con una jornada diurna en UTC+7</strong>, donde las nueve de la mañana UTC son las cuatro de la tarde y la medianoche UTC son las siete de la mañana —es decir, el actor estaría empezando a trabajar a media tarde y parando justo cuando allí amanece—.</p>
+<p class="rv"><strong>Lo que no permite.</strong> Decir de qué país es. Un huso no es una nacionalidad, un operador puede trabajar de noche deliberadamente, y una operación con afiliados puede repartir la publicación entre personas en husos distintos. <strong>No se afirma origen.</strong> Lo que se afirma es que el origen que la literatura comercial declara <strong>no está respaldado por el único rastro de comportamiento que este expediente puede medir</strong>, y que quien quiera sostenerlo tendrá que hacerlo con otra evidencia.</p>
+<p class="rv">Hay además un detalle que conviene registrar sin interpretarlo de más: <strong>el actor no publica entre las once y las dos de la tarde UTC</strong> —cero entradas en tres horas consecutivas, con 24,8 esperadas—, lo que parte su jornada en dos bloques. Es compatible con una pausa de mediodía en un huso europeo y también con dos turnos; <strong>no se elige entre las dos lecturas</strong>.</p>
+</section>
+<section id="e-4-que-significa-para-chile-y-por-que-la-respuesta-tiene-dos-mitades" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-4</span><div><h2>Qué significa para Chile, y por qué la respuesta tiene dos mitades</h2></div></div>
+<p class="rv"><strong>La primera mitad es tranquilizadora y está medida.</strong> Chile no aparece en el catálogo de este actor por ninguna de las tres vías con que se ha comprobado: ni una entrada con país Chile, ni un dominio bajo el dominio de primer nivel chileno, ni una mención del país en descripciones o rótulos. Y la comprobación es sólida precisamente porque <strong>137 de 138 entradas traen dominio</strong>: el cruce no depende del campo de país, que esta cartera ya ha documentado que miente en las dos direcciones.</p>
+<p class="rv"><strong>La segunda mitad es la que conviene no saltarse.</strong> El 41 % del catálogo son <strong>servicios profesionales y sanidad</strong>, y dentro de servicios profesionales el patrón dominante son bufetes de abogados. Son dos categorías en las que la región tiene organizaciones del mismo tamaño, el mismo perfil tecnológico y la misma dependencia de terceros que las norteamericanas que sí están en el catálogo. <strong>La ausencia de víctimas chilenas describe dónde ha atacado, no dónde puede atacar.</strong></p>
+<p class="rv">La recomendación práctica que sale de ahí es de priorización y no de alarma: <strong>un bufete o una organización sanitaria chilena no debe tratar este expediente como ajeno</strong>, aunque su país no figure, y el resto de las organizaciones pueden situarlo con honestidad en prioridad baja.</p>
+</section>
+<section id="e-5-el-coste-de-creerse-una-fecha" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-5</span><div><h2>El coste de creerse una fecha</h2><p><strong>Los campos de fecha de los censos públicos describen al observador con más frecuencia de la que se supone</strong>, y este actor añade un caso más a esa serie.</p></div></div>
+<p class="rv">Aquí el afectado es el campo que se publica como <em>fecha de ataque</em>, que es el que un analista usa para preguntarse cuánto tardó el adversario en publicar a una víctima tras comprometerla. Para este actor, <strong>ese campo está escrito dieciséis segundos antes de la ingesta</strong> en el 95 % de los casos. No hay retardo que medir: hay un reloj copiado.</p>
+<p class="rv">Lo que convierte el caso en estratégico y no anecdótico es el control: medido sobre las 10.165 entradas de 2026 con las dos fechas, <strong>el fenómeno alcanza al 41,3 %</strong>, y se reparte de forma <strong>bimodal</strong> —hay marcas al 100 % y marcas al 0 %—, lo que indica que depende de si el sitio del actor publica fecha propia y no de un fallo general. <strong>Nueve expedientes más de esta cartera tienen su actor en la clase afectada</strong>, y la tarea de revisarlos queda abierta como <code>I-1</code>.</p>
+<p class="rv">La regla que de aquí sale, y que se enuncia para reutilizarla: <strong>antes de calcular un retardo con dos fechas de la misma fuente, hay que comprobar que no sean la misma fecha escrita dos veces.</strong> La comprobación es restar y mirar la mediana en segundos, no en días: en días, el 97 % de este expediente aparece como «mismo día», que es un resultado verosímil y falso.</p>
+</section>
+<div class="level lv-o rv" id="nivel-o"><div class="kicker">Nivel 02</div><h2>Operacional</h2></div>
+<section id="o-1-el-expediente-en-cifras" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-1</span><div><h2>El expediente en cifras</h2></div></div>
+<div class="grid g4 rv">
+<div class="stat" style="--c:var(--amber)"><div class="n">Reclamaciones</div><div class="l"><strong>138</strong></div><div class="s">Entradas del histórico por grupo, 01-07-2024 → 09-12-2026</div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n">Con dominio</div><div class="l"><strong>137</strong></div><div class="s">Una entrada sin dominio en el campo de dominio</div></div>
+<div class="stat" style="--c:var(--mint)"><div class="n">Dominios distintos</div><div class="l"><strong>136</strong></div><div class="s"><strong>Es la cota inferior del número de víctimas</strong></div></div>
+<div class="stat" style="--c:var(--deep)"><div class="n">Duplicado interno</div><div class="l"><strong>1</strong></div><div class="s">Un dominio mexicano reclamado dos veces, con dos puntos de publicación distintos</div></div>
+<div class="stat" style="--c:var(--amber)"><div class="n" data-count="2026">0<small>Reclamacionesde</small></div><div class="l"><strong>94</strong></div><div class="s">El 68 % del total</div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n">Reclamaciones de diciembre</div><div class="l"><strong>23</strong></div><div class="s">En nueve días, 19 de ellas el día 8</div></div>
+<div class="stat" style="--c:var(--mint)"><div class="n">Servicios ocultos registrados</div><div class="l"><strong>70</strong></div><div class="s">65 almacenes, 4 portales, <strong>1 sitio de filtración</strong></div></div>
+<div class="stat" style="--c:var(--deep)"><div class="n">Servicios que responden</div><div class="l"><strong>10</strong></div><div class="s">El sitio de filtración y nueve almacenes</div></div>
+<div class="stat" style="--c:var(--amber)"><div class="n">Entradas con rescate declarado</div><div class="l"><strong>0</strong></div><div class="s">De 138</div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n">Entradas con volumen de datos</div><div class="l"><strong>0</strong></div><div class="s">De 138</div></div>
+<div class="stat" style="--c:var(--mint)"><div class="n">Entradas con captura de pantalla</div><div class="l"><strong>133</strong></div><div class="s">El nivel de prueba más engañoso de la escala</div></div>
+<div class="stat" style="--c:var(--deep)"><div class="n">Entradas con referencia de prensa</div><div class="l"><strong>5</strong></div><div class="s">El 3,6 %</div></div>
+<div class="stat" style="--c:var(--amber)"><div class="n">Descripciones vacías o nulas</div><div class="l"><strong>89</strong></div><div class="s">El 64 % del catálogo</div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n">Indicadores de red públicos</div><div class="l"><strong>0</strong></div><div class="s">Sobre un lote de 15.979</div></div></div>
+<p class="rv"><strong>La cifra que debe citarse es 136 dominios distintos</strong>, y debe citarse como cota inferior. No es 432, que cuenta ficheros; no es 94, que es el recuento de una ficha con fecha de corte en octubre; y no es exactamente 138, porque hay un duplicado y una entrada sin dominio.</p>
+</section>
+<section id="o-2-la-cronologia-y-el-mes-que-la-literatura-se-perdio" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-2</span><div><h2>La cronología, y el mes que la literatura se perdió</h2></div></div>
+<div class="chart rv">
+<h4>Reclamaciones por mes de publicación</h4><p class="cap">2026 concentra 94 de las 138 reclamaciones del histórico. Diciembre está medido a nueve días.</p><svg viewBox="0 0 720 250" role="img" aria-label="Reclamaciones por mes de publicación"><defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7a400" stop-opacity=".34"/><stop offset="100%" stop-color="#f7a400" stop-opacity="0"/></linearGradient><linearGradient id="gLine" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#375d9d"/><stop offset="45%" stop-color="#4db99c"/><stop offset="100%" stop-color="#f7a400"/></linearGradient></defs><g stroke="rgba(90,126,190,.16)" stroke-width="1"><line x1="50" y1="200.0" x2="700" y2="200.0"/><line x1="50" y1="156.0" x2="700" y2="156.0"/><line x1="50" y1="112.0" x2="700" y2="112.0"/><line x1="50" y1="68.0" x2="700" y2="68.0"/><line x1="50" y1="24.0" x2="700" y2="24.0"/></g><g class="gtxt" text-anchor="end"><text x="42" y="204.0">0</text><text x="42" y="160.0">6</text><text x="42" y="116.0">12</text><text x="42" y="72.0">17</text><text x="42" y="28.0">23</text></g><path d="M50.0,108.2 L141.4,146.4 L232.9,154.1 L324.3,138.8 L415.7,108.2 L507.1,131.1 L598.6,69.9 L690.0,24.0 L690.0,200.0 L50.0,200.0 Z" fill="url(#gArea)"/><path class="ln" stroke="url(#gLine)" d="M50.0,108.2 L141.4,146.4 L232.9,154.1 L324.3,138.8 L415.7,108.2 L507.1,131.1 L598.6,69.9 L690.0,24.0"/><g><circle class="pt" cx="50.0" cy="108.2" r="5" fill="#5a7ebe"><title>2026-05: 12</title></circle><circle class="pt" cx="141.4" cy="146.4" r="5" fill="#5a7ebe"><title>2026-06: 7</title></circle><circle class="pt" cx="232.9" cy="154.1" r="5" fill="#5a7ebe"><title>2026-07: 6</title></circle><circle class="pt" cx="324.3" cy="138.8" r="5" fill="#5a7ebe"><title>2026-08: 8</title></circle><circle class="pt" cx="415.7" cy="108.2" r="5" fill="#5a7ebe"><title>2026-09: 12</title></circle><circle class="pt" cx="507.1" cy="131.1" r="5" fill="#4db99c"><title>2026-10: 9</title></circle><circle class="pt" cx="598.6" cy="69.9" r="5" fill="#4db99c"><title>2026-11: 17</title></circle><circle class="pt" cx="690.0" cy="24.0" r="6.5" fill="#f7a400"><title>2026-12: 23</title></circle></g><g class="gval" text-anchor="middle"><text x="50.0" y="97.2">12</text><text x="141.4" y="135.4">7</text><text x="232.9" y="143.1">6</text><text x="324.3" y="127.8">8</text><text x="415.7" y="97.2">12</text><text x="507.1" y="120.1">9</text><text x="598.6" y="58.9">17</text><text x="690.0" y="13.0" fill="#f7a400">23</text></g><g class="gtxt" text-anchor="middle"><text x="50.0" y="222">2026-05</text><text x="141.4" y="222">2026-06</text><text x="232.9" y="222">2026-07</text><text x="324.3" y="222">2026-08</text><text x="415.7" y="222">2026-09</text><text x="507.1" y="222">2026-10</text><text x="598.6" y="222">2026-11</text><text x="690.0" y="222">2026-12</text></g></svg></div>
+<p class="rv">El reparto por año es <strong>26 en 2024, 18 en 2025 y 94 en 2026</strong>. La operación no es nueva y no ha decaído: su año mayor es el último y su mes mayor es el que está en curso. <strong>Diciembre lleva veintitrés reclamaciones en nueve días</strong>, por encima del total de noviembre, que ya era el mes récord.</p>
+<p class="rv"><strong>El 8 de diciembre concentra diecinueve</strong>, repartidas en tandas a lo largo de seis horas —tres hacia las tres de la tarde, tres hacia las cuatro, una a las cinco, ocho entre las seis y las siete, dos a las ocho—. Es una publicación masiva y no un goteo, y su firma temporal es la de un operador vaciando una cola, no la de diecinueve intrusiones simultáneas.</p>
+<p class="rv"><strong>Qué no se puede concluir de esa jornada.</strong> Que hubiese diecinueve compromisos nuevos. El campo de fecha de ataque no sirve para fecharlos (<code>KJ-10</code>), las descripciones vienen vacías en el 64 % del catálogo y ninguna entrada declara volumen. <strong>Lo que se sabe es cuándo se publicaron, no cuándo ocurrieron.</strong></p>
+</section>
+<section id="o-3-la-ventana-de-publicacion-medida-contra-su-propio-control" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-3</span><div><h2>La ventana de publicación, medida contra su propio control</h2><p>Es el hallazgo central y conviene exponer la medición entera, porque el control es lo que la hace valer.</p></div></div>
+<div class="card rv">
+<h4 style="margin-top:0">Reclamaciones por hora UTC: observadas frente a las esperadas según el censo completo</h4>
+<div class="bars" data-bars><div class="bar" style="--bc:var(--sky)"><span class="bn">00–07</span><span class="bt"><i data-w="4"></i></span><span class="bv">1</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">09</span><span class="bt"><i data-w="48"></i></span><span class="bv">12</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">10</span><span class="bt"><i data-w="40"></i></span><span class="bv">10</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">11–13</span><span class="bt"><i data-w="0"></i></span><span class="bv">0</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">14</span><span class="bt"><i data-w="20"></i></span><span class="bv">5</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">15</span><span class="bt"><i data-w="76"></i></span><span class="bv">19</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">16</span><span class="bt"><i data-w="40"></i></span><span class="bv">10</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">17</span><span class="bt"><i data-w="24"></i></span><span class="bv">6</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">18</span><span class="bt"><i data-w="88"></i></span><span class="bv">22</span></div><div class="bar" style="--bc:var(--amber)"><span class="bn">19</span><span class="bt"><i data-w="100"></i></span><span class="bv">25</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">20</span><span class="bt"><i data-w="44"></i></span><span class="bv">11</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">21</span><span class="bt"><i data-w="36"></i></span><span class="bv">9</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">22</span><span class="bt"><i data-w="24"></i></span><span class="bv">6</span></div><div class="bar" style="--bc:var(--sky)"><span class="bn">23</span><span class="bt"><i data-w="4"></i></span><span class="bv">1</span></div></div></div>
+<p class="rv"><strong>Cómo se calcula la columna de esperadas.</strong> Se toma la proporción de cada hora en las 10.551 entradas del censo anual completo —que es el ritmo con que el recolector ingiere en general— y se multiplica por 138. Esa columna responde a la objeción decisiva: <em>¿y si el vacío nocturno fuese del recolector y no del actor?</em> El censo tiene <strong>1.846 entradas</strong> en la franja de medianoche a las ocho, de modo que el recolector sí ingiere de madrugada. El vacío es del actor.</p>
+<p class="rv"><strong>Por qué la franja de ocho horas y no otra.</strong> Se eligió antes de mirar el resultado por ser la que el censo general marca como valle, y se mantiene porque el resultado no depende de la elección: la ampliación a nueve horas o su reducción a seis dan el mismo cero observado.</p>
+<p class="rv"><strong>La limitación que hay que declarar.</strong> El instante registrado es el del sondeo del recolector, no el de la publicación. El sondeo es semihorario —<strong>102 de 138 entradas caen en los minutos 20 a 24 o 50 a 57</strong>, frente al 36,1 % del censo—, así que cada publicación ocurrió en la media hora anterior a su sello. Eso desplaza las horas hasta treinta minutos pero <strong>no mueve una franja de ocho</strong>. Lo que no se puede descartar por completo es que el recolector atienda a este sitio concreto con menos frecuencia de madrugada; en contra de esa hipótesis juega que las 138 entradas abarcan 892 días y que, si hubiera sondeo nocturno nulo, tampoco existiría la única entrada nocturna observada.</p>
+<p class="rv"><strong>El contenido de la franja activa.</strong> El máximo está en las siete de la tarde UTC, con casi el triple de lo esperado, y el segundo en las seis. La jornada arranca a las nueve, se interrumpe tres horas y se reanuda a las dos o las tres de la tarde.</p>
+</section>
+<section id="o-4-la-arquitectura-en-dos-capas" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-4</span><div><h2>La arquitectura en dos capas</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Tipo de servicio</th><th>Cuántos</th><th>Responden</th><th>Con rótulo propio</th></tr></thead><tbody>
+<tr><td>Almacén de ficheros</td><td><strong>65</strong></td><td>9</td><td>3</td></tr>
+<tr><td>Portal de negociación</td><td><strong>4</strong></td><td>0</td><td>4</td></tr>
+<tr><td>Sitio de filtración</td><td><strong>1</strong></td><td><strong>1</strong></td><td>1</td></tr></tbody></table></div>
+<p class="rv"><strong>El único sitio de filtración responde</strong>, y el rótulo que devuelve es el nombre de la marca seguido de la palabra que designa la filtración de datos. Las 138 reclamaciones apuntan a él sin excepción.</p>
+<p class="rv"><strong>Los cuatro portales de negociación no responden ninguno</strong>, y los cuatro llevan rótulo propio: tres con la marca escrita junta y uno con la marca separada en dos palabras. <strong>Uno de los cuatro lleva prefijo legible</strong>, que es el juicio <code>KJ-5</code>.</p>
+<p class="rv"><strong>De los 65 almacenes, nueve responden.</strong> Dos llevan por rótulo la palabra que designa el almacenamiento, precedida de la marca.</p>
+<p class="rv"><strong>Y hay una incoherencia de estado que conviene registrar como marcador de vigilancia y no como hallazgo:</strong> uno de los almacenes tiene por rótulo guardado la expresión con que un servidor contesta que no encuentra el recurso. No es el nombre de un sitio: es la página de error que el rastreador capturó y guardó en el campo del título. <strong>El rótulo de un espejo hay que leerlo junto con su estado</strong>, porque un sitio marcado como disponible puede estar devolviendo un aviso de incautación; <strong>aquí ocurre el caso simétrico</strong>, un rótulo que describe un error y no un sitio. Dos servicios más figuran como disponibles estando marcados como deshabilitados, y veintisiete al revés.</p>
+</section>
+<section id="o-5-tres-reconstrucciones-sobre-la-misma-clave" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-5</span><div><h2>Tres reconstrucciones sobre la misma clave</h2><p>El dato de <code>KJ-4</code> sale de mirar <strong>cómo está escrita</strong> cada dirección de reclamación, no a dónde apunta.</p></div></div>
+<div class="tlfilter rv" data-for="timeline"><button class="chip on" data-tl="all">Todo</button><button class="chip" data-tl="26">26</button><button class="chip" data-tl="18">18</button><button class="chip" data-tl="94">94</button><button class="chip" data-tl="big">Hitos</button></div>
+<div class="tl rv" id="timeline">
+<div class="ev gl" data-k="26"><div class="d">2024</div><div class="x">Ruta de una letra seguida de una cadena larga y opaca</div></div>
+<div class="ev gl big" data-k="18 big"><div class="d">2025</div><div class="x">Ruta de <strong>otra</strong> letra, mismo tipo de cadena</div></div>
+<div class="ev gl big" data-k="94 big"><div class="d">2026</div><div class="x">Ruta de una <strong>tercera</strong> letra seguida del <strong>dominio de la víctima en claro</strong></div></div></div>
+<p class="rv">Los tres esquemas son incompatibles entre sí: una dirección de 2024 no es interpretable por el sitio de 2026. <strong>Y los tres cuelgan del mismo servicio oculto.</strong></p>
+<p class="rv"><strong>Qué acredita eso y qué no.</strong> Conservar la dirección de un servicio oculto a través de una reconstrucción exige conservar su <strong>clave privada</strong>, porque la dirección se deriva de la clave pública. Tres reconstrucciones sin cambiar de dirección acreditan, por tanto, <strong>control continuado del mismo material criptográfico desde julio de 2024</strong>. Lo que no acreditan es identidad de personas: una clave se puede transferir, y un relevo de operador que recibiera la clave sería indistinguible desde fuera. Por eso <code>KJ-4</code> se emite como <em>muy probable</em> y con confianza moderada.</p>
+<p class="rv"><strong>Por qué merece la pena consignarlo.</strong> La prueba habitual de continuidad de marca —el solapamiento de catálogos— mide sucesión de catálogo y no identidad de operador, y las señales <strong>positivas</strong> de continuidad escasean. Ésta es una: se obtiene del formato de una URL, no cuesta ninguna petición adicional y <strong>es indiferente a que el adversario manipule su catálogo</strong>.</p>
+<p class="rv"><strong>El tercer esquema tiene además una consecuencia práctica inmediata:</strong> desde 2026 el punto de publicación <strong>contiene el dominio de la víctima en claro</strong>, de modo que una organización puede comprobar si figura en el catálogo sin descargar nada ni entrar en el sitio. El procedimiento está en el <code>Anexo F</code>.</p>
+</section>
+<section id="o-6-victimologia-donde-ataca-y-donde-no" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-6</span><div><h2>Victimología: dónde ataca y dónde no</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Sector</th><th>Entradas</th><th>Proporción</th></tr></thead><tbody>
+<tr><td>Servicios profesionales</td><td><strong>38</strong></td><td>27,5 %</td></tr>
+<tr><td>Sanidad</td><td><strong>18</strong></td><td>13,0 %</td></tr>
+<tr><td>Tecnología</td><td>18</td><td>13,0 %</td></tr>
+<tr><td>Industria</td><td>12</td><td>8,7 %</td></tr>
+<tr><td>Servicios financieros</td><td>11</td><td>8,0 %</td></tr>
+<tr><td>Otros</td><td>9</td><td>6,5 %</td></tr>
+<tr><td>Sin determinar</td><td>8</td><td>5,8 %</td></tr>
+<tr><td>Administración y defensa</td><td>5</td><td>3,6 %</td></tr>
+<tr><td>Agroalimentario</td><td>5</td><td>3,6 %</td></tr>
+<tr><td>Comercio minorista</td><td>5</td><td>3,6 %</td></tr>
+<tr><td>Educación</td><td>3</td><td>2,2 %</td></tr>
+<tr><td>Transporte</td><td>3</td><td>2,2 %</td></tr>
+<tr><td>Hostelería</td><td>2</td><td>1,4 %</td></tr>
+<tr><td>Energía y suministros</td><td>1</td><td>0,7 %</td></tr></tbody></table></div>
+<p class="rv"><strong>Servicios profesionales y sanidad suman el 41 %.</strong> Dentro del primero, el patrón que se repite en los rótulos de dominio es el bufete de abogados; conviene recordar que esta cartera ya midió, en otro expediente, que <strong>una prueba léxica sobre nombres de bufete es ciega por construcción</strong> porque muchos se llaman por apellidos de socios, de modo que la proporción real de bufetes es <strong>igual o mayor</strong> que la que se ve.</p>
+<p class="rv"><strong>El reparto geográfico</strong> sitúa el centro en Norteamérica: <strong>49 entradas en Estados Unidos y 18 en Canadá</strong>, el 48,6 % entre las dos. Siguen Reino Unido con 12 y Alemania con 6. La presencia canadiense es desproporcionada para el tamaño del país y se concentra en diciembre: <strong>nueve de las dieciocho canadienses son de los días 8 y 9</strong>, en sanidad, educación y administración provincial.</p>
+<p class="rv"><strong>Latinoamérica: 12 dominios distintos de 137</strong>, el 8,8 %. México 4 tras descontar el duplicado, Argentina 3, Brasil 3, Colombia 1 y Venezuela 1. Los sectores son industria, sanidad, servicios profesionales, financiero y tecnología. <strong>La latinoamericana más reciente es mexicana, del 8 de diciembre de 2026</strong>, y la primera es argentina, de agosto de 2024.</p>
+<p class="rv"><strong>Chile: cero, por las tres vías de <code>KJ-6</code>.</strong> Y la ausencia se sostiene sobre un catálogo con dominio en el 99,3 % de sus entradas, que es lo que la separa del cero poco informativo del expediente anterior.</p>
+</section>
+<div class="level lv-t rv" id="nivel-t"><div class="kicker">Nivel 03</div><h2>Táctico</h2></div>
+<section id="t-1-lo-que-se-puede-decir-de-su-modo-de-operar" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-1</span><div><h2>Lo que se puede decir de su modo de operar</h2><p>Poco, y conviene decir por qué poco antes de decir qué.</p></div></div>
+<p class="rv"><strong>Lo que se observa directamente</strong> es la capa de publicación: un sitio, cuatro portales, sesenta y cinco almacenes, un ritmo de trabajo de oficina y una cadencia de publicación que en diciembre llega a diecinueve reclamaciones en seis horas. De la capa de intrusión <strong>no se observa nada</strong>, porque esta colección no alcanza ninguna muestra ni ningún informe de respuesta a incidentes sobre un caso atribuido.</p>
+<p class="rv"><strong>Lo que el perfil comercial declara</strong>, y que se traslada sin darlo por bueno: derivación del constructor filtrado de LockBit Black, variantes para Windows y Linux, autoborrado tras la ejecución, desactivación de la protección integrada de Windows, horquilla de rescate de 150.000 a un millón de dólares y pago en Monero. <strong>Ninguna de esas afirmaciones lleva referencia</strong>, y una de ellas la contradice el propio catálogo: <strong>cero de 138 entradas declaran rescate</strong>.</p>
+<p class="rv"><strong>Las dos cosas que sí se pueden usar tácticamente</strong> son de higiene y no de detección:</p><ol class="rv"><li><strong>El punto de publicación de 2026 lleva el dominio de la víctima en claro</strong>, de modo que la comprobación de exposición propia es inmediata y no requiere entrar en el sitio (<code>Anexo F</code>).</li><li><strong>La negociación tiene canal propio y separado</strong>, con cuatro portales que hoy no responden. Una organización que reciba una nota de este actor debe esperar que el canal sea un servicio oculto distinto del sitio donde aparece su nombre.</li></ol>
+</section>
+<section id="t-2-mapa-mitre-att-ck" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-2</span><div><h2>Mapa MITRE ATT&amp;CK</h2></div></div>
+<p class="rv">El perfil de la fuente declara cinco técnicas. <strong>Las cinco existen y están vigentes</strong> en la versión 20.1 del catálogo, lo que es poco habitual en una ficha generada automáticamente y conviene reconocerlo: esta cartera ha documentado que los mapas de los avisos envejecen y que la desviación más difícil de ver es la táctica no canónica. <strong>Aquí no hay ninguna</strong>: los nombres de táctica que la ficha usa —los equivalentes a sigilo y a degradación de defensas— son los nombres nuevos que la reorganización de la versión 20 introdujo, no inventos.</p>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="attckSearch" type="search" placeholder="Buscar: técnica, ID, herramienta…" autocomplete="off"></label><span class="count" id="attckCount"></span></div>
+<div class="matrix" id="matrix">
+<div class="mcol" data-col><h5>Ejecución <i>1</i></h5>
+<div class="tq" data-s="ejecución t1204.002 t1204.002 declarada por f-4 (d4). la ficha la rotula «user execution», que es el nombre de la técnica padre t1204 y no el de esta subtécnica"><div class="tid">T1204.002</div><div class="tn">T1204.002</div><div class="tp">Declarada por <code>F-4</code> <strong>(D4)</strong>. La ficha la rotula «User Execution», que es el nombre de la técnica padre <code>T1204</code> y no el de esta subtécnica</div></div></div>
+<div class="mcol" data-col><h5>Sigilo <i>1</i></h5>
+<div class="tq" data-s="sigilo t1070.004 t1070.004 declarada por f-4 (d4). autoborrado tras la ejecución"><div class="tid">T1070.004</div><div class="tn">T1070.004</div><div class="tp">Declarada por <code>F-4</code> <strong>(D4)</strong>. Autoborrado tras la ejecución</div></div></div>
+<div class="mcol" data-col><h5>Descubrimiento <i>1</i></h5>
+<div class="tq" data-s="descubrimiento t1083 t1083 declarada por f-4 (d4)"><div class="tid">T1083</div><div class="tn">T1083</div><div class="tp">Declarada por <code>F-4</code> <strong>(D4)</strong></div></div></div>
+<div class="mcol" data-col><h5>Degradación de defensas <i>1</i></h5>
+<div class="tq" data-s="degradación de defensas t1685 t1685 declarada por f-4 (d4). es la técnica que sustituye a la revocada t1562.001"><div class="tid">T1685</div><div class="tn">T1685</div><div class="tp">Declarada por <code>F-4</code> <strong>(D4)</strong>. Es la técnica que sustituye a la revocada <code>T1562.001</code></div></div></div>
+<div class="mcol" data-col><h5>Impacto <i>1</i></h5>
+<div class="tq" data-s="impacto t1486 t1486 declarada por f-4 (d4)"><div class="tid">T1486</div><div class="tn">T1486</div><div class="tp">Declarada por <code>F-4</code> <strong>(D4)</strong></div></div></div></div>
+<p class="rv"><strong>Las cinco filas son de grado D4 y ninguna está corroborada por observación.</strong> La tabla queda publicada porque el consumidor la va a encontrar igualmente en la fuente y conviene que la encuentre ya verificada; el actor <strong>no</strong> queda por ello acreditado como ejecutor de esas cinco técnicas.</p>
+<p class="rv"><strong>La única desviación encontrada es de nombre</strong>, en la primera fila, y no afecta a la extracción automática porque el identificador es correcto.</p>
+<p class="rv"><strong>Y queda a la vista un asunto que no es de este actor:</strong> la técnica revocada <code>T1562.001</code> sigue citada como vigente en <strong>seis expedientes de esta cartera</strong> —<code>CTI-2026-037</code>, <code>038</code>, <code>040</code>, <code>041</code>, <code>042</code> y <code>046</code>— sin mención de su sustituta. En los otros diez que la citan, la sustitución ya está escrita. Queda como <code>I-2</code>.</p>
+<p class="rv"><strong>Lo que no se mapea, y es lo que importa:</strong> no hay ninguna técnica de <strong>acceso inicial</strong> en la tabla. Ni la fuente la declara ni esta colección la observa. Es la brecha <code>G-2</code> y es la que impide convertir este expediente en detección.</p>
+</section>
+<section id="14-brechas-y-necesidades-de-informacion" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">14</span><div><h2>Brechas y necesidades de información</h2></div></div>
+<h3 class="rv">14.1 Brechas (G-*)</h3>
+<div class="tw rv"><table><thead>
+<tr><th>#</th><th>Brecha</th><th>Por qué no se tapa hoy</th></tr></thead><tbody>
+<tr><td><strong>G-1</strong></td><td><strong>Cero indicadores de red y cero muestras.</strong> No hay hash, dirección ni extensión de fichero atribuible</td><td>Ninguna fuente abierta consultada publica artefactos de este actor; el lote de 15.979 indicadores devuelve cero. <strong>No se transcriben indicadores de segunda mano</strong></td></tr>
+<tr><td><strong>G-2</strong></td><td><strong>Vector de acceso inicial desconocido.</strong> La tabla ATT&amp;CK no tiene fila de acceso inicial</td><td>La única mención pública es una sospecha sin referencia. Una ficha comercial menciona una elusión de autenticación en pasarelas de red con confianza que ella misma califica de moderada; <strong>no se reproduce como hecho</strong></td></tr>
+<tr><td><strong>G-3</strong></td><td><strong>Ninguna víctima confirmada.</strong> Las 138 son reclamaciones</td><td>Cero entradas con rescate o volumen, cinco con prensa, y 133 con captura de pantalla, que es el nivel de prueba que más engaña</td></tr>
+<tr><td><strong>G-4</strong></td><td><strong>El horario acota el huso y no el país</strong>, y no se puede separar el operador único del reparto entre afiliados</td><td>Haría falta correlacionar la franja activa con el idioma de las notas o con el ritmo de los portales de negociación, que no responden</td></tr>
+<tr><td><strong>G-5</strong></td><td><strong>El recuento de 432 entradas no se ha podido reverificar</strong></td><td>La fuente exige una credencial que hoy no está en el entorno. Mientras tanto, la reconciliación de <code>KJ-8</code> descansa en la clasificación de sitios y no en una relectura</td></tr>
+<tr><td><strong>G-6</strong></td><td><strong>El 64 % de las descripciones del catálogo viene vacío</strong>, de modo que el sector lo asigna un enriquecimiento automático</td><td>Es un límite de la fuente. Por eso <code>KJ-7</code> es <em>probable</em> y con confianza moderada, y no <em>muy probable</em></td></tr>
+<tr><td><strong>G-7</strong></td><td><strong>La derivación del constructor filtrado no tiene ninguna fuente primaria</strong></td><td>Se declara en una ficha sin referencias. No se publica como hecho ni se lleva al grafo como relación</td></tr></tbody></table></div>
+<h3 class="rv">14.2 Necesidades de información (I-*)</h3>
+<div class="tw rv"><table><thead>
+<tr><th>#</th><th>Qué hace falta</th><th>Para qué</th><th>Prioridad</th></tr></thead><tbody>
+<tr><td><strong>I-1</strong></td><td><strong>Pasar la resta de las dos fechas en segundos a los nueve expedientes de esta cartera cuyo actor está en la clase afectada</strong></td><td>Nueve informes pueden contener un retardo que mide el reloj del recolector</td><td><strong>1</strong></td></tr>
+<tr><td><strong>I-2</strong></td><td><strong>Sustituir <code>T1562.001</code> por <code>T1685</code> en los seis expedientes que aún la citan como vigente</strong></td><td>Un mapa con una técnica revocada envía al defensor a una página retirada</td><td><strong>2</strong></td></tr>
+<tr><td><strong>I-3</strong></td><td><strong>Incorporar al ciclo de vigilancia el rótulo de los servicios ocultos junto a su estado</strong></td><td>El caso simétrico de <code>O-4</code> —un rótulo que es una página de error— sólo se ve si se leen los dos campos</td><td><strong>2</strong></td></tr>
+<tr><td><strong>I-4</strong></td><td><strong>Volver a medir la ventana horaria dentro de sesenta días, con las reclamaciones nuevas</strong></td><td>Si el reparto cambia, cambió el operador o su organización del trabajo. Es la prueba más barata de relevo</td><td><strong>3</strong></td></tr>
+<tr><td><strong>I-5</strong></td><td><strong>Recuperar la credencial del rastreador de <code>G-5</code></strong></td><td>Cerrar la reconciliación de <code>KJ-8</code> con una relectura y no con una inferencia</td><td><strong>3</strong></td></tr>
+<tr><td><strong>I-6</strong></td><td><strong>Vigilar la aparición de una marca nueva con solape contra los 136 dominios</strong></td><td>Procedimiento de rebautizo ya establecido por esta cartera</td><td><strong>4</strong></td></tr>
+<tr><td><strong>I-7</strong></td><td><strong>Comprobar si el portal con prefijo legible vuelve a responder</strong></td><td>Hoy no responde ninguno de los cuatro; que vuelva uno es señal de campaña de negociación activa</td><td><strong>4</strong></td></tr></tbody></table></div>
+</section>
+<div class="level  rv" id="nivel-an" style="--lv:var(--ink-3);--lv-soft:rgba(130,148,184,.12)"><h2>Anexos</h2></div>
+<section id="anexo-a-indicadores" class="wrap"><div class="sec-head rv"><div><h2>Anexo A — Indicadores</h2></div></div>
+<div class="note warn rv"><p><strong>Este anexo no contiene ni una sola dirección IP, ni un hash, ni una extensión de fichero, y la ausencia es un resultado medido, no un olvido.</strong> La mayor fuente abierta de indicadores devuelve <strong>cero</strong> valores atribuidos a este actor, tanto en consulta por término como en el lote de <strong>15.979</strong> entradas de siete días (<code>KJ-9</code>, <code>G-1</code>).</p><p><strong>Lo que sí hay son cuatro puntos de publicación y tres marcadores de vigilancia.</strong> Los servicios ocultos se consignan con tipo <code>artefacto</code> y <strong>no entran en ningún agregado de bloqueo</strong>: bloquear una dirección de servicio oculto no produce efecto, porque no se resuelve por DNS, y su acción permitida lo dice expresamente.</p></div>
+<h3 class="rv">A.1 Puntos de publicación</h3>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="iocSearch" type="search" placeholder="Filtrar indicadores…" autocomplete="off"></label><span class="count" id="iocCount"></span></div>
+<div class="card rv" style="padding:0">
+<div class="ioc-row" data-s="vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd[.]onion artefacto 2024-07-01 · 2026-12-14 · vigilancia autorizada. no bloquear: es un servicio oculto y el bloqueo no tiene efecto. único sitio de filtración del actor; destino de las 138 reclamaciones medición propia del 14-12-2026 sobre el histórico por grupo y el inventario de sitios"><span class="ty">vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd[.]onion</span><span class="vv">artefacto<em>2024-07-01 · 2026-12-14 · Vigilancia autorizada. NO bloquear: es un servicio oculto y el bloqueo no tiene efecto. Único sitio de filtración del actor; destino de las 138 reclamaciones</em></span><span class="pill p-mint">Medición propia del 14-12-2026 sobre el histórico por grupo y el inventario de sitios</span></div>
+<div class="ioc-row" data-s="brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd[.]onion artefacto 2025 · 2026-12-14 · vigilancia autorizada. no bloquear. portal de negociación con prefijo legible; hoy no responde. su reaparición es señal de campaña activa (i-7) inventario de sitios, medición propia. corrobora lo que f-4 declaraba en prosa"><span class="ty">brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd[.]onion</span><span class="vv">artefacto<em>2025 · 2026-12-14 · Vigilancia autorizada. NO bloquear. Portal de negociación con prefijo legible; hoy no responde. Su reaparición es señal de campaña activa (I-7)</em></span><span class="pill p-mint">Inventario de sitios, medición propia. Corrobora lo que F-4 declaraba en prosa</span></div>
+<div class="ioc-row" data-s="mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad[.]onion artefacto — · 2026-12-14 · vigilancia autorizada. no bloquear. portal de negociación rotulado con la marca escrita en dos palabras; no responde ídem"><span class="ty">mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad[.]onion</span><span class="vv">artefacto<em>— · 2026-12-14 · Vigilancia autorizada. NO bloquear. Portal de negociación rotulado con la marca escrita en dos palabras; no responde</em></span><span class="pill p-mint">Ídem</span></div>
+<div class="ioc-row" data-s="cuuhrxbg52c5agytmtjpwfu7mrs4xtaitc4mukkiy2kqdxeqbcmuhaid[.]onion artefacto — · 2026-12-14 · vigilancia autorizada. no bloquear. almacén de ficheros rotulado con la marca; no responde. representa la capa de entrega de kj-3 ídem"><span class="ty">cuuhrxbg52c5agytmtjpwfu7mrs4xtaitc4mukkiy2kqdxeqbcmuhaid[.]onion</span><span class="vv">artefacto<em>— · 2026-12-14 · Vigilancia autorizada. NO bloquear. Almacén de ficheros rotulado con la marca; no responde. Representa la capa de entrega de KJ-3</em></span><span class="pill p-mint">Ídem</span></div></div>
+<h3 class="rv">A.2 Marcadores de vigilancia, no indicadores de compromiso</h3>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="iocSearch" type="search" placeholder="Filtrar indicadores…" autocomplete="off"></label><span class="count" id="iocCount"></span></div>
+<div class="card rv" style="padding:0">
+<div class="ioc-row" data-s="punto de publicación cuya ruta contiene el dominio de la víctima en claro pattern 2026-01 · 2026-12-09 · comprobación de exposición propia, con el procedimiento del anexo f. no requiere entrar en el sitio medición propia: 94 de 94 reclamaciones de 2026 siguen ese esquema"><span class="ty">Punto de publicación cuya ruta contiene el dominio de la víctima en claro</span><span class="vv">pattern<em>2026-01 · 2026-12-09 · Comprobación de exposición propia, con el procedimiento del Anexo F. No requiere entrar en el sitio</em></span><span class="pill p-mint">Medición propia: 94 de 94 reclamaciones de 2026 siguen ese esquema</span></div>
+<div class="ioc-row" data-s="rótulo de servicio oculto que es una página de error sobre un espejo del inventario pattern 2026-12-14 · 2026-12-14 · control de vigilancia, para cualquier actor. el rótulo se lee junto al estado: aquí describe un error y no un sitio (o-4, i-3) medición propia"><span class="ty">Rótulo de servicio oculto que es una página de error sobre un espejo del inventario</span><span class="vv">pattern<em>2026-12-14 · 2026-12-14 · Control de vigilancia, para CUALQUIER actor. El rótulo se lee junto al estado: aquí describe un error y no un sitio (O-4, I-3)</em></span><span class="pill p-mint">Medición propia</span></div>
+<div class="ioc-row" data-s="diferencia menor de dos minutos entre las dos fechas de una entrada de censo pattern 2024-07-01 · 2026-12-09 · control obligatorio antes de calcular cualquier retardo entre ataque y publicación. 127 de 133 en este expediente; 41,3 % del censo de 2026 (kj-10, i-1) medición propia con control sobre 10.165 entradas"><span class="ty">Diferencia menor de dos minutos entre las dos fechas de una entrada de censo</span><span class="vv">pattern<em>2024-07-01 · 2026-12-09 · Control obligatorio antes de calcular cualquier retardo entre ataque y publicación. 127 de 133 en este expediente; 41,3 % del censo de 2026 (KJ-10, I-1)</em></span><span class="pill p-mint">Medición propia con control sobre 10.165 entradas</span></div>
+<div class="ioc-row" data-s="marca nueva con solape alto contra los 136 dominios de este expediente pattern — · — · vigilancia. procedimiento de rebautizo de esta cartera procedimiento establecido"><span class="ty">Marca nueva con solape alto contra los 136 dominios de este expediente</span><span class="vv">pattern<em>— · — · Vigilancia. Procedimiento de rebautizo de esta cartera</em></span><span class="pill p-mint">Procedimiento establecido</span></div></div>
+<h3 class="rv">A.3 Lo que NO se publica</h3><ul class="rv"><li><strong>Los 136 dominios del catálogo.</strong> Son víctimas, no infraestructura del adversario, y ninguna ha confirmado nada. El <code>Anexo F</code> da el procedimiento para que cada organización lo compruebe sobre el suyo.</li><li><strong>Los 66 servicios ocultos restantes.</strong> Publicar sesenta y seis direcciones que no responden y sobre las que la acción permitida es idéntica no añade capacidad de defensa y sí ruido al índice. Los cuatro de <code>A.1</code> son los que tienen rótulo propio y función identificada.</li><li><strong>Ningún hash ni dirección de segunda mano.</strong> <code>G-1</code>. Un carácter mal leído produce un indicador que no detecta nada.</li><li><strong>Ninguna de las cuatro coincidencias por subcadena</strong> halladas en el repositorio de indicadores: pertenecen a familias distintas y publicarlas como de este actor sería inventar infraestructura.</li></ul>
+</section>
+<section id="anexo-b-el-expediente-en-bruto" class="wrap"><div class="sec-head rv"><div><h2>Anexo B — El expediente en bruto</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Campo</th><th>Valor medido</th></tr></thead><tbody>
+<tr><td>Nombre en el censo</td><td><code>BrainCipher</code>, sin nombre alternativo registrado</td></tr>
+<tr><td>Alta en el censo</td><td>2024-07-01</td></tr>
+<tr><td>Primera reclamación</td><td>2024-07-01</td></tr>
+<tr><td>Última reclamación</td><td>2026-12-09</td></tr>
+<tr><td>Días de vida observada</td><td>892</td></tr>
+<tr><td>Reclamaciones</td><td>138</td></tr>
+<tr><td>Dominios distintos</td><td>136</td></tr>
+<tr><td>Países distintos</td><td>30, más 5 entradas sin país</td></tr>
+<tr><td>Sectores distintos</td><td>14, incluido «sin determinar»</td></tr>
+<tr><td>Servicios ocultos</td><td>70</td></tr>
+<tr><td>Reparto por tipo</td><td>65 almacenes · 4 portales · 1 sitio de filtración</td></tr>
+<tr><td>Responden</td><td>10</td></tr>
+<tr><td>Con rótulo propio</td><td>8 de 70</td></tr>
+<tr><td>Entradas sin hora en la fecha de ataque</td><td>9 de 138</td></tr>
+<tr><td>Entradas sin microsegundos en la fecha de publicación</td><td>1 de 138</td></tr></tbody></table></div>
+<p class="rv"><strong>Sobre las nueve entradas sin hora:</strong> llevan la fecha de ataque a medianoche exacta, que es el valor por omisión que esta cartera ya documentó como causa de falsos positivos en el instrumento de la tasa de ingesta. <strong>Se excluyen de cualquier cálculo horario</strong>, y su exclusión no cambia ninguna conclusión de <code>O-3</code> porque las nueve caen dentro de la franja activa.</p>
+</section>
+<section id="anexo-c-latinoamerica" class="wrap"><div class="sec-head rv"><div><h2>Anexo C — Latinoamérica</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>País</th><th>Dominios distintos</th><th>Sectores</th><th>Más reciente</th></tr></thead><tbody>
+<tr><td>México</td><td><strong>4</strong></td><td>Tecnología, industria ×2, financiero</td><td>2026-12-08</td></tr>
+<tr><td>Argentina</td><td><strong>3</strong></td><td>Sanidad, servicios profesionales, industria</td><td>2026-10-21</td></tr>
+<tr><td>Brasil</td><td><strong>3</strong></td><td>Industria, sanidad, servicios profesionales</td><td>2026-09-29</td></tr>
+<tr><td>Colombia</td><td>1</td><td>Otros</td><td>2025-05-05</td></tr>
+<tr><td>Venezuela</td><td>1</td><td>Servicios profesionales</td><td>2024-08-17</td></tr>
+<tr><td><strong>Chile</strong></td><td><strong>0</strong></td><td>—</td><td>—</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>12 de 137 (8,8 %)</strong></td><td></td><td></td></tr></tbody></table></div>
+<p class="rv"><strong>El duplicado está en México:</strong> un mismo dominio industrial reclamado el 13-11-2024 y de nuevo el 02-12-2024, con dos puntos de publicación distintos. Son dos entradas y una víctima, de modo que <strong>el recuento mexicano es 4 y no 5</strong>, y el latinoamericano 12 y no 13.</p>
+<p class="rv"><strong>La comprobación chilena, por tres vías:</strong> cero entradas con el código de país chileno; cero dominios bajo el dominio de primer nivel chileno, sobre los 137 que traen dominio; y cero menciones del país, de su capital o del gentilicio en descripciones y rótulos. La tercera vía existe porque esta cartera midió que el campo de país se equivoca en las dos direcciones, y que el cruce con el dominio lo resuelve.</p>
+</section>
+<section id="anexo-d-que-hacer-con-un-campo-de-fecha-que-resulto-ser-el-reloj-del-observador" class="wrap"><div class="sec-head rv"><div><h2>Anexo D — Qué hacer con un campo de fecha que resultó ser el reloj del observador</h2><p><strong>El método que este expediente tuvo que improvisar, generalizado para reutilizarlo.</strong> Se aplica a cualquier censo que publique dos fechas por entrada.</p></div></div>
+<p class="rv"><strong>El problema.</strong> Un censo publica, por cada entrada, una fecha de descubrimiento —cuándo la vio el recolector— y una fecha de ataque —cuándo dice el adversario que ocurrió—. La segunda parece del adversario y por eso se usa para medir retardos, husos horarios y campañas. <strong>A veces es la primera, copiada.</strong></p>
+<p class="rv"><strong>Por qué no se ve.</strong> Restando en días, una copia aparece como «mismo día», que es un resultado perfectamente verosímil: un adversario puede publicar el día del ataque. En este expediente, el 97 % de las entradas da cero días de retardo y nadie sospecharía nada. <strong>La copia sólo se ve restando en segundos.</strong></p>
+<p class="rv"><strong>El procedimiento, en cuatro pasos:</strong></p><ol class="rv"><li><strong>Restar en segundos, no en días</strong>, y mirar la mediana de los valores positivos menores de dos minutos. Si hay una moda clara en el rango de los segundos, el campo es un espejo.</li><li><strong>Comprobar que ningún valor sea exactamente cero.</strong> Un cero exacto indicaría copia literal del mismo valor; un desfase pequeño y variable —aquí, de 0,35 a 115 segundos con mediana de 16,2— indica dos escrituras consecutivas en la misma transacción de ingesta. <strong>El segundo caso es el difícil</strong>, porque un cero exacto se detecta a ojo y un desfase de segundos parece un dato.</li><li><strong>Medir el alcance sobre el censo entero antes de anunciarlo.</strong> Aquí: 41,3 % de 10.165 entradas de 2026.</li><li><strong>Mirar si el reparto por marca es bimodal.</strong> Si lo es —marcas al 100 % y marcas al 0 %, como aquí—, el defecto depende de si el sitio de cada actor publica fecha propia, y entonces <strong>es una propiedad de la pareja fuente-actor y no un fallo general</strong>. Eso permite clasificar a cada actor en una de las dos clases y saber, antes de calcular, si su campo sirve.</li></ol>
+<p class="rv"><strong>Qué se gana.</strong> Saber que un cálculo es imposible vale más que hacerlo mal: este expediente <strong>no publica</strong> retardo entre compromiso y publicación, y dice por qué.</p>
+<p class="rv"><strong>Con qué se relaciona.</strong> Es el defecto número cinco de la familia que esta cartera viene documentando sobre fechas derivadas, y el primero que afecta al campo que parecía más directamente del adversario. Los anteriores medían la ingesta; éste mide la escritura.</p>
+</section>
+<section id="anexo-e-reproducibilidad" class="wrap"><div class="sec-head rv"><div><h2>Anexo E — Reproducibilidad</h2><p>Todas las mediciones de este informe se obtienen de dos recursos públicos sin credencial y se reproducen con dos consultas y aritmética elemental:</p></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Medición</th><th>Recurso</th><th>Cálculo</th></tr></thead><tbody>
+<tr><td>Las 138 reclamaciones</td><td>Histórico por grupo del censo público</td><td>Recuento directo. <strong>Hay que usar el nombre canónico de la marca</strong>: un nombre no reconocido devuelve lista vacía, no error</td></tr>
+<tr><td>Dominios distintos</td><td>Ídem</td><td>Normalizar a minúsculas y contar el conjunto</td></tr>
+<tr><td>Reparto horario y control</td><td>Histórico por grupo + fichero anual de 2026</td><td>Hora UTC de la fecha de descubrimiento; proporción por hora en el anual × 138</td></tr>
+<tr><td>Significación del vacío nocturno</td><td>Ídem</td><td>Binomial de una cola con la proporción del censo en la franja de ocho horas</td></tr>
+<tr><td>El campo de fecha</td><td>Histórico + anual</td><td>Diferencia en segundos entre las dos fechas; agrupar por marca y contar la fracción menor de 120 s</td></tr>
+<tr><td>Los 70 servicios</td><td>Catálogo de grupos del censo público</td><td>Leer tipo, estado y rótulo de cada entrada del inventario de sitios</td></tr>
+<tr><td>Las tres reconstrucciones</td><td>Histórico por grupo</td><td>Extraer el segmento de ruta del punto de publicación y agrupar por año</td></tr>
+<tr><td>Cruce chileno</td><td>Histórico por grupo</td><td>Tres filtros: código de país, sufijo del dominio y expresión regular sobre descripción y rótulo</td></tr>
+<tr><td>Ausencia de indicadores</td><td>Repositorio abierto de indicadores</td><td>Consulta por término y lote de siete días; examinar a mano toda coincidencia por subcadena</td></tr>
+<tr><td>Verificación ATT&amp;CK</td><td>Catálogo local en caché</td><td>Una consulta por identificador</td></tr></tbody></table></div>
+<p class="rv"><strong>La advertencia de reproducción que más importa:</strong> el histórico por grupo y el fichero anual <strong>no son el mismo conjunto</strong>. El anual es un subconjunto y se calcula sobre la fecha de descubrimiento. Las cifras de este informe salen del <strong>histórico</strong>, salvo la columna de esperadas de <code>O-3</code> y los controles de <code>KJ-10</code>, que salen del anual y lo dicen.</p>
+</section>
+<section id="anexo-f-como-comprobar-si-una-organizacion-figura-en-este-catalogo" class="wrap"><div class="sec-head rv"><div><h2>Anexo F — Cómo comprobar si una organización figura en este catálogo</h2><p><strong>Sin entrar en el sitio del adversario y sin descargar nada.</strong> El procedimiento aprovecha que desde 2026 el punto de publicación lleva el dominio en claro (<code>O-5</code>).</p></div></div><ol class="rv"><li><strong>Pedir el histórico por grupo</strong> del censo público para la marca, con su nombre canónico.</li><li><strong>Buscar el dominio propio</strong> en el campo de dominio y, por separado, <strong>dentro de la ruta del punto de publicación</strong>. Los dos, porque una entrada de 2024 o 2025 no lleva el dominio en la ruta y podría llevarlo sólo en el campo.</li><li><strong>Buscar también los dominios de los proveedores</strong> que custodien datos propios. En este catálogo, el 27,5 % son servicios profesionales: un bufete comprometido expone a sus clientes.</li><li><strong>Si hay coincidencia, no visitar el sitio.</strong> La reclamación ya está publicada y la visita no añade información; lo que procede es activar la respuesta a incidentes y la notificación.</li><li><strong>Si no la hay, repetir la comprobación</strong>, porque el catálogo creció un 68 % en 2026 y veintitrés entradas son de nueve días de diciembre.</li></ol>
+<p class="rv"><strong>Lo que este procedimiento no dice:</strong> si la organización fue comprometida. Dice si <strong>el adversario la ha reclamado</strong>. Son cosas distintas, y <code>G-3</code> recuerda que ninguna de las 138 está confirmada.</p>
+</section>
+<section id="anexo-g-control" class="wrap"><div class="sec-head rv"><div><h2>Anexo G — Control</h2></div></div>
+<h3 class="rv">G.1 Compuertas</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Compuerta</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Consistencia, veracidad, atribución e higiene de indicadores</td><td>Se consigna en el control de cambios tras la ejecución de cierre</td></tr>
+<tr><td>Alineamiento ATT&amp;CK</td><td><strong>Cinco de cinco técnicas vigentes</strong> en v20.1, una con el nombre de su técnica padre (<code>T-2</code>)</td></tr>
+<tr><td>Higiene de agregados</td><td><strong>Cero valores de este informe en los agregados de bloqueo</strong>, por diseño: los cuatro servicios ocultos van con tipo <code>artefacto</code></td></tr></tbody></table></div>
+<h3 class="rv">G.2 Control de cambios</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Versión</th><th>Fecha</th><th>Qué cambió</th><th>Qué juicio se movió</th></tr></thead><tbody>
+<tr><td>1.0</td><td>2026-12-14</td><td>Emisión inicial, sobre el <strong>histórico completo por grupo</strong> y no sobre una ventana semestral</td><td><strong>Refuta dos juicios de <code>CTI-2026-056</code>:</strong> el prefijo legible existe (<code>KJ-5</code>) y el reparto de infraestructura por tipo invalida la lectura de «54 sitios, 6 activos» (<code>KJ-3</code>). <strong>Confirma y refuerza uno:</strong> la ausencia chilena, que pasa de confianza baja a alta (<code>KJ-6</code>). <strong>Y retira del uso el campo de fecha de ataque</strong> para este actor (<code>KJ-10</code>)</td></tr></tbody></table></div>
+<h3 class="rv">G.3 Corrección de higiene en el mapa de relaciones</h3>
+<p class="rv">La relación entre este actor y la vulnerabilidad del controlador de registro común figuraba con grado de evidencia <strong>propio</strong>, que es el grado reservado a la medición reproducible de esta cartera. <strong>No lo es:</strong> la atribución procede de una ficha de proveedor sin referencias y el propio nodo de la vulnerabilidad lo dice en su ficha. <strong>Pasa a grado <code>inferido</code></strong>, que es el que corresponde a una inferencia sin corroborar.</p>
+</section>
+<section id="anexo-h-relacion-con-el-resto-de-la-cartera" class="wrap"><div class="sec-head rv"><div><h2>Anexo H — Relación con el resto de la cartera</h2></div></div>
+<p class="rv"><strong>Con <code>CTI-2026-056</code>, que es el expediente anterior sobre el mismo actor.</strong> Este informe <strong>lo sustituye como referencia</strong> y no lo anula: <code>056</code> midió sobre un rastreador distinto y una ventana semestral, y su hallazgo central —que el recuento que circulaba contaba ficheros— <strong>sigue en pie y aquí recibe su explicación estructural</strong> (<code>KJ-3</code>, <code>KJ-8</code>). Dos de sus juicios quedan refutados y uno reforzado, según la tabla de <code>G.2</code>. <code>056</code> conserva su caducidad original: <strong>no se extiende</strong>, porque este expediente no revalida sus juicios técnicos sino que los sustituye por mediciones de otra fuente.</p>
+<p class="rv"><strong>Con la serie sobre fechas derivadas.</strong> Aporta el quinto defecto de la familia y el primero que afecta al campo que parecía del adversario (<code>Anexo D</code>).</p>
+<p class="rv"><strong>Con la serie sobre recuentos de sitio de filtración.</strong> Aporta un sentido más en que un recuento no es una medida: <strong>el que cuenta la capa equivocada de una infraestructura de dos capas</strong>. No es inflación deliberada ni desagregación por filiales: es contar entregas en vez de reclamaciones.</p>
+<p class="rv"><strong>Con la serie sobre telemetría viva.</strong> Aporta el caso simétrico del rótulo: esta cartera ya había establecido que un espejo disponible puede devolver un aviso de incautación; aquí un rótulo guardado <strong>es una página de error</strong> (<code>O-4</code>, <code>I-3</code>).</p>
+<p class="rv"><strong>Con la serie sobre continuidad de marca.</strong> Aporta una señal positiva nueva y barata: <strong>la permanencia de la dirección del servicio oculto a través de reconstrucciones del sitio</strong> acredita control continuado de la clave, y se lee en el formato de una URL (<code>O-5</code>).</p>
+<p class="rv"><strong>Con el expediente sobre horarios de publicación.</strong> No hay ninguno: <strong>es la primera vez que esta cartera usa la distribución horaria de un catálogo como dato sobre el operador</strong>, y por eso <code>O-3</code> publica el control junto a la medición.</p>
+</section>
+<footer class="wrap"><div class="fg"><div><strong style="color:var(--ink-2)">CTI-2026-075 · v1.0 · 2026-12-14</strong> · caduca 2027-02-12</div><div style="display:flex;gap:8px;align-items:center"><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div></div><p style="margin:14px 0 0;font-size:12.6px;max-width:74ch">Elaborado el 14-12-2026 sobre el HISTÓRICO COMPLETO POR GRUPO —138 reclamaciones del 01-07-2024 al 09-12-2026—, no sobre la ventana semestral con la que se perfiló a este actor en noviembre. ADVERTENCIA DE LECTURA: el campo de fecha de ataque de este expediente NO es del adversario. En 127 de 133 entradas está escrito a menos de dos minutos del instante de ingesta del agregador, con mediana de dieciséis segundos, de modo que todo cálculo de retardo entre ataque y publicación para este actor mide el reloj del recolector. El defecto se midió sobre las 10.165 entradas del censo de 2026 y alcanza al 41,3 %, repartido de forma bimodal por marca. No se reproduce el nombre de ninguna víctima, ni el de ninguna persona física, ni los 136 dominios del catálogo: el Anexo F da el procedimiento para que cualquiera lo ejecute sobre su propio dominio. Difusión libre conservando la atribución y las salvedades de §3.</p></footer>
+<div class="fab" id="toTop" title="Volver arriba" role="button" tabindex="0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+</main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $  = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in"); animateIn(e.target); io.unobserve(e.target);
+    });
+  },{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  $$(".rv").forEach(function(el){io.observe(el);});
+
+  function animateIn(root){
+    $$(".gauge",root).concat(root.classList&&root.classList.contains("gauge")?[root]:[]).forEach(function(g){
+      var p = Math.max(0,Math.min(100, parseFloat(g.getAttribute("data-p"))||0));
+      var bar = $(".track i",g); if(bar) setTimeout(function(){bar.style.width = p+"%";},60);
+    });
+    $$("[data-bars] i[data-w]",root).forEach(function(i,k){
+      setTimeout(function(){ i.style.width = i.getAttribute("data-w")+"%"; }, 40+k*55);
+    });
+    $$("[data-count]",root).forEach(countUp);
+  }
+
+  function countUp(el){
+    if(el.dataset.done) return; el.dataset.done="1";
+    var target = parseFloat(el.getAttribute("data-count"))||0;
+    var suf = el.querySelector("small"); var sufHTML = suf ? suf.outerHTML : "";
+    if(reduce){ el.innerHTML = target.toLocaleString("es-CL")+sufHTML; return; }
+    var dur = 1100, t0 = performance.now();
+    (function step(t){
+      var k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3);
+      el.innerHTML = Math.round(target*e).toLocaleString("es-CL")+sufHTML;
+      if(k<1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  var prog = $("#prog"), fab = $("#toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(prog) prog.style.width = (h>0 ? (window.scrollY/h)*100 : 0).toFixed(2)+"%";
+    if(fab) fab.classList.toggle("show", window.scrollY > 700);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  if(fab){
+    var up=function(){ window.scrollTo({top:0,behavior: reduce?"auto":"smooth"}); };
+    fab.addEventListener("click", up);
+    fab.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();up();} });
+  }
+
+  var links = $$("nav.toc a"), map = {};
+  links.forEach(function(a){
+    var s = document.getElementById(a.getAttribute("href").slice(1));
+    if(s) map[s.id] = a;
+  });
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting || !map[e.target.id]) return;
+      links.forEach(function(l){l.classList.remove("on");});
+      map[e.target.id].classList.add("on");
+    });
+  },{rootMargin:"-88px 0px -72% 0px",threshold:0});
+  Object.keys(map).forEach(function(k){ spy.observe(document.getElementById(k)); });
+
+  var toc = $("#toc"), toggle = $("#navToggle"), scrim = null;
+  function closeNav(){ if(toc) toc.classList.remove("open"); if(scrim){scrim.remove(); scrim=null;} }
+  if(toggle) toggle.addEventListener("click", function(){
+    if(toc.classList.contains("open")) return closeNav();
+    toc.classList.add("open");
+    scrim = document.createElement("div"); scrim.className="scrim";
+    scrim.addEventListener("click", closeNav); document.body.appendChild(scrim);
+  });
+  links.forEach(function(a){ a.addEventListener("click", function(){ if(window.innerWidth<=1080) closeNav(); }); });
+
+  /* escena 3D de portada */
+  (function(){
+    var scene = $("#scene"), host = $("#hero3d"); if(!scene||!host) return;
+    var planes = [$("#plane1"),$("#plane2"),$("#plane3")], G=5, nodes=[];
+    planes.forEach(function(pl,pi){
+      for(var r=0;r<G;r++) for(var c=0;c<G;c++){
+        if(pi===0 && (r+c)%2===1) continue;
+        if(pi===2 && (r%2===1||c%2===1)) continue;
+        var n=document.createElement("i"); n.className="node host";
+        n.style.left=(12+c*19)+"%"; n.style.top=(12+r*19)+"%";
+        pl.appendChild(n); nodes.push({el:n,p:pi,r:r,c:c,on:false});
+      }
+    });
+    function neighbours(n){
+      return nodes.filter(function(m){
+        if(m.on) return false;
+        var dp=Math.abs(m.p-n.p), dr=Math.abs(m.r-n.r), dc=Math.abs(m.c-n.c);
+        if(dp===0) return dr+dc<=2 && dr+dc>0;
+        if(dp===1) return dr<=2 && dc<=2;
+        return false;
+      });
+    }
+    var queue=[];
+    function seed(){
+      nodes.forEach(function(n){n.on=false;n.el.className="node host";});
+      queue=[];
+      var start=nodes.filter(function(n){return n.p===0;});
+      var s=start[Math.floor(Math.random()*start.length)];
+      s.on=true; s.el.className="node seed"; queue.push(s); step();
+    }
+    function step(){
+      if(reduce) return;
+      setTimeout(function(){
+        if(!queue.length){ setTimeout(seed,1600); return; }
+        var batch=queue.splice(0,2), next=[];
+        batch.forEach(function(n){
+          neighbours(n).slice(0,3).forEach(function(m){
+            if(m.on) return; m.on=true; m.el.className="node hit"; next.push(m);
+          });
+        });
+        queue=queue.concat(next); step();
+      },220);
+    }
+    if(!reduce) seed(); else nodes.forEach(function(n,i){ if(i%3===0) n.el.className="node hit"; });
+    drag(host, scene, 58, -34, 24, 80);
+  })();
+
+  /* pirámide 3D, alimentada por data-* */
+  (function(){
+    var pyr=$("#pyr"), inner=$("#pyrIn"); if(!pyr||!inner) return;
+    var slabs=$$(".slab",inner), infoEl=$("#pyrInfo");
+    function darken(hex,f){
+      var n=parseInt(hex.slice(1),16);
+      return "rgb("+Math.round(((n>>16)&255)*f)+","+Math.round(((n>>8)&255)*f)+","+Math.round((n&255)*f)+")";
+    }
+    slabs.forEach(function(s){
+      var col=s.style.getPropertyValue("--col").trim();
+      s.style.width=s.style.getPropertyValue("--w").trim();
+      s.style.height=s.style.getPropertyValue("--d").trim();
+      s.style.background="linear-gradient(135deg,"+col+","+darken(col,.78)+")";
+      s.style.transform="translate(-50%,-50%) translateZ("+s.style.getPropertyValue("--z").trim()+")";
+      var side=darken(col,.5), sh=[];
+      for(var i=1;i<=13;i++) sh.push("0 "+i+"px 0 "+side);
+      sh.push("0 22px 34px -12px rgba(0,0,0,.75)");
+      s.style.boxShadow=sh.join(",");
+    });
+    function select(i){
+      slabs.forEach(function(s){ s.classList.toggle("act", +s.getAttribute("data-i")===i); });
+      var s=slabs.filter(function(x){return +x.getAttribute("data-i")===i;})[0]; if(!s) return;
+      infoEl.style.setProperty("--pc", s.style.getPropertyValue("--col").trim());
+      $("#pyrLv").textContent = s.getAttribute("data-lv")||"";
+      $("#pyrTitle").textContent = s.getAttribute("data-t")||"";
+      $("#pyrBody").innerHTML = s.getAttribute("data-b")||"";
+      var src=$("#pyrSrc"); if(src) src.innerHTML = s.getAttribute("data-s")||"";
+    }
+    slabs.forEach(function(s){
+      s.addEventListener("click", function(){ select(+s.getAttribute("data-i")); });
+    });
+    if(slabs.length) select(slabs.length-1);
+    drag(pyr, inner, 64, 0, 20, 84);
+  })();
+
+  /* rotación por arrastre, compartida */
+  function drag(host, target, rx0, rz0, minX, maxX){
+    var rx=rx0, rz=rz0, on=false, sx=0, sy=0;
+    function apply(){ target.style.transform="rotateX("+rx+"deg) rotateZ("+rz+"deg)"; }
+    function pt(e){ var t=e.touches&&e.touches[0]; return {x:t?t.clientX:e.clientX, y:t?t.clientY:e.clientY}; }
+    function down(e){ on=true; var p=pt(e); sx=p.x; sy=p.y; target.style.transition="none"; }
+    function move(e){
+      if(!on) return; var p=pt(e);
+      rz += (p.x-sx)*0.44; rx = Math.max(minX, Math.min(maxX, rx-(p.y-sy)*0.3));
+      sx=p.x; sy=p.y; apply();
+      if(e.type==="touchmove" && e.cancelable) e.preventDefault();
+    }
+    function up(){ on=false; target.style.transition=""; }
+    host.addEventListener("mousedown",down);
+    host.addEventListener("touchstart",down,{passive:true});
+    window.addEventListener("mousemove",move);
+    window.addEventListener("touchmove",move,{passive:false});
+    window.addEventListener("mouseup",up);
+    window.addEventListener("touchend",up);
+    apply();
+  }
+
+  /* cronologías con filtros */
+  $$(".tlfilter").forEach(function(bar){
+    var tl = document.getElementById(bar.getAttribute("data-for")); if(!tl) return;
+    var evs = $$(".ev", tl);
+    $$("[data-tl]", bar).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var k = btn.getAttribute("data-tl");
+        $$("[data-tl]", bar).forEach(function(b){ b.classList.remove("on","a"); });
+        btn.classList.add("on");
+        if(k!=="all" && k!=="gl") btn.classList.add("a");
+        evs.forEach(function(ev){
+          var keys=(ev.getAttribute("data-k")||"").split(" ");
+          ev.hidden = !(k==="all" || keys.indexOf(k)>=0);
+        });
+      });
+    });
+  });
+
+  /* buscadores */
+  function wire(inputId, counterId, itemSel, groupSel, noun){
+    var input=$("#"+inputId); if(!input) return;
+    var items=$$(itemSel), groups=groupSel?$$(groupSel):[], counter=$("#"+counterId);
+    function run(){
+      var q=input.value.trim().toLowerCase(), shown=0;
+      items.forEach(function(t){
+        var hay=((t.getAttribute("data-s")||"")+" "+t.textContent).toLowerCase();
+        var ok = !q || hay.indexOf(q)>=0; t.hidden=!ok; if(ok) shown++;
+      });
+      groups.forEach(function(g){ g.hidden = $$(itemSel,g).every(function(t){return t.hidden;}); });
+      if(counter) counter.textContent = shown+" de "+items.length+" "+noun;
+    }
+    input.addEventListener("input", run); run();
+  }
+  wire("attckSearch","attckCount",".tq","[data-col]","técnicas");
+  wire("iocSearch","iocCount",".ioc-row",null,"indicadores");
+
+  $$(".ioc-row .vv").forEach(function(v){
+    v.style.cursor="copy"; v.title="Pulsa para copiar";
+    v.addEventListener("click", function(){
+      var txt = v.childNodes[0] ? v.childNodes[0].textContent.trim() : v.textContent.trim();
+      copy(txt, function(ok){
+        var old=v.style.color; v.style.color= ok?"#4db99c":"#f7a400";
+        setTimeout(function(){ v.style.color=old; },700);
+      });
+    });
+  });
+
+  $$(".acc > button").forEach(function(b){
+    b.addEventListener("click", function(){ b.parentElement.classList.toggle("open"); });
+  });
+
+  $$(".stage").forEach(function(s){
+    s.addEventListener("click", function(){
+      var on=s.classList.contains("fixed");
+      $$(".stage").forEach(function(o){ o.classList.remove("fixed"); });
+      if(!on) s.classList.add("fixed");
+    });
+  });
+
+  function copy(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){cb(true);},function(){cb(false);}); return;
+    }
+    try{
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); cb(true);
+    }catch(e){ cb(false); }
+  }
+  $$(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var wrap=btn.closest(".codewrap"), pre=wrap?wrap.querySelector("pre"):null; if(!pre) return;
+      copy(pre.innerText, function(ok){
+        btn.textContent = ok?"copiado ✓":"error"; btn.classList.toggle("ok",ok);
+        setTimeout(function(){ btn.textContent="copiar"; btn.classList.remove("ok"); },1500);
+      });
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key==="/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+      var vis=$$(".search input").filter(function(i){
+        var r=i.getBoundingClientRect(); return r.top>0 && r.top<window.innerHeight;
+      });
+      if(vis.length){ e.preventDefault(); vis[0].focus(); }
+    }
+    if(e.key==="Escape") closeNav();
+  });
+})();
+</script>
+</body>
+</html>
