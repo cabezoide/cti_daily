@@ -6,7 +6,7 @@ version: "1.10"
 tipo: "Perfil de red de bots"
 foco_regional: "Brasil · Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
-actor: "Redes de bots de DDoS y de proxy residencial · 33 familias"
+actor: "Redes de bots de DDoS y de proxy residencial · 37 familias"
 fecha: "2026-11-19"
 caduca: "2027-01-19"
 autor: "Célula CTI"
