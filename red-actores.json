@@ -2842,6 +2842,26 @@
    "r": "CTI-2026-074",
    "d": "Red privada virtual de malla sobre WireGuard, producto comercial legitimo, usada como acceso remoto persistente. No se bloquea el servicio sin decision de politica: puede estar en uso legitimo.",
    "a": "proveedor"
+  },
+  {
+   "id": "szjl",
+   "l": "SZJL",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-044",
+   "d": "Familia de proxy residencial con 84 direcciones de mando y control, 81 de ellas otra vez en el proveedor singapurense que abandonó en noviembre y 59 en un solo bloque. Es el caso que mide el coste de cambiar de alojamiento para este ecosistema: un día.",
+   "a": "-",
+   "af": "Medición propia del 16-12-2026. La serie va 115 el 21-11, 3 el 24-11, 65 el 09-12 y 84 hoy: un bloque vaciado no es un operador remediado. Su dispersión es la más engañosa del conjunto, con 59 direcciones en un /24 y una racha máxima de 4."
+  },
+  {
+   "id": "hotota",
+   "l": "Hotota",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-044",
+   "d": "Familia de proxy residencial con 34 direcciones de mando y control repartidas en siete sistemas autónomos. El 16-12-2026 entra en el proveedor singapurense de SZJL con tres direcciones, una de ellas recién soltada por esa familia.",
+   "a": "-",
+   "af": "Medición propia del 16-12-2026. Comparte seis bloques /24 con LinkFog, que es el vínculo más fuerte entre dos familias del expediente, y es la primera familia en recibir una dirección que otra acababa de dejar de reconfirmar."
   }
  ],
  "aristas": [
@@ -4920,6 +4940,24 @@
    "artex",
    "usa",
    "proveedor"
+  ],
+  [
+   "ecosistemabots",
+   "szjl",
+   "contiene",
+   "propio"
+  ],
+  [
+   "ecosistemabots",
+   "hotota",
+   "contiene",
+   "propio"
+  ],
+  [
+   "szjl",
+   "hotota",
+   "solapa",
+   "propio"
   ]
  ],
  "_evidencia": {
