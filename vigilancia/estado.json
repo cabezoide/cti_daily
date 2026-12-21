@@ -1,9 +1,9 @@
 {
- "fecha": "2026-12-16",
+ "fecha": "2026-12-21",
  "anio": 2026,
  "actores": {
   "CTI-2026-014": {
-   "total": 1174,
+   "total": 1205,
    "claves": [
     "0056a6b72b4ca102",
     "005af39a5ca01354",
@@ -12,6 +12,7 @@
     "010f574183a12346",
     "01695890ce62b601",
     "016d286aa08e9f94",
+    "0176f724ba375a16",
     "01e1d7ac0f49a21b",
     "0286ad9784ad67dc",
     "02925e76363f578a",
@@ -76,6 +77,7 @@
     "0b1b50f905dd29c0",
     "0b280241bbfffebb",
     "0b383f5fa23a4453",
+    "0b3e222f75a86140",
     "0b61ebf7fa09f5eb",
     "0bb8a93953022587",
     "0bcb8db2216e8c6a",
@@ -124,6 +126,8 @@
     "14530d3da57613bb",
     "148a11a9a48daffb",
     "154233d76d4d4d28",
+    "15797c22c4bb61d4",
+    "15890ad964e54465",
     "15961407e6b69578",
     "160385919c15dd46",
     "162731c7b8a20d06",
@@ -208,10 +212,12 @@
     "2943973d21c418e1",
     "29509d9c210cc53d",
     "2a370633ad43adb7",
+    "2acb75a207956912",
     "2acf37f4d8b2d452",
     "2ad2a328d6262385",
     "2bd950228d1bbd58",
     "2be191d5c72b3b3f",
+    "2c3302b51ebd2df6",
     "2c3682c19a16732d",
     "2c49cebd8265eead",
     "2ca0e3f703b8b6c6",
@@ -254,6 +260,7 @@
     "351310f44c72f5e5",
     "35299147d024a44f",
     "352d2cd72449cead",
+    "35532b5fe3ec7284",
     "3573a1a8e8f63de8",
     "35c96c7b1a099a3a",
     "35dc57a2691161c8",
@@ -396,7 +403,9 @@
     "5075783c5d322fe4",
     "50cbc39c4660096d",
     "50cf7a7eb1f5c4e3",
+    "51ea1d02591d9aeb",
     "520c5e46b703d948",
+    "526827d1445e16b5",
     "52bc7a376f457652",
     "52d22440dc9f080d",
     "52e083e583f5cd85",
@@ -408,6 +417,7 @@
     "5349552b7f52928d",
     "5386425d5403d41a",
     "53a443381880d14b",
+    "53d99fa3e70ef2bd",
     "5408d6801e3ea020",
     "54184f0a27cb06c7",
     "54265d40be165f7c",
@@ -415,6 +425,7 @@
     "5489c32a91fc707f",
     "55fdc2bdb087491d",
     "563f09fb6bcbd6a0",
+    "567a1df5c951dfc8",
     "56835eb7311733ac",
     "56baff3baeecb0f4",
     "56c49906f60cfdb6",
@@ -459,6 +470,7 @@
     "5e7595ea28bce090",
     "5eb262292b726ea8",
     "5eb6fdde147005f0",
+    "5eeb3c0a24c1e2b2",
     "5f0408983ac8e35e",
     "5f8db289fb5b479d",
     "5fb66eb590b33ccf",
@@ -505,11 +517,13 @@
     "67321a04d0fe2a47",
     "6779a5e7693eafa0",
     "67a85fb2e45c958f",
+    "67ac562cadcf02c8",
     "67adc92c878d928c",
     "67c3998b86204795",
     "684e09631a923655",
     "687cc54c6ceb2fa5",
     "688e899bd265d3b2",
+    "68b8693ad4ff87b7",
     "68cef47a6e036386",
     "68e7eb8879d5bbc5",
     "695be4780c769705",
@@ -525,6 +539,7 @@
     "6b816c82546e0e4b",
     "6bbc75c4f389a529",
     "6bcb1cb2a77b98e1",
+    "6c43787cc89d5324",
     "6c87b13b10ec26b1",
     "6cbcd4b7fd014aba",
     "6cd208775a4f16be",
@@ -560,6 +575,7 @@
     "738648adf3ba1983",
     "739caa4ebd2e431f",
     "73a3a5e9f268a55f",
+    "73b57654693693ce",
     "73d9b13a082f7d3a",
     "73fc13f3e188c7f7",
     "741be6d8a01e8de1",
@@ -618,6 +634,7 @@
     "7ff5fc3d80570932",
     "805000409089bbac",
     "807650295aca577b",
+    "80b94a17e0ee4666",
     "80d638ce4c777781",
     "80ea8a1943a61373",
     "80f7087d45a05967",
@@ -640,11 +657,13 @@
     "845736dd884cca07",
     "8503827da720a62b",
     "850b4a0ea65b5ebf",
+    "851e54dfee9e236c",
     "8551f69c3d68fae5",
     "8553814bcda4efe4",
     "85e0561d8a4a67f8",
     "8612f43786e5f08c",
     "86be5aeac491d06d",
+    "86f1f5983f99f078",
     "8715b4f89fbc5590",
     "87f2588cfe7e5c47",
     "87fd0c05018006f2",
@@ -670,6 +689,7 @@
     "8be2fba3adf88155",
     "8bf04308e7a890b0",
     "8c3471bcb283010d",
+    "8c842c46c9e54eed",
     "8c884d4317ca5ab1",
     "8caacc936e8921d7",
     "8cb7f08535032cb0",
@@ -702,6 +722,7 @@
     "920ddfbbc908dd0c",
     "92dbadc7665fa142",
     "9313bfe0bf97fb05",
+    "935839e3ad61e400",
     "93b9a954ea30ca53",
     "9445a5b7178e0938",
     "94a7362f19941567",
@@ -768,6 +789,7 @@
     "9fbd374663af4875",
     "9fc3f6673f838df0",
     "9ff63c6248ea77a4",
+    "a033d452ed3cf4bf",
     "a0553735bea0235f",
     "a093a1e80c57dff4",
     "a0ae1e59c60d5c1f",
@@ -849,6 +871,7 @@
     "b464a1cd67858450",
     "b46c8ceb6bfbbd1d",
     "b4794bd4cd55337a",
+    "b54a10e2b8a697e8",
     "b59737785c3c0ba8",
     "b59b28e4e943b45b",
     "b5e8d75a51e4e8c7",
@@ -895,6 +918,8 @@
     "bfe0c6a82861c103",
     "bfe2303e7f8e1fa7",
     "c052c655f8dcdcd6",
+    "c09509ce6a55f612",
+    "c0a6e43c896ed4a1",
     "c14b9343248d0af5",
     "c206eacbcc2c0de4",
     "c22068385657ec0f",
@@ -920,6 +945,7 @@
     "c69df897d97cbb83",
     "c73de71cc0f8b6f0",
     "c761c81c16d8c764",
+    "c7687b5d8db1449e",
     "c786b3a39113ca33",
     "c7da8460e15446b7",
     "c7eb0bcc33bb0c12",
@@ -943,6 +969,7 @@
     "ca41de415603e8ef",
     "ca70fbc1176cf8e4",
     "ca849505699dc7bf",
+    "ca9077d42453a987",
     "caaaddd8bea499d0",
     "cadb04ea0da2d17b",
     "cae9e0b5c20a5050",
@@ -1012,6 +1039,7 @@
     "d78a7ddd4fa463fc",
     "d792d9251908c257",
     "d7bceadcf6e4bac8",
+    "d7fe7a1f3c24278d",
     "d811d16b2366bbd8",
     "d86db8c904f44fc6",
     "d873f74487fbd1da",
@@ -1115,6 +1143,7 @@
     "ecb31df852461428",
     "ed74f973f7c52658",
     "edede150cc4ec9d0",
+    "ee7c50b9ee6807b2",
     "eeaafc33734467aa",
     "eec9d096d66bfe16",
     "ef189fa7b6e83500",
@@ -1151,6 +1180,7 @@
     "f787fd83e76a4737",
     "f7aaebd221366683",
     "f7e7631498a1faf4",
+    "f817484371ab1540",
     "f855c9a0642c7f70",
     "f87970f77f361d02",
     "f92cc365c5421afb",
@@ -1169,6 +1199,7 @@
     "fcfe9a200545a8f9",
     "fd8ea9b81ed22e5d",
     "fe04995e411f5bea",
+    "fe64562f755a66a7",
     "fe6f9123f067d957",
     "fe7c99c588070d6c",
     "fe7dcbbee0b195ba",
@@ -1181,50 +1212,52 @@
     "ff08ea7982deeed7"
    ],
    "paises": {
-    "PH": 7,
+    "SE": 18,
+    "FR": 44,
+    "US": 286,
+    "PH": 8,
+    "TR": 18,
+    "BR": 47,
+    "SA": 10,
+    "TW": 31,
+    "IL": 8,
+    "MX": 30,
+    "ES": 27,
+    "GB": 25,
+    "??": 37,
+    "CA": 33,
+    "DE": 58,
+    "MA": 2,
+    "JP": 26,
     "MY": 16,
-    "BR": 46,
     "TH": 43,
-    "TW": 30,
-    "DE": 57,
-    "TR": 17,
-    "US": 274,
     "NO": 4,
     "IN": 37,
-    "GB": 24,
     "ZA": 16,
     "IT": 44,
     "CH": 12,
     "AT": 12,
-    "CA": 32,
     "AE": 14,
     "KR": 5,
-    "??": 35,
     "GR": 6,
     "AR": 20,
     "PT": 13,
-    "JP": 25,
     "CL": 10,
     "AU": 22,
     "ID": 6,
     "PL": 23,
     "HR": 4,
-    "MX": 29,
-    "ES": 26,
     "RO": 3,
     "CO": 13,
-    "SA": 8,
     "CZ": 16,
     "LU": 1,
     "BE": 9,
     "MK": 3,
-    "FR": 43,
     "TZ": 2,
     "MU": 2,
     "HK": 9,
     "KE": 2,
     "PE": 8,
-    "SE": 16,
     "NL": 8,
     "UA": 1,
     "VE": 4,
@@ -1241,7 +1274,6 @@
     "IE": 7,
     "OM": 2,
     "BZ": 3,
-    "IL": 7,
     "PR": 4,
     "SN": 1,
     "SG": 9,
@@ -1252,7 +1284,6 @@
     "GE": 1,
     "EG": 7,
     "WS": 2,
-    "MA": 1,
     "HU": 3,
     "IS": 2,
     "CI": 1,
@@ -1274,22 +1305,23 @@
     "IQ": 1
    },
    "sectores": {
-    "Retail & E-Commerce": 85,
-    "Transportation": 59,
-    "Technology": 151,
-    "Agriculture and Food Production": 52,
-    "Manufacturing": 218,
-    "Professional Services": 138,
+    "Professional Services": 142,
+    "Technology": 158,
+    "Healthcare": 122,
+    "Financial Services": 53,
+    "Manufacturing": 223,
+    "Energy & Utilities": 42,
+    "Agriculture and Food Production": 53,
+    "Transportation": 60,
+    "Retail & E-Commerce": 88,
+    "Not Found": 71,
     "Other": 74,
-    "Healthcare": 119,
-    "Energy & Utilities": 39,
-    "Financial Services": 50,
     "Government & Defense": 49,
-    "Not Found": 70,
     "Education": 45,
     "Hospitality": 25
    },
    "por_publicacion": {
+    "2026-12-17": 31,
     "2026-12-11": 19,
     "2026-12-10": 25,
     "2026-12-04": 44,
@@ -1406,7 +1438,11 @@
     "2026-01-14": 1
    },
    "por_ataque": {
-    "2026-12-11": 18,
+    "2026-12-16": 8,
+    "2026-12-15": 8,
+    "2026-12-14": 11,
+    "2026-12-12": 1,
+    "2026-12-11": 20,
     "2026-12-10": 6,
     "2026-12-09": 2,
     "2026-12-07": 17,
@@ -1586,6 +1622,7 @@
     "2026-01-07": 2,
     "2026-01-02": 1,
     "2025-12-26": 1,
+    "2025-01-08": 1,
     "2024-09-22": 1,
     "2023-09-19": 1,
     "2025-12-08": 1,
@@ -1598,7 +1635,7 @@
    }
   },
   "CTI-2026-015": {
-   "total": 1319,
+   "total": 1326,
    "claves": [
     "007ce922ac671ff0",
     "008668cf27702299",
@@ -1723,6 +1760,7 @@
     "17a7de36ef53ea55",
     "17b110f908e81c6a",
     "17ebbfe467f9cc21",
+    "1841f38bb448bfc6",
     "1871c67f62067335",
     "188b5e01a0738d7c",
     "18c69d510d0802b5",
@@ -2224,6 +2262,7 @@
     "7439e83fcfb3bec0",
     "74566ffc176f6f73",
     "7487197733a630bd",
+    "749083f9dadf4635",
     "74956c7a4e077b17",
     "749bfd7053ed8892",
     "7540991dae67008c",
@@ -2264,6 +2303,7 @@
     "7ca1bc67265b604a",
     "7cc05f9df810c05a",
     "7ce109bc501ae7fc",
+    "7cf66c45bf3f430d",
     "7d30e0663502fe85",
     "7d38bebf1e9aac71",
     "7d591599a1715831",
@@ -2350,6 +2390,7 @@
     "8ec0f1c8b087c4dd",
     "8f397ca7144dbbba",
     "8fb574e5e5efb9ec",
+    "8fdc3eebcd132b7f",
     "8fe0e7da64bc4f10",
     "8ff179bab98cc27c",
     "9019456f77c85259",
@@ -2474,6 +2515,7 @@
     "a39198822831be90",
     "a3d663fdaefe8a25",
     "a4038d5baeefc267",
+    "a4a2a12adcbe15b1",
     "a4b1dc1a5a530055",
     "a4f6cd02d6fe1249",
     "a50d683c98e77f62",
@@ -2617,6 +2659,7 @@
     "c14c87cdd36671f4",
     "c17b3578b85e3ffa",
     "c1b2aa0c44b79c59",
+    "c1d2ea17071ca52e",
     "c205da60d2445095",
     "c21d5836bc9de599",
     "c21ebf69d9fb0892",
@@ -2786,6 +2829,7 @@
     "e5eb03a4a91e8004",
     "e60718a6f5256880",
     "e6174a070b3109d5",
+    "e645527018755156",
     "e69d393272a58a3a",
     "e6ce3fba0de9f0af",
     "e6ff67e4fe6dbf02",
@@ -2921,7 +2965,8 @@
     "ffc47cf0990ce1d7"
    ],
    "paises": {
-    "US": 490,
+    "US": 496,
+    "FR": 49,
     "TH": 16,
     "??": 34,
     "PT": 10,
@@ -2936,7 +2981,6 @@
     "VN": 3,
     "GB": 79,
     "IT": 39,
-    "FR": 48,
     "FI": 8,
     "BE": 12,
     "AR": 29,
@@ -3006,10 +3050,11 @@
     "MZ": 1
    },
    "sectores": {
-    "Other": 79,
-    "Financial Services": 72,
-    "Technology": 131,
-    "Transportation": 56,
+    "Energy & Utilities": 43,
+    "Other": 80,
+    "Technology": 133,
+    "Financial Services": 73,
+    "Transportation": 57,
     "Manufacturing": 282,
     "Professional Services": 208,
     "Education": 49,
@@ -3018,10 +3063,12 @@
     "Not Found": 75,
     "Retail & E-Commerce": 111,
     "Healthcare": 80,
-    "Energy & Utilities": 41,
     "Government & Defense": 39
    },
    "por_publicacion": {
+    "2026-12-20": 1,
+    "2026-12-19": 2,
+    "2026-12-17": 4,
     "2026-12-16": 2,
     "2026-12-15": 2,
     "2026-12-14": 3,
@@ -3308,6 +3355,9 @@
     "2026-03-17": 1
    },
    "por_ataque": {
+    "2026-12-20": 1,
+    "2026-12-19": 2,
+    "2026-12-17": 4,
     "2026-12-16": 2,
     "2026-12-15": 2,
     "2026-12-14": 2,
@@ -3614,12 +3664,13 @@
    }
   },
   "CTI-2026-024": {
-   "total": 104,
+   "total": 113,
    "claves": [
     "00f789edc0b62405",
     "02313d5d818bb657",
     "062ac235386057d4",
     "0884390bac672aff",
+    "0921374860b5e66d",
     "0c06424036ad7a16",
     "0eed7ac06551d31c",
     "0efaabf82381dfd6",
@@ -3636,11 +3687,14 @@
     "22e9c5320baf3453",
     "24fd5efd1515776e",
     "267be2d33ca51c59",
+    "2aacaaf177a79dea",
     "2c719beebc2f57ef",
     "2fd10a73f8b5236f",
     "31f7b2f36ef53ce2",
     "320cc16e57816df1",
     "3568fdf025c1c103",
+    "36353543bd5220b8",
+    "37e3ccc974e6500f",
     "38220f50fb80114b",
     "38e5b661f9d12b6f",
     "3b8129fe3aebc6df",
@@ -3648,6 +3702,7 @@
     "3fd1c86118df6588",
     "4100e432a92110ae",
     "413772b48859ed34",
+    "4248698568ad61f3",
     "462f591905ff8546",
     "47369fe7a1ad22b0",
     "4d7fc87c0667e1b0",
@@ -3694,7 +3749,9 @@
     "981c72655e4688e4",
     "9d4194989c7a5d15",
     "9e2d632e27eaf782",
+    "9f97e2049e18ce65",
     "a476ea6239d6792a",
+    "a6df018f90f92c0f",
     "a6fd6af648e95d88",
     "b1846875f86614cb",
     "b2710503ce8872e0",
@@ -3712,20 +3769,24 @@
     "cc502a4a6583b2ed",
     "ceb8b3d0af09cc13",
     "d2ef3512d831f36e",
+    "d3c1342f8d4476a9",
     "d48aaf8353700eb2",
     "dac15e896bae1a23",
     "e2f3b3dcde83d04a",
     "e51a519202eeb4cf",
+    "e5717d2914967a77",
     "eab318be61fe99e7",
     "ed51b1e15e4f39d1",
     "f80fb3b772fd7114",
     "fe82feaef41a52e5"
    ],
    "paises": {
-    "BR": 3,
-    "??": 33,
+    "US": 37,
+    "??": 36,
+    "AT": 1,
+    "CA": 1,
+    "BR": 4,
     "FR": 2,
-    "US": 34,
     "CZ": 1,
     "IT": 1,
     "DE": 7,
@@ -3747,21 +3808,25 @@
     "AU": 1
    },
    "sectores": {
+    "Education": 8,
+    "Transportation": 3,
+    "Financial Services": 5,
+    "Hospitality": 1,
+    "Healthcare": 12,
+    "Manufacturing": 14,
+    "Government & Defense": 10,
+    "Professional Services": 30,
     "Technology": 10,
-    "Professional Services": 29,
-    "Transportation": 2,
     "Retail & E-Commerce": 6,
-    "Healthcare": 11,
-    "Manufacturing": 13,
     "Not Found": 6,
-    "Government & Defense": 8,
     "Other": 4,
     "Agriculture and Food Production": 1,
-    "Education": 7,
-    "Financial Services": 4,
     "Energy & Utilities": 3
    },
    "por_publicacion": {
+    "2026-12-20": 4,
+    "2026-12-18": 4,
+    "2026-12-17": 1,
     "2026-12-16": 3,
     "2026-12-15": 1,
     "2026-12-12": 2,
@@ -3832,6 +3897,9 @@
     "2026-01-25": 1
    },
    "por_ataque": {
+    "2026-12-20": 4,
+    "2026-12-18": 4,
+    "2026-12-17": 1,
     "2026-12-16": 3,
     "2026-12-15": 1,
     "2026-12-12": 2,
@@ -5230,7 +5298,7 @@
    }
   },
   "CTI-2026-047": {
-   "total": 500,
+   "total": 503,
    "claves": [
     "01042ca52d1a3b53",
     "01645c4b93a764c4",
@@ -5623,6 +5691,7 @@
     "c6cd6932a73a1fc5",
     "c6ef6a42d7232461",
     "c816aeb011020fa2",
+    "c82882e742d7284e",
     "c84ef290463a68e5",
     "c98ba39c2962e8a0",
     "ca0db110f7e32f34",
@@ -5669,7 +5738,9 @@
     "e0906d00b0ea2f83",
     "e0cf9906a3e69764",
     "e119e7d7efba1146",
+    "e1af7242ae483531",
     "e3e68e99e163b39d",
+    "e6022e605b399eb2",
     "e651bc0adf69e97f",
     "e68d05ef276f0bde",
     "e6a67bd5decc28c8",
@@ -5734,20 +5805,20 @@
     "ff8ade51549248ad"
    ],
    "paises": {
-    "US": 295,
+    "US": 296,
+    "BE": 2,
     "CA": 18,
     "IT": 9,
     "NL": 4,
     "CH": 6,
     "IN": 12,
-    "DE": 14,
+    "DE": 15,
     "JP": 7,
     "GB": 9,
     "MY": 4,
     "ID": 3,
     "TW": 8,
     "MX": 6,
-    "BE": 1,
     "FR": 4,
     "AL": 1,
     "ES": 5,
@@ -5794,22 +5865,24 @@
     "RS": 1
    },
    "sectores": {
+    "Technology": 52,
+    "Education": 21,
     "Retail & E-Commerce": 23,
     "Government & Defense": 25,
     "Manufacturing": 66,
-    "Healthcare": 49,
+    "Healthcare": 50,
     "Not Found": 24,
     "Financial Services": 33,
     "Professional Services": 124,
     "Other": 29,
-    "Education": 20,
-    "Technology": 51,
     "Energy & Utilities": 15,
     "Hospitality": 12,
     "Agriculture and Food Production": 13,
     "Transportation": 16
    },
    "por_publicacion": {
+    "2026-12-20": 1,
+    "2026-12-18": 2,
     "2026-12-16": 2,
     "2026-12-15": 3,
     "2026-12-13": 1,
@@ -6012,6 +6085,8 @@
     "2026-03-13": 1
    },
    "por_ataque": {
+    "2026-12-19": 1,
+    "2026-12-18": 1,
     "2026-12-16": 1,
     "2026-12-15": 1,
     "2026-12-14": 1,
@@ -6034,7 +6109,7 @@
     "2026-11-19": 1,
     "2026-11-18": 2,
     "2026-11-17": 2,
-    "2026-11-16": 2,
+    "2026-11-16": 3,
     "2026-11-14": 1,
     "2026-11-13": 2,
     "2026-11-12": 1,
@@ -6268,9 +6343,8 @@
    }
   },
   "CTI-2026-048": {
-   "total": 427,
+   "total": 448,
    "claves": [
-    "01f472461d65fb0b",
     "03353671d5fad1ea",
     "03dbe9ca01dca700",
     "047701f2e265b17a",
@@ -6279,11 +6353,12 @@
     "0848e03ab417b3dc",
     "0908311b8fcbb2c9",
     "091c532472128e38",
+    "09226235c1c5c1fd",
     "099d280a5a538f2f",
+    "0ae9499d78d3a88c",
     "0afb1afcec62558c",
     "0b6e6d904f39c81e",
     "0bf118664c6b8a56",
-    "0cc98d259c0e5aef",
     "0d1c8ed61d1db597",
     "0e62536e18f33cdd",
     "0f2403e81863abe6",
@@ -6295,7 +6370,7 @@
     "10d9e7d9d08e55a3",
     "10e5d100285aeebb",
     "149892c8bc041fb3",
-    "15023a4a714c3608",
+    "14d9766225394aa0",
     "150e2a55b7e37290",
     "16252cb44d69f7d7",
     "16867084b79880a8",
@@ -6307,32 +6382,30 @@
     "18e330a07821de44",
     "190359650bdeee4f",
     "194097a6f90779e7",
-    "1a091992e6403cb6",
     "1a5db14ce1c86f66",
     "1a803fc82fa6d89c",
     "1ae2b04792af37d8",
     "1b06a39285fb4996",
-    "1b446b19a4b1244d",
     "1d1c8b18968a1c03",
     "1d9c3bd5c9000df9",
-    "1eaf053b33d3d872",
     "1f4afdd21106d0b3",
     "1f7228e0123bca77",
-    "1fcb25d784a9a25a",
+    "1fe5be8c1a9e21db",
     "208a30c4f1c12ab9",
+    "20ecfd6a64634cc5",
     "210c17cdcb76cc92",
     "212bb361a65c03a4",
     "214c3902ef8d172c",
     "2175bdbd60365480",
     "21a7e1b492c8cb73",
-    "21eecb58292afe47",
     "2214dc831b079652",
-    "22c4f313e90eed9d",
+    "23a071c92a080ea1",
     "2580abb1a9bddd57",
     "26c68dd8423249c4",
     "276148b19d0a5e92",
     "279a6e9569869428",
     "28765aee8f9616e0",
+    "28d18d19b62f429b",
     "2910ba8bf47abd4d",
     "291df8141949a2e0",
     "29268b14a6aace41",
@@ -6366,13 +6439,14 @@
     "34bb6e571cc698e3",
     "37e66a5c6153d9c9",
     "38d969f2a7e41f9a",
+    "3a446ed1d715613a",
     "3b083186c6344ac3",
     "3b8ab45b5709facf",
     "3badd1da9636f1d4",
     "3ca81b5c9b4248aa",
     "3d11ea6e4f77fbeb",
+    "3df3ffa93b957ea7",
     "3e50ed8e0d391f59",
-    "3ea11551735f3186",
     "3f3ae9339eb8f610",
     "4048c8cfd7d31c8f",
     "4095d714c2080ca1",
@@ -6380,17 +6454,19 @@
     "412d82377f1a2546",
     "431f4d05b6840d0a",
     "43b5837844f7c0df",
+    "461655520148d1da",
     "4720286a85b2c378",
     "480ea687f92efeb1",
     "4822bab9678a4507",
-    "48803b0a232eed60",
     "49001eb9fc0b5a5c",
     "4a704929189af7cd",
     "4afdb19ad9da9ba5",
     "4c67293b056cdcce",
+    "4d7319f5c73c7936",
     "4da97706de76949d",
     "4dc39f28471c1d59",
     "4e15a49203b3ab87",
+    "4e3b159c58358e59",
     "4e5471544affe16f",
     "4e5efec18674bd87",
     "4ee6e3c514e6f6b9",
@@ -6407,9 +6483,12 @@
     "52900bb7206764d4",
     "52d67ec4505b81fe",
     "5404c92aac0e12be",
+    "543dc7bad3695745",
     "549a121e563a94e8",
     "54d5b078728b343b",
     "55d21a510e01abfc",
+    "562a7df3e43cd6b6",
+    "563d9101e3584d4a",
     "582f90c1d6ddaf21",
     "59ab4e500b7aa6f4",
     "5a28de5900f7fb98",
@@ -6419,21 +6498,24 @@
     "5cdc0859796a0d4c",
     "5d6a1f7f8ac77ac3",
     "5de94543a3c74cc0",
+    "5e86bfc3e5e548cc",
     "600b0991224d637c",
+    "60492b8644814dc2",
     "60f01ea065b3397b",
     "60f4fb8feba5b430",
     "60f688f4b5562b0f",
     "61ea66c335a4fb1c",
-    "620c2a2d6f3ace1b",
     "6269b84fd14812fd",
     "62e3e87c8a31d520",
     "6321647568c88ccf",
     "636fcce13065e881",
     "644a045f8808bdda",
     "66a3063ead80ca7c",
+    "67569f59ff1829db",
     "67d14ffc87a19890",
     "681c19ab6d8bfdd5",
     "688ef9eed5d6cb04",
+    "689ecd961541f820",
     "69ebda35d4b2c809",
     "6a050c2ca3d03bed",
     "6a1088a9609d9392",
@@ -6444,28 +6526,27 @@
     "6be3e6f21c390fd9",
     "6c568e09331af224",
     "6c8feea3c61c2ec1",
-    "6d292a8864b02ee0",
     "6dc003341c72eb0f",
     "6e04d603ed83e23f",
     "6ea7aedf54fa3e60",
     "6eb5268c2cad94a6",
     "6f934ad34b5022bc",
     "70479d708ed78f56",
+    "71bab82724c0e534",
     "727b08480910abfa",
     "7296d55ddc6d298b",
     "73598ddcbf9ff289",
     "74bc3a0ecc466292",
     "7510039082b8229f",
-    "7570b0fd8943614b",
     "7580fe83921457e0",
     "75b76a332a858637",
     "75d3c499f2ba8c55",
     "76599a791321eb49",
-    "76ff2cf18ed5b086",
     "773105a35ad3e272",
     "775d5d18168934ca",
     "7800950dc9820f52",
     "787b91b1c2b4096f",
+    "78ba5e524398967a",
     "7978fb6ade96de1b",
     "7994c6a0e728f617",
     "79a0cd8c4ac81549",
@@ -6479,6 +6560,7 @@
     "7e3b5452a58009ad",
     "7e53e926a61ece4a",
     "7f8ec452c02f6df9",
+    "803d94fbae7111d7",
     "805780eca9f16731",
     "805b37ad36a7ee28",
     "81592ba2fb6f842e",
@@ -6510,23 +6592,29 @@
     "92f33ded8ada58c9",
     "93098b59715cfa7a",
     "937405e71f2092d4",
+    "93825a1d1ade8d12",
+    "9385cb048b60057f",
     "93b135fa4b5015d3",
+    "945dda45bddc6179",
     "94635db66625c044",
     "9502eb72d24472d1",
     "95611c2d07148590",
+    "95816a9306dbb461",
     "9600e68e7fcafee7",
     "96c5cb2445f21dcc",
     "970a78414a5e3f82",
-    "98c30bd8ef4fccc3",
     "98d90eaaae8b8cc5",
     "98f34dc1fe0158a8",
     "993109009b27def0",
+    "9c5b01abfefab4bc",
     "9c88e35dd98b63b4",
     "9cd2e6e52f601fde",
     "9cee0be7d43f8cab",
     "9d0721bd5fc3b2e3",
     "9dcf7a3573190fe1",
     "9df3eb2931436377",
+    "9e81ab754feefb55",
+    "9edf13dd4a614368",
     "9f51c62b106d66a9",
     "a06d844ad2b81438",
     "a0fd5539c214cabe",
@@ -6536,16 +6624,14 @@
     "a2c2cb2fe4a08258",
     "a338b1c8bd6cc3cb",
     "a3a4b19b5072a9e9",
+    "a3a74131875ad94e",
     "a3d020dec936e283",
     "a481d4e666df04d0",
-    "a675483fa065df5d",
-    "a69c42d86ef2a821",
     "a6a8aa993a291598",
     "a729be9fcb028028",
     "a731e8546a7b033e",
     "a759a1771e36fe92",
     "a78d525d6675c0bc",
-    "aa1c43a040322da6",
     "aac01fd08cd0068d",
     "ab806e93e1e0c490",
     "ac0443f76e85a062",
@@ -6555,6 +6641,7 @@
     "ad7e0852fdebd912",
     "adf55401cda0ef25",
     "ae5642bbda938d70",
+    "ae930baeab0e44c4",
     "af0e3200b3cf61d8",
     "af1083e34940ca7b",
     "b01488566dc01357",
@@ -6569,7 +6656,7 @@
     "b32fa9aa6ab324cd",
     "b34daf39def8a5e7",
     "b4072d6e602529f0",
-    "b46f6b2fad3c3ed4",
+    "b49068c5f8bb3088",
     "b4cb764a5dad1273",
     "b4ed00a8cb6055fd",
     "b50651268c55de25",
@@ -6582,20 +6669,24 @@
     "b7d27a2cb9cc5ccc",
     "b826e12c3a8d1225",
     "b8e6c63a4a51dd50",
+    "b8e741c563f4c10a",
+    "b924849bc465d992",
     "b9642a1115f93dce",
     "b9c94cab47b9fed1",
     "b9e8e4e7ab12294b",
     "ba4ff6415832c16c",
     "ba8bb3a75c4c176a",
     "bac94f85e6276d11",
-    "bc6082b5efc4644b",
     "bd8f3184721ed8ea",
     "be25dba7a12f74e4",
+    "be28b6644b602993",
     "be2efeeab6c54920",
     "be5ea821dbfeca17",
     "be7e5535d1bce782",
     "be8f9d085a1f7ce5",
-    "bf92b273d77e32b2",
+    "beb444383de668a2",
+    "bfc56ea0744c12db",
+    "c00e0d013bb49712",
     "c1b1d1468754bbe2",
     "c274f392ed844600",
     "c2f68530f2014e03",
@@ -6638,6 +6729,7 @@
     "d76d3e0ccf860a05",
     "d8620637a310d91d",
     "d89e5259aa1f8064",
+    "d94651235e30c634",
     "da7e8bb8ceb75f1b",
     "da8847b44cc52a00",
     "dcbd4443fa682622",
@@ -6655,6 +6747,7 @@
     "e177fab56cfa2954",
     "e1db18845480569f",
     "e2405bb80f175fc7",
+    "e3436d072d1516f8",
     "e3ab34ddffccdc21",
     "e44c919261fbf931",
     "e5af085017d2cbd4",
@@ -6662,6 +6755,7 @@
     "e6063103c237b2b7",
     "e644d0168c406079",
     "e6df0f6b9b705906",
+    "e8281b8f30106b8d",
     "e8d7cd2cb7b55732",
     "e92cc5b2b2f94988",
     "e99d1aa81e93d2d5",
@@ -6674,6 +6768,7 @@
     "edb36230e9232c31",
     "ee4e19319bc7c840",
     "f21edabc63eec162",
+    "f23f5635c122f782",
     "f2a3cd1a3446c2fa",
     "f36644b697ee16dd",
     "f3e01ccedf85311d",
@@ -6686,31 +6781,38 @@
     "f693c84282ddf601",
     "f6e52cf7c510304b",
     "f74fec994ffb4802",
+    "f85d37dce401e46a",
     "f951359af882d612",
     "f99327d7e8ed89ea",
     "fb96187038434562",
+    "fbe3ddc180319688",
     "fc36e36fe07f90a7",
     "fd378321cb2ac2af",
     "fd7193a131959d68",
     "fdb713cdb23073f2",
-    "fe3813a2b11fa66f",
     "fe6f735cf292458b",
     "fea4caf60198455e",
     "ffe9b708c8cc2fd5"
    ],
    "paises": {
-    "US": 196,
+    "US": 210,
+    "VN": 4,
+    "ZA": 2,
+    "BR": 7,
+    "BE": 1,
+    "DE": 8,
+    "AR": 3,
+    "IT": 4,
     "CA": 42,
     "FR": 5,
     "PT": 2,
-    "??": 17,
+    "??": 16,
     "IE": 2,
     "AE": 5,
+    "JP": 3,
     "GB": 67,
     "NL": 4,
     "AU": 2,
-    "DE": 7,
-    "IT": 3,
     "NO": 1,
     "BJ": 1,
     "ID": 7,
@@ -6721,28 +6823,23 @@
     "BW": 1,
     "QA": 1,
     "ET": 2,
-    "ZA": 1,
     "HK": 2,
     "SA": 2,
     "KR": 14,
     "MY": 1,
     "ES": 2,
     "BG": 1,
-    "AR": 2,
     "TN": 1,
     "TT": 1,
     "CH": 1,
     "EG": 1,
-    "BR": 6,
     "TR": 2,
     "SG": 2,
     "CN": 2,
-    "JP": 2,
     "TW": 1,
     "KW": 1,
     "IN": 1,
     "MA": 1,
-    "VN": 3,
     "ML": 1,
     "UZ": 1,
     "SE": 1,
@@ -6750,25 +6847,27 @@
     "VE": 1
    },
    "sectores": {
-    "Not Found": 96,
-    "Other": 11,
-    "Retail & E-Commerce": 90,
+    "Healthcare": 63,
+    "Financial Services": 44,
+    "Government & Defense": 3,
+    "Not Found": 74,
+    "Other": 12,
+    "Professional Services": 28,
+    "Retail & E-Commerce": 96,
+    "Manufacturing": 28,
+    "Technology": 40,
+    "Hospitality": 4,
     "Agriculture and Food Production": 3,
-    "Financial Services": 40,
-    "Professional Services": 25,
-    "Manufacturing": 25,
-    "Technology": 39,
-    "Healthcare": 40,
-    "Government & Defense": 2,
     "Energy & Utilities": 9,
     "Transportation": 39,
-    "Education": 5,
-    "Hospitality": 3
+    "Education": 5
    },
    "por_publicacion": {
+    "2026-12-21": 20,
+    "2026-12-17": 24,
     "2026-12-16": 24,
     "2026-12-13": 1,
-    "2026-12-10": 24,
+    "2026-12-10": 1,
     "2026-12-09": 41,
     "2026-12-07": 26,
     "2026-12-04": 12,
@@ -6820,6 +6919,8 @@
     "2026-09-18": 10
    },
    "por_ataque": {
+    "2026-12-21": 20,
+    "2026-12-17": 1,
     "2026-12-16": 24,
     "2026-12-13": 1,
     "2026-12-10": 24,
@@ -7144,10 +7245,11 @@
    }
   },
   "CTI-2026-050": {
-   "total": 61,
+   "total": 65,
    "claves": [
     "03935d1bef5252be",
     "0e90709e722682a5",
+    "0f1fc47adefdbefd",
     "14cebc359731ca99",
     "1c45f736ebd47f8b",
     "1c95355d6dfb9001",
@@ -7161,6 +7263,7 @@
     "4b15824fd024f3d8",
     "51a905858fb674ed",
     "53c3ef6c20016d81",
+    "546a0b52a8f56931",
     "5678909ab0b3202b",
     "5878a7d654bfa96e",
     "5b8d36b0a16ea2e6",
@@ -7184,9 +7287,11 @@
     "a94656a86aae5c30",
     "aad7a255e5ff4e30",
     "ab806143eb358196",
+    "ab9fe580afb72f6a",
     "b33b3f835eedf296",
     "b83d20797b178d54",
     "baed3b254fe774e0",
+    "bc7fe7d6f260243c",
     "bcb61dd419a70728",
     "bdeaa5d82c652831",
     "c143e240cbc7443e",
@@ -7209,16 +7314,18 @@
     "fe32bcbd26fc25b3"
    ],
    "paises": {
+    "??": 8,
+    "ES": 1,
     "US": 50,
-    "??": 5,
     "DE": 4,
     "IE": 1,
     "GB": 1
    },
    "sectores": {
+    "Not Found": 2,
+    "Government & Defense": 1,
+    "Healthcare": 39,
     "Manufacturing": 8,
-    "Healthcare": 37,
-    "Not Found": 1,
     "Energy & Utilities": 2,
     "Agriculture and Food Production": 1,
     "Other": 2,
@@ -7229,6 +7336,8 @@
     "Transportation": 1
    },
    "por_publicacion": {
+    "2026-12-18": 2,
+    "2026-12-17": 2,
     "2026-12-16": 5,
     "2026-12-08": 3,
     "2026-12-07": 5,
@@ -7239,6 +7348,8 @@
     "2026-11-10": 14
    },
    "por_ataque": {
+    "2026-12-18": 2,
+    "2026-12-17": 2,
     "2026-12-16": 5,
     "2026-12-08": 3,
     "2026-12-07": 5,
@@ -7430,7 +7541,7 @@
    }
   },
   "CTI-2026-053": {
-   "total": 35,
+   "total": 36,
    "claves": [
     "0b3c6ed0c7fc34ec",
     "0d3fd37d0b146705",
@@ -7445,6 +7556,7 @@
     "506e060084f11f9f",
     "50da1b6d748fc0c6",
     "52e10c18b67a8062",
+    "5e12a3dd7b304dcf",
     "5f984f3af95ebdc7",
     "69b5366a5ed8ae64",
     "6eae9ff506c7fbb7",
@@ -7469,7 +7581,7 @@
     "f307b95b08cf1fd1"
    ],
    "paises": {
-    "PH": 1,
+    "PH": 2,
     "TR": 2,
     "US": 24,
     "CO": 1,
@@ -7481,11 +7593,11 @@
     "EG": 1
    },
    "sectores": {
+    "Manufacturing": 7,
     "Retail & E-Commerce": 2,
     "Transportation": 2,
     "Government & Defense": 3,
     "Not Found": 1,
-    "Manufacturing": 6,
     "Energy & Utilities": 1,
     "Healthcare": 9,
     "Technology": 4,
@@ -7494,6 +7606,7 @@
     "Financial Services": 1
    },
    "por_publicacion": {
+    "2026-12-18": 1,
     "2026-12-13": 1,
     "2026-12-07": 2,
     "2026-12-05": 1,
@@ -7504,6 +7617,7 @@
     "2026-11-19": 26
    },
    "por_ataque": {
+    "2026-12-18": 1,
     "2026-12-13": 1,
     "2026-12-07": 2,
     "2026-12-05": 1,
@@ -8365,7 +8479,6 @@
     "fffbb481bd58c14a"
    ],
    "paises": {
-    "US": 36,
     "DE": 61,
     "JP": 9,
     "PH": 5,
@@ -8373,6 +8486,7 @@
     "TH": 3,
     "IL": 6,
     "RO": 2,
+    "US": 36,
     "GB": 9,
     "TW": 3,
     "CL": 2,
@@ -8399,8 +8513,8 @@
     "KH": 1
    },
    "sectores": {
-    "Manufacturing": 38,
     "Retail & E-Commerce": 31,
+    "Manufacturing": 38,
     "Technology": 20,
     "Agriculture and Food Production": 13,
     "Professional Services": 32,
@@ -8415,8 +8529,8 @@
     "Government & Defense": 6
    },
    "por_publicacion": {
-    "2026-12-14": 1,
     "2026-12-09": 9,
+    "2026-12-14": 1,
     "2026-11-24": 1,
     "2026-11-23": 9,
     "2026-11-21": 9,
@@ -8467,8 +8581,8 @@
     "2026-01-23": 1
    },
    "por_ataque": {
-    "2026-12-14": 1,
     "2026-12-08": 9,
+    "2026-12-02": 1,
     "2026-11-24": 1,
     "2026-11-23": 7,
     "2026-11-21": 9,
@@ -8549,7 +8663,7 @@
    }
   },
   "CTI-2026-059": {
-   "total": 97,
+   "total": 98,
    "claves": [
     "01b80d780d559ee2",
     "07ec271d9b728dd0",
@@ -8626,6 +8740,7 @@
     "ae215bbda121fc2f",
     "b4049f81d120abac",
     "b58666054c40be69",
+    "b96b40786584a767",
     "be2e1821d97c818f",
     "c531c201a00c0339",
     "c70f2a213766b3e5",
@@ -8650,7 +8765,7 @@
     "f7e68108677d8a10"
    ],
    "paises": {
-    "US": 68,
+    "US": 69,
     "CH": 3,
     "NL": 1,
     "DE": 2,
@@ -8671,8 +8786,8 @@
     "ES": 2
    },
    "sectores": {
+    "Healthcare": 30,
     "Professional Services": 9,
-    "Healthcare": 29,
     "Education": 13,
     "Government & Defense": 20,
     "Other": 5,
@@ -8684,6 +8799,7 @@
     "Agriculture and Food Production": 1
    },
    "por_publicacion": {
+    "2026-12-17": 1,
     "2026-12-14": 2,
     "2026-12-09": 12,
     "2026-12-03": 8,
@@ -8710,6 +8826,7 @@
     "2026-07-06": 5
    },
    "por_ataque": {
+    "2026-12-17": 1,
     "2026-12-14": 1,
     "2026-12-09": 12,
     "2026-12-03": 9,
@@ -10195,7 +10312,7 @@
    }
   },
   "CTI-2026-069": {
-   "total": 152,
+   "total": 153,
    "claves": [
     "02b1d6fa0fa46372",
     "02de7f6a8dcfcb84",
@@ -10304,6 +10421,7 @@
     "9f86cafde7bfcb39",
     "a190688d98adaf0a",
     "a605baedbf28f262",
+    "b27b38797d915906",
     "b2bffeddfb2f7d34",
     "b2dae3697be66d78",
     "b2dbcd3215b92bb6",
@@ -10351,18 +10469,19 @@
     "fee450c283d1bf01"
    ],
    "paises": {
-    "US": 67,
+    "US": 68,
     "??": 78,
     "GB": 3,
     "DE": 4
    },
    "sectores": {
-    "Professional Services": 73,
+    "Professional Services": 74,
     "Not Found": 70,
     "Energy & Utilities": 1,
     "Financial Services": 8
    },
    "por_publicacion": {
+    "2026-12-17": 1,
     "2026-12-12": 1,
     "2026-12-09": 1,
     "2026-12-08": 2,
@@ -10444,6 +10563,7 @@
     "2026-02-23": 1
    },
    "por_ataque": {
+    "2026-12-17": 1,
     "2026-12-12": 1,
     "2026-12-09": 1,
     "2026-12-08": 2,
@@ -10527,7 +10647,7 @@
    }
   },
   "CTI-2026-070": {
-   "total": 270,
+   "total": 276,
    "claves": [
     "00e99a207b72050e",
     "02be40ee7bfac348",
@@ -10615,11 +10735,13 @@
     "52b2f88522655c7a",
     "532deb8f864908a2",
     "53be28aa9c63788b",
+    "54c36b2ba3126f67",
     "5569f33254f8cb12",
     "5618eba59ae01dab",
     "5680c309026b44e4",
     "56c0defdd639150f",
     "59369a986f5f7ce9",
+    "5a9207e75ae2c94d",
     "5cbc07750b847201",
     "5dcff10a4a3767e2",
     "5e159b125ff4a47a",
@@ -10630,6 +10752,7 @@
     "6088c8900dee3487",
     "63c992231908ee1a",
     "64295c558e0fcd88",
+    "647135a370ef842a",
     "64761724fb76d089",
     "67036ede9ff5920a",
     "67290910f81fd604",
@@ -10657,6 +10780,7 @@
     "79498f8a3dfded5f",
     "7975d4773d120a01",
     "79b7fade765d2b17",
+    "7a53996c7253dfdb",
     "7adcd19094c42ec1",
     "7b9f5d58550f30ce",
     "7d987f829bf9c063",
@@ -10669,6 +10793,7 @@
     "81e9f029e6f8b6b3",
     "82db25a1d6d79183",
     "82f0ccbeead34e2b",
+    "8314e0568b0945b5",
     "833cd071e4592cae",
     "83b3cec98a049714",
     "843275b436610562",
@@ -10713,6 +10838,7 @@
     "aea0155b416e4958",
     "aed5e6fb2c17ffa9",
     "af7135d4d6321631",
+    "b0071f132ffc250d",
     "b05a3e3ea46c6cb2",
     "b11eac7f19cff991",
     "b230010f469277a9",
@@ -10803,9 +10929,9 @@
    "paises": {
     "IT": 9,
     "ES": 10,
-    "TR": 9,
+    "TR": 10,
     "KR": 1,
-    "US": 86,
+    "US": 91,
     "AR": 1,
     "??": 69,
     "GB": 8,
@@ -10846,14 +10972,14 @@
     "Retail & E-Commerce": 13,
     "Other": 11,
     "Technology": 28,
-    "Energy & Utilities": 8,
+    "Manufacturing": 47,
+    "Energy & Utilities": 9,
     "Healthcare": 24,
-    "Not Found": 52,
-    "Professional Services": 28,
+    "Not Found": 53,
+    "Professional Services": 30,
     "Education": 13,
     "Agriculture and Food Production": 5,
     "Transportation": 13,
-    "Manufacturing": 45,
     "Hospitality": 12,
     "Financial Services": 11,
     "Government & Defense": 7
@@ -10861,6 +10987,7 @@
    "por_publicacion": {
     "2026-12-14": 3,
     "2026-11-30": 2,
+    "2026-12-18": 6,
     "2026-11-02": 1,
     "2026-10-31": 1,
     "2026-11-07": 3,
@@ -10965,8 +11092,13 @@
    "por_ataque": {
     "2026-12-03": 2,
     "2026-11-27": 1,
-    "2026-11-25": 2,
+    "2026-11-25": 3,
+    "2026-11-20": 1,
+    "2026-11-17": 1,
+    "2026-11-15": 1,
+    "2026-11-01": 1,
     "2026-10-31": 2,
+    "2026-10-28": 1,
     "2026-10-25": 1,
     "2026-10-17": 1,
     "2026-10-16": 1,
@@ -11336,7 +11468,7 @@
    }
   },
   "CTI-2026-072": {
-   "total": 81,
+   "total": 80,
    "claves": [
     "054d6b9dd4c446b4",
     "056267e7bda73c2d",
@@ -11412,7 +11544,6 @@
     "df147ee9dec3f50f",
     "e0fabdf23442772f",
     "e6d8473441578eea",
-    "e6f9b805b1eff0d4",
     "e9324df8dfa6eabc",
     "f2ce9c64a39a7a6e",
     "f49885b9d386c750",
@@ -11428,7 +11559,6 @@
     "IR": 2,
     "AR": 2,
     "TR": 3,
-    "BR": 4,
     "MO": 1,
     "AT": 4,
     "ID": 2,
@@ -11441,6 +11571,7 @@
     "FR": 2,
     "PE": 2,
     "RO": 1,
+    "BR": 3,
     "??": 1,
     "MD": 1,
     "AE": 3,
@@ -11462,7 +11593,7 @@
    "sectores": {
     "Financial Services": 6,
     "Transportation": 5,
-    "Technology": 12,
+    "Technology": 11,
     "Manufacturing": 5,
     "Other": 1,
     "Professional Services": 11,
@@ -11481,7 +11612,7 @@
     "2026-07-24": 1,
     "2026-07-06": 4,
     "2026-07-03": 1,
-    "2026-07-02": 3,
+    "2026-07-02": 2,
     "2026-06-23": 3,
     "2026-06-03": 1,
     "2026-06-02": 1,
@@ -11494,7 +11625,7 @@
     "2026-07-24": 1,
     "2026-07-06": 4,
     "2026-07-03": 1,
-    "2026-07-02": 3,
+    "2026-07-02": 2,
     "2026-06-23": 2,
     "2026-06-03": 1,
     "2026-06-02": 1,
@@ -11605,7 +11736,7 @@
    }
   },
   "CTI-2026-074": {
-   "total": 77,
+   "total": 82,
    "claves": [
     "0896984cd0038a44",
     "0b93482ac1ed7fea",
@@ -11617,6 +11748,7 @@
     "181b77e43d3ccf89",
     "199c2526b2ef96a7",
     "1bf47a2c7921b539",
+    "1cbccce3b3651b6a",
     "1e74bba06cd2bbfe",
     "26535f3a7171de7e",
     "27068becea5732cb",
@@ -11637,6 +11769,7 @@
     "6d08666deb70d27d",
     "6e0275b641134546",
     "6f944764f4cd70ed",
+    "724e3cf0659274a9",
     "77cef795b62e71d2",
     "78a8ef20af91ec7d",
     "7e1de71afcca4dbf",
@@ -11661,18 +11794,21 @@
     "afdc035dff1fa7ea",
     "b43dd57acf37c3c7",
     "b60c7c681dc2fb0c",
+    "b79a0ec6b63ea59d",
     "bdc021d77c9a3c43",
     "c0d439830fc01787",
     "ca38190ff4eddf51",
     "caece41697d04b4a",
     "d5b0e5d029071852",
     "d64e668bac9e8e24",
+    "d7b3a3565f84c572",
     "d85bf7ad1e943e89",
     "da3ef6f744a0484b",
     "de5b32736e0b71f3",
     "e095d025ac289f59",
     "e0989f4bc70421b3",
     "e4157c23e7e32beb",
+    "e507bf661851ed8a",
     "ea46e91a04727c15",
     "ea6b22911416a39e",
     "f13fdae1007b840b",
@@ -11686,13 +11822,15 @@
     "fe0e69cdeaed2c54"
    ],
    "paises": {
-    "US": 14,
+    "??": 18,
+    "SG": 1,
+    "US": 16,
+    "CY": 1,
     "IT": 9,
     "CH": 2,
     "DE": 4,
     "MY": 1,
     "UY": 1,
-    "??": 17,
     "FR": 1,
     "MX": 2,
     "BE": 1,
@@ -11712,11 +11850,11 @@
     "PH": 1
    },
    "sectores": {
-    "Financial Services": 1,
+    "Transportation": 13,
+    "Technology": 8,
+    "Financial Services": 4,
     "Retail & E-Commerce": 11,
-    "Technology": 7,
     "Agriculture and Food Production": 4,
-    "Transportation": 12,
     "Manufacturing": 14,
     "Professional Services": 5,
     "Not Found": 3,
@@ -11728,6 +11866,8 @@
     "Education": 2
    },
    "por_publicacion": {
+    "2026-12-20": 1,
+    "2026-12-17": 4,
     "2026-12-15": 5,
     "2026-12-11": 1,
     "2026-12-09": 1,
@@ -11782,6 +11922,8 @@
     "2026-08-12": 1
    },
    "por_ataque": {
+    "2026-12-19": 1,
+    "2026-12-17": 4,
     "2026-12-15": 5,
     "2026-12-11": 1,
     "2026-12-09": 1,
@@ -12490,11 +12632,11 @@
    "description": "Qilin ransomware was first observed in July of 2022. Qilin Ransomware is written in Golang and supports multiple encryption modes; all of which are controlled by the operator. Qilin actors practice double extortion – demanding payment for a decryptor, as well as for the non-release of stolen data.",
    "locations": [
     {
-     "available": true,
-     "enabled": true,
-     "fqdn": "ijzn3sicrcy7guixkzjkib4ukbiilwc3xhnmby4mcbccnsd7j2rekvqd.onion",
-     "slug": "http://ijzn3sicrcy7guixkzjkib4ukbiilwc3xhnmby4mcbccnsd7j2rekvqd.onion",
-     "title": "Qilin blog",
+     "available": false,
+     "enabled": false,
+     "fqdn": "ozsxj4hwxub7gio347ac7tyqqozvfioty37skqilzo2oqfs4cw2mgtyd.onion",
+     "slug": "http://ozsxj4hwxub7gio347ac7tyqqozvfioty37skqilzo2oqfs4cw2mgtyd.onion",
+     "title": "Qilin",
      "type": "DLS"
     },
     {
@@ -12507,19 +12649,19 @@
     },
     {
      "available": false,
+     "enabled": true,
+     "fqdn": "ijzn3sicrcy7guixkzjkib4ukbiilwc3xhnmby4mcbccnsd7j2rekvqd.onion",
+     "slug": "http://ijzn3sicrcy7guixkzjkib4ukbiilwc3xhnmby4mcbccnsd7j2rekvqd.onion",
+     "title": "Qilin blog",
+     "type": "DLS"
+    },
+    {
+     "available": false,
      "enabled": false,
      "fqdn": "ji57fr53anp7wb44tbbnp72qcgbhqywy4jmbncawdcrejj5amuvh3zqd.onion",
      "slug": "http://ji57fr53anp7wb44tbbnp72qcgbhqywy4jmbncawdcrejj5amuvh3zqd.onion/site/login",
      "title": "Sign In",
      "type": "Admin"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "ozsxj4hwxub7gio347ac7tyqqozvfioty37skqilzo2oqfs4cw2mgtyd.onion",
-     "slug": "http://ozsxj4hwxub7gio347ac7tyqqozvfioty37skqilzo2oqfs4cw2mgtyd.onion",
-     "title": "Qilin",
-     "type": "DLS"
     }
    ],
    "name": "qilin",
@@ -13023,30 +13165,6 @@
    "description": "Rhysida is a ransomware-as-a-service (RAAS) group that emerged in May 2023. The group utilizes a namesake ransomware through phishing attacks and Cobalt Strike to breach the targets' networks and deploy their payloads.<br> <br> The group threatens to publicly distribute exfiltrated data if the ransom is not paid, and it's worth mentioning that Rhysida is still in the early stages of development.<br> <br> The ransomware leaves PDF notes in the affected folders, instructing victims to contact the group through its portal, and payment is made via Bitcoin.<br> <br> After encryption, the ransomware appends the extension '.ryshida' to encrypted files.<BR>Source: https://github.com/crocodyli/ThreatActors-TTPs",
    "locations": [
     {
-     "available": false,
-     "enabled": true,
-     "fqdn": "rhysida6qqkj5ahjfshlepbhk7m2sgqc25y5iznmabcch2i7pbw4g6yd.onion",
-     "slug": "http://rhysida6qqkj5ahjfshlepbhk7m2sgqc25y5iznmabcch2i7pbw4g6yd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "rhysidaeoxtkejwuheks3a7htk4zn3dfuynt5mqw6oawlcx6kcxjdeyd.onion",
-     "slug": "http://rhysidaeoxtkejwuheks3a7htk4zn3dfuynt5mqw6oawlcx6kcxjdeyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "rhysidafc6lm7qa2mkiukbezh7zuth3i4wof4mh2audkymscjm6yegad.onion",
-     "slug": "http://rhysidafc6lm7qa2mkiukbezh7zuth3i4wof4mh2audkymscjm6yegad.onion",
-     "title": "Rhysida",
-     "type": "DLS"
-    },
-    {
      "available": true,
      "enabled": true,
      "fqdn": "rhysidafohrhyy2aszi7bm32tnjat5xri65fopcxkdfxhi4tidsg7cad.onion",
@@ -13057,8 +13175,8 @@
     {
      "available": false,
      "enabled": true,
-     "fqdn": "rhysidaiqemmlrvn2jvncdwhkvuiv7s2iu342xnrpeynxoe6r2dtjfyd.onion",
-     "slug": "http://rhysidaiqemmlrvn2jvncdwhkvuiv7s2iu342xnrpeynxoe6r2dtjfyd.onion",
+     "fqdn": "rhysida6qqkj5ahjfshlepbhk7m2sgqc25y5iznmabcch2i7pbw4g6yd.onion",
+     "slug": "http://rhysida6qqkj5ahjfshlepbhk7m2sgqc25y5iznmabcch2i7pbw4g6yd.onion",
      "title": "",
      "type": "Files"
     },
@@ -13073,17 +13191,41 @@
     {
      "available": true,
      "enabled": true,
-     "fqdn": "rhysidavdzxlt4czlpsfotgsgplq5vddhnbuai7bisdtrstwhvyprrqd.onion",
-     "slug": "http://rhysidavdzxlt4czlpsfotgsgplq5vddhnbuai7bisdtrstwhvyprrqd.onion",
+     "fqdn": "rhysidaqho36b6i6mvpmy5di4ro5zglovtxixrirky6q3fgack7q5uyd.onion",
+     "slug": "http://rhysidaqho36b6i6mvpmy5di4ro5zglovtxixrirky6q3fgack7q5uyd.onion",
      "title": "Onionsite Not Found",
      "type": "Files"
     },
     {
      "available": true,
      "enabled": true,
-     "fqdn": "rhysidaqho36b6i6mvpmy5di4ro5zglovtxixrirky6q3fgack7q5uyd.onion",
-     "slug": "http://rhysidaqho36b6i6mvpmy5di4ro5zglovtxixrirky6q3fgack7q5uyd.onion",
+     "fqdn": "rhysidafc6lm7qa2mkiukbezh7zuth3i4wof4mh2audkymscjm6yegad.onion",
+     "slug": "http://rhysidafc6lm7qa2mkiukbezh7zuth3i4wof4mh2audkymscjm6yegad.onion",
+     "title": "Rhysida",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "rhysidaiqemmlrvn2jvncdwhkvuiv7s2iu342xnrpeynxoe6r2dtjfyd.onion",
+     "slug": "http://rhysidaiqemmlrvn2jvncdwhkvuiv7s2iu342xnrpeynxoe6r2dtjfyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "rhysidavdzxlt4czlpsfotgsgplq5vddhnbuai7bisdtrstwhvyprrqd.onion",
+     "slug": "http://rhysidavdzxlt4czlpsfotgsgplq5vddhnbuai7bisdtrstwhvyprrqd.onion",
      "title": "Onionsite Not Found",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "rhysidaeoxtkejwuheks3a7htk4zn3dfuynt5mqw6oawlcx6kcxjdeyd.onion",
+     "slug": "http://rhysidaeoxtkejwuheks3a7htk4zn3dfuynt5mqw6oawlcx6kcxjdeyd.onion",
+     "title": "",
      "type": "Files"
     }
    ],
@@ -13354,8 +13496,24 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "medusaxko7jxtrojdkxo66j7ck4q5tgktf7uqsqyfry4ebnxlcbkccyd.onion",
-     "slug": "http://medusaxko7jxtrojdkxo66j7ck4q5tgktf7uqsqyfry4ebnxlcbkccyd.onion/",
+     "fqdn": "s7lmmhlt3iwnwirxvgjidl6omcblvw2rg75txjfduy73kx5brlmiulad.onion",
+     "slug": "http://s7lmmhlt3iwnwirxvgjidl6omcblvw2rg75txjfduy73kx5brlmiulad.onion",
+     "title": "Human Verify",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "xfv4jzckytb4g3ckwemcny3ihv4i5p4lqzdpi624cxisu35my5fwi5qd.onion",
+     "slug": "http://xfv4jzckytb4g3ckwemcny3ihv4i5p4lqzdpi624cxisu35my5fwi5qd.onion",
+     "title": "Human Verify",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "cx5u7zxbvrfyoj6ughw76oa264ucuuizmmzypwum6ear7pct4yc723qd.onion",
+     "slug": "http://cx5u7zxbvrfyoj6ughw76oa264ucuuizmmzypwum6ear7pct4yc723qd.onion",
      "title": "Human Verify",
      "type": "DLS"
     },
@@ -13370,16 +13528,40 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "xfv4jzckytb4g3ckwemcny3ihv4i5p4lqzdpi624cxisu35my5fwi5qd.onion",
-     "slug": "http://xfv4jzckytb4g3ckwemcny3ihv4i5p4lqzdpi624cxisu35my5fwi5qd.onion",
+     "fqdn": "45.9.148.39",
+     "slug": "http://45.9.148.39:8001",
+     "title": "",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "7aqabivkwmpvjkyefonf3gpy5gsubopqni7kcirsrq3pflckxq5zz4id.onion",
+     "slug": "http://7aqabivkwmpvjkyefonf3gpy5gsubopqni7kcirsrq3pflckxq5zz4id.onion",
+     "title": "",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "62foekhv5humjrfwjdyd2dgextpbf5i7obguhwvfoghmu3nxpkmxlcid.onion",
+     "slug": "http://62foekhv5humjrfwjdyd2dgextpbf5i7obguhwvfoghmu3nxpkmxlcid.onion",
+     "title": "",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "medusaxko7jxtrojdkxo66j7ck4q5tgktf7uqsqyfry4ebnxlcbkccyd.onion",
+     "slug": "http://medusaxko7jxtrojdkxo66j7ck4q5tgktf7uqsqyfry4ebnxlcbkccyd.onion/",
      "title": "Human Verify",
      "type": "DLS"
     },
     {
      "available": false,
      "enabled": false,
-     "fqdn": "s7lmmhlt3iwnwirxvgjidl6omcblvw2rg75txjfduy73kx5brlmiulad.onion",
-     "slug": "http://s7lmmhlt3iwnwirxvgjidl6omcblvw2rg75txjfduy73kx5brlmiulad.onion",
+     "fqdn": "kyfiw76eol6ph2mq7pi5e5tdvce37bicddhai62qhdc5ja6jdchz4qqd.onion",
+     "slug": "http://kyfiw76eol6ph2mq7pi5e5tdvce37bicddhai62qhdc5ja6jdchz4qqd.onion",
      "title": "Human Verify",
      "type": "DLS"
     },
@@ -13394,48 +13576,8 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "kyfiw76eol6ph2mq7pi5e5tdvce37bicddhai62qhdc5ja6jdchz4qqd.onion",
-     "slug": "http://kyfiw76eol6ph2mq7pi5e5tdvce37bicddhai62qhdc5ja6jdchz4qqd.onion",
-     "title": "Human Verify",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "45.9.148.39",
-     "slug": "http://45.9.148.39:8001",
-     "title": "",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": false,
      "fqdn": "hupxs7ps7md24kpz4lwsbra64abgxjx3pcc2wuca5ibawf2g5hlpfyqd.onion",
      "slug": "http://hupxs7ps7md24kpz4lwsbra64abgxjx3pcc2wuca5ibawf2g5hlpfyqd.onion",
-     "title": "",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "cx5u7zxbvrfyoj6ughw76oa264ucuuizmmzypwum6ear7pct4yc723qd.onion",
-     "slug": "http://cx5u7zxbvrfyoj6ughw76oa264ucuuizmmzypwum6ear7pct4yc723qd.onion",
-     "title": "Human Verify",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "62foekhv5humjrfwjdyd2dgextpbf5i7obguhwvfoghmu3nxpkmxlcid.onion",
-     "slug": "http://62foekhv5humjrfwjdyd2dgextpbf5i7obguhwvfoghmu3nxpkmxlcid.onion",
-     "title": "",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "7aqabivkwmpvjkyefonf3gpy5gsubopqni7kcirsrq3pflckxq5zz4id.onion",
-     "slug": "http://7aqabivkwmpvjkyefonf3gpy5gsubopqni7kcirsrq3pflckxq5zz4id.onion",
      "title": "",
      "type": "DLS"
     }
@@ -14179,10 +14321,10 @@
     {
      "available": true,
      "enabled": true,
-     "fqdn": "anubisyfkh5rixydjpoo3jqucauajz2juybrbtuglcppjj2y3eg3y6ad.onion",
-     "slug": "http://anubisyfkh5rixydjpoo3jqucauajz2juybrbtuglcppjj2y3eg3y6ad.onion",
-     "title": "Captcha",
-     "type": "DLS"
+     "fqdn": "6g3aoky5hft4mvzcqt2bugo4r465woaorjhd7em2k2v24sr2exaro5id.onion",
+     "slug": "http://6g3aoky5hft4mvzcqt2bugo4r465woaorjhd7em2k2v24sr2exaro5id.onion",
+     "title": "Chat",
+     "type": "Chat"
     },
     {
      "available": true,
@@ -14195,10 +14337,10 @@
     {
      "available": true,
      "enabled": true,
-     "fqdn": "6g3aoky5hft4mvzcqt2bugo4r465woaorjhd7em2k2v24sr2exaro5id.onion",
-     "slug": "http://6g3aoky5hft4mvzcqt2bugo4r465woaorjhd7em2k2v24sr2exaro5id.onion",
-     "title": "Chat",
-     "type": "Chat"
+     "fqdn": "anubisyfkh5rixydjpoo3jqucauajz2juybrbtuglcppjj2y3eg3y6ad.onion",
+     "slug": "http://anubisyfkh5rixydjpoo3jqucauajz2juybrbtuglcppjj2y3eg3y6ad.onion",
+     "title": "Captcha",
+     "type": "DLS"
     }
    ],
    "name": "anubis",
@@ -14222,17 +14364,17 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "wugurgyscp5rxpihef5vl6b6m5ont3b6sezhl7boboso2enib2k3q6qd.onion",
-     "slug": "http://wugurgyscp5rxpihef5vl6b6m5ont3b6sezhl7boboso2enib2k3q6qd.onion",
-     "title": "DEVMAN 2.0 - Leaked Data",
+     "fqdn": "qljmlmp4psnn3wqskkf3alqquatymo6hntficb4rhq5n76kuogcv7zyd.onion",
+     "slug": "http://qljmlmp4psnn3wqskkf3alqquatymo6hntficb4rhq5n76kuogcv7zyd.onion",
+     "title": "Devman's Place",
      "type": "DLS"
     },
     {
      "available": false,
      "enabled": false,
-     "fqdn": "qljmlmp4psnn3wqskkf3alqquatymo6hntficb4rhq5n76kuogcv7zyd.onion",
-     "slug": "http://qljmlmp4psnn3wqskkf3alqquatymo6hntficb4rhq5n76kuogcv7zyd.onion",
-     "title": "Devman's Place",
+     "fqdn": "wugurgyscp5rxpihef5vl6b6m5ont3b6sezhl7boboso2enib2k3q6qd.onion",
+     "slug": "http://wugurgyscp5rxpihef5vl6b6m5ont3b6sezhl7boboso2enib2k3q6qd.onion",
+     "title": "DEVMAN 2.0 - Leaked Data",
      "type": "DLS"
     }
    ],
@@ -14824,8 +14966,24 @@
     {
      "available": false,
      "enabled": false,
+     "fqdn": "incblog6qu4y4mm4zvw5nrmue6qbwtgjsxpw6b7ixzssu36tsajldoad.onion",
+     "slug": "http://incblog6qu4y4mm4zvw5nrmue6qbwtgjsxpw6b7ixzssu36tsajldoad.onion/blog/disclosures",
+     "title": "Disclosures",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
      "fqdn": "incbackrlasjesgpfu5brktfjknbqoahe2hhmqfhasc5fb56mtukn4yd.onion",
      "slug": "http://incbackrlasjesgpfu5brktfjknbqoahe2hhmqfhasc5fb56mtukn4yd.onion/api/blog/get-leaks",
+     "title": "",
+     "type": "DLS"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "incblog4uttkxd6b4grii6k2qcj2tn5k37seep5xto3dlghyqla7u7qd.onion",
+     "slug": "http://incblog4uttkxd6b4grii6k2qcj2tn5k37seep5xto3dlghyqla7u7qd.onion/api/v2/blog/news?limit=100",
      "title": "",
      "type": "DLS"
     },
@@ -14840,17 +14998,17 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "incblog6qu4y4mm4zvw5nrmue6qbwtgjsxpw6b7ixzssu36tsajldoad.onion",
-     "slug": "http://incblog6qu4y4mm4zvw5nrmue6qbwtgjsxpw6b7ixzssu36tsajldoad.onion/blog/disclosures",
-     "title": "Disclosures",
+     "fqdn": "incapt.blog",
+     "slug": "http://incapt.blog/blog/leaks",
+     "title": "INC Ransom",
      "type": "DLS"
     },
     {
      "available": false,
      "enabled": false,
-     "fqdn": "incapt.blog",
-     "slug": "http://incapt.blog/blog/leaks",
-     "title": "INC Ransom",
+     "fqdn": "incbackend.top",
+     "slug": "http://incbackend.top/api/blog/get-leaks",
+     "title": "Error Response Page",
      "type": "DLS"
     },
     {
@@ -14867,22 +15025,6 @@
      "fqdn": "incblog7vmuq7rktic73r4ha4j757m3ptym37tyvifzp2roedyyzzxid.onion",
      "slug": "http://incblog7vmuq7rktic73r4ha4j757m3ptym37tyvifzp2roedyyzzxid.onion/blog/leaks",
      "title": "INC Ransom",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "incblog4uttkxd6b4grii6k2qcj2tn5k37seep5xto3dlghyqla7u7qd.onion",
-     "slug": "http://incblog4uttkxd6b4grii6k2qcj2tn5k37seep5xto3dlghyqla7u7qd.onion/api/v2/blog/news?limit=100",
-     "title": "",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "incbackend.top",
-     "slug": "http://incbackend.top/api/blog/get-leaks",
-     "title": "Error Response Page",
      "type": "DLS"
     }
    ],
@@ -15325,66 +15467,10 @@
    "description": null,
    "locations": [
     {
-     "available": true,
-     "enabled": true,
-     "fqdn": "settra5ldqwgtw5q7z5awbsvlksakyfojuc5slgrz5lvapune4fantqd.onion",
-     "slug": "http://settra5ldqwgtw5q7z5awbsvlksakyfojuc5slgrz5lvapune4fantqd.onion",
-     "title": "SETTRA - Leaked Data Blog",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "settra5ceeidlmbt2d7zupsb3r7djl2azjj4mho5kznmdap6vnoxoxqd.onion",
-     "slug": "http://settra5ceeidlmbt2d7zupsb3r7djl2azjj4mho5kznmdap6vnoxoxqd.onion",
-     "title": "Chat Panel",
-     "type": "Chat"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "26z3gms2rshr2zzedxhw5fbucilmgt2inhmxzmuhteyztpxohoqplgyd.onion",
-     "slug": "http://26z3gms2rshr2zzedxhw5fbucilmgt2inhmxzmuhteyztpxohoqplgyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "ttfy4zmtiaywfkkmykpxiwtlxkcr5ofvrhqgxxyspgwzbxkc3uze7jid.onion",
-     "slug": "http://ttfy4zmtiaywfkkmykpxiwtlxkcr5ofvrhqgxxyspgwzbxkc3uze7jid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "c3u3g7dz2yxkefci3x34jfvfa4gka4iogi4zfjkyxx2c536oqdld4kid.onion",
-     "slug": "http://c3u3g7dz2yxkefci3x34jfvfa4gka4iogi4zfjkyxx2c536oqdld4kid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
      "available": false,
      "enabled": true,
      "fqdn": "wqdopgpr7cubbjcf2kiac6ilvamch3renqlzrly2dtwm3uyv2235zryd.onion",
      "slug": "http://wqdopgpr7cubbjcf2kiac6ilvamch3renqlzrly2dtwm3uyv2235zryd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "r2vpglmz42fs5762tchek55bg4kdg3c6ozipg7wqs2ghzbhsdtwkzmyd.onion",
-     "slug": "http://r2vpglmz42fs5762tchek55bg4kdg3c6ozipg7wqs2ghzbhsdtwkzmyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "pbxvml6h3wz35qlr5muy2cg5jvjsd4qhjlsztmxj4lqkyohnfdrntqyd.onion",
-     "slug": "http://pbxvml6h3wz35qlr5muy2cg5jvjsd4qhjlsztmxj4lqkyohnfdrntqyd.onion",
      "title": "",
      "type": "Files"
     },
@@ -15411,6 +15497,62 @@
      "slug": "http://rz5lecsm2re5ec4im362jnalrypxylxsdobuibuotbovvs4d3ctrcoyd.onion",
      "title": "",
      "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "pbxvml6h3wz35qlr5muy2cg5jvjsd4qhjlsztmxj4lqkyohnfdrntqyd.onion",
+     "slug": "http://pbxvml6h3wz35qlr5muy2cg5jvjsd4qhjlsztmxj4lqkyohnfdrntqyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "26z3gms2rshr2zzedxhw5fbucilmgt2inhmxzmuhteyztpxohoqplgyd.onion",
+     "slug": "http://26z3gms2rshr2zzedxhw5fbucilmgt2inhmxzmuhteyztpxohoqplgyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "ttfy4zmtiaywfkkmykpxiwtlxkcr5ofvrhqgxxyspgwzbxkc3uze7jid.onion",
+     "slug": "http://ttfy4zmtiaywfkkmykpxiwtlxkcr5ofvrhqgxxyspgwzbxkc3uze7jid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "c3u3g7dz2yxkefci3x34jfvfa4gka4iogi4zfjkyxx2c536oqdld4kid.onion",
+     "slug": "http://c3u3g7dz2yxkefci3x34jfvfa4gka4iogi4zfjkyxx2c536oqdld4kid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "settra5ceeidlmbt2d7zupsb3r7djl2azjj4mho5kznmdap6vnoxoxqd.onion",
+     "slug": "http://settra5ceeidlmbt2d7zupsb3r7djl2azjj4mho5kznmdap6vnoxoxqd.onion",
+     "title": "Chat Panel",
+     "type": "Chat"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "r2vpglmz42fs5762tchek55bg4kdg3c6ozipg7wqs2ghzbhsdtwkzmyd.onion",
+     "slug": "http://r2vpglmz42fs5762tchek55bg4kdg3c6ozipg7wqs2ghzbhsdtwkzmyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "settra5ldqwgtw5q7z5awbsvlksakyfojuc5slgrz5lvapune4fantqd.onion",
+     "slug": "http://settra5ldqwgtw5q7z5awbsvlksakyfojuc5slgrz5lvapune4fantqd.onion",
+     "title": "SETTRA - Leaked Data Blog",
+     "type": "DLS"
     }
    ],
    "name": "settra",
@@ -15508,105 +15650,9 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "pcmhzcqprvp3zyiez5tphrjzjqiydaod76idk6k66usmdyvdcb72l4id.onion",
-     "slug": "http://pcmhzcqprvp3zyiez5tphrjzjqiydaod76idk6k66usmdyvdcb72l4id.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion",
-     "slug": "http://rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "guonv3yxlb5t7mptz2cwxsqrsnmsocrufkz3z3nvuv45h66submxe4yd.onion",
-     "slug": "http://guonv3yxlb5t7mptz2cwxsqrsnmsocrufkz3z3nvuv45h66submxe4yd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": true,
-     "enabled": false,
-     "fqdn": "6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion",
-     "slug": "http://6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
      "fqdn": "cuuhrxbg52c5agytmtjpwfu7mrs4xtaitc4mukkiy2kqdxeqbcmuhaid.onion",
      "slug": "http://cuuhrxbg52c5agytmtjpwfu7mrs4xtaitc4mukkiy2kqdxeqbcmuhaid.onion/",
      "title": "BrainCipher Storage",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "4ldgw2wuidqu5ef3rzx4byonf3y7rdnh43jiw2z4sbtjiwic6gkov7yd.onion",
-     "slug": "http://4ldgw2wuidqu5ef3rzx4byonf3y7rdnh43jiw2z4sbtjiwic6gkov7yd.onion/",
-     "title": "Not Found",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "7n4vqiaqxenaqy4t47ayqvurbmg6vfg2ir7iobwjazwizjncwyt7jhad.onion",
-     "slug": "http://7n4vqiaqxenaqy4t47ayqvurbmg6vfg2ir7iobwjazwizjncwyt7jhad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "77nrxelcwh47yikvpaz2rvtsten4sen2elybo5r5st6wlxsbitv255qd.onion",
-     "slug": "http://77nrxelcwh47yikvpaz2rvtsten4sen2elybo5r5st6wlxsbitv255qd.onion/",
-     "title": "BrainCipher Client Area",
-     "type": "Chat"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion",
-     "slug": "http://nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "alkkq3vhb7epl3jh6qzutj2vyyfdgvs2nukw5hwdsijl5la3jrinrryd.onion",
-     "slug": "http://alkkq3vhb7epl3jh6qzutj2vyyfdgvs2nukw5hwdsijl5la3jrinrryd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion",
-     "slug": "http://mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd.onion",
-     "slug": "http://brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd.onion/",
-     "title": "BrainCipher Client Area",
-     "type": "Chat"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "ljex7r7uv7j6lek6jef7o2pqw23ojauom5q7nhgyxjhoebwilbc3eqqd.onion",
-     "slug": "http://ljex7r7uv7j6lek6jef7o2pqw23ojauom5q7nhgyxjhoebwilbc3eqqd.onion",
-     "title": "",
      "type": "Files"
     },
     {
@@ -15614,14 +15660,6 @@
      "enabled": true,
      "fqdn": "qsetwmemu7f533ylmfuksdhdqkiowplbavcfkh5wmmpzy4dsy5q6emqd.onion",
      "slug": "http://qsetwmemu7f533ylmfuksdhdqkiowplbavcfkh5wmmpzy4dsy5q6emqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "keoz3i32ljvnfrsxo3cwolzv2mhkvbi5y5wlwtn5ngbswu4qzdnjvrqd.onion",
-     "slug": "http://keoz3i32ljvnfrsxo3cwolzv2mhkvbi5y5wlwtn5ngbswu4qzdnjvrqd.onion",
      "title": "",
      "type": "Files"
     },
@@ -15636,6 +15674,38 @@
     {
      "available": false,
      "enabled": false,
+     "fqdn": "sjyd42k47guvygfiyfdv5dmllytpgdzr3ioiqsuytz726is6ss67imid.onion",
+     "slug": "http://sjyd42k47guvygfiyfdv5dmllytpgdzr3ioiqsuytz726is6ss67imid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion",
+     "slug": "http://dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "ljex7r7uv7j6lek6jef7o2pqw23ojauom5q7nhgyxjhoebwilbc3eqqd.onion",
+     "slug": "http://ljex7r7uv7j6lek6jef7o2pqw23ojauom5q7nhgyxjhoebwilbc3eqqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "bwhppuwnsct2o5fakw5jxxltvn53pb37yghpnkoiukan4et2vr3sm5ad.onion",
+     "slug": "http://bwhppuwnsct2o5fakw5jxxltvn53pb37yghpnkoiukan4et2vr3sm5ad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
      "fqdn": "lhsxojxowgtwdqlryl72d2v5cpgqv3sll4d47yyqdisersigvfbl5uid.onion",
      "slug": "http://lhsxojxowgtwdqlryl72d2v5cpgqv3sll4d47yyqdisersigvfbl5uid.onion",
      "title": "",
@@ -15644,32 +15714,128 @@
     {
      "available": false,
      "enabled": true,
-     "fqdn": "zfpcqpp6kfe5wl72b2cfb5qbp4kkzi4oj6if4r226idr3efvtocgd6id.onion",
-     "slug": "http://zfpcqpp6kfe5wl72b2cfb5qbp4kkzi4oj6if4r226idr3efvtocgd6id.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "nk7fbgelplcftvv36cmaeal5dbwszvgv3aeutunpjdwwzx7yxariv2yd.onion",
-     "slug": "http://nk7fbgelplcftvv36cmaeal5dbwszvgv3aeutunpjdwwzx7yxariv2yd.onion",
+     "fqdn": "s27k4va5sqe2h2sbw4wmbikibaz6lnwdjngl4v3qptcffsvtrdxx7yyd.onion",
+     "slug": "http://s27k4va5sqe2h2sbw4wmbikibaz6lnwdjngl4v3qptcffsvtrdxx7yyd.onion",
      "title": "",
      "type": "Files"
     },
     {
      "available": false,
      "enabled": false,
-     "fqdn": "p6wmotxzvg34tdmpwm4beqgrcyp5iys43snkccsahnw74la3k3xx6pad.onion",
-     "slug": "http://p6wmotxzvg34tdmpwm4beqgrcyp5iys43snkccsahnw74la3k3xx6pad.onion/",
-     "title": "BrainCipher Client Area",
+     "fqdn": "keoz3i32ljvnfrsxo3cwolzv2mhkvbi5y5wlwtn5ngbswu4qzdnjvrqd.onion",
+     "slug": "http://keoz3i32ljvnfrsxo3cwolzv2mhkvbi5y5wlwtn5ngbswu4qzdnjvrqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "2fuggavyrywp56kvhdz2rlntxe37x5a7vyczurwayemb6hb4l6tij2qd.onion",
+     "slug": "http://2fuggavyrywp56kvhdz2rlntxe37x5a7vyczurwayemb6hb4l6tij2qd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "wicwbblx7dkxmx3c4dndwcjldle6amkstleldls2evb4mt4vd3rwadyd.onion",
+     "slug": "http://wicwbblx7dkxmx3c4dndwcjldle6amkstleldls2evb4mt4vd3rwadyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "qbsikzuvwagfpuzpzdgr2il5fxvt75auivotnrkbokdl2zvdtwiyabid.onion",
+     "slug": "http://qbsikzuvwagfpuzpzdgr2il5fxvt75auivotnrkbokdl2zvdtwiyabid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "wj3zzsij5cojh3lg4r7uadchcrspb573xt7c3yops47vldgie7v2lcid.onion",
+     "slug": "http://wj3zzsij5cojh3lg4r7uadchcrspb573xt7c3yops47vldgie7v2lcid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "qvfgzg2yukem4ldat2zk6umidqbzydhf7au5ecfybp7d65av6q3jyjad.onion",
+     "slug": "http://qvfgzg2yukem4ldat2zk6umidqbzydhf7au5ecfybp7d65av6q3jyjad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "ea52lfk4w6dza6hmmb4o6ndef7ep45wkkjxuo7sfzkyqt7rplyph3zyd.onion",
+     "slug": "http://ea52lfk4w6dza6hmmb4o6ndef7ep45wkkjxuo7sfzkyqt7rplyph3zyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "6fadokzetvvc645625hoqftpmsp73psewqtszaim5i7li6jxllfakfid.onion",
+     "slug": "http://6fadokzetvvc645625hoqftpmsp73psewqtszaim5i7li6jxllfakfid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "zktnif5vckhmz5tyrukp5bamatbfhkxjnb23rspsanyzywcrx3bvtqad.onion",
+     "slug": "http://zktnif5vckhmz5tyrukp5bamatbfhkxjnb23rspsanyzywcrx3bvtqad.onion/",
+     "title": "BrainCipher Storage",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "6mj4yngsrfqps4zgwadukf3ruu5ga32k7tqyebaetxjb7zjmqzr3ixyd.onion",
+     "slug": "http://6mj4yngsrfqps4zgwadukf3ruu5ga32k7tqyebaetxjb7zjmqzr3ixyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "psv5ejeysrncs6ltu4pkjyazswcmw3atmxi4eg44a6luudin5ufchcqd.onion",
+     "slug": "http://psv5ejeysrncs6ltu4pkjyazswcmw3atmxi4eg44a6luudin5ufchcqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": false,
+     "fqdn": "zijgmuqjzb6dc7pofxhtaiz36qqyg35lhutybmzaz6whzgei2casjgid.onion",
+     "slug": "http://zijgmuqjzb6dc7pofxhtaiz36qqyg35lhutybmzaz6whzgei2casjgid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion",
+     "slug": "http://mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion",
+     "title": "Brain Cipher Client Area",
      "type": "Chat"
     },
     {
      "available": false,
      "enabled": true,
-     "fqdn": "6bgiv3tlbwbemjb4frsbfo2ybe72ondbh2ywrwbixttyzok4q4wg4iqd.onion",
-     "slug": "http://6bgiv3tlbwbemjb4frsbfo2ybe72ondbh2ywrwbixttyzok4q4wg4iqd.onion",
+     "fqdn": "aj3ocrawf43r6u5miezvmzh5sjtuv2rx6na3tm26fao3laobu5unfhyd.onion",
+     "slug": "http://aj3ocrawf43r6u5miezvmzh5sjtuv2rx6na3tm26fao3laobu5unfhyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion",
+     "slug": "http://emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion",
      "title": "",
      "type": "Files"
     },
@@ -15692,336 +15858,8 @@
     {
      "available": false,
      "enabled": true,
-     "fqdn": "s27k4va5sqe2h2sbw4wmbikibaz6lnwdjngl4v3qptcffsvtrdxx7yyd.onion",
-     "slug": "http://s27k4va5sqe2h2sbw4wmbikibaz6lnwdjngl4v3qptcffsvtrdxx7yyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "mwf23uiaoiyyg3jgh3diwpmcn2qgg6i7kadivsbyncycz2mw2nyuwtqd.onion",
-     "slug": "http://mwf23uiaoiyyg3jgh3diwpmcn2qgg6i7kadivsbyncycz2mw2nyuwtqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "kxlw35vctxgbmwtz6474xwtkm2kywifg4efs6ixmvgdgbgi2uaurenid.onion",
-     "slug": "http://kxlw35vctxgbmwtz6474xwtkm2kywifg4efs6ixmvgdgbgi2uaurenid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "zktnif5vckhmz5tyrukp5bamatbfhkxjnb23rspsanyzywcrx3bvtqad.onion",
-     "slug": "http://zktnif5vckhmz5tyrukp5bamatbfhkxjnb23rspsanyzywcrx3bvtqad.onion/",
-     "title": "BrainCipher Storage",
-     "type": "Files"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion",
-     "slug": "http://vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion",
-     "title": "Brain Cipher Dataleak",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "6fadokzetvvc645625hoqftpmsp73psewqtszaim5i7li6jxllfakfid.onion",
-     "slug": "http://6fadokzetvvc645625hoqftpmsp73psewqtszaim5i7li6jxllfakfid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "qvfgzg2yukem4ldat2zk6umidqbzydhf7au5ecfybp7d65av6q3jyjad.onion",
-     "slug": "http://qvfgzg2yukem4ldat2zk6umidqbzydhf7au5ecfybp7d65av6q3jyjad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion",
-     "slug": "http://emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion",
-     "slug": "http://ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "ovw7qnv4pfmah7lae42rynehsrr2v2cvrq6g3uf2nhhpasbr2u3xrwid.onion",
-     "slug": "http://ovw7qnv4pfmah7lae42rynehsrr2v2cvrq6g3uf2nhhpasbr2u3xrwid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "psv5ejeysrncs6ltu4pkjyazswcmw3atmxi4eg44a6luudin5ufchcqd.onion",
-     "slug": "http://psv5ejeysrncs6ltu4pkjyazswcmw3atmxi4eg44a6luudin5ufchcqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion",
-     "slug": "http://mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion",
-     "title": "Brain Cipher Client Area",
-     "type": "Chat"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "ea52lfk4w6dza6hmmb4o6ndef7ep45wkkjxuo7sfzkyqt7rplyph3zyd.onion",
-     "slug": "http://ea52lfk4w6dza6hmmb4o6ndef7ep45wkkjxuo7sfzkyqt7rplyph3zyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "bosgzz4d53h6tqoaidjogoiq4jaxszll6q2puiepchxhxxop6dxoozqd.onion",
-     "slug": "http://bosgzz4d53h6tqoaidjogoiq4jaxszll6q2puiepchxhxxop6dxoozqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "upiqcdsgvh6v5owteasjzyxbj2xug574dj4fctthehd7zjq7wmuxbwqd.onion",
-     "slug": "http://upiqcdsgvh6v5owteasjzyxbj2xug574dj4fctthehd7zjq7wmuxbwqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": true,
-     "enabled": false,
-     "fqdn": "zijgmuqjzb6dc7pofxhtaiz36qqyg35lhutybmzaz6whzgei2casjgid.onion",
-     "slug": "http://zijgmuqjzb6dc7pofxhtaiz36qqyg35lhutybmzaz6whzgei2casjgid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "aj3ocrawf43r6u5miezvmzh5sjtuv2rx6na3tm26fao3laobu5unfhyd.onion",
-     "slug": "http://aj3ocrawf43r6u5miezvmzh5sjtuv2rx6na3tm26fao3laobu5unfhyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "jxyphr6ipbeeusnf64sbqubpl57n7cvao3ef3zi5p64lqaggs6nydgid.onion",
-     "slug": "http://jxyphr6ipbeeusnf64sbqubpl57n7cvao3ef3zi5p64lqaggs6nydgid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "urvvoj7wlkh476p2tgntzez3nuke2ylfdkekpnkajxfz43o7jqkokeyd.onion",
-     "slug": "http://urvvoj7wlkh476p2tgntzez3nuke2ylfdkekpnkajxfz43o7jqkokeyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion",
-     "slug": "http://dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "3fg2gfwrdks46drwvejpgpak5klrflclsjjo35dxtqfk3poeez6oezad.onion",
-     "slug": "http://3fg2gfwrdks46drwvejpgpak5klrflclsjjo35dxtqfk3poeez6oezad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "3fyo6xkhdxmcudeq57jc5div4srwnmkq74kyakjehqt22ylgk5v7tlid.onion",
-     "slug": "http://3fyo6xkhdxmcudeq57jc5div4srwnmkq74kyakjehqt22ylgk5v7tlid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "sjyd42k47guvygfiyfdv5dmllytpgdzr3ioiqsuytz726is6ss67imid.onion",
-     "slug": "http://sjyd42k47guvygfiyfdv5dmllytpgdzr3ioiqsuytz726is6ss67imid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "3jbhn5gsv7yd22n7yasftjab2aystm7mw2x3cvonzipsrnxpjqufmgyd.onion",
-     "slug": "http://3jbhn5gsv7yd22n7yasftjab2aystm7mw2x3cvonzipsrnxpjqufmgyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "7dfw4p3pzo3zlcy5hzm7y43z3kfke2rhd3eudncmvknwhsqqvseadkad.onion",
-     "slug": "http://7dfw4p3pzo3zlcy5hzm7y43z3kfke2rhd3eudncmvknwhsqqvseadkad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "cjuogz6kvmozrapbw6cgf3ovfxgxe2fy3ajlgxm53w3xjve5x5sichyd.onion",
-     "slug": "http://cjuogz6kvmozrapbw6cgf3ovfxgxe2fy3ajlgxm53w3xjve5x5sichyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "gkwqyosd75hpu72jfalfo7xepdebl5p5rhorbxzfwswyg53jckg7wxad.onion",
-     "slug": "http://gkwqyosd75hpu72jfalfo7xepdebl5p5rhorbxzfwswyg53jckg7wxad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "7ept6u4u3bczpq5sagycyd2mapv47ctkehzzc3ybugs7vtjl23i52gid.onion",
-     "slug": "http://7ept6u4u3bczpq5sagycyd2mapv47ctkehzzc3ybugs7vtjl23i52gid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "n2yygycbmyeguft4n6tfokfkbvgkyzchlyn4jbpg7har6goel4eskfqd.onion",
-     "slug": "http://n2yygycbmyeguft4n6tfokfkbvgkyzchlyn4jbpg7har6goel4eskfqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "ipkxv2cccgrklc2tktzpqe6nm76mikdmvqqgauklvqvv5rl4ib3nmryd.onion",
-     "slug": "http://ipkxv2cccgrklc2tktzpqe6nm76mikdmvqqgauklvqvv5rl4ib3nmryd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "5uepaxu64o36efx2mk6mfhleq6gbjysdh7vaizrm6j55ub3wcjj7niad.onion",
-     "slug": "http://5uepaxu64o36efx2mk6mfhleq6gbjysdh7vaizrm6j55ub3wcjj7niad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
      "fqdn": "vrebntc5k7pftjbtq73sifjkgtu7navlrajyliz4sui3vxe3g47dtfyd.onion",
      "slug": "http://vrebntc5k7pftjbtq73sifjkgtu7navlrajyliz4sui3vxe3g47dtfyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion",
-     "slug": "http://hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "bwhppuwnsct2o5fakw5jxxltvn53pb37yghpnkoiukan4et2vr3sm5ad.onion",
-     "slug": "http://bwhppuwnsct2o5fakw5jxxltvn53pb37yghpnkoiukan4et2vr3sm5ad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "ao63qafejccvb2fdfn5vb7dxaeptxnyroktllnxhzh4ru3df26wivoid.onion",
-     "slug": "http://ao63qafejccvb2fdfn5vb7dxaeptxnyroktllnxhzh4ru3df26wivoid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "inzk64xcf3sm6qzkehmio7piwhkslhnab3rlviniyg7alcgsxvy7kcyd.onion",
-     "slug": "http://inzk64xcf3sm6qzkehmio7piwhkslhnab3rlviniyg7alcgsxvy7kcyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "a4vbe7yp4kluped6khuhpr5nmzshiimx2jt5j22ozriiq6ngsm3fcpyd.onion",
-     "slug": "http://a4vbe7yp4kluped6khuhpr5nmzshiimx2jt5j22ozriiq6ngsm3fcpyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "qbsikzuvwagfpuzpzdgr2il5fxvt75auivotnrkbokdl2zvdtwiyabid.onion",
-     "slug": "http://qbsikzuvwagfpuzpzdgr2il5fxvt75auivotnrkbokdl2zvdtwiyabid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "3frnhzcnlkjnw5q3tm6elzizinm2k3bmrtf2xwqjzpcxzeqwn2tv6wyd.onion",
-     "slug": "http://3frnhzcnlkjnw5q3tm6elzizinm2k3bmrtf2xwqjzpcxzeqwn2tv6wyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "wicwbblx7dkxmx3c4dndwcjldle6amkstleldls2evb4mt4vd3rwadyd.onion",
-     "slug": "http://wicwbblx7dkxmx3c4dndwcjldle6amkstleldls2evb4mt4vd3rwadyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "2fuggavyrywp56kvhdz2rlntxe37x5a7vyczurwayemb6hb4l6tij2qd.onion",
-     "slug": "http://2fuggavyrywp56kvhdz2rlntxe37x5a7vyczurwayemb6hb4l6tij2qd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "6mj4yngsrfqps4zgwadukf3ruu5ga32k7tqyebaetxjb7zjmqzr3ixyd.onion",
-     "slug": "http://6mj4yngsrfqps4zgwadukf3ruu5ga32k7tqyebaetxjb7zjmqzr3ixyd.onion",
      "title": "",
      "type": "Files"
     },
@@ -16044,16 +15882,64 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "zztabnlnggxpbeiyvpievqtxl6te4amttfobwusmgo2l3hcabfpcgyad.onion",
-     "slug": "http://zztabnlnggxpbeiyvpievqtxl6te4amttfobwusmgo2l3hcabfpcgyad.onion",
+     "fqdn": "7ept6u4u3bczpq5sagycyd2mapv47ctkehzzc3ybugs7vtjl23i52gid.onion",
+     "slug": "http://7ept6u4u3bczpq5sagycyd2mapv47ctkehzzc3ybugs7vtjl23i52gid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "ipkxv2cccgrklc2tktzpqe6nm76mikdmvqqgauklvqvv5rl4ib3nmryd.onion",
+     "slug": "http://ipkxv2cccgrklc2tktzpqe6nm76mikdmvqqgauklvqvv5rl4ib3nmryd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "p6wmotxzvg34tdmpwm4beqgrcyp5iys43snkccsahnw74la3k3xx6pad.onion",
+     "slug": "http://p6wmotxzvg34tdmpwm4beqgrcyp5iys43snkccsahnw74la3k3xx6pad.onion/",
+     "title": "BrainCipher Client Area",
+     "type": "Chat"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion",
+     "slug": "http://vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion",
+     "title": "Brain Cipher Dataleak",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "n2yygycbmyeguft4n6tfokfkbvgkyzchlyn4jbpg7har6goel4eskfqd.onion",
+     "slug": "http://n2yygycbmyeguft4n6tfokfkbvgkyzchlyn4jbpg7har6goel4eskfqd.onion",
      "title": "",
      "type": "Files"
     },
     {
      "available": true,
      "enabled": true,
-     "fqdn": "wj3zzsij5cojh3lg4r7uadchcrspb573xt7c3yops47vldgie7v2lcid.onion",
-     "slug": "http://wj3zzsij5cojh3lg4r7uadchcrspb573xt7c3yops47vldgie7v2lcid.onion",
+     "fqdn": "3fyo6xkhdxmcudeq57jc5div4srwnmkq74kyakjehqt22ylgk5v7tlid.onion",
+     "slug": "http://3fyo6xkhdxmcudeq57jc5div4srwnmkq74kyakjehqt22ylgk5v7tlid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "7dfw4p3pzo3zlcy5hzm7y43z3kfke2rhd3eudncmvknwhsqqvseadkad.onion",
+     "slug": "http://7dfw4p3pzo3zlcy5hzm7y43z3kfke2rhd3eudncmvknwhsqqvseadkad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "3frnhzcnlkjnw5q3tm6elzizinm2k3bmrtf2xwqjzpcxzeqwn2tv6wyd.onion",
+     "slug": "http://3frnhzcnlkjnw5q3tm6elzizinm2k3bmrtf2xwqjzpcxzeqwn2tv6wyd.onion",
      "title": "",
      "type": "Files"
     },
@@ -16062,6 +15948,14 @@
      "enabled": true,
      "fqdn": "mvss3t5u4osxamyl4buxthr3cop6ckc3h7m4gakklixmfydtn3klwdyd.onion",
      "slug": "http://mvss3t5u4osxamyl4buxthr3cop6ckc3h7m4gakklixmfydtn3klwdyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "a4vbe7yp4kluped6khuhpr5nmzshiimx2jt5j22ozriiq6ngsm3fcpyd.onion",
+     "slug": "http://a4vbe7yp4kluped6khuhpr5nmzshiimx2jt5j22ozriiq6ngsm3fcpyd.onion",
      "title": "",
      "type": "Files"
     },
@@ -16076,8 +15970,256 @@
     {
      "available": false,
      "enabled": false,
+     "fqdn": "zztabnlnggxpbeiyvpievqtxl6te4amttfobwusmgo2l3hcabfpcgyad.onion",
+     "slug": "http://zztabnlnggxpbeiyvpievqtxl6te4amttfobwusmgo2l3hcabfpcgyad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "urvvoj7wlkh476p2tgntzez3nuke2ylfdkekpnkajxfz43o7jqkokeyd.onion",
+     "slug": "http://urvvoj7wlkh476p2tgntzez3nuke2ylfdkekpnkajxfz43o7jqkokeyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "gkwqyosd75hpu72jfalfo7xepdebl5p5rhorbxzfwswyg53jckg7wxad.onion",
+     "slug": "http://gkwqyosd75hpu72jfalfo7xepdebl5p5rhorbxzfwswyg53jckg7wxad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion",
+     "slug": "http://hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion",
+     "slug": "http://ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "kxlw35vctxgbmwtz6474xwtkm2kywifg4efs6ixmvgdgbgi2uaurenid.onion",
+     "slug": "http://kxlw35vctxgbmwtz6474xwtkm2kywifg4efs6ixmvgdgbgi2uaurenid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "ao63qafejccvb2fdfn5vb7dxaeptxnyroktllnxhzh4ru3df26wivoid.onion",
+     "slug": "http://ao63qafejccvb2fdfn5vb7dxaeptxnyroktllnxhzh4ru3df26wivoid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "ovw7qnv4pfmah7lae42rynehsrr2v2cvrq6g3uf2nhhpasbr2u3xrwid.onion",
+     "slug": "http://ovw7qnv4pfmah7lae42rynehsrr2v2cvrq6g3uf2nhhpasbr2u3xrwid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "jxyphr6ipbeeusnf64sbqubpl57n7cvao3ef3zi5p64lqaggs6nydgid.onion",
+     "slug": "http://jxyphr6ipbeeusnf64sbqubpl57n7cvao3ef3zi5p64lqaggs6nydgid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
      "fqdn": "x3nb7qcygpem2j5xzstyzdtgzofzkwkx4eko3ug4r73i6uhcgvyffjyd.onion",
      "slug": "http://x3nb7qcygpem2j5xzstyzdtgzofzkwkx4eko3ug4r73i6uhcgvyffjyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "3fg2gfwrdks46drwvejpgpak5klrflclsjjo35dxtqfk3poeez6oezad.onion",
+     "slug": "http://3fg2gfwrdks46drwvejpgpak5klrflclsjjo35dxtqfk3poeez6oezad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "mwf23uiaoiyyg3jgh3diwpmcn2qgg6i7kadivsbyncycz2mw2nyuwtqd.onion",
+     "slug": "http://mwf23uiaoiyyg3jgh3diwpmcn2qgg6i7kadivsbyncycz2mw2nyuwtqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "upiqcdsgvh6v5owteasjzyxbj2xug574dj4fctthehd7zjq7wmuxbwqd.onion",
+     "slug": "http://upiqcdsgvh6v5owteasjzyxbj2xug574dj4fctthehd7zjq7wmuxbwqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "3jbhn5gsv7yd22n7yasftjab2aystm7mw2x3cvonzipsrnxpjqufmgyd.onion",
+     "slug": "http://3jbhn5gsv7yd22n7yasftjab2aystm7mw2x3cvonzipsrnxpjqufmgyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "inzk64xcf3sm6qzkehmio7piwhkslhnab3rlviniyg7alcgsxvy7kcyd.onion",
+     "slug": "http://inzk64xcf3sm6qzkehmio7piwhkslhnab3rlviniyg7alcgsxvy7kcyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "pcmhzcqprvp3zyiez5tphrjzjqiydaod76idk6k66usmdyvdcb72l4id.onion",
+     "slug": "http://pcmhzcqprvp3zyiez5tphrjzjqiydaod76idk6k66usmdyvdcb72l4id.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "cjuogz6kvmozrapbw6cgf3ovfxgxe2fy3ajlgxm53w3xjve5x5sichyd.onion",
+     "slug": "http://cjuogz6kvmozrapbw6cgf3ovfxgxe2fy3ajlgxm53w3xjve5x5sichyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "bosgzz4d53h6tqoaidjogoiq4jaxszll6q2puiepchxhxxop6dxoozqd.onion",
+     "slug": "http://bosgzz4d53h6tqoaidjogoiq4jaxszll6q2puiepchxhxxop6dxoozqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "6bgiv3tlbwbemjb4frsbfo2ybe72ondbh2ywrwbixttyzok4q4wg4iqd.onion",
+     "slug": "http://6bgiv3tlbwbemjb4frsbfo2ybe72ondbh2ywrwbixttyzok4q4wg4iqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "nk7fbgelplcftvv36cmaeal5dbwszvgv3aeutunpjdwwzx7yxariv2yd.onion",
+     "slug": "http://nk7fbgelplcftvv36cmaeal5dbwszvgv3aeutunpjdwwzx7yxariv2yd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion",
+     "slug": "http://mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "alkkq3vhb7epl3jh6qzutj2vyyfdgvs2nukw5hwdsijl5la3jrinrryd.onion",
+     "slug": "http://alkkq3vhb7epl3jh6qzutj2vyyfdgvs2nukw5hwdsijl5la3jrinrryd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion",
+     "slug": "http://nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "77nrxelcwh47yikvpaz2rvtsten4sen2elybo5r5st6wlxsbitv255qd.onion",
+     "slug": "http://77nrxelcwh47yikvpaz2rvtsten4sen2elybo5r5st6wlxsbitv255qd.onion/",
+     "title": "BrainCipher Client Area",
+     "type": "Chat"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "7n4vqiaqxenaqy4t47ayqvurbmg6vfg2ir7iobwjazwizjncwyt7jhad.onion",
+     "slug": "http://7n4vqiaqxenaqy4t47ayqvurbmg6vfg2ir7iobwjazwizjncwyt7jhad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "4ldgw2wuidqu5ef3rzx4byonf3y7rdnh43jiw2z4sbtjiwic6gkov7yd.onion",
+     "slug": "http://4ldgw2wuidqu5ef3rzx4byonf3y7rdnh43jiw2z4sbtjiwic6gkov7yd.onion/",
+     "title": "Not Found",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": false,
+     "fqdn": "6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion",
+     "slug": "http://6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd.onion",
+     "slug": "http://brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd.onion/",
+     "title": "BrainCipher Client Area",
+     "type": "Chat"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "zfpcqpp6kfe5wl72b2cfb5qbp4kkzi4oj6if4r226idr3efvtocgd6id.onion",
+     "slug": "http://zfpcqpp6kfe5wl72b2cfb5qbp4kkzi4oj6if4r226idr3efvtocgd6id.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion",
+     "slug": "http://rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "guonv3yxlb5t7mptz2cwxsqrsnmsocrufkz3z3nvuv45h66submxe4yd.onion",
+     "slug": "http://guonv3yxlb5t7mptz2cwxsqrsnmsocrufkz3z3nvuv45h66submxe4yd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "5uepaxu64o36efx2mk6mfhleq6gbjysdh7vaizrm6j55ub3wcjj7niad.onion",
+     "slug": "http://5uepaxu64o36efx2mk6mfhleq6gbjysdh7vaizrm6j55ub3wcjj7niad.onion",
      "title": "",
      "type": "Files"
     }
@@ -16151,17 +16293,17 @@
     {
      "available": true,
      "enabled": true,
-     "fqdn": "krybieodq754vlwufrsuxaswxb5zpxyibaawmed2jaduoz2e5m56hmid.onion",
-     "slug": "http://krybieodq754vlwufrsuxaswxb5zpxyibaawmed2jaduoz2e5m56hmid.onion",
+     "fqdn": "krybitx3fh5krdnhegyp2ob3lhizsaiadturtio3ginf7it5gsdgu2yd.onion",
+     "slug": "http://krybitx3fh5krdnhegyp2ob3lhizsaiadturtio3ginf7it5gsdgu2yd.onion",
      "title": "",
      "type": "DLS"
     },
     {
-     "available": false,
-     "enabled": false,
-     "fqdn": "krybivdln3oc3twbin4budgznzq7dmcolldnsx455lspxxe23b56y5qd.onion",
-     "slug": "http://krybivdln3oc3twbin4budgznzq7dmcolldnsx455lspxxe23b56y5qd.onion",
-     "title": "KRYBit | Leaks",
+     "available": true,
+     "enabled": true,
+     "fqdn": "krybieodq754vlwufrsuxaswxb5zpxyibaawmed2jaduoz2e5m56hmid.onion",
+     "slug": "http://krybieodq754vlwufrsuxaswxb5zpxyibaawmed2jaduoz2e5m56hmid.onion",
+     "title": "",
      "type": "DLS"
     },
     {
@@ -16169,14 +16311,6 @@
      "enabled": true,
      "fqdn": "krybitxdpxohsmjooeb3gbgpmdddreh6mnflzac6bnezz74b7yje67yd.onion",
      "slug": "http://krybitxdpxohsmjooeb3gbgpmdddreh6mnflzac6bnezz74b7yje67yd.onion",
-     "title": "",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "krybitqsdzwmhnitvwuhvsntfgf2wrhxveyxroxpc44c6gkft2cqldyd.",
-     "slug": "http://krybitqsdzwmhnitvwuhvsntfgf2wrhxveyxroxpc44c6gkft2cqldyd",
      "title": "",
      "type": "DLS"
     },
@@ -16189,11 +16323,19 @@
      "type": "DLS"
     },
     {
-     "available": true,
-     "enabled": true,
-     "fqdn": "krybitx3fh5krdnhegyp2ob3lhizsaiadturtio3ginf7it5gsdgu2yd.onion",
-     "slug": "http://krybitx3fh5krdnhegyp2ob3lhizsaiadturtio3ginf7it5gsdgu2yd.onion",
+     "available": false,
+     "enabled": false,
+     "fqdn": "krybitqsdzwmhnitvwuhvsntfgf2wrhxveyxroxpc44c6gkft2cqldyd.",
+     "slug": "http://krybitqsdzwmhnitvwuhvsntfgf2wrhxveyxroxpc44c6gkft2cqldyd",
      "title": "",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "krybivdln3oc3twbin4budgznzq7dmcolldnsx455lspxxe23b56y5qd.onion",
+     "slug": "http://krybivdln3oc3twbin4budgznzq7dmcolldnsx455lspxxe23b56y5qd.onion",
+     "title": "KRYBit | Leaks",
      "type": "DLS"
     }
    ],
@@ -16208,19 +16350,19 @@
    "description": "SafePay emerged in September 2024 as a rapidly growing ransomware operation that explicitly disavows the RaaS model and manages all operations internally, claiming over 300 victims worldwide by mid-2025 with a high-profile early attack against UK telematics firm Microlise stealing 1.2 TB of data.",
    "locations": [
     {
-     "available": false,
-     "enabled": false,
-     "fqdn": "nz4z6ruzcekriti5cjjiiylzvrmysyqwibxztk6voem4trtx7gstpjid.onion",
-     "slug": "http://nz4z6ruzcekriti5cjjiiylzvrmysyqwibxztk6voem4trtx7gstpjid.onion",
-     "title": "SAFEPAY",
-     "type": "DLS"
-    },
-    {
      "available": true,
      "enabled": true,
      "fqdn": "safepaypfxntwixwjrlcscft433ggemlhgkkdupi2ynhtcmvdgubmoyd.onion",
      "slug": "http://safepaypfxntwixwjrlcscft433ggemlhgkkdupi2ynhtcmvdgubmoyd.onion",
      "title": "SafePay Blog",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "cqkrkmmivhakl3fwgxscurduu3znmroablt7jskxszkctixyseij5gad.onion",
+     "slug": "http://cqkrkmmivhakl3fwgxscurduu3znmroablt7jskxszkctixyseij5gad.onion",
+     "title": "SAFEPAY",
      "type": "DLS"
     },
     {
@@ -16242,8 +16384,8 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "cqkrkmmivhakl3fwgxscurduu3znmroablt7jskxszkctixyseij5gad.onion",
-     "slug": "http://cqkrkmmivhakl3fwgxscurduu3znmroablt7jskxszkctixyseij5gad.onion",
+     "fqdn": "nz4z6ruzcekriti5cjjiiylzvrmysyqwibxztk6voem4trtx7gstpjid.onion",
+     "slug": "http://nz4z6ruzcekriti5cjjiiylzvrmysyqwibxztk6voem4trtx7gstpjid.onion",
      "title": "SAFEPAY",
      "type": "DLS"
     }
@@ -17148,12 +17290,12 @@
      "type": "Files"
     },
     {
-     "available": true,
-     "enabled": true,
-     "fqdn": "eazk7las3xsvsyxgww3jgzammqjevso2ydnmlopdhl3u2muyrmmilrqd.onion",
-     "slug": "http://eazk7las3xsvsyxgww3jgzammqjevso2ydnmlopdhl3u2muyrmmilrqd.onion",
-     "title": "Booba Chat",
-     "type": "Chat"
+     "available": false,
+     "enabled": false,
+     "fqdn": "d77tnb4bkmj3e366msrzllnwsi2t5e54e4yqh7zm7y5hlfwugnwzswad.onion",
+     "slug": "http://d77tnb4bkmj3e366msrzllnwsi2t5e54e4yqh7zm7y5hlfwugnwzswad.onion",
+     "title": "Booba Storage",
+     "type": "Files"
     },
     {
      "available": true,
@@ -17164,12 +17306,12 @@
      "type": "DLS"
     },
     {
-     "available": false,
-     "enabled": false,
-     "fqdn": "d77tnb4bkmj3e366msrzllnwsi2t5e54e4yqh7zm7y5hlfwugnwzswad.onion",
-     "slug": "http://d77tnb4bkmj3e366msrzllnwsi2t5e54e4yqh7zm7y5hlfwugnwzswad.onion",
-     "title": "Booba Storage",
-     "type": "Files"
+     "available": true,
+     "enabled": true,
+     "fqdn": "eazk7las3xsvsyxgww3jgzammqjevso2ydnmlopdhl3u2muyrmmilrqd.onion",
+     "slug": "http://eazk7las3xsvsyxgww3jgzammqjevso2ydnmlopdhl3u2muyrmmilrqd.onion",
+     "title": "Booba Chat",
+     "type": "Chat"
     }
    ],
    "name": "Booba Project",
@@ -17212,70 +17354,6 @@
     {
      "available": false,
      "enabled": true,
-     "fqdn": "6dgi54prfmpuuolutr4hl3akasxbx4o34g5y2bj4blrvzzkjemhxenad.onion",
-     "slug": "http://6dgi54prfmpuuolutr4hl3akasxbx4o34g5y2bj4blrvzzkjemhxenad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "73h3lxn24kuayyfkn4t6ij7e67jklo24vqzqdhpts3ygmim7hu6u6aid.onion",
-     "slug": "http://73h3lxn24kuayyfkn4t6ij7e67jklo24vqzqdhpts3ygmim7hu6u6aid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "xjhmtitnrdrgzw4vmsghirdoo2fk35a3tzj4enlmah4pvehdspydsiyd.onion",
-     "slug": "http://xjhmtitnrdrgzw4vmsghirdoo2fk35a3tzj4enlmah4pvehdspydsiyd.onion",
-     "title": "DragonForce | Blog",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "3pktcrcbmssvrnwe5skburdwe2h3v6ibdnn5kbjqihsg6eu6s6b7ryqd.onion",
-     "slug": "http://3pktcrcbmssvrnwe5skburdwe2h3v6ibdnn5kbjqihsg6eu6s6b7ryqd.onion",
-     "title": "DragonForce | Migration completed",
-     "type": "Chat"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "2yczff6zyiey3gkgl5anwejktdp73abxbzbnvwobmrwkwgf3hudpyvyd.onion",
-     "slug": "http://2yczff6zyiey3gkgl5anwejktdp73abxbzbnvwobmrwkwgf3hudpyvyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "zsglo7t7osxyk3vcl7zxzup7hs4ir52sntteymmw63zvoxzcqytlw7qd.onion",
-     "slug": "http://zsglo7t7osxyk3vcl7zxzup7hs4ir52sntteymmw63zvoxzcqytlw7qd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "z3wqggtxft7id3ibr7srivv5gjof5fwg76slewnzwwakjuf3nlhukdid.onion",
-     "slug": "http://z3wqggtxft7id3ibr7srivv5gjof5fwg76slewnzwwakjuf3nlhukdid.onion/blog",
-     "title": "DragonForce | Migration completed",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "eogeko3sdn66gb7vjpwpmlmmmzfx7umtwaugpf5l6tb5jveolfydnuad.onion",
-     "slug": "http://eogeko3sdn66gb7vjpwpmlmmmzfx7umtwaugpf5l6tb5jveolfydnuad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
      "fqdn": "3ro23rujyigqrlrwk3e4keh3a3i6ntgrm3f42tbiqtf7vke47c6a6ayd.onion",
      "slug": "http://3ro23rujyigqrlrwk3e4keh3a3i6ntgrm3f42tbiqtf7vke47c6a6ayd.onion",
      "title": "",
@@ -17292,8 +17370,8 @@
     {
      "available": false,
      "enabled": true,
-     "fqdn": "guestuctexqqaoxuahuydfa6ovxuhtng66pgyr5gqcrsi7qgchpkad.onion",
-     "slug": "http://guestuctexqqaoxuahuydfa6ovxuhtng66pgyr5gqcrsi7qgchpkad.onion",
+     "fqdn": "zsglo7t7osxyk3vcl7zxzup7hs4ir52sntteymmw63zvoxzcqytlw7qd.onion",
+     "slug": "http://zsglo7t7osxyk3vcl7zxzup7hs4ir52sntteymmw63zvoxzcqytlw7qd.onion",
      "title": "",
      "type": "Files"
     },
@@ -17308,8 +17386,24 @@
     {
      "available": false,
      "enabled": true,
-     "fqdn": "nwtetzmrqhxieetg5lvth7szzvg35gfrqt23ly46vku56oo7pkueswyd.onion",
-     "slug": "http://nwtetzmrqhxieetg5lvth7szzvg35gfrqt23ly46vku56oo7pkueswyd.onion",
+     "fqdn": "2yczff6zyiey3gkgl5anwejktdp73abxbzbnvwobmrwkwgf3hudpyvyd.onion",
+     "slug": "http://2yczff6zyiey3gkgl5anwejktdp73abxbzbnvwobmrwkwgf3hudpyvyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "guestuctexqqaoxuahuydfa6ovxuhtng66pgyr5gqcrsi7qgchpkad.onion",
+     "slug": "http://guestuctexqqaoxuahuydfa6ovxuhtng66pgyr5gqcrsi7qgchpkad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "eogeko3sdn66gb7vjpwpmlmmmzfx7umtwaugpf5l6tb5jveolfydnuad.onion",
+     "slug": "http://eogeko3sdn66gb7vjpwpmlmmmzfx7umtwaugpf5l6tb5jveolfydnuad.onion",
      "title": "",
      "type": "Files"
     },
@@ -17347,6 +17441,38 @@
     },
     {
      "available": false,
+     "enabled": true,
+     "fqdn": "6dgi54prfmpuuolutr4hl3akasxbx4o34g5y2bj4blrvzzkjemhxenad.onion",
+     "slug": "http://6dgi54prfmpuuolutr4hl3akasxbx4o34g5y2bj4blrvzzkjemhxenad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "z3wqggtxft7id3ibr7srivv5gjof5fwg76slewnzwwakjuf3nlhukdid.onion",
+     "slug": "http://z3wqggtxft7id3ibr7srivv5gjof5fwg76slewnzwwakjuf3nlhukdid.onion/blog",
+     "title": "DragonForce | Migration completed",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "3pktcrcbmssvrnwe5skburdwe2h3v6ibdnn5kbjqihsg6eu6s6b7ryqd.onion",
+     "slug": "http://3pktcrcbmssvrnwe5skburdwe2h3v6ibdnn5kbjqihsg6eu6s6b7ryqd.onion",
+     "title": "DragonForce | Migration completed",
+     "type": "Chat"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "xjhmtitnrdrgzw4vmsghirdoo2fk35a3tzj4enlmah4pvehdspydsiyd.onion",
+     "slug": "http://xjhmtitnrdrgzw4vmsghirdoo2fk35a3tzj4enlmah4pvehdspydsiyd.onion",
+     "title": "DragonForce | Blog",
+     "type": "DLS"
+    },
+    {
+     "available": false,
      "enabled": false,
      "fqdn": "2q2spejlgz2x5haqe3ygclxj6jwlylgj5rg4jgwax6ub2fbpct27ibyd.onion",
      "slug": "http://2q2spejlgz2x5haqe3ygclxj6jwlylgj5rg4jgwax6ub2fbpct27ibyd.onion",
@@ -17358,6 +17484,22 @@
      "enabled": true,
      "fqdn": "ewrxgpvv7wsrqq7itfwg5jr7lkc6zzknndmru5su2ugrowxo3wwy5yad.onion",
      "slug": "http://ewrxgpvv7wsrqq7itfwg5jr7lkc6zzknndmru5su2ugrowxo3wwy5yad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "nwtetzmrqhxieetg5lvth7szzvg35gfrqt23ly46vku56oo7pkueswyd.onion",
+     "slug": "http://nwtetzmrqhxieetg5lvth7szzvg35gfrqt23ly46vku56oo7pkueswyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "73h3lxn24kuayyfkn4t6ij7e67jklo24vqzqdhpts3ygmim7hu6u6aid.onion",
+     "slug": "http://73h3lxn24kuayyfkn4t6ij7e67jklo24vqzqdhpts3ygmim7hu6u6aid.onion",
      "title": "",
      "type": "Files"
     }
@@ -17710,17 +17852,9 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "espeonsh2drryv4bsonur5ud7d6gooho2mvktqdmakdpoxkwwersinid.onion",
-     "slug": "http://espeonsh2drryv4bsonur5ud7d6gooho2mvktqdmakdpoxkwwersinid.onion",
-     "title": "DDOS Protection",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "shnyhntww34phqoa6dcgnvps2yu7dlwzmy5lkvejwjdo6z7bmgshzayd.onion",
-     "slug": "http://shnyhntww34phqoa6dcgnvps2yu7dlwzmy5lkvejwjdo6z7bmgshzayd.onion",
-     "title": "SH",
+     "fqdn": "shinypogk4jjniry5qi7247tznop6mxdrdte2k6pdu5cyo43vdzmrwid.onion",
+     "slug": "http://shinypogk4jjniry5qi7247tznop6mxdrdte2k6pdu5cyo43vdzmrwid.onion",
+     "title": "Loading http://shnyhntww34phqoa6dcgnvps2yu7dlwzmy5lkvejwjdo6z7bmgshzayd.onion/",
      "type": "DLS"
     },
     {
@@ -17734,34 +17868,18 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "176.120.22.24",
-     "slug": "http://176.120.22.24",
-     "title": "// SH",
-     "type": "Files"
+     "fqdn": "shnyhntww34phqoa6dcgnvps2yu7dlwzmy5lkvejwjdo6z7bmgshzayd.onion",
+     "slug": "http://shnyhntww34phqoa6dcgnvps2yu7dlwzmy5lkvejwjdo6z7bmgshzayd.onion",
+     "title": "SH",
+     "type": "DLS"
     },
     {
-     "available": true,
+     "available": false,
      "enabled": true,
      "fqdn": "91.202.233.104",
      "slug": "http://91.202.233.104",
      "title": "// SH",
      "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "91.215.85.103",
-     "slug": "http://91.215.85.103",
-     "title": "// SH",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "shinypogk4jjniry5qi7247tznop6mxdrdte2k6pdu5cyo43vdzmrwid.onion",
-     "slug": "http://shinypogk4jjniry5qi7247tznop6mxdrdte2k6pdu5cyo43vdzmrwid.onion",
-     "title": "Loading http://shnyhntww34phqoa6dcgnvps2yu7dlwzmy5lkvejwjdo6z7bmgshzayd.onion/",
-     "type": "DLS"
     },
     {
      "available": false,
@@ -17772,11 +17890,35 @@
      "type": "DLS"
     },
     {
+     "available": false,
+     "enabled": true,
+     "fqdn": "91.215.85.103",
+     "slug": "http://91.215.85.103",
+     "title": "// SH",
+     "type": "Files"
+    },
+    {
      "available": true,
      "enabled": true,
      "fqdn": "breachforums.hn",
      "slug": "https://breachforums.hn/",
      "title": "This Domain Has Been Seized",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "176.120.22.24",
+     "slug": "http://176.120.22.24",
+     "title": "// SH",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "espeonsh2drryv4bsonur5ud7d6gooho2mvktqdmakdpoxkwwersinid.onion",
+     "slug": "http://espeonsh2drryv4bsonur5ud7d6gooho2mvktqdmakdpoxkwwersinid.onion",
+     "title": "DDOS Protection",
      "type": "DLS"
     }
    ],
@@ -17863,19 +18005,19 @@
    "description": "GLOBAL GROUP is a ransomware-as-a-service operation that emerged in June 2025, reportedly launched by a known Russian-speaking threat actor, featuring AI-driven ransom negotiation and a mobile control panel for affiliates, targeting healthcare, oil and gas, industrial engineering, and automotive sectors.",
    "locations": [
     {
-     "available": false,
-     "enabled": false,
-     "fqdn": "vg6xwkmfyirv3l6qtqus7jykcuvgx6imegb73hqny2avxccnmqt5m2id.onion",
-     "slug": "http://vg6xwkmfyirv3l6qtqus7jykcuvgx6imegb73hqny2avxccnmqt5m2id.onion",
-     "title": "GLOBAL | Blog",
-     "type": "DLS"
-    },
-    {
      "available": true,
      "enabled": true,
      "fqdn": "globalrbweyhxxa5b65bjjsm5bfuqfs5ydizefupqcminoedzn6o2sqd.onion",
      "slug": "http://globalrbweyhxxa5b65bjjsm5bfuqfs5ydizefupqcminoedzn6o2sqd.onion",
      "title": "",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "vg6xwkmfyirv3l6qtqus7jykcuvgx6imegb73hqny2avxccnmqt5m2id.onion",
+     "slug": "http://vg6xwkmfyirv3l6qtqus7jykcuvgx6imegb73hqny2avxccnmqt5m2id.onion",
+     "title": "GLOBAL | Blog",
      "type": "DLS"
     },
     {
@@ -17916,14 +18058,6 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "b2ykcy2gcug4gnccm6hnrb5xapnresmyjjqgvhafaypppwgo4feixwyd.onion",
-     "slug": "http://b2ykcy2gcug4gnccm6hnrb5xapnresmyjjqgvhafaypppwgo4feixwyd.onion",
-     "title": "BlackShrantac",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": false,
      "fqdn": "shrantacpxim7z6m6pnszi52bb2tp23sntby3hklt36rezdja7bdjsyd.onion",
      "slug": "http://shrantacpxim7z6m6pnszi52bb2tp23sntby3hklt36rezdja7bdjsyd.onion",
      "title": "BlackShrantac",
@@ -17935,6 +18069,14 @@
      "fqdn": "jvkpexgkuaw5toiph7fbgucycvnafaqmfvakymfh5pdxepvahw3xryqd.onion",
      "slug": "http://jvkpexgkuaw5toiph7fbgucycvnafaqmfvakymfh5pdxepvahw3xryqd.onion",
      "title": "Black Shrantac",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "b2ykcy2gcug4gnccm6hnrb5xapnresmyjjqgvhafaypppwgo4feixwyd.onion",
+     "slug": "http://b2ykcy2gcug4gnccm6hnrb5xapnresmyjjqgvhafaypppwgo4feixwyd.onion",
+     "title": "BlackShrantac",
      "type": "DLS"
     }
    ],
@@ -17959,17 +18101,17 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "ekbgzchl6x2ias37.onion",
-     "slug": "http://ekbgzchl6x2ias37.onion",
-     "title": "",
+     "fqdn": "toznnag5o3ambca56s2yacteu7q7x2avrfherzmz4nmujrjuib4iusad.onion",
+     "slug": "http://toznnag5o3ambca56s2yacteu7q7x2avrfherzmz4nmujrjuib4iusad.onion",
+     "title": "TORRENT | CL0P^_- LEAKS",
      "type": "DLS"
     },
     {
      "available": false,
      "enabled": false,
-     "fqdn": "toznnag5o3ambca56s2yacteu7q7x2avrfherzmz4nmujrjuib4iusad.onion",
-     "slug": "http://toznnag5o3ambca56s2yacteu7q7x2avrfherzmz4nmujrjuib4iusad.onion",
-     "title": "TORRENT | CL0P^_- LEAKS",
+     "fqdn": "ekbgzchl6x2ias37.onion",
+     "slug": "http://ekbgzchl6x2ias37.onion",
+     "title": "",
      "type": "DLS"
     },
     {
@@ -18228,7 +18370,7 @@
    "description": "A former Conti team\naka Chatty Spider and UNC3753",
    "locations": [
     {
-     "available": false,
+     "available": true,
      "enabled": true,
      "fqdn": "business-data-leaks.com",
      "slug": "https://business-data-leaks.com/about",
@@ -18341,11 +18483,11 @@
    "description": "NightSpire is a ransomware group that first emerged in March 2025 and rapidly claimed over 250 victims across retail, manufacturing, healthcare, finance, and education sectors in the US, France, India, Taiwan, and Japan, using aggressive double-extortion with ransom deadlines as short as two days.",
    "locations": [
     {
-     "available": true,
-     "enabled": true,
-     "fqdn": "nspirep7orjq73k2x2fwh2mxgh74vm2now6cdbnnxjk2f5wn34bmdxad.onion",
-     "slug": "http://nspirep7orjq73k2x2fwh2mxgh74vm2now6cdbnnxjk2f5wn34bmdxad.onion/database",
-     "title": "RaaS Service Started",
+     "available": false,
+     "enabled": false,
+     "fqdn": "a2lyiiaq4n74tlgz4fk3ft4akolapfrzk772dk24iq32cznjsmzpanqd.onion",
+     "slug": "http://a2lyiiaq4n74tlgz4fk3ft4akolapfrzk772dk24iq32cznjsmzpanqd.onion",
+     "title": "NightSpire",
      "type": "DLS"
     },
     {
@@ -18374,18 +18516,18 @@
     },
     {
      "available": false,
-     "enabled": true,
-     "fqdn": "a2lyiiaq4n74tlgz4fk3ft4akolapfrzk772dk24iq32cznjsmzpanqd.onion",
-     "slug": "http://a2lyiiaq4n74tlgz4fk3ft4akolapfrzk772dk24iq32cznjsmzpanqd.onion",
-     "title": "NightSpire",
-     "type": "DLS"
-    },
-    {
-     "available": false,
      "enabled": false,
      "fqdn": "nspireyzmvapgiwgtuoznlafqvlyz7ey6himtgn5bdvdcowfyto3yryd.onion",
      "slug": "http://nspireyzmvapgiwgtuoznlafqvlyz7ey6himtgn5bdvdcowfyto3yryd.onion/database",
      "title": "NightSpire",
+     "type": "DLS"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "nspirep7orjq73k2x2fwh2mxgh74vm2now6cdbnnxjk2f5wn34bmdxad.onion",
+     "slug": "http://nspirep7orjq73k2x2fwh2mxgh74vm2now6cdbnnxjk2f5wn34bmdxad.onion/database",
+     "title": "RaaS Service Started",
      "type": "DLS"
     }
    ],
@@ -18691,17 +18833,17 @@
     {
      "available": true,
      "enabled": true,
-     "fqdn": "deadblogdbdu5wprek7wa2o4ce7rnt6u6ntqeud3hzjjcveosgpsqqqd.onion",
-     "slug": "http://deadblogdbdu5wprek7wa2o4ce7rnt6u6ntqeud3hzjjcveosgpsqqqd.onion",
-     "title": "Deadlock - Blog",
+     "fqdn": "deadlock.liveblog365.com",
+     "slug": "https://deadlock.liveblog365.com/",
+     "title": "DNS Resolution Error - Domain Not Found, Or Domain not added to hosting account",
      "type": "DLS"
     },
     {
      "available": true,
      "enabled": true,
-     "fqdn": "deadlock.liveblog365.com",
-     "slug": "https://deadlock.liveblog365.com/",
-     "title": "DNS Resolution Error - Domain Not Found, Or Domain not added to hosting account",
+     "fqdn": "deadblogdbdu5wprek7wa2o4ce7rnt6u6ntqeud3hzjjcveosgpsqqqd.onion",
+     "slug": "http://deadblogdbdu5wprek7wa2o4ce7rnt6u6ntqeud3hzjjcveosgpsqqqd.onion",
+     "title": "Deadlock - Blog",
      "type": "DLS"
     }
    ],
@@ -18715,6 +18857,70 @@
    "altname": "bashe",
    "description": "A new ransomware group is said to have emerged in mid-April 2024, under the name 'APT73.' It's worth noting that the group reportedly self-proclaimed as an APT, which stands for 'Advanced Persistent Threat' in the cybersecurity field.<br> <br> According to research, much of the available information about the aforementioned group came from another ransomware group known as LockBit.<BR>Source: https://github.com/crocodyli/ThreatActors-TTPs",
    "locations": [
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "eraleignews.com",
+     "slug": "http://eraleignews.com",
+     "title": "APT73",
+     "type": "DLS"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "bashe4aec32kr6zbifwd5x6xgjsmhg4tbowrbx4pneqhc5mqooyifpid.onion",
+     "slug": "http://bashe4aec32kr6zbifwd5x6xgjsmhg4tbowrbx4pneqhc5mqooyifpid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "bashex7mokreyoxl6wlswxl4foi7okgs7or7aergnuiockuoq35yt3ad.onion",
+     "slug": "http://bashex7mokreyoxl6wlswxl4foi7okgs7or7aergnuiockuoq35yt3ad.onion",
+     "title": "BASHE",
+     "type": "DLS"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "bashete63b3gcijfofpw6fmn3rwnmyi5aclp55n6awcfbexivexbhyad.onion",
+     "slug": "http://bashete63b3gcijfofpw6fmn3rwnmyi5aclp55n6awcfbexivexbhyad.onion",
+     "title": "BASHE",
+     "type": "DLS"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "basherykagbxoaiaxkgqhmhd5gbmedwb3di4ig3ouovziagosv4n77qd.onion",
+     "slug": "http://basherykagbxoaiaxkgqhmhd5gbmedwb3di4ig3ouovziagosv4n77qd.onion",
+     "title": "BASHE",
+     "type": "DLS"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "basheqtvzqwz4vp6ks5lm2ocq7i6tozqgf6vjcasj4ezmsy4bkpshhyd.onion",
+     "slug": "http://basheqtvzqwz4vp6ks5lm2ocq7i6tozqgf6vjcasj4ezmsy4bkpshhyd.onion",
+     "title": "BASHE",
+     "type": "DLS"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "basherq53eniermxovo3bkduw5qqq5bkqcml3qictfmamgvmzovykyqd.onion",
+     "slug": "http://basherq53eniermxovo3bkduw5qqq5bkqcml3qictfmamgvmzovykyqd.onion/",
+     "title": "BASHE",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "qcgv5tfer4f46ns6ohh72zeyyh5uavoiybypzpt3lmwk5ecyqykptgqd.onion",
+     "slug": "http://qcgv5tfer4f46ns6ohh72zeyyh5uavoiybypzpt3lmwk5ecyqykptgqd.onion",
+     "title": "",
+     "type": "DLS"
+    },
     {
      "available": false,
      "enabled": false,
@@ -18734,74 +18940,10 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "eraleignews.com",
-     "slug": "http://eraleignews.com",
-     "title": "APT73",
-     "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": false,
      "fqdn": "apt73grpjgjwykrenq7vnjejue76vosdzptdvmonv7vyqnsyokrw57ad.onion",
      "slug": "http://apt73grpjgjwykrenq7vnjejue76vosdzptdvmonv7vyqnsyokrw57ad.onion",
      "title": "APT73",
      "type": "DLS"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "qcgv5tfer4f46ns6ohh72zeyyh5uavoiybypzpt3lmwk5ecyqykptgqd.onion",
-     "slug": "http://qcgv5tfer4f46ns6ohh72zeyyh5uavoiybypzpt3lmwk5ecyqykptgqd.onion",
-     "title": "",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "basherq53eniermxovo3bkduw5qqq5bkqcml3qictfmamgvmzovykyqd.onion",
-     "slug": "http://basherq53eniermxovo3bkduw5qqq5bkqcml3qictfmamgvmzovykyqd.onion/",
-     "title": "BASHE",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "basheqtvzqwz4vp6ks5lm2ocq7i6tozqgf6vjcasj4ezmsy4bkpshhyd.onion",
-     "slug": "http://basheqtvzqwz4vp6ks5lm2ocq7i6tozqgf6vjcasj4ezmsy4bkpshhyd.onion",
-     "title": "BASHE",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "basherykagbxoaiaxkgqhmhd5gbmedwb3di4ig3ouovziagosv4n77qd.onion",
-     "slug": "http://basherykagbxoaiaxkgqhmhd5gbmedwb3di4ig3ouovziagosv4n77qd.onion",
-     "title": "BASHE",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "bashete63b3gcijfofpw6fmn3rwnmyi5aclp55n6awcfbexivexbhyad.onion",
-     "slug": "http://bashete63b3gcijfofpw6fmn3rwnmyi5aclp55n6awcfbexivexbhyad.onion",
-     "title": "BASHE",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "bashex7mokreyoxl6wlswxl4foi7okgs7or7aergnuiockuoq35yt3ad.onion",
-     "slug": "http://bashex7mokreyoxl6wlswxl4foi7okgs7or7aergnuiockuoq35yt3ad.onion",
-     "title": "BASHE",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "bashe4aec32kr6zbifwd5x6xgjsmhg4tbowrbx4pneqhc5mqooyifpid.onion",
-     "slug": "http://bashe4aec32kr6zbifwd5x6xgjsmhg4tbowrbx4pneqhc5mqooyifpid.onion",
-     "title": "",
-     "type": "Files"
     }
    ],
    "name": "apt73",
@@ -18871,105 +19013,9 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "pcmhzcqprvp3zyiez5tphrjzjqiydaod76idk6k66usmdyvdcb72l4id.onion",
-     "slug": "http://pcmhzcqprvp3zyiez5tphrjzjqiydaod76idk6k66usmdyvdcb72l4id.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion",
-     "slug": "http://rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "guonv3yxlb5t7mptz2cwxsqrsnmsocrufkz3z3nvuv45h66submxe4yd.onion",
-     "slug": "http://guonv3yxlb5t7mptz2cwxsqrsnmsocrufkz3z3nvuv45h66submxe4yd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": true,
-     "enabled": false,
-     "fqdn": "6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion",
-     "slug": "http://6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
      "fqdn": "cuuhrxbg52c5agytmtjpwfu7mrs4xtaitc4mukkiy2kqdxeqbcmuhaid.onion",
      "slug": "http://cuuhrxbg52c5agytmtjpwfu7mrs4xtaitc4mukkiy2kqdxeqbcmuhaid.onion/",
      "title": "BrainCipher Storage",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "4ldgw2wuidqu5ef3rzx4byonf3y7rdnh43jiw2z4sbtjiwic6gkov7yd.onion",
-     "slug": "http://4ldgw2wuidqu5ef3rzx4byonf3y7rdnh43jiw2z4sbtjiwic6gkov7yd.onion/",
-     "title": "Not Found",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "7n4vqiaqxenaqy4t47ayqvurbmg6vfg2ir7iobwjazwizjncwyt7jhad.onion",
-     "slug": "http://7n4vqiaqxenaqy4t47ayqvurbmg6vfg2ir7iobwjazwizjncwyt7jhad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "77nrxelcwh47yikvpaz2rvtsten4sen2elybo5r5st6wlxsbitv255qd.onion",
-     "slug": "http://77nrxelcwh47yikvpaz2rvtsten4sen2elybo5r5st6wlxsbitv255qd.onion/",
-     "title": "BrainCipher Client Area",
-     "type": "Chat"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion",
-     "slug": "http://nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "alkkq3vhb7epl3jh6qzutj2vyyfdgvs2nukw5hwdsijl5la3jrinrryd.onion",
-     "slug": "http://alkkq3vhb7epl3jh6qzutj2vyyfdgvs2nukw5hwdsijl5la3jrinrryd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion",
-     "slug": "http://mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd.onion",
-     "slug": "http://brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd.onion/",
-     "title": "BrainCipher Client Area",
-     "type": "Chat"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "ljex7r7uv7j6lek6jef7o2pqw23ojauom5q7nhgyxjhoebwilbc3eqqd.onion",
-     "slug": "http://ljex7r7uv7j6lek6jef7o2pqw23ojauom5q7nhgyxjhoebwilbc3eqqd.onion",
-     "title": "",
      "type": "Files"
     },
     {
@@ -18977,14 +19023,6 @@
      "enabled": true,
      "fqdn": "qsetwmemu7f533ylmfuksdhdqkiowplbavcfkh5wmmpzy4dsy5q6emqd.onion",
      "slug": "http://qsetwmemu7f533ylmfuksdhdqkiowplbavcfkh5wmmpzy4dsy5q6emqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "keoz3i32ljvnfrsxo3cwolzv2mhkvbi5y5wlwtn5ngbswu4qzdnjvrqd.onion",
-     "slug": "http://keoz3i32ljvnfrsxo3cwolzv2mhkvbi5y5wlwtn5ngbswu4qzdnjvrqd.onion",
      "title": "",
      "type": "Files"
     },
@@ -18999,6 +19037,38 @@
     {
      "available": false,
      "enabled": false,
+     "fqdn": "sjyd42k47guvygfiyfdv5dmllytpgdzr3ioiqsuytz726is6ss67imid.onion",
+     "slug": "http://sjyd42k47guvygfiyfdv5dmllytpgdzr3ioiqsuytz726is6ss67imid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion",
+     "slug": "http://dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "ljex7r7uv7j6lek6jef7o2pqw23ojauom5q7nhgyxjhoebwilbc3eqqd.onion",
+     "slug": "http://ljex7r7uv7j6lek6jef7o2pqw23ojauom5q7nhgyxjhoebwilbc3eqqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "bwhppuwnsct2o5fakw5jxxltvn53pb37yghpnkoiukan4et2vr3sm5ad.onion",
+     "slug": "http://bwhppuwnsct2o5fakw5jxxltvn53pb37yghpnkoiukan4et2vr3sm5ad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
      "fqdn": "lhsxojxowgtwdqlryl72d2v5cpgqv3sll4d47yyqdisersigvfbl5uid.onion",
      "slug": "http://lhsxojxowgtwdqlryl72d2v5cpgqv3sll4d47yyqdisersigvfbl5uid.onion",
      "title": "",
@@ -19007,32 +19077,128 @@
     {
      "available": false,
      "enabled": true,
-     "fqdn": "zfpcqpp6kfe5wl72b2cfb5qbp4kkzi4oj6if4r226idr3efvtocgd6id.onion",
-     "slug": "http://zfpcqpp6kfe5wl72b2cfb5qbp4kkzi4oj6if4r226idr3efvtocgd6id.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "nk7fbgelplcftvv36cmaeal5dbwszvgv3aeutunpjdwwzx7yxariv2yd.onion",
-     "slug": "http://nk7fbgelplcftvv36cmaeal5dbwszvgv3aeutunpjdwwzx7yxariv2yd.onion",
+     "fqdn": "s27k4va5sqe2h2sbw4wmbikibaz6lnwdjngl4v3qptcffsvtrdxx7yyd.onion",
+     "slug": "http://s27k4va5sqe2h2sbw4wmbikibaz6lnwdjngl4v3qptcffsvtrdxx7yyd.onion",
      "title": "",
      "type": "Files"
     },
     {
      "available": false,
      "enabled": false,
-     "fqdn": "p6wmotxzvg34tdmpwm4beqgrcyp5iys43snkccsahnw74la3k3xx6pad.onion",
-     "slug": "http://p6wmotxzvg34tdmpwm4beqgrcyp5iys43snkccsahnw74la3k3xx6pad.onion/",
-     "title": "BrainCipher Client Area",
+     "fqdn": "keoz3i32ljvnfrsxo3cwolzv2mhkvbi5y5wlwtn5ngbswu4qzdnjvrqd.onion",
+     "slug": "http://keoz3i32ljvnfrsxo3cwolzv2mhkvbi5y5wlwtn5ngbswu4qzdnjvrqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "2fuggavyrywp56kvhdz2rlntxe37x5a7vyczurwayemb6hb4l6tij2qd.onion",
+     "slug": "http://2fuggavyrywp56kvhdz2rlntxe37x5a7vyczurwayemb6hb4l6tij2qd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "wicwbblx7dkxmx3c4dndwcjldle6amkstleldls2evb4mt4vd3rwadyd.onion",
+     "slug": "http://wicwbblx7dkxmx3c4dndwcjldle6amkstleldls2evb4mt4vd3rwadyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "qbsikzuvwagfpuzpzdgr2il5fxvt75auivotnrkbokdl2zvdtwiyabid.onion",
+     "slug": "http://qbsikzuvwagfpuzpzdgr2il5fxvt75auivotnrkbokdl2zvdtwiyabid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "wj3zzsij5cojh3lg4r7uadchcrspb573xt7c3yops47vldgie7v2lcid.onion",
+     "slug": "http://wj3zzsij5cojh3lg4r7uadchcrspb573xt7c3yops47vldgie7v2lcid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "qvfgzg2yukem4ldat2zk6umidqbzydhf7au5ecfybp7d65av6q3jyjad.onion",
+     "slug": "http://qvfgzg2yukem4ldat2zk6umidqbzydhf7au5ecfybp7d65av6q3jyjad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "ea52lfk4w6dza6hmmb4o6ndef7ep45wkkjxuo7sfzkyqt7rplyph3zyd.onion",
+     "slug": "http://ea52lfk4w6dza6hmmb4o6ndef7ep45wkkjxuo7sfzkyqt7rplyph3zyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "6fadokzetvvc645625hoqftpmsp73psewqtszaim5i7li6jxllfakfid.onion",
+     "slug": "http://6fadokzetvvc645625hoqftpmsp73psewqtszaim5i7li6jxllfakfid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "zktnif5vckhmz5tyrukp5bamatbfhkxjnb23rspsanyzywcrx3bvtqad.onion",
+     "slug": "http://zktnif5vckhmz5tyrukp5bamatbfhkxjnb23rspsanyzywcrx3bvtqad.onion/",
+     "title": "BrainCipher Storage",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "6mj4yngsrfqps4zgwadukf3ruu5ga32k7tqyebaetxjb7zjmqzr3ixyd.onion",
+     "slug": "http://6mj4yngsrfqps4zgwadukf3ruu5ga32k7tqyebaetxjb7zjmqzr3ixyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "psv5ejeysrncs6ltu4pkjyazswcmw3atmxi4eg44a6luudin5ufchcqd.onion",
+     "slug": "http://psv5ejeysrncs6ltu4pkjyazswcmw3atmxi4eg44a6luudin5ufchcqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": false,
+     "fqdn": "zijgmuqjzb6dc7pofxhtaiz36qqyg35lhutybmzaz6whzgei2casjgid.onion",
+     "slug": "http://zijgmuqjzb6dc7pofxhtaiz36qqyg35lhutybmzaz6whzgei2casjgid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion",
+     "slug": "http://mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion",
+     "title": "Brain Cipher Client Area",
      "type": "Chat"
     },
     {
      "available": false,
      "enabled": true,
-     "fqdn": "6bgiv3tlbwbemjb4frsbfo2ybe72ondbh2ywrwbixttyzok4q4wg4iqd.onion",
-     "slug": "http://6bgiv3tlbwbemjb4frsbfo2ybe72ondbh2ywrwbixttyzok4q4wg4iqd.onion",
+     "fqdn": "aj3ocrawf43r6u5miezvmzh5sjtuv2rx6na3tm26fao3laobu5unfhyd.onion",
+     "slug": "http://aj3ocrawf43r6u5miezvmzh5sjtuv2rx6na3tm26fao3laobu5unfhyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion",
+     "slug": "http://emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion",
      "title": "",
      "type": "Files"
     },
@@ -19055,336 +19221,8 @@
     {
      "available": false,
      "enabled": true,
-     "fqdn": "s27k4va5sqe2h2sbw4wmbikibaz6lnwdjngl4v3qptcffsvtrdxx7yyd.onion",
-     "slug": "http://s27k4va5sqe2h2sbw4wmbikibaz6lnwdjngl4v3qptcffsvtrdxx7yyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "mwf23uiaoiyyg3jgh3diwpmcn2qgg6i7kadivsbyncycz2mw2nyuwtqd.onion",
-     "slug": "http://mwf23uiaoiyyg3jgh3diwpmcn2qgg6i7kadivsbyncycz2mw2nyuwtqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "kxlw35vctxgbmwtz6474xwtkm2kywifg4efs6ixmvgdgbgi2uaurenid.onion",
-     "slug": "http://kxlw35vctxgbmwtz6474xwtkm2kywifg4efs6ixmvgdgbgi2uaurenid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "zktnif5vckhmz5tyrukp5bamatbfhkxjnb23rspsanyzywcrx3bvtqad.onion",
-     "slug": "http://zktnif5vckhmz5tyrukp5bamatbfhkxjnb23rspsanyzywcrx3bvtqad.onion/",
-     "title": "BrainCipher Storage",
-     "type": "Files"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion",
-     "slug": "http://vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion",
-     "title": "Brain Cipher Dataleak",
-     "type": "DLS"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "6fadokzetvvc645625hoqftpmsp73psewqtszaim5i7li6jxllfakfid.onion",
-     "slug": "http://6fadokzetvvc645625hoqftpmsp73psewqtszaim5i7li6jxllfakfid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "qvfgzg2yukem4ldat2zk6umidqbzydhf7au5ecfybp7d65av6q3jyjad.onion",
-     "slug": "http://qvfgzg2yukem4ldat2zk6umidqbzydhf7au5ecfybp7d65av6q3jyjad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion",
-     "slug": "http://emdnfl2fv32jhssxcbxlo6dzg2at4d7qbw2md6inz63qzdfgyln5cwyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion",
-     "slug": "http://ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "ovw7qnv4pfmah7lae42rynehsrr2v2cvrq6g3uf2nhhpasbr2u3xrwid.onion",
-     "slug": "http://ovw7qnv4pfmah7lae42rynehsrr2v2cvrq6g3uf2nhhpasbr2u3xrwid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "psv5ejeysrncs6ltu4pkjyazswcmw3atmxi4eg44a6luudin5ufchcqd.onion",
-     "slug": "http://psv5ejeysrncs6ltu4pkjyazswcmw3atmxi4eg44a6luudin5ufchcqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion",
-     "slug": "http://mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad.onion",
-     "title": "Brain Cipher Client Area",
-     "type": "Chat"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "ea52lfk4w6dza6hmmb4o6ndef7ep45wkkjxuo7sfzkyqt7rplyph3zyd.onion",
-     "slug": "http://ea52lfk4w6dza6hmmb4o6ndef7ep45wkkjxuo7sfzkyqt7rplyph3zyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "bosgzz4d53h6tqoaidjogoiq4jaxszll6q2puiepchxhxxop6dxoozqd.onion",
-     "slug": "http://bosgzz4d53h6tqoaidjogoiq4jaxszll6q2puiepchxhxxop6dxoozqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "upiqcdsgvh6v5owteasjzyxbj2xug574dj4fctthehd7zjq7wmuxbwqd.onion",
-     "slug": "http://upiqcdsgvh6v5owteasjzyxbj2xug574dj4fctthehd7zjq7wmuxbwqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": true,
-     "enabled": false,
-     "fqdn": "zijgmuqjzb6dc7pofxhtaiz36qqyg35lhutybmzaz6whzgei2casjgid.onion",
-     "slug": "http://zijgmuqjzb6dc7pofxhtaiz36qqyg35lhutybmzaz6whzgei2casjgid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "aj3ocrawf43r6u5miezvmzh5sjtuv2rx6na3tm26fao3laobu5unfhyd.onion",
-     "slug": "http://aj3ocrawf43r6u5miezvmzh5sjtuv2rx6na3tm26fao3laobu5unfhyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "jxyphr6ipbeeusnf64sbqubpl57n7cvao3ef3zi5p64lqaggs6nydgid.onion",
-     "slug": "http://jxyphr6ipbeeusnf64sbqubpl57n7cvao3ef3zi5p64lqaggs6nydgid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "urvvoj7wlkh476p2tgntzez3nuke2ylfdkekpnkajxfz43o7jqkokeyd.onion",
-     "slug": "http://urvvoj7wlkh476p2tgntzez3nuke2ylfdkekpnkajxfz43o7jqkokeyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion",
-     "slug": "http://dkeqrg3fxrijolpgpbsmk6eacare4bg5awrracxdiestki2onyz5bnyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "3fg2gfwrdks46drwvejpgpak5klrflclsjjo35dxtqfk3poeez6oezad.onion",
-     "slug": "http://3fg2gfwrdks46drwvejpgpak5klrflclsjjo35dxtqfk3poeez6oezad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": true,
-     "enabled": true,
-     "fqdn": "3fyo6xkhdxmcudeq57jc5div4srwnmkq74kyakjehqt22ylgk5v7tlid.onion",
-     "slug": "http://3fyo6xkhdxmcudeq57jc5div4srwnmkq74kyakjehqt22ylgk5v7tlid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "sjyd42k47guvygfiyfdv5dmllytpgdzr3ioiqsuytz726is6ss67imid.onion",
-     "slug": "http://sjyd42k47guvygfiyfdv5dmllytpgdzr3ioiqsuytz726is6ss67imid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "3jbhn5gsv7yd22n7yasftjab2aystm7mw2x3cvonzipsrnxpjqufmgyd.onion",
-     "slug": "http://3jbhn5gsv7yd22n7yasftjab2aystm7mw2x3cvonzipsrnxpjqufmgyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "7dfw4p3pzo3zlcy5hzm7y43z3kfke2rhd3eudncmvknwhsqqvseadkad.onion",
-     "slug": "http://7dfw4p3pzo3zlcy5hzm7y43z3kfke2rhd3eudncmvknwhsqqvseadkad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "cjuogz6kvmozrapbw6cgf3ovfxgxe2fy3ajlgxm53w3xjve5x5sichyd.onion",
-     "slug": "http://cjuogz6kvmozrapbw6cgf3ovfxgxe2fy3ajlgxm53w3xjve5x5sichyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "gkwqyosd75hpu72jfalfo7xepdebl5p5rhorbxzfwswyg53jckg7wxad.onion",
-     "slug": "http://gkwqyosd75hpu72jfalfo7xepdebl5p5rhorbxzfwswyg53jckg7wxad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "7ept6u4u3bczpq5sagycyd2mapv47ctkehzzc3ybugs7vtjl23i52gid.onion",
-     "slug": "http://7ept6u4u3bczpq5sagycyd2mapv47ctkehzzc3ybugs7vtjl23i52gid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "n2yygycbmyeguft4n6tfokfkbvgkyzchlyn4jbpg7har6goel4eskfqd.onion",
-     "slug": "http://n2yygycbmyeguft4n6tfokfkbvgkyzchlyn4jbpg7har6goel4eskfqd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "ipkxv2cccgrklc2tktzpqe6nm76mikdmvqqgauklvqvv5rl4ib3nmryd.onion",
-     "slug": "http://ipkxv2cccgrklc2tktzpqe6nm76mikdmvqqgauklvqvv5rl4ib3nmryd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "5uepaxu64o36efx2mk6mfhleq6gbjysdh7vaizrm6j55ub3wcjj7niad.onion",
-     "slug": "http://5uepaxu64o36efx2mk6mfhleq6gbjysdh7vaizrm6j55ub3wcjj7niad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
      "fqdn": "vrebntc5k7pftjbtq73sifjkgtu7navlrajyliz4sui3vxe3g47dtfyd.onion",
      "slug": "http://vrebntc5k7pftjbtq73sifjkgtu7navlrajyliz4sui3vxe3g47dtfyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion",
-     "slug": "http://hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "bwhppuwnsct2o5fakw5jxxltvn53pb37yghpnkoiukan4et2vr3sm5ad.onion",
-     "slug": "http://bwhppuwnsct2o5fakw5jxxltvn53pb37yghpnkoiukan4et2vr3sm5ad.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "ao63qafejccvb2fdfn5vb7dxaeptxnyroktllnxhzh4ru3df26wivoid.onion",
-     "slug": "http://ao63qafejccvb2fdfn5vb7dxaeptxnyroktllnxhzh4ru3df26wivoid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "inzk64xcf3sm6qzkehmio7piwhkslhnab3rlviniyg7alcgsxvy7kcyd.onion",
-     "slug": "http://inzk64xcf3sm6qzkehmio7piwhkslhnab3rlviniyg7alcgsxvy7kcyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "a4vbe7yp4kluped6khuhpr5nmzshiimx2jt5j22ozriiq6ngsm3fcpyd.onion",
-     "slug": "http://a4vbe7yp4kluped6khuhpr5nmzshiimx2jt5j22ozriiq6ngsm3fcpyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "qbsikzuvwagfpuzpzdgr2il5fxvt75auivotnrkbokdl2zvdtwiyabid.onion",
-     "slug": "http://qbsikzuvwagfpuzpzdgr2il5fxvt75auivotnrkbokdl2zvdtwiyabid.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": false,
-     "fqdn": "3frnhzcnlkjnw5q3tm6elzizinm2k3bmrtf2xwqjzpcxzeqwn2tv6wyd.onion",
-     "slug": "http://3frnhzcnlkjnw5q3tm6elzizinm2k3bmrtf2xwqjzpcxzeqwn2tv6wyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "wicwbblx7dkxmx3c4dndwcjldle6amkstleldls2evb4mt4vd3rwadyd.onion",
-     "slug": "http://wicwbblx7dkxmx3c4dndwcjldle6amkstleldls2evb4mt4vd3rwadyd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "2fuggavyrywp56kvhdz2rlntxe37x5a7vyczurwayemb6hb4l6tij2qd.onion",
-     "slug": "http://2fuggavyrywp56kvhdz2rlntxe37x5a7vyczurwayemb6hb4l6tij2qd.onion",
-     "title": "",
-     "type": "Files"
-    },
-    {
-     "available": false,
-     "enabled": true,
-     "fqdn": "6mj4yngsrfqps4zgwadukf3ruu5ga32k7tqyebaetxjb7zjmqzr3ixyd.onion",
-     "slug": "http://6mj4yngsrfqps4zgwadukf3ruu5ga32k7tqyebaetxjb7zjmqzr3ixyd.onion",
      "title": "",
      "type": "Files"
     },
@@ -19407,16 +19245,64 @@
     {
      "available": false,
      "enabled": false,
-     "fqdn": "zztabnlnggxpbeiyvpievqtxl6te4amttfobwusmgo2l3hcabfpcgyad.onion",
-     "slug": "http://zztabnlnggxpbeiyvpievqtxl6te4amttfobwusmgo2l3hcabfpcgyad.onion",
+     "fqdn": "7ept6u4u3bczpq5sagycyd2mapv47ctkehzzc3ybugs7vtjl23i52gid.onion",
+     "slug": "http://7ept6u4u3bczpq5sagycyd2mapv47ctkehzzc3ybugs7vtjl23i52gid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "ipkxv2cccgrklc2tktzpqe6nm76mikdmvqqgauklvqvv5rl4ib3nmryd.onion",
+     "slug": "http://ipkxv2cccgrklc2tktzpqe6nm76mikdmvqqgauklvqvv5rl4ib3nmryd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "p6wmotxzvg34tdmpwm4beqgrcyp5iys43snkccsahnw74la3k3xx6pad.onion",
+     "slug": "http://p6wmotxzvg34tdmpwm4beqgrcyp5iys43snkccsahnw74la3k3xx6pad.onion/",
+     "title": "BrainCipher Client Area",
+     "type": "Chat"
+    },
+    {
+     "available": true,
+     "enabled": true,
+     "fqdn": "vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion",
+     "slug": "http://vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd.onion",
+     "title": "Brain Cipher Dataleak",
+     "type": "DLS"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "n2yygycbmyeguft4n6tfokfkbvgkyzchlyn4jbpg7har6goel4eskfqd.onion",
+     "slug": "http://n2yygycbmyeguft4n6tfokfkbvgkyzchlyn4jbpg7har6goel4eskfqd.onion",
      "title": "",
      "type": "Files"
     },
     {
      "available": true,
      "enabled": true,
-     "fqdn": "wj3zzsij5cojh3lg4r7uadchcrspb573xt7c3yops47vldgie7v2lcid.onion",
-     "slug": "http://wj3zzsij5cojh3lg4r7uadchcrspb573xt7c3yops47vldgie7v2lcid.onion",
+     "fqdn": "3fyo6xkhdxmcudeq57jc5div4srwnmkq74kyakjehqt22ylgk5v7tlid.onion",
+     "slug": "http://3fyo6xkhdxmcudeq57jc5div4srwnmkq74kyakjehqt22ylgk5v7tlid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "7dfw4p3pzo3zlcy5hzm7y43z3kfke2rhd3eudncmvknwhsqqvseadkad.onion",
+     "slug": "http://7dfw4p3pzo3zlcy5hzm7y43z3kfke2rhd3eudncmvknwhsqqvseadkad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "3frnhzcnlkjnw5q3tm6elzizinm2k3bmrtf2xwqjzpcxzeqwn2tv6wyd.onion",
+     "slug": "http://3frnhzcnlkjnw5q3tm6elzizinm2k3bmrtf2xwqjzpcxzeqwn2tv6wyd.onion",
      "title": "",
      "type": "Files"
     },
@@ -19425,6 +19311,14 @@
      "enabled": true,
      "fqdn": "mvss3t5u4osxamyl4buxthr3cop6ckc3h7m4gakklixmfydtn3klwdyd.onion",
      "slug": "http://mvss3t5u4osxamyl4buxthr3cop6ckc3h7m4gakklixmfydtn3klwdyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "a4vbe7yp4kluped6khuhpr5nmzshiimx2jt5j22ozriiq6ngsm3fcpyd.onion",
+     "slug": "http://a4vbe7yp4kluped6khuhpr5nmzshiimx2jt5j22ozriiq6ngsm3fcpyd.onion",
      "title": "",
      "type": "Files"
     },
@@ -19439,8 +19333,256 @@
     {
      "available": false,
      "enabled": false,
+     "fqdn": "zztabnlnggxpbeiyvpievqtxl6te4amttfobwusmgo2l3hcabfpcgyad.onion",
+     "slug": "http://zztabnlnggxpbeiyvpievqtxl6te4amttfobwusmgo2l3hcabfpcgyad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "urvvoj7wlkh476p2tgntzez3nuke2ylfdkekpnkajxfz43o7jqkokeyd.onion",
+     "slug": "http://urvvoj7wlkh476p2tgntzez3nuke2ylfdkekpnkajxfz43o7jqkokeyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "gkwqyosd75hpu72jfalfo7xepdebl5p5rhorbxzfwswyg53jckg7wxad.onion",
+     "slug": "http://gkwqyosd75hpu72jfalfo7xepdebl5p5rhorbxzfwswyg53jckg7wxad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion",
+     "slug": "http://hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion",
+     "slug": "http://ltxnzpfvmr3c3rcbw5x4q2ejy6fmbp7kc35oql3gooyydg7belfmnyad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "kxlw35vctxgbmwtz6474xwtkm2kywifg4efs6ixmvgdgbgi2uaurenid.onion",
+     "slug": "http://kxlw35vctxgbmwtz6474xwtkm2kywifg4efs6ixmvgdgbgi2uaurenid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "ao63qafejccvb2fdfn5vb7dxaeptxnyroktllnxhzh4ru3df26wivoid.onion",
+     "slug": "http://ao63qafejccvb2fdfn5vb7dxaeptxnyroktllnxhzh4ru3df26wivoid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "ovw7qnv4pfmah7lae42rynehsrr2v2cvrq6g3uf2nhhpasbr2u3xrwid.onion",
+     "slug": "http://ovw7qnv4pfmah7lae42rynehsrr2v2cvrq6g3uf2nhhpasbr2u3xrwid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "jxyphr6ipbeeusnf64sbqubpl57n7cvao3ef3zi5p64lqaggs6nydgid.onion",
+     "slug": "http://jxyphr6ipbeeusnf64sbqubpl57n7cvao3ef3zi5p64lqaggs6nydgid.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
      "fqdn": "x3nb7qcygpem2j5xzstyzdtgzofzkwkx4eko3ug4r73i6uhcgvyffjyd.onion",
      "slug": "http://x3nb7qcygpem2j5xzstyzdtgzofzkwkx4eko3ug4r73i6uhcgvyffjyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "3fg2gfwrdks46drwvejpgpak5klrflclsjjo35dxtqfk3poeez6oezad.onion",
+     "slug": "http://3fg2gfwrdks46drwvejpgpak5klrflclsjjo35dxtqfk3poeez6oezad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "mwf23uiaoiyyg3jgh3diwpmcn2qgg6i7kadivsbyncycz2mw2nyuwtqd.onion",
+     "slug": "http://mwf23uiaoiyyg3jgh3diwpmcn2qgg6i7kadivsbyncycz2mw2nyuwtqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "upiqcdsgvh6v5owteasjzyxbj2xug574dj4fctthehd7zjq7wmuxbwqd.onion",
+     "slug": "http://upiqcdsgvh6v5owteasjzyxbj2xug574dj4fctthehd7zjq7wmuxbwqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "3jbhn5gsv7yd22n7yasftjab2aystm7mw2x3cvonzipsrnxpjqufmgyd.onion",
+     "slug": "http://3jbhn5gsv7yd22n7yasftjab2aystm7mw2x3cvonzipsrnxpjqufmgyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "inzk64xcf3sm6qzkehmio7piwhkslhnab3rlviniyg7alcgsxvy7kcyd.onion",
+     "slug": "http://inzk64xcf3sm6qzkehmio7piwhkslhnab3rlviniyg7alcgsxvy7kcyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "pcmhzcqprvp3zyiez5tphrjzjqiydaod76idk6k66usmdyvdcb72l4id.onion",
+     "slug": "http://pcmhzcqprvp3zyiez5tphrjzjqiydaod76idk6k66usmdyvdcb72l4id.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "cjuogz6kvmozrapbw6cgf3ovfxgxe2fy3ajlgxm53w3xjve5x5sichyd.onion",
+     "slug": "http://cjuogz6kvmozrapbw6cgf3ovfxgxe2fy3ajlgxm53w3xjve5x5sichyd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "bosgzz4d53h6tqoaidjogoiq4jaxszll6q2puiepchxhxxop6dxoozqd.onion",
+     "slug": "http://bosgzz4d53h6tqoaidjogoiq4jaxszll6q2puiepchxhxxop6dxoozqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "6bgiv3tlbwbemjb4frsbfo2ybe72ondbh2ywrwbixttyzok4q4wg4iqd.onion",
+     "slug": "http://6bgiv3tlbwbemjb4frsbfo2ybe72ondbh2ywrwbixttyzok4q4wg4iqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "nk7fbgelplcftvv36cmaeal5dbwszvgv3aeutunpjdwwzx7yxariv2yd.onion",
+     "slug": "http://nk7fbgelplcftvv36cmaeal5dbwszvgv3aeutunpjdwwzx7yxariv2yd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion",
+     "slug": "http://mejouwrwja4iou7myj34rqi7cixyhn7vsa42e2n2dhxzc5mmkiaki3yd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "alkkq3vhb7epl3jh6qzutj2vyyfdgvs2nukw5hwdsijl5la3jrinrryd.onion",
+     "slug": "http://alkkq3vhb7epl3jh6qzutj2vyyfdgvs2nukw5hwdsijl5la3jrinrryd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion",
+     "slug": "http://nxetaioe4eelwhdwagi3ikv6ee6tttwvnqikalgkrslz7bwvuwqzdeqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "77nrxelcwh47yikvpaz2rvtsten4sen2elybo5r5st6wlxsbitv255qd.onion",
+     "slug": "http://77nrxelcwh47yikvpaz2rvtsten4sen2elybo5r5st6wlxsbitv255qd.onion/",
+     "title": "BrainCipher Client Area",
+     "type": "Chat"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "7n4vqiaqxenaqy4t47ayqvurbmg6vfg2ir7iobwjazwizjncwyt7jhad.onion",
+     "slug": "http://7n4vqiaqxenaqy4t47ayqvurbmg6vfg2ir7iobwjazwizjncwyt7jhad.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "4ldgw2wuidqu5ef3rzx4byonf3y7rdnh43jiw2z4sbtjiwic6gkov7yd.onion",
+     "slug": "http://4ldgw2wuidqu5ef3rzx4byonf3y7rdnh43jiw2z4sbtjiwic6gkov7yd.onion/",
+     "title": "Not Found",
+     "type": "Files"
+    },
+    {
+     "available": true,
+     "enabled": false,
+     "fqdn": "6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion",
+     "slug": "http://6ft2dfh26wm3w44orpjcgviutvfp25ez2iyh5ego5egvfmifrws7vvqd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd.onion",
+     "slug": "http://brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd.onion/",
+     "title": "BrainCipher Client Area",
+     "type": "Chat"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "zfpcqpp6kfe5wl72b2cfb5qbp4kkzi4oj6if4r226idr3efvtocgd6id.onion",
+     "slug": "http://zfpcqpp6kfe5wl72b2cfb5qbp4kkzi4oj6if4r226idr3efvtocgd6id.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": false,
+     "fqdn": "rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion",
+     "slug": "http://rpoeu7zimfpwxbwmjmjyprqaprtvkj3ykfczhbc4x3voydopffn337id.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "guonv3yxlb5t7mptz2cwxsqrsnmsocrufkz3z3nvuv45h66submxe4yd.onion",
+     "slug": "http://guonv3yxlb5t7mptz2cwxsqrsnmsocrufkz3z3nvuv45h66submxe4yd.onion",
+     "title": "",
+     "type": "Files"
+    },
+    {
+     "available": false,
+     "enabled": true,
+     "fqdn": "5uepaxu64o36efx2mk6mfhleq6gbjysdh7vaizrm6j55ub3wcjj7niad.onion",
+     "slug": "http://5uepaxu64o36efx2mk6mfhleq6gbjysdh7vaizrm6j55ub3wcjj7niad.onion",
      "title": "",
      "type": "Files"
     }
@@ -19510,10 +19652,12 @@
  "c2": [
   "101.47.137.43",
   "101.47.139.251",
+  "101.47.171.38",
   "101.47.42.188",
   "101.47.43.206",
   "101.47.50.127",
   "101.47.50.128",
+  "101.47.50.130",
   "101.47.50.132",
   "101.47.50.137",
   "101.47.50.139",
@@ -19529,7 +19673,6 @@
   "101.47.50.175",
   "101.47.50.176",
   "101.47.50.177",
-  "101.47.50.182",
   "101.47.50.27",
   "101.47.50.29",
   "101.47.51.14",
@@ -19543,12 +19686,15 @@
   "101.47.51.16",
   "101.47.51.160",
   "101.47.51.165",
+  "101.47.51.17",
+  "101.47.51.171",
   "101.47.51.172",
   "101.47.51.175",
   "101.47.51.176",
   "101.47.51.18",
   "101.47.51.181",
   "101.47.51.182",
+  "101.47.51.184",
   "101.47.51.187",
   "101.47.51.190",
   "101.47.51.193",
@@ -19561,6 +19707,7 @@
   "101.47.51.203",
   "101.47.51.21",
   "101.47.51.210",
+  "101.47.51.212",
   "101.47.51.215",
   "101.47.51.216",
   "101.47.51.217",
@@ -19571,11 +19718,13 @@
   "101.47.51.227",
   "101.47.51.228",
   "101.47.51.229",
+  "101.47.51.234",
   "101.47.51.236",
   "101.47.51.24",
   "101.47.51.246",
   "101.47.51.249",
   "101.47.51.28",
+  "101.47.51.32",
   "101.47.51.39",
   "101.47.51.4",
   "101.47.51.43",
@@ -19590,24 +19739,18 @@
   "101.47.51.75",
   "101.47.51.78",
   "101.47.51.79",
-  "101.47.51.86",
-  "103.146.122.74",
+  "101.47.51.81",
+  "101.47.51.82",
+  "102.220.160.173",
+  "102.220.161.63",
   "103.146.123.215",
   "103.146.123.220",
   "103.149.87.59",
-  "103.149.87.69",
-  "103.163.214.138",
-  "103.163.214.173",
-  "103.163.214.181",
-  "103.163.214.195",
-  "103.163.214.201",
-  "103.163.215.7",
   "103.215.127.182",
   "103.215.127.83",
   "103.237.102.171",
   "103.237.102.246",
   "104.156.250.237",
-  "107.150.98.56",
   "107.151.141.16",
   "107.151.141.171",
   "107.151.198.255",
@@ -19620,24 +19763,24 @@
   "107.151.220.162",
   "107.151.220.226",
   "107.151.252.201",
-  "117.55.199.204",
-  "117.55.199.29",
   "118.193.68.148",
   "121.91.242.55",
   "128.1.239.194",
   "128.14.121.76",
   "128.14.145.173",
   "128.14.145.254",
+  "128.14.145.44",
   "128.14.145.65",
   "128.14.146.10",
   "128.14.146.133",
   "128.14.146.17",
   "128.14.146.188",
+  "129.121.115.43",
   "129.212.181.232",
   "129.212.182.179",
   "129.212.191.225",
   "129.227.121.2",
-  "135.136.191.231",
+  "135.126.225.115",
   "136.243.103.172",
   "137.220.56.97",
   "138.201.80.194",
@@ -19673,18 +19816,6 @@
   "148.153.53.243",
   "149.245.195.59",
   "15.197.193.114",
-  "15.204.3.48",
-  "15.204.3.49",
-  "15.204.3.50",
-  "15.204.3.51",
-  "15.204.3.52",
-  "15.204.3.53",
-  "15.204.3.54",
-  "15.204.3.55",
-  "15.204.3.56",
-  "15.204.3.57",
-  "15.204.3.58",
-  "15.204.3.59",
   "152.233.68.132",
   "152.233.68.133",
   "152.233.68.134",
@@ -19792,8 +19923,6 @@
   "152.233.84.97",
   "152.233.84.98",
   "152.233.84.99",
-  "152.32.157.35",
-  "152.32.159.78",
   "152.32.218.45",
   "152.32.251.63",
   "152.42.195.38",
@@ -19838,6 +19967,7 @@
   "162.243.2.35",
   "162.245.189.2",
   "162.246.18.234",
+  "162.248.101.86",
   "162.250.127.202",
   "165.154.134.125",
   "165.154.134.153",
@@ -19849,15 +19979,9 @@
   "167.17.68.42",
   "169.197.142.129",
   "170.39.230.128",
-  "172.233.60.59",
-  "172.233.60.66",
-  "172.233.60.67",
-  "172.233.60.96",
-  "172.235.166.206",
   "173.214.166.50",
   "174.138.181.162",
   "176.9.145.137",
-  "178.107.48.186",
   "178.107.51.210",
   "178.107.54.170",
   "178.107.58.58",
@@ -19865,12 +19989,17 @@
   "178.107.58.60",
   "178.107.58.61",
   "178.107.58.62",
+  "178.83.206.213",
+  "185.104.195.89",
+  "185.104.63.87",
   "185.173.36.218",
   "185.173.36.89",
+  "185.173.39.32",
   "185.240.240.247",
   "185.244.180.105",
   "185.244.180.201",
   "185.244.181.136",
+  "185.81.115.158",
   "185.91.127.101",
   "185.91.127.103",
   "185.91.127.105",
@@ -19909,73 +20038,29 @@
   "192.162.199.191",
   "192.241.179.53",
   "192.248.176.74",
-  "192.88.182.123",
   "193.141.60.12",
   "193.141.60.3",
   "193.141.60.4",
   "193.141.60.72",
   "193.141.60.73",
   "193.160.32.188",
-  "196.251.102.108",
-  "196.251.102.110",
-  "196.251.102.112",
-  "196.251.102.113",
-  "196.251.102.119",
-  "196.251.102.121",
-  "196.251.102.122",
-  "196.251.102.123",
-  "196.251.102.125",
-  "196.251.102.126",
-  "196.251.102.127",
-  "196.251.102.134",
-  "196.251.102.45",
-  "196.251.102.47",
-  "196.251.102.49",
-  "196.251.102.5",
-  "196.251.102.51",
-  "196.251.102.55",
-  "196.251.102.59",
-  "196.251.102.61",
-  "196.251.102.62",
-  "196.251.102.67",
+  "195.177.94.178",
   "196.251.102.69",
-  "196.251.102.86",
-  "196.251.102.88",
-  "196.251.102.9",
+  "196.251.102.89",
   "196.251.107.146",
-  "196.251.121.111",
-  "196.251.121.113",
-  "196.251.121.116",
   "196.251.121.122",
-  "196.251.121.169",
-  "196.251.121.178",
-  "196.251.121.187",
-  "196.251.121.194",
-  "196.251.121.195",
-  "196.251.121.198",
-  "196.251.121.207",
-  "196.251.121.208",
-  "196.251.121.210",
-  "196.251.121.211",
-  "196.251.121.222",
-  "196.251.121.235",
-  "196.251.121.237",
-  "196.251.121.238",
-  "196.251.121.241",
-  "196.251.121.253",
-  "196.251.121.254",
   "198.44.171.170",
   "198.44.171.203",
   "198.44.191.39",
   "198.96.93.202",
   "199.190.45.100",
   "199.190.45.101",
+  "199.190.45.123",
   "199.190.45.134",
   "199.190.45.137",
   "199.190.45.225",
   "199.190.45.87",
-  "201.58.153.100",
-  "201.58.153.103",
+  "202.155.10.159",
   "204.76.203.35",
   "205.209.105.162",
   "205.209.110.210",
@@ -20019,6 +20104,7 @@
   "207.246.103.13",
   "209.159.150.222",
   "209.38.78.192",
+  "212.2.36.107",
   "216.106.185.135",
   "216.132.118.23",
   "216.158.227.242",
@@ -20027,7 +20113,6 @@
   "216.219.88.78",
   "216.9.224.44",
   "217.179.220.106",
-  "217.60.194.101",
   "23.137.228.98",
   "23.235.176.106",
   "23.235.176.242",
@@ -20047,12 +20132,15 @@
   "23.251.57.223",
   "23.251.60.107",
   "23.251.60.6",
+  "23.27.230.11",
   "3.33.193.183",
-  "36.255.123.75",
+  "31.57.225.121",
+  "31.76.115.178",
+  "37.49.229.65",
+  "38.134.148.245",
   "38.179.81.188",
   "38.182.100.221",
   "43.102.130.35",
-  "43.102.130.36",
   "43.102.130.37",
   "43.102.130.38",
   "43.102.130.40",
@@ -20060,14 +20148,20 @@
   "43.102.158.24",
   "43.116.96.182",
   "43.116.96.202",
-  "43.117.69.42",
+  "43.116.96.244",
+  "43.117.69.115",
   "43.130.39.77",
   "43.130.60.175",
   "43.135.136.224",
+  "43.135.183.207",
+  "43.153.227.139",
+  "43.163.116.56",
   "43.172.213.229",
   "43.172.78.207",
   "43.173.127.241",
   "45.131.64.158",
+  "45.32.147.234",
+  "45.76.151.2",
   "45.76.189.45",
   "45.76.189.76",
   "45.76.30.147",
@@ -20079,14 +20173,13 @@
   "46.151.182.200",
   "46.151.182.215",
   "46.151.182.216",
-  "46.151.182.242",
-  "46.151.182.243",
   "46.151.182.56",
   "46.151.182.68",
+  "46.151.182.70",
   "46.151.182.75",
   "46.151.182.76",
   "46.151.182.80",
-  "46.250.236.15",
+  "46.203.233.95",
   "5.104.87.147",
   "62.233.36.213",
   "62.60.226.186",
@@ -20123,15 +20216,12 @@
   "64.205.180.90",
   "64.225.104.53",
   "64.23.224.136",
-  "64.7.199.176",
-  "64.89.160.32",
   "64.89.162.100",
   "64.89.162.101",
   "64.89.162.102",
   "64.89.162.103",
   "64.89.162.104",
   "64.89.162.99",
-  "64.94.84.164",
   "65.108.200.43",
   "65.108.68.112",
   "65.109.17.57",
@@ -20195,8 +20285,6 @@
   "66.93.169.158",
   "66.93.173.113",
   "66.93.173.235",
-  "66.93.176.198",
-  "66.93.179.164",
   "69.165.69.167",
   "69.165.69.218",
   "69.165.69.243",
@@ -20223,7 +20311,6 @@
   "72.56.52.9",
   "74.119.149.100",
   "74.119.149.103",
-  "74.119.149.106",
   "74.119.149.109",
   "74.119.149.113",
   "74.119.149.118",
@@ -20238,8 +20325,6 @@
   "74.119.149.49",
   "74.119.149.51",
   "74.119.149.58",
-  "74.119.149.62",
-  "74.119.149.63",
   "74.119.149.69",
   "74.119.149.7",
   "74.119.149.73",
@@ -20257,8 +20342,13 @@
   "74.50.95.246",
   "77.232.37.187",
   "77.232.38.45",
+  "77.232.39.119",
+  "77.232.39.172",
+  "77.232.42.198",
   "77.232.42.203",
   "77.90.13.78",
+  "78.138.96.173",
+  "78.17.25.51",
   "79.127.232.193",
   "80.209.241.35",
   "80.75.212.20",
@@ -20274,19 +20364,16 @@
   "80.75.212.80",
   "80.75.212.84",
   "80.75.212.92",
-  "82.25.46.166",
+  "82.27.100.199",
   "83.147.14.83",
-  "89.222.99.105",
-  "89.222.99.53",
-  "89.222.99.54",
-  "89.222.99.55",
-  "89.222.99.56",
-  "89.222.99.57",
+  "91.108.249.126",
   "91.142.77.227",
+  "91.142.79.189",
   "91.142.79.38",
-  "94.183.151.117",
-  "94.183.151.174",
+  "94.143.231.122",
+  "95.143.32.19",
   "95.143.32.193",
+  "95.143.34.3",
   "95.177.96.193",
   "95.177.96.194",
   "95.177.96.195",
@@ -20355,18 +20442,17 @@
  ],
  "bgp": {
   "schema_version": 2,
-  "last_updated": "2026-12-17T02:21:44.142Z",
-  "active_nodes": 2,
-  "total_established": 321,
+  "last_updated": "2026-12-21T11:11:34.518Z",
+  "active_nodes": 1,
+  "total_established": 298,
   "unknown_established": 1,
   "countries": {
-   "BR": 249,
-   "AR": 38,
-   "CL": 25,
-   "US": 3,
-   "PY": 2,
+   "BR": 263,
+   "AR": 16,
+   "CL": 13,
+   "US": 2,
    "ES": 1,
-   "MX": 1,
+   "PY": 1,
    "VE": 1
   }
  },
