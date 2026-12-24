@@ -4060,7 +4060,7 @@ CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,email,whitearmorxd@onionmail.org,,Al
 CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,filename,.igcache.dat,,Alta,180 días,Preservar como evidencia; no borrar,,Clave de cifrado oculta entre la caché gráfica de Windows. Conservarla: es necesaria para descifrar
 CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,filename,README_RECOVERY.txt,,Media,180 días,Detección por contexto,,Nota de rescate del cifrador
 CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,filename,system-update.timer,,Media,180 días,Detección por contexto,,Persistencia del cifrador en Linux
-CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,172.93.215.118,,Alta,60 días,Bloqueo y retrohunt desde 2026-11-01,ioc_ipv4.txt,Servidor de ataque y custodia. Contiene datos clínicos: no acceder
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,172.93.215.118,,Alta,60 días,Bloqueo y retrohunt desde 2026-11-01,ioc_ipv4.txt,Servidor de ataque y custodia. ThreatFox lo lista además como «Unknown Loader» por actividad del 17 y 18-12-2026. Contiene datos clínicos: no acceder
 CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,198.44.118.17,,Alta,60 días,Bloqueo y retrohunt desde 2026-11-01,ioc_ipv4.txt,Servidor intermedio y de publicación. Contiene datos clínicos: no acceder
 CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,91.210.146.185,,Media,60 días,Bloqueo y retrohunt desde 2026-10-15,ioc_ipv4.txt,"Servidor asociado a la marca, sin función publicada"
 CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,94.183.156.10,,Alta,60 días,Bloqueo y retrohunt desde 2026-10-15,ioc_ipv4.txt,Entrega del controlador y recepción de claves de cifrado

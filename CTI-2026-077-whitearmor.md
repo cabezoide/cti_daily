@@ -52,7 +52,7 @@ distribucion: "Dos análisis primarios leídos en original: ZenoX, sobre el serv
 
 **KJ-4.** **La marca funciona con afiliados y compra accesos a empleados y revendedores.** El 03-11-2026 publicó en su propio sitio un anuncio que ofrece dinero o porcentaje por accesos a VPN, nube e identidad, y que recluta personal interno en banca, seguros, telecomunicaciones, comercio y logística. CloudSEK accedió después al panel de afiliados. Valoramos **casi con certeza** *(≥99 %)* que exista ese modelo. **Confianza: alta**, por dos fuentes independientes, una de ellas el propio actor. *Base:* §O-3. *Consecuencia:* **no hay un único modo de entrada**: cada afiliado trae el suyo, y las TTP de Colombia no describen a toda la marca.
 
-**KJ-5.** **La operación colombiana usó infraestructura de la propia marca, no sólo su nombre.** ZenoX dejó abierto si el autor era el núcleo o un afiliado. Pero los dos servidores que ZenoX atribuye al operador son los mismos que CloudSEK, por otra vía, identifica como servidores de publicación de WhiteArmor, y el identificador de contacto dejado en las clínicas es el mismo que la marca publica en 24 de sus 39 entradas, incluidas las de Maersk y el hospital brasileño. Valoramos **probable** *(55–80 %)* que lo ejecutara el núcleo o alguien muy cercano. **Confianza: moderada**, porque un afiliado podría publicar en servidores propios que luego la marca adopte. *Base:* §O-4, cruce propio de las dos fuentes.
+**KJ-5.** **El operador de Colombia negoció con el contacto central de la marca, lo que apunta a su núcleo y no a un afiliado suelto.** El identificador que dejó en las clínicas es el mismo que la marca publica en 24 de sus 39 entradas, incluidas las de Maersk y el hospital brasileño; sólo una entrada lleva otro. Además llamó «cliente cero» a su primera víctima, un término del panel. Valoramos **probable** *(55–80 %)* que fuera el núcleo o alguien muy cercano. **Confianza: baja**, porque la marca pudo imponer su contacto a un afiliado. *Base:* §O-4. **Que ZenoX y CloudSEK den los mismos dos servidores no cuenta como prueba**: CloudSEK los lista precisamente porque alojan los datos de Colombia.
 
 **KJ-6.** **La sanidad brasileña ya está entre sus víctimas, y eso eleva el riesgo regional.** ZenoX señalaba esa aparición como la señal que agravaría su pronóstico, y consideraba que aún no se había producido. El censo la registra el 02-12-2026, y el hospital afectado confirmó el 09-12-2026 el acceso y la extracción de datos, sin nombrar al grupo. Valoramos **muy probable** *(80–95 %)* que la marca siga buscando sanidad en Latinoamérica durante el primer trimestre de 2027. **Confianza: moderada.** *Base:* §O-5. *Consecuencia:* las clínicas y hospitales chilenos deben tratarlo como amenaza vigente aunque no haya ningún caso nacional.
 
@@ -209,6 +209,9 @@ Su conducta es errática. Exige desde 140.000 hasta 20 millones de dólares, ins
 | 2026-11-20 | Primera entrega de datos | Censo |
 | 2026-11-23 | **Publicación total de las cinco**, observada a las 04:21 UTC | Censo |
 | 2026-12-16 | Los servidores del operador seguían abiertos | ZenoX |
+| 2026-12-17 y 18 | **El mismo servidor reparte programas contra bases PostgreSQL ajenas**, con la técnica usada en Colombia | ThreatFox, dato de Blackfish Security |
+
+**La actividad no terminó con la publicación.** Un mes después del borrado, un sensor de terceros registró que ese servidor ofrecía scripts de reconocimiento mediante `COPY … TO PROGRAM`. Puede ser el mismo operador buscando nuevas víctimas, u otro: ZenoX vio que extraños habían entrado en la máquina el 15 y el 16. **Para quien defiende da igual**: cualquier PostgreSQL expuesto a internet es objetivo hoy.
 
 **La copia desactivada el día 15 fue el aviso.** Una alerta sobre la tarea de respaldo habría dado cuatro días.
 
@@ -232,7 +235,7 @@ Su conducta es errática. Exige desde 140.000 hasta 20 millones de dólares, ins
 
 | Evidencia | Apunta a | Peso |
 |---|---|---|
-| Los dos servidores de la operación colombiana **coinciden** con los que CloudSEK identifica como publicación de la marca | Núcleo | **Alto.** Dos proveedores, dos vías, mismas direcciones |
+| Los dos servidores de la operación **coinciden** en ZenoX y CloudSEK | Nada por sí solo | **Nulo.** CloudSEK los incluye porque publican los datos colombianos, y ya se atribuían a la marca en público desde el 24-11-2026. El servidor propio de la marca es otro, y no consta en Colombia |
 | De las 25 entradas que publican un identificador de Session, **24 llevan el mismo**, clínicas incluidas. Sólo una lleva otro, la de una empresa de inteligencia artificial del 01-11-2026 | Núcleo | **Medio-alto.** Muestra que un tercero puede publicar con contacto propio, y que en Colombia no fue así |
 | La página de datos llama «cliente cero» a la primera institución, término que usa el panel | Núcleo, o afiliado que conoce el panel | Medio |
 | Escribe en español, trabaja con hora de Bogotá y calcula en pesos colombianos | Un hispanohablante, probablemente en Colombia; **no dice qué papel tiene** | Medio |
@@ -242,8 +245,8 @@ Su conducta es errática. Exige desde 140.000 hasta 20 millones de dólares, ins
 
 | Hipótesis | Argumento | Etiqueta |
 |---|---|---|
-| **H1 — Núcleo de la marca, o alguien muy cercano** | Comparte servidores y canal de contacto con el resto de la marca | `Probable · 55–80 %` |
-| **H2 — Afiliado con autonomía** | El modelo existe y el perfil regional es distinto. Los servidores pudieron cederse a la marca para publicar | `Poco probable · 20–45 %` |
+| **H1 — Núcleo de la marca, o alguien muy cercano** | Comparte el canal de contacto con el resto de la marca | `Probable · 55–80 %` |
+| **H2 — Afiliado con autonomía** | El modelo existe, el perfil regional es distinto y los servidores no se han visto en otros casos | `Poco probable · 20–45 %` |
 | **H3 — Imitador** | Las cifras y el sitio coinciden exactamente | `Casi imposible · ≤ 1 %` |
 
 ## O-5. Qué está confirmado por las víctimas
@@ -423,7 +426,7 @@ OR file.path == "/etc/default/grub" AND file.content CONTAINS "init=/bin/false"
 
 | Tipo | Valor | Contexto | Confianza | Caducidad | Acción permitida |
 |---|---|---|---|---|---|
-| ipv4 | `172.93.215[.]118` | Servidor de ataque y custodia. **Contiene datos clínicos: no acceder** | Alta | 60 días | Bloqueo y retrohunt desde 2026-11-01 |
+| ipv4 | `172.93.215[.]118` | Servidor de ataque y custodia. ThreatFox lo lista además como «Unknown Loader» por actividad del 17 y 18-12-2026. **Contiene datos clínicos: no acceder** | Alta | 60 días | Bloqueo y retrohunt desde 2026-11-01 |
 | ipv4 | `198.44.118[.]17` | Servidor intermedio y de publicación. **Contiene datos clínicos: no acceder** | Alta | 60 días | Bloqueo y retrohunt desde 2026-11-01 |
 | ipv4 | `94.183.156[.]10` | Entrega del controlador y recepción de claves de cifrado | Alta | 60 días | Bloqueo y retrohunt desde 2026-10-15 |
 | ipv4 | `91.210.146[.]185` | Servidor asociado a la marca, sin función publicada | Media | 60 días | Bloqueo y retrohunt desde 2026-10-15 |
@@ -458,6 +461,7 @@ OR file.path == "/etc/default/grub" AND file.content CONTAINS "init=/bin/false"
 | **CloudSEK**, «Cracks in the Armor», 17-12-2026, https://www.cloudsek.com/blog/whitearmor-ransomware-affiliate-panel-inside-extortion-operations | OSINT comercial · TECHINT | **B** | **2** | Leída en original. Primaria sobre el panel y el cifrador. Parte en conflicto con el actor (§3.3) |
 | **Medición propia** — censo público de reclamaciones, 39 entradas, 23-12-2026 | Propia | **A** | **1** | Base de `KJ-4`, `KJ-6`, `KJ-7` y `KJ-8`. Lo que contienen las entradas es palabra del actor |
 | **Medición propia** — DNS y encaminamiento, 23-12-2026 | Propia | **A** | **1** | Base de §X-2 |
+| **ThreatFox**, consultado el 23-12-2026 | Telemetría comunitaria | **B** | **3** | Actividad del servidor en diciembre. No la atribuye a la marca |
 | **NVD**, `CVE-2025-60349` y `CVE-2026-76954` | Oficial | **A** | **1** | Fechas, producto y efecto |
 | **The Record**, sobre Maersk, https://therecord.media/shipping-giant-maersk-says-recent-incident-affected-legacy-system | OSINT | **B** | **2** | Cita la declaración de la empresa |
 | **Diário do Transporte**, 22-12-2026, sobre ClickBus | OSINT | **B** | **2** | Confirmación dada al propio medio |
@@ -474,17 +478,17 @@ OR file.path == "/etc/default/grub" AND file.content CONTAINS "init=/bin/false"
 
 Dos proveedores publicaron con un día de diferencia, sin citarse. Este es el orden en que se comparó, del indicio más fuerte al más débil:
 
-1. **Infraestructura con función.** ¿La misma dirección cumple el mismo papel en ambos? Aquí, dos de dos.
-2. **Canal de contacto.** ¿El identificador para negociar es el mismo? Aquí, sí, y además en reclamaciones de otros países.
+1. **Canal de contacto.** ¿El identificador para negociar es el mismo? Aquí, sí, y además en reclamaciones de otros países.
+2. **Infraestructura con función.** ¿La misma dirección aparece en **otro** caso? Aquí, no: las dos fuentes hablan de los mismos datos colombianos. La coincidencia confirma que miran el mismo servidor, no quién lo maneja.
 3. **Vocabulario interno.** Palabras que no están en público, como «cliente cero».
 4. **Nombre de la marca.** Lo más visible y lo que menos prueba: se copia.
 
-Y un control que evita el error contrario: **comprobar que las fuentes no beben una de otra.** Tenían accesos distintos, un servidor y un panel, y ninguna menciona a la otra.
+Y un control que evita el error contrario: **comprobar si las fuentes pudieron beber de una tercera.** Aquí sí: las direcciones estaban en un repositorio público desde el 24-11-2026.
 
 ## Anexo G — Control de cambios
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
-| **1.0** | **2026-12-23** | Primera emisión. Ocho juicios. Reúne dos análisis publicados con un día de diferencia que describen mitades distintas de la marca, y muestra que comparten servidores y canal de contacto. Corrige el orden de las reclamaciones colombianas, depura el catálogo de 39 entradas a unas 27 organizaciones y registra que la sanidad brasileña ya está entre las víctimas | Célula CTI |
+| **1.0** | **2026-12-23** | Primera emisión. Ocho juicios. Reúne dos análisis publicados con un día de diferencia que describen mitades distintas de la marca, y separa lo que une a Colombia con la marca —el canal de contacto— de lo que sólo lo parece —los servidores—. Incorpora actividad del mismo servidor los días 17 y 18 de diciembre. Corrige el orden de las reclamaciones colombianas, depura el catálogo de 39 entradas a unas 27 organizaciones y registra que la sanidad brasileña ya está entre las víctimas | Célula CTI |
 
 *Fin de `CTI-2026-077` v1.0. `TLP:CLEAR` · `PAP:WHITE`.*
