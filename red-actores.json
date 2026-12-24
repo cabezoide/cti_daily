@@ -2351,9 +2351,9 @@
    "t": "crimen",
    "p": "latam",
    "r": "CTI-2026-053",
-   "d": "Apareció el mismo día de emisión del informe con VEINTISÉIS entradas publicadas en unos TRECE MINUTOS, todas con fecha de ataque igual a la de publicación. Cero fuentes independientes, cero TTP, cero herramientas, cero descripción.",
+   "d": "Publica desde principios de noviembre de 2026. De sus 26 entradas iniciales, 18 ya estaban en el catálogo de insomnia; las 10 posteriores no aparecen en ningún otro. Una reclamación argentina y una panameña. Sin análisis técnico público.",
    "a": "-",
-   "af": "HALLAZGO DE MÉTODO: la portada del rastreador listaba sus víctimas mientras su propia API respondía «no se encontraron víctimas para el grupo», y la instantánea de recientes venía de caché."
+   "af": "Medición propia sobre ransomware.live el 23-12-2026 y seis fichas de terceros, ninguna con análisis técnico."
   },
   {
    "id": "cvesonicwall",
@@ -2380,7 +2380,7 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-057",
-   "d": "154 víctimas en 46 países, ninguna geografía por encima del 9 %. La proporción latinoamericana más alta del lote de noviembre: 14,9 %, con ocho víctimas mexicanas y ninguna chilena.",
+   "d": "179 entradas entre abril y noviembre de 2026, el 17,3 % latinoamericanas y ninguna chilena conocida. Sin publicar desde el 19 de noviembre, con sus cuatro sitios en línea. Su rival 0APT le vació el panel interno en abril de 2026.",
    "a": "-"
   },
   {
@@ -2389,7 +2389,7 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-058",
-   "d": "29 % de víctimas alemanas, con Estados Unidos desplazado al noveno puesto. Única víctima chilena de los seis actores del lote. Cinco sitios caídos al 19 de noviembre de 2026.",
+   "d": "Alemania es su primer país en 2026, con 61 de 229 entradas. Dos reclamaciones chilenas, de octubre y noviembre de 2026. Sigue activo: 38 entradas entre el 21 de noviembre y el 22 de diciembre.",
    "a": "-"
   },
   {
@@ -2398,7 +2398,7 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-059",
-   "d": "48 % del catálogo en sanidad y administración pública. Publica títulos que son nombres de documentos de identidad de personas físicas, no sólo de organizaciones.",
+   "d": "51 % de sus 98 entradas en sanidad y administración pública. Sigue activo en diciembre de 2026. En noviembre publicaba títulos con nombres de documentos de identidad de personas físicas.",
    "a": "-"
   },
   {
@@ -2407,7 +2407,7 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-060",
-   "d": "73 de sus 86 entradas aparecieron el primer día con fechas de un mes antes. Un grupo bancario figura tres veces: matriz y dos filiales. No confundir con la nomenclatura Storm-NNNN de fabricante.",
+   "d": "89 entradas en 22 días de actividad, entre agosto y octubre de 2026. Un mismo grupo bancario ocupa cuatro de ellas. No confundir con la nomenclatura Storm-NNNN de fabricante.",
    "a": "-"
   },
   {
@@ -2416,9 +2416,9 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-061",
-   "d": "Plataforma cuyo recuento de víctimas es un suelo: los afiliados publican bajo marca propia. Veinte sitios registrados, ninguno activo, sin publicar desde el 30 de octubre de 2026.",
+   "d": "Plataforma cuyo recuento de víctimas es un suelo: los afiliados publican bajo marca propia. Veinte sitios registrados, ninguno activo, sin publicar desde el 30 de octubre de 2026. Una reclamación chilena, de junio de 2026, que el rastreador rotula como brasileña.",
    "a": "proveedor",
-   "af": "El mercado de marca blanca y los nombres de afiliado proceden de una ficha de proveedor. Lo verificado de forma independiente es que un afiliado nombrado tiene expediente propio y coaparece con la matriz en una víctima."
+   "af": "Sophos y Acronis documentan el modelo de marca propia para afiliados. Que oculte víctimas bajo otras marcas es una deducción, no una observación."
   },
   {
    "id": "insomniaactor",
@@ -2426,7 +2426,7 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-055",
-   "d": "Publicó entre agosto y septiembre de 2026 el catálogo que SoulGroup republicó 94 días después. Sigue activo tras la aparición de aquél, lo que inclina el caso hacia republicación y no sucesión.",
+   "d": "Publicó entre abril y septiembre de 2026 las víctimas que SoulGroup republicó en noviembre. Sigue activo tras la aparición de aquél, lo que inclina el caso hacia republicación y no sucesión.",
    "a": "-"
   },
   {
@@ -2476,7 +2476,7 @@
    "r": "CTI-2026-062",
    "d": "Operación de extorsión como servicio extinta desde marzo de 2024. Catálogo de 731 entradas, dos chilenas de abril de 2023, y cinco entradas cuya fecha de ataque es posterior a su propia fecha de descubrimiento.",
    "a": "-",
-   "af": "Medición propia del catálogo el 21-11-2026 y comunicado 26-431 del Departamento de Justicia de EE. UU. del 30-04-2026, que declara al menos 600 víctimas desde agosto de 2024."
+   "af": "Medición propia del catálogo el 21-11-2026 y comunicado 26-431 del Departamento de Justicia de EE. UU. del 30-04-2026, que declara más de 1.000 víctimas en total."
   },
   {
    "id": "jackskid",
@@ -2495,8 +2495,8 @@
    "p": "-",
    "r": "CTI-2026-063",
    "a": "-",
-   "d": "Conjunto de herramientas que se despliega desde una consola ScreenConnect comprometida hacia los equipos del cliente: instalador MSI, cargador PowerShell, persistencia en C:\\ProgramData\\RelayTrap y exclusiones plantadas en Defender",
-   "af": "Analisis de Microsoft Threat Intelligence del 13-11-2026, leido en original. Su capacidad de propagacion hacia la estacion del tecnico es DISENO del kit: la fuente dice que su diagrama no es una secuencia de infecciones confirmada"
+   "d": "Conjunto de herramientas que se despliega desde una consola ScreenConnect comprometida hacia los equipos del cliente: instalador MSI, cargador PowerShell, persistencia en C:\\ProgramData\\RelayTrap y exclusiones plantadas en Defender. Segunda oleada el 13-11-2026: 205 equipos",
+   "af": "Análisis de Microsoft Threat Intelligence del 13-11-2026, leído en original, y de Huntress. Su capacidad de propagación hacia la estación del técnico es DISEÑO del kit: la fuente dice que su diagrama no es una secuencia de infecciones confirmada"
   },
   {
    "id": "screenconnect",

@@ -1,3 +1,4 @@
+007.from-ak.com
 17dic.ydns.eu
 21ene.ip-ddns.com
 2637596418.softether.net
@@ -68,6 +69,7 @@ chuchuchacha.xyz
 cloudservbr.com
 cmg-technology.ro
 cococovid202420242024.duckdns.org
+codice-ledger.io
 comina998.ddns-ip.net
 connect-microsoft.com
 connectzoomdownload.com
@@ -233,6 +235,7 @@ krybieodq754vlwufrsuxaswxb5zpxyibaawmed2jaduoz2e5m56hmid.onion
 krybitqsdzwmhnitvwuhvsntfgf2wrhxveyxroxpc44c6gkft2cqldyd.onion
 krybitx3fh5krdnhegyp2ob3lhizsaiadturtio3ginf7it5gsdgu2yd.onion
 krybitxdpxohsmjooeb3gbgpmdddreh6mnflzac6bnezz74b7yje67yd.onion
+krybivdln3oc3twbin4budgznzq7dmcolldnsx455lspxxe23b56y5qd.onion
 ks5424y3wpr5zlug5c7i6svvxweinhbdcqcfnptkfcutrncfazzgz5id.onion
 lalapoc.kozow.com
 law-henryschein.com
@@ -439,6 +442,7 @@ x3f2q1cd-80.asse.devtunnels.ms
 x8b9b7q2-80.euw.devtunnels.ms
 xalticainvest.com
 xcai.pro
+xjhmtitnrdrgzw4vmsghirdoo2fk35a3tzj4enlmah4pvehdspydsiyd.onion
 xmailliwx.com
 your-combination-percent-gibson.trycloudflare.com
 yqhecvqtdvq6p7duqcgw2qca77spbgakxcoibtx6zpvfshltsbbbhfqd.onion
