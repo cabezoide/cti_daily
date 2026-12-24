@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CTI-2026-077 · WhiteArmor · `whitearmor`</title>
+<style>
+/* ============================================================
+   CTI-2026-014 — Hoja de estilo
+   Paleta: #f7a400 · #4db99c · #375d9d · #5a7ebe
+   ============================================================ */
+:root{
+  --amber:#f7a400;
+  --mint:#4db99c;
+  --deep:#375d9d;
+  --sky:#5a7ebe;
+
+  --amber-soft:rgba(247,164,0,.14);
+  --mint-soft:rgba(77,185,156,.14);
+  --deep-soft:rgba(55,93,157,.18);
+  --sky-soft:rgba(90,126,190,.16);
+
+  --bg:#080c18;
+  --bg-2:#0b1225;
+  --surface:#0f1830;
+  --surface-2:#131e3a;
+  --line:rgba(90,126,190,.22);
+  --line-strong:rgba(90,126,190,.42);
+
+  --ink:#e9eefb;
+  --ink-2:#b9c6e2;
+  --ink-3:#8294b8;
+
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Fira Code",Menlo,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --r:14px;
+  --r-s:9px;
+  --shadow:0 18px 48px -22px rgba(0,0,0,.85);
+  --nav-w:286px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 12% -8%, rgba(55,93,157,.38), transparent 62%),
+    radial-gradient(760px 560px at 92% 4%, rgba(247,164,0,.10), transparent 60%),
+    radial-gradient(900px 700px at 60% 108%, rgba(77,185,156,.10), transparent 62%),
+    linear-gradient(180deg,#080c18 0%,#080c18 40%,#070a14 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42;
+  background-image:linear-gradient(rgba(90,126,190,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.055) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid rgba(90,126,190,.35);transition:color .18s,border-color .18s}
+a:hover{color:var(--mint);border-color:var(--mint)}
+
+/* ---------- Barra superior ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  padding-top:env(safe-area-inset-top,0px);
+  background:rgba(8,12,24,.82);backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:11px 20px;max-width:1560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.01em;font-size:14.5px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft);flex:none}
+.brand small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.topbar .spacer{flex:1}
+.tlp{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;
+  padding:5px 10px;border-radius:6px;background:var(--amber);color:#1a1200;white-space:nowrap
+}
+.pap{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;padding:5px 10px;border-radius:6px;
+  background:var(--amber-soft);color:var(--amber);border:1px solid rgba(247,164,0,.45);white-space:nowrap}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--sky),var(--mint),var(--amber));transition:width .1s linear}
+.navtoggle{
+  display:none;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);
+  border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)
+}
+
+/* ---------- Layout ---------- */
+.shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);gap:0;max-width:1560px;margin:0 auto}
+nav.toc{
+  position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;
+  padding:26px 14px 60px 22px;border-right:1px solid var(--line);scrollbar-width:thin
+}
+nav.toc::-webkit-scrollbar{width:7px}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(90,126,190,.3);border-radius:4px}
+nav.toc h6{
+  margin:20px 0 8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:700;
+  display:flex;align-items:center;gap:8px
+}
+nav.toc h6::before{content:"";width:16px;height:2px;border-radius:2px;background:currentColor;opacity:.5}
+nav.toc h6:first-child{margin-top:0}
+nav.toc a{
+  display:block;padding:6px 12px;margin:1px 0;border-radius:8px;font-size:13.4px;line-height:1.4;
+  color:var(--ink-2);border:0;border-left:2px solid transparent;transition:all .16s
+}
+nav.toc a:hover{background:rgba(90,126,190,.12);color:var(--ink)}
+nav.toc a.on{background:rgba(90,126,190,.16);color:#fff;border-left-color:var(--sky);font-weight:600}
+nav.toc .g-e h6{color:var(--deep)} nav.toc .g-e a.on{border-left-color:var(--deep)}
+nav.toc .g-o h6{color:var(--sky)}  nav.toc .g-o a.on{border-left-color:var(--sky)}
+nav.toc .g-t h6{color:var(--mint)} nav.toc .g-t a.on{border-left-color:var(--mint)}
+nav.toc .g-x h6{color:var(--amber)}nav.toc .g-x a.on{border-left-color:var(--amber)}
+
+main{padding:0 clamp(16px,3.2vw,52px) 120px;min-width:0}
+section{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto}
+
+/* ---------- Tipografía ---------- */
+h1,h2,h3,h4{letter-spacing:-.022em;line-height:1.18;margin:0}
+h2{font-size:clamp(25px,3.1vw,35px);font-weight:700;margin:0 0 6px}
+h3{font-size:clamp(19px,2.2vw,23px);font-weight:670;margin:44px 0 12px;color:#fff}
+h4{font-size:16.5px;font-weight:650;margin:28px 0 8px;color:var(--ink)}
+p{margin:0 0 16px;color:var(--ink-2)}
+strong{color:#fff;font-weight:650}
+em{color:var(--ink);font-style:italic}
+code{font-family:var(--mono);font-size:.875em;background:rgba(90,126,190,.15);border:1px solid var(--line);
+  padding:1.5px 6px;border-radius:5px;color:#cfe0ff;white-space:nowrap}
+ul,ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+li{margin:5px 0}
+li::marker{color:var(--sky)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+
+/* ---------- Encabezado de sección ---------- */
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin:0 0 26px;padding-top:8px}
+.sec-num{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;
+  padding:6px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line-strong);
+  color:var(--sky);flex:none;margin-top:6px
+}
+.sec-head p{margin:6px 0 0;font-size:15px;color:var(--ink-3)}
+
+/* Divisores de nivel */
+.level{
+  position:relative;margin:86px 0 40px;padding:30px 30px 28px;border-radius:var(--r);
+  border:1px solid var(--line);overflow:hidden;background:var(--surface)
+}
+.level::before{content:"";position:absolute;inset:0;opacity:.9;
+  background:linear-gradient(115deg,var(--lv-soft) 0%,transparent 58%)}
+.level::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lv)}
+.level>*{position:relative}
+.level .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lv);font-weight:700}
+.level h2{margin:8px 0 8px;color:#fff}
+.level .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--ink-3)}
+.level .meta b{color:var(--ink-2);font-weight:600}
+.lv-e{--lv:var(--deep);--lv-soft:var(--deep-soft)}
+.lv-o{--lv:var(--sky);--lv-soft:var(--sky-soft)}
+.lv-t{--lv:var(--mint);--lv-soft:var(--mint-soft)}
+.lv-x{--lv:var(--amber);--lv-soft:var(--amber-soft)}
+
+/* ---------- Tarjetas ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin:0 0 18px}
+.card.tight{padding:16px 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+
+/* Cifras */
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-34px;top:-34px;width:104px;height:104px;border-radius:50%;background:var(--c,var(--sky));opacity:.09}
+.stat .n{font-size:clamp(28px,4.2vw,38px);font-weight:750;letter-spacing:-.03em;line-height:1;color:var(--c,var(--sky));font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.44em;font-weight:600;letter-spacing:0;margin-left:3px;color:var(--ink-3)}
+.stat .l{margin-top:9px;font-size:13px;color:var(--ink-2);line-height:1.45}
+.stat .s{margin-top:5px;font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em}
+
+/* Notas */
+.note{
+  border-radius:var(--r);padding:16px 20px;margin:20px 0;border:1px solid var(--line);
+  background:var(--surface-2);position:relative;padding-left:22px
+}
+.note::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--nc,var(--sky))}
+.note p:last-child{margin-bottom:0}
+.note .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--nc,var(--sky));margin-bottom:8px}
+.note.warn{--nc:var(--amber);background:rgba(247,164,0,.07);border-color:rgba(247,164,0,.3)}
+.note.good{--nc:var(--mint);background:rgba(77,185,156,.07);border-color:rgba(77,185,156,.28)}
+.note.info{--nc:var(--sky)}
+.note.gap{--nc:#8294b8;background:rgba(130,148,184,.08)}
+
+/* ---------- Tablas ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:18px 0;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;min-width:520px}
+thead th{
+  text-align:left;padding:12px 15px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:700;background:rgba(90,126,190,.09);border-bottom:1px solid var(--line-strong);white-space:nowrap
+}
+tbody td{padding:11px 15px;border-bottom:1px solid rgba(90,126,190,.12);color:var(--ink-2);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(90,126,190,.06)}
+tbody td strong{color:#fff}
+table.mono td:nth-child(2){font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+
+/* ---------- Píldoras ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;letter-spacing:.03em;
+  padding:3px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;line-height:1.5}
+.p-amber{color:var(--amber);background:var(--amber-soft)}
+.p-mint{color:var(--mint);background:var(--mint-soft)}
+.p-sky{color:var(--sky);background:var(--sky-soft)}
+.p-deep{color:#7d9fdd;background:var(--deep-soft)}
+.p-grey{color:var(--ink-3);background:rgba(130,148,184,.1)}
+.p-red{color:#ff8b7a;background:rgba(255,139,122,.12)}
+
+/* ---------- Código ---------- */
+pre{
+  background:#060a14;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;overflow-x:auto;
+  font-family:var(--mono);font-size:12.6px;line-height:1.62;color:#c6d6f2;margin:16px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03)
+}
+pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
+.codewrap{position:relative;margin:16px 0}
+.codewrap pre{margin:0}
+.codehead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface-2);border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;
+  padding:8px 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase
+}
+.codewrap .codehead+pre{border-radius:0 0 var(--r) var(--r)}
+.copy{background:rgba(90,126,190,.16);border:1px solid var(--line-strong);color:var(--ink-2);border-radius:6px;
+  padding:3px 9px;font-size:11px;font-family:var(--mono);cursor:pointer;transition:.16s;letter-spacing:.04em}
+.copy:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+.copy.ok{background:var(--mint);color:#04140f;border-color:var(--mint)}
+.tok-k{color:var(--amber)} .tok-s{color:var(--mint)} .tok-c{color:#5f7296;font-style:italic} .tok-n{color:#d8a6ff}
+
+/* ---------- Animación de entrada ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  :root{--nav-w:0px}
+  .shell{grid-template-columns:1fr}
+  nav.toc{
+    position:fixed;top:0;left:0;bottom:0;width:284px;z-index:70;background:var(--bg-2);
+    height:100dvh;padding-top:calc(24px + env(safe-area-inset-top,0px));
+    transform:translateX(-102%);transition:transform .3s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow)
+  }
+  nav.toc.open{transform:none}
+  .navtoggle{display:block}
+  .scrim{position:fixed;inset:0;background:rgba(4,7,14,.66);z-index:69;backdrop-filter:blur(2px)}
+}
+@media (max-width:560px){
+  body{font-size:15.3px}
+  .card{padding:17px 15px}
+  .level{padding:22px 18px}
+  .topbar-in{padding:9px 14px;gap:9px}
+  .brand small{display:none}
+}
+
+/* ---------- Impresión ---------- */
+@media print{
+  body{background:#fff;color:#111}
+  body::before,body::after,nav.toc,.topbar,.scrim,.hero-3d,.fab{display:none!important}
+  .shell{display:block}
+  .card,.note,.tw,pre{break-inside:avoid;border-color:#ccc;background:#fff;color:#111}
+  a{color:#375d9d}
+  .rv{opacity:1;transform:none}
+}
+
+/* ============================================================
+   COMPONENTES ESPECIALES
+   ============================================================ */
+
+/* ---------- Portada ---------- */
+.hero{position:relative;padding:clamp(46px,8vw,92px) 0 46px;overflow:hidden}
+.hero .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:22px}
+.hero h1{font-size:clamp(33px,6.1vw,64px);font-weight:760;letter-spacing:-.036em;line-height:1.03;margin:0 0 6px;max-width:15ch}
+.hero h1 .hl{
+  background:linear-gradient(105deg,var(--amber) 0%,#ffd06b 42%,var(--mint) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero .sub{font-size:clamp(16px,2.1vw,20.5px);color:var(--ink-2);max-width:62ch;margin:16px 0 0;line-height:1.55}
+.hero .sub2{font-size:15px;color:var(--ink-3);max-width:58ch;margin:10px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+
+/* Escena 3D de portada: red que se auto-propaga */
+.hero-3d{position:relative;height:clamp(290px,38vw,392px);perspective:1100px;user-select:none}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-34deg);
+  transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.scene .plane{
+  position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;
+  border:1px solid rgba(90,126,190,.34);border-radius:10px;transform-style:preserve-3d;
+  background-image:linear-gradient(rgba(90,126,190,.1) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.1) 1px,transparent 1px);
+  background-size:37.5px 37.5px
+}
+.scene .plane.p1{transform:translateZ(0);background-color:rgba(55,93,157,.1)}
+.scene .plane.p2{transform:translateZ(62px);background-color:rgba(90,126,190,.07)}
+.scene .plane.p3{transform:translateZ(124px);background-color:rgba(247,164,0,.05);border-color:rgba(247,164,0,.3)}
+.scene .plabel{
+  position:absolute;left:308px;top:132px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);white-space:nowrap;transform:rotateZ(90deg) rotateY(0deg);transform-origin:0 0
+}
+.node{
+  position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:3px;
+  background:var(--sky);box-shadow:0 0 0 0 rgba(90,126,190,.5);transform-style:preserve-3d;transition:background .35s,box-shadow .35s
+}
+.node.host{background:rgba(90,126,190,.42)}
+.node.seed{background:var(--amber);box-shadow:0 0 14px 2px rgba(247,164,0,.6)}
+.node.hit{background:var(--amber);box-shadow:0 0 12px 1px rgba(247,164,0,.55)}
+.node.edr{background:var(--mint)}
+.hero-3d .legend{
+  position:absolute;left:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.3px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.03em
+}
+.hero-3d .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.hero-3d .hint{position:absolute;right:0;top:0;font-size:11px;color:var(--ink-3);font-family:var(--mono);opacity:.75}
+
+/* Metadatos de portada */
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:36px 0 0}
+.meta-grid div{background:var(--bg-2);padding:14px 16px}
+.meta-grid dt{font-size:10.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin:0 0 5px}
+.meta-grid dd{margin:0;font-size:14px;color:var(--ink);font-weight:600}
+.meta-grid dd.m{font-family:var(--mono);font-size:13px}
+
+/* ---------- Juicios clave ---------- */
+.kj{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
+  position:relative;overflow:hidden;transition:border-color .2s,transform .2s
+}
+.kj:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.kj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--kc,var(--sky))}
+.kj .id{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--kc,var(--sky))}
+.kj h4{margin:8px 0 10px;font-size:16.5px;line-height:1.38;color:#fff}
+.kj p{font-size:14.4px;margin:0 0 12px}
+.kj .base{font-size:12.6px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:10px;margin:12px 0 0}
+.kj .base b{color:var(--ink-2)}
+.kj-hi{--kc:var(--amber)} .kj-md{--kc:var(--sky)} .kj-lo{--kc:var(--ink-3)}
+
+/* Medidor de probabilidad */
+.gauge{margin:12px 0 6px}
+.gauge .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11.4px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.05em;margin-bottom:6px;gap:12px}
+.gauge .lab b{color:var(--kc,var(--sky));font-weight:700}
+.gauge .track{height:7px;border-radius:99px;background:rgba(90,126,190,.16);overflow:hidden;position:relative}
+.gauge .track i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.16,1,.3,1);
+  background:linear-gradient(90deg,var(--deep),var(--kc,var(--sky)))}
+.gauge .track::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 19px,rgba(8,12,24,.55) 19px 20px)}
+
+/* ---------- Gráfico de crecimiento ---------- */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 14px;margin:18px 0}
+.chart h4{margin:0 0 4px}
+.chart .cap{font-size:12.8px;color:var(--ink-3);margin:0 0 16px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.7s cubic-bezier(.22,1,.3,1)}
+.in .ln{stroke-dashoffset:0}
+.pt{cursor:pointer;transition:r .18s}
+.pt:hover{r:7}
+.gtxt{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3);letter-spacing:.04em}
+.gval{font-family:var(--mono);font-size:12px;font-weight:700;fill:#fff}
+
+/* Barras horizontales */
+.bars{display:grid;gap:9px;margin:14px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(96px,auto) 1fr minmax(38px,auto);gap:12px;align-items:center;font-size:13.4px}
+.bar .bn{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt{height:9px;border-radius:99px;background:rgba(90,126,190,.13);overflow:hidden}
+.bar .bt i{display:block;height:100%;width:0;border-radius:99px;background:var(--bc,var(--sky));
+  transition:width 1.05s cubic-bezier(.16,1,.3,1)}
+.bar .bv{font-family:var(--mono);font-size:12.4px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Cronología ---------- */
+.tl{position:relative;margin:22px 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--deep),var(--sky) 42%,var(--mint) 72%,var(--amber))}
+.tl .ev{position:relative;padding:0 0 20px 6px}
+.tl .ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2.4px solid var(--ec,var(--sky));box-shadow:0 0 0 4px rgba(8,12,24,.9)}
+.tl .ev.big::before{background:var(--ec,var(--amber));box-shadow:0 0 0 4px rgba(8,12,24,.9),0 0 14px 2px var(--ec)}
+.tl .d{font-family:var(--mono);font-size:11.6px;letter-spacing:.06em;color:var(--ec,var(--sky));font-weight:700}
+.tl .x{font-size:14.3px;color:var(--ink-2);margin-top:3px}
+.tl .x b{color:#fff}
+.tl .ev.cl{--ec:var(--amber)} .tl .ev.gl{--ec:var(--sky)} .tl .ev.ok{--ec:var(--mint)}
+.tlfilter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{
+  font-size:12.4px;font-weight:600;padding:5px 13px;border-radius:99px;cursor:pointer;
+  background:rgba(90,126,190,.1);border:1px solid var(--line);color:var(--ink-2);transition:.17s;font-family:var(--sans)
+}
+.chip:hover{border-color:var(--line-strong);color:#fff}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#06101f}
+.chip.on.a{background:var(--amber);border-color:var(--amber);color:#1a1200}
+
+/* ---------- Cadena de intrusión isométrica ---------- */
+.kill{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;overflow:hidden}
+.kill-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.kill-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:760px){.kill-stage{grid-template-columns:1fr}}
+.stage{
+  position:relative;border-radius:12px;padding:16px 16px 14px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--sc-soft),transparent 72%);transition:transform .22s,border-color .22s
+}
+.stage:hover,.stage.fixed{transform:translateY(-3px);border-color:var(--sc)}
+.stage.fixed{box-shadow:0 0 0 1px var(--sc),0 18px 40px -22px rgba(0,0,0,.9)}
+.stage .st{font-family:var(--mono);font-size:10.6px;letter-spacing:.15em;text-transform:uppercase;color:var(--sc);font-weight:700}
+.stage h5{margin:7px 0 10px;font-size:15.6px;color:#fff;font-weight:650;letter-spacing:-.01em}
+.stage ul{margin:0;padding-left:16px;font-size:13.2px}
+.stage li{margin:4px 0;color:var(--ink-2)}
+.stage li::marker{color:var(--sc)}
+.s-edge{--sc:var(--deep);--sc-soft:var(--deep-soft)}
+.s-dom{--sc:var(--sky);--sc-soft:var(--sky-soft)}
+.s-imp{--sc:var(--amber);--sc-soft:var(--amber-soft)}
+.dwell{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border-radius:10px;
+  background:rgba(247,164,0,.08);border:1px solid rgba(247,164,0,.26);font-size:13.6px;color:var(--ink-2)}
+.dwell b{color:var(--amber)}
+
+/* ---------- Pirámide del Dolor 3D ---------- */
+.pyr-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:20px 0}
+@media (max-width:820px){.pyr-wrap{grid-template-columns:1fr}}
+.pyr{perspective:900px;height:330px;position:relative;user-select:none}
+.pyr-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(64deg) rotateZ(0deg);
+  transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.slab{
+  position:absolute;left:50%;top:50%;border-radius:8px;transform-style:preserve-3d;cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,filter .3s;
+  display:flex;align-items:center;justify-content:center
+}
+.slab span{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none
+}
+.slab.act{box-shadow:0 0 0 2px #fff, 0 16px 40px -12px rgba(0,0,0,.8);filter:brightness(1.18)}
+.pyr-info{min-height:132px}
+.pyr-info .lv{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pc,var(--sky))}
+.pyr-info h4{margin:7px 0 8px;color:#fff}
+.pyr-info p{margin:0 0 10px;font-size:14.3px}
+.pyr-info .pv{font-size:13px;color:var(--ink-3)}
+
+/* ---------- Matriz ATT&CK ---------- */
+.attck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
+.search{
+  flex:1;min-width:190px;display:flex;align-items:center;gap:9px;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:9px 13px
+}
+.search input{
+  flex:1;background:none;border:0;outline:none;color:var(--ink);font-family:var(--sans);font-size:14px;min-width:0
+}
+.search input::placeholder{color:var(--ink-3)}
+.search svg{flex:none;opacity:.6}
+.count{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px;margin:12px 0}
+.mcol{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+.mcol h5{margin:0 0 9px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);font-weight:700;
+  display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mcol h5 i{font-style:normal;font-family:var(--mono);font-size:10.6px;color:var(--ink-3);
+  background:rgba(90,126,190,.14);border-radius:5px;padding:1px 6px}
+.tq{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:7px;
+  cursor:default;transition:.16s
+}
+.tq:hover{border-color:var(--mint);background:rgba(77,185,156,.08)}
+.tq .tid{font-family:var(--mono);font-size:10.8px;color:var(--amber);font-weight:700;letter-spacing:.04em}
+.tq .tn{font-size:13px;color:#fff;font-weight:600;margin:2px 0 3px;line-height:1.3}
+.tq .tp{font-size:11.8px;color:var(--ink-3);line-height:1.45}
+.tq .tp code{font-size:10.8px;white-space:normal}
+
+/* ---------- Acordeón de hipótesis ---------- */
+.acc{border:1px solid var(--line);border-radius:11px;background:var(--surface);margin-bottom:9px;overflow:hidden}
+.acc>button{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:none;border:0;cursor:pointer;
+  padding:14px 16px;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:620;line-height:1.4;transition:background .16s
+}
+.acc>button:hover{background:rgba(90,126,190,.08)}
+.acc .hid{font-family:var(--mono);font-size:11.6px;font-weight:700;color:var(--hc,var(--mint));flex:none;margin-top:2px;
+  background:var(--hc-soft,var(--mint-soft));border-radius:6px;padding:2px 7px;letter-spacing:.05em}
+.acc .ht{flex:1;min-width:0}
+.acc .ar{flex:none;transition:transform .25s;color:var(--ink-3);margin-top:3px}
+.acc.open .ar{transform:rotate(180deg)}
+.acc .body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.16,1,.3,1),padding .34s}
+.acc.open .body{padding:0 16px 16px;max-height:1400px}
+.acc .body p,.acc .body ul{font-size:14.1px;margin-bottom:10px}
+.acc .body p:last-child,.acc .body ul:last-child{margin-bottom:0}
+.h-crit{--hc:var(--amber);--hc-soft:var(--amber-soft)}
+.h-reg{--hc:#7d9fdd;--hc-soft:var(--deep-soft)}
+
+/* ---------- Detecciones ---------- */
+.det{border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden;margin-bottom:11px}
+.det .dh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,var(--dc-soft),transparent 60%)}
+.det .did{font-family:var(--mono);font-size:12.4px;font-weight:700;color:var(--dc);letter-spacing:.06em}
+.det .dn{font-size:14.4px;font-weight:620;color:#fff;flex:1;min-width:140px}
+.det pre{border:0;border-radius:0;margin:0;background:#060a14;font-size:12.2px}
+.det .act{padding:10px 15px;font-size:13.2px;color:var(--ink-2);border-top:1px solid var(--line);background:rgba(90,126,190,.05)}
+.det .act b{color:var(--dc)}
+.d-crit{--dc:var(--amber);--dc-soft:var(--amber-soft)}
+.d-high{--dc:var(--sky);--dc-soft:var(--sky-soft)}
+.d-med{--dc:var(--ink-3);--dc-soft:rgba(130,148,184,.1)}
+
+/* ---------- IOC ---------- */
+.ioc-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px;
+  border-bottom:1px solid rgba(90,126,190,.12);font-size:13.4px}
+.ioc-row:last-child{border-bottom:0}
+.ioc-row .ty{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.07em;text-transform:uppercase;
+  background:rgba(90,126,190,.12);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.ioc-row .vv{font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all;line-height:1.5}
+.ioc-row .vv em{display:block;font-family:var(--sans);font-style:normal;font-size:12.4px;color:var(--ink-3);margin-top:2px}
+
+/* ---------- Fuentes ---------- */
+.src{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:13px 15px;
+  border-bottom:1px solid rgba(90,126,190,.12)}
+.src:last-child{border-bottom:0}
+.src .rank{font-family:var(--mono);font-size:13px;font-weight:700;border-radius:7px;padding:4px 8px;white-space:nowrap;
+  background:var(--rc-soft,rgba(90,126,190,.14));color:var(--rc,var(--sky));border:1px solid currentColor}
+.src .sn{font-size:14.2px;color:#fff;font-weight:600;line-height:1.35}
+.src .sm{font-size:12.4px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+.r-a{--rc:var(--mint);--rc-soft:var(--mint-soft)}
+.r-b{--rc:var(--sky);--rc-soft:var(--sky-soft)}
+.r-c{--rc:var(--amber);--rc-soft:var(--amber-soft)}
+.r-d{--rc:var(--ink-3);--rc-soft:rgba(130,148,184,.12)}
+
+/* ---------- Botón flotante ---------- */
+.fab{
+  position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s,background .2s;transform:translateY(8px)
+}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+.fab:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+
+/* ---------- Pie ---------- */
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 10px;color:var(--ink-3);font-size:13.2px}
+footer .fg{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><button class="navtoggle" id="navToggle" aria-label="Abrir índice">&#9776; Índice</button><div class="brand"><span class="dot"></span><span>CTI-2026-077<small>WhiteArmor · `whitearmor`</small></span></div><div class="spacer"></div><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div><div class="progress"><i id="prog"></i></div></header>
+<div class="shell">
+<nav class="toc" id="toc"><div class="g-top"><h6>Apertura</h6><a href="#portada">Portada y control</a><a href="#0-cabecera-de-control">0. Cabecera de control</a><a href="#1-juicios-clave">1. Juicios clave</a><a href="#2-resumen-ejecutivo">2. Resumen ejecutivo</a><a href="#3-alcance-fuentes-y-veredicto">3. Alcance, fuentes y veredicto</a></div><div class="g-e"><h6>Estratégico</h6><a href="#e-1-una-marca-que-castiga-el-silencio">E-1. Una marca que castiga el silencio</a><a href="#e-2-el-riesgo-de-plataforma">E-2. El riesgo de plataforma</a><a href="#e-3-decisiones">E-3. Decisiones</a></div><div class="g-o"><h6>Operacional</h6><a href="#o-1-el-catalogo-depurado">O-1. El catálogo, depurado</a><a href="#o-2-colombia-dia-por-dia">O-2. Colombia, día por día</a><a href="#o-3-como-se-organiza-la-marca">O-3. Cómo se organiza la marca</a><a href="#o-4-nucleo-o-afiliado">O-4. ¿Núcleo o afiliado?</a><a href="#o-5-que-esta-confirmado-por-las-victimas">O-5. Qué está confirmado por las víctimas</a></div><div class="g-t"><h6>Táctico</h6><a href="#t-1-dos-formas-de-hacer-dano">T-1. Dos formas de hacer daño</a><a href="#t-2-mapa-mitre-att-ck">T-2. Mapa MITRE ATT&amp;CK</a></div><div class="g-x"><h6>Técnico</h6><a href="#x-1-por-que-pagar-puede-no-servir">X-1. Por qué pagar puede no servir</a><a href="#x-2-estado-de-la-infraestructura-el-23-12-2026">X-2. Estado de la infraestructura el 23-12-2026</a><a href="#x-3-logica-de-deteccion">X-3. Lógica de detección</a><a href="#14-brechas-de-inteligencia-y-requisitos-de-coleccion">14. Brechas de inteligencia y requisitos de colección</a></div><div class="g-an"><h6>Anexos</h6><a href="#anexo-a-indicadores">Anexo A — Indicadores</a><a href="#anexo-b-fuentes-y-valoracion">Anexo B — Fuentes y valoración</a><a href="#anexo-c-lo-que-no-se-publica-y-por-que">Anexo C — Lo que no se publica, y por qué</a><a href="#anexo-d-como-saber-si-dos-informes-hablan-del-mismo-operador">Anexo D — Cómo saber si dos informes hablan del mismo operador</a><a href="#anexo-g-control-de-cambios">Anexo G — Control de cambios</a></div></nav>
+<main>
+<section id="portada" class="hero">
+<div class="wrap"><div class="hero-grid"><div><div class="eyebrow"><span class="pill p-amber">Perfil de operación de extorsión</span><span class="pill p-mint">Colombia y Brasil, con sanidad en ambos · ninguna reclamación chilena en 39 entradas</span><span class="pill p-sky">v1.0 · 2026-12-23</span></div><h1>WhiteArmor · <code>whitearmor</code></h1><p class="sub">WhiteArmor borra las historias clínicas que roba, y su propio cifrador impide recuperar los archivos aunque se pague</p><p class="sub2">En dos meses pasó de una marca desconocida a golpear cinco instituciones de salud en Colombia y dos organizaciones que lo han confirmado en Brasil</p></div><div class="hero-3d" id="hero3d">
+  <div class="scene" id="scene">
+    <div class="plane p1" id="plane1"></div>
+    <div class="plane p2" id="plane2"></div>
+    <div class="plane p3" id="plane3"></div>
+  </div>
+  <div class="hint">arrastra para girar &#8635;</div>
+  <div class="legend">
+    <span><i style="background:var(--amber)"></i>host comprometido</span>
+    <span><i style="background:var(--sky)"></i>alcanzable</span>
+    <span><i style="background:rgba(90,126,190,.42)"></i>no alcanzado</span>
+  </div>
+</div></div>
+<dl class="meta-grid rv"><div><dt>Identificador</dt><dd class="m">CTI-2026-077</dd></div><div><dt>Caducidad / revisión</dt><dd class="m">2027-02-21</dd></div><div><dt>Niveles cubiertos</dt><dd>Estratégico · Operacional · Táctico · Técnico</dd></div><div><dt>Autor (analista)</dt><dd>Célula CTI</dd></div><div><dt>Marcado de difusión</dt><dd class="m" style="color:var(--amber)">TLP:CLEAR · PAP:WHITE</dd></div></dl></div>
+</section>
+<section id="0-cabecera-de-control" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">0</span><div><h2>Cabecera de control</h2></div></div>
+<dl class="meta-grid rv" style="margin-top:0"><div><dt>Identificador</dt><dd class="m"><code>CTI-2026-077</code></dd></div><div><dt>Versión</dt><dd><strong>1.0 — 2026-12-23</strong></dd></div><div><dt>Clasificación</dt><dd class="m"><code>TLP:CLEAR</code> · <code>PAP:WHITE</code></dd></div><div><dt>Tipo</dt><dd class="m">Perfil de operación de extorsión</dd></div><div><dt>Actor</dt><dd><strong>WhiteArmor</strong>, marca de extorsión visible desde finales de octubre de 2026, con panel de afiliados y compra de accesos</dd></div><div><dt>Lo que la distingue</dt><dd><strong>Amenaza con publicar, pero además destruye.</strong> Borra bases de datos sin cifrarlas y dispone de un cifrador que inutiliza los archivos de forma irreversible en dos de sus tres modos</dd></div><div><dt>Foco regional</dt><dd><strong>Colombia 4 entradas, todas de sanidad; Brasil 4, dos de sanidad.</strong> Chile: ninguna</dd></div><div><dt>Horizonte</dt><dd><strong>Activa.</strong> Última entrada, 22-12-2026</dd></div><div><dt>Caducidad</dt><dd><strong>2027-02-21 (60 días).</strong> Es una marca de dos meses y cambia cada semana</dd></div><div><dt>Origen de los datos</dt><dd>ZenoX (16-12-2026) y CloudSEK (17-12-2026), leídos en original; medición propia del censo público; notas de tres organizaciones afectadas, por vía de prensa</dd></div><div><dt>Relación con otros informes</dt><dd class="m"><code>CTI-2026-071</code>: otro actor que golpeó una institución pública de la región sin publicarla. <code>CTI-2026-046</code>: otra marca que carga controladores vulnerables para cegar la defensa</dd></div><div><dt>Autor</dt><dd class="m">Célula CTI</dd></div></dl>
+</section>
+<section id="1-juicios-clave" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">1</span><div><h2>Juicios clave</h2></div></div>
+<div class="grid g2">
+<div class="kj kj-hi rv"><div class="id">KJ-1</div>
+<h4>WhiteArmor robó unos 896 GB a cinco instituciones de salud colombianas y borró las bases de datos de tres, sin usar ningún programa malicioso. Las cinco compartían el mismo sistema de historia clínica, UROSOFT</h4><p>Entró por fallos de esa aplicación, ejecutó órdenes con una función legítima de la base de datos y salió con credenciales de médicos. Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> el robo y <strong>muy probable</strong> <em>(80–95 %)</em> el borrado en las tres. para el robo, porque las cifras del servidor coinciden exactamente con las que la marca publicó.</p><div class="gauge" data-p="88"><div class="lab"><span>Casi con certeza</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> §O-2, ZenoX, y censo propio. <em>Consecuencia:</em> un antivirus no habría visto nada; el registro de la base de datos, sí.</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-2</div>
+<h4>El objetivo no era una clínica, sino la plataforma que todas usaban. Resuelto el acceso a la primera, las demás cayeron en nueve días</h4><p>El material expuesto incluye el código de la aplicación, sus configuraciones y sus credenciales. Valoramos <strong>probable</strong> <em>(55–80 %)</em> que otra institución con el mismo sistema sea atacada en los próximos seis meses, por este grupo o por cualquiera que haya descargado esos datos.</p><div class="gauge" data-p="68"><div class="lab"><span>Probable</span><b>55–80 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> §E-2. <em>Consecuencia:</em> la pregunta para una institución chilena no es si usa UROSOFT, sino <strong>cuántas otras comparten su sistema y qué pasa si cae el de una</strong>.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-3</div>
+<h4>Pagar no devuelve los archivos cuando el cifrador trabaja en modo parcial o de cabecera. En esos modos cifra pequeños fragmentos y destruye el resto; el descifrador del propio grupo sólo recupera los fragmentos</h4><p>Todas las versiones sobrescriben además el original y borran las copias locales. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que una víctima cifrada en esos modos pierda los datos aunque pague. para el diseño, comprobado sobre muestras; <strong>baja</strong> para su uso real, porque no hay ninguna víctima conocida que haya sido cifrada.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> §X-1, CloudSEK. <em>Consecuencia:</em> <strong>la recuperación depende sólo de copias que el atacante no alcance</strong>, y la negociación no debe contarse como plan de recuperación.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-4</div>
+<h4>La marca funciona con afiliados y compra accesos a empleados y revendedores. El 03-11-2026 publicó en su propio sitio un anuncio que ofrece dinero o porcentaje por accesos a VPN, nube e identidad, y que recluta personal interno en banca, seguros, telecomunicaciones, comercio y logística</h4><p>CloudSEK accedió después al panel de afiliados. Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que exista ese modelo. , por dos fuentes independientes, una de ellas el propio actor.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> §O-3. <em>Consecuencia:</em> <strong>no hay un único modo de entrada</strong>: cada afiliado trae el suyo, y las TTP de Colombia no describen a toda la marca.</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-5</div>
+<h4>La operación colombiana usó infraestructura de la propia marca, no sólo su nombre. ZenoX dejó abierto si el autor era el núcleo o un afiliado</h4><p>Pero los dos servidores que ZenoX atribuye al operador son los mismos que CloudSEK, por otra vía, identifica como servidores de publicación de WhiteArmor, y el identificador de contacto dejado en las clínicas es el mismo que la marca publica en 24 de sus 39 entradas, incluidas las de Maersk y el hospital brasileño. Valoramos <strong>probable</strong> <em>(55–80 %)</em> que lo ejecutara el núcleo o alguien muy cercano. , porque un afiliado podría publicar en servidores propios que luego la marca adopte.</p><div class="gauge" data-p="68"><div class="lab"><span>Probable</span><b>55–80 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> §O-4, cruce propio de las dos fuentes.</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-6</div>
+<h4>La sanidad brasileña ya está entre sus víctimas, y eso eleva el riesgo regional. ZenoX señalaba esa aparición como la señal que agravaría su pronóstico, y consideraba que aún no se había producido</h4><p>El censo la registra el 02-12-2026, y el hospital afectado confirmó el 09-12-2026 el acceso y la extracción de datos, sin nombrar al grupo. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que la marca siga buscando sanidad en Latinoamérica durante el primer trimestre de 2027.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> §O-5. <em>Consecuencia:</em> las clínicas y hospitales chilenos deben tratarlo como amenaza vigente aunque no haya ningún caso nacional.</p></div>
+<div class="kj kj-lo rv"><div class="id">KJ-7</div>
+<h4>Chile no aparece en ninguna de sus 39 entradas, y eso informa poco. Doce no declaran país y veintiocho no llevan dominio, de modo que una víctima chilena podría pasar inadvertida; se revisó el texto de las 39 y ninguna menciona Chile</h4><p>Valoramos <strong>posible</strong> <em>(40–60 %)</em> que aparezca una reclamación chilena en los próximos seis meses.</p><div class="gauge" data-p="50"><div class="lab"><span>Probabilidad estimada</span><b>40–60 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: baja.</b> §O-5, medición propia. <em>Consecuencia:</em> la prioridad se justifica por sector y por método, no por victimología nacional.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-8</div>
+<h4>El número de víctimas que circula está inflado por el propio actor. Las 39 entradas incluyen el anuncio de su dominio, el de compra de accesos, contraseñas de archivos y hasta cuatro publicaciones sobre el mismo ataque colombiano</h4><p>Descontadas, quedan <strong>unas 27 organizaciones distintas</strong>. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que la cifra real de organizaciones reclamadas esté entre 25 y 29. para el recuento; una reclamación no es una brecha.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> §O-1, medición propia. <em>Consecuencia:</em> no citar 39, ni 41, como número de víctimas.</p></div></div>
+<div class="note info rv"><div class="t">Qué cambiaría estos juicios</div><p>Cuatro hechos: <strong>(1)</strong> una víctima cifrada con el programa de la marca, que movería <code>KJ-3</code> de diseño a daño; <strong>(2)</strong> una segunda operación con las mismas claves de acceso y otro afiliado, que decidiría <code>KJ-5</code>; <strong>(3)</strong> una reclamación chilena; <strong>(4)</strong> la incautación de sus servidores, que además cortaría la exposición de los datos clínicos.</p></div>
+</section>
+<section id="2-resumen-ejecutivo" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">2</span><div><h2>Resumen ejecutivo</h2></div></div>
+<p class="rv">WhiteArmor apareció a finales de octubre de 2026. Dos meses después ha reclamado ataques contra una naviera mundial, un fabricante de electrónica, un hospital brasileño de referencia y cinco instituciones de salud colombianas. <strong>Varias de esas víctimas lo han confirmado.</strong> No es una marca inventada.</p>
+<p class="rv">El caso colombiano muestra cómo trabaja. Las cinco instituciones usaban el mismo sistema de historia clínica. El operador encontró en él fallos básicos, consiguió ejecutar órdenes en el servidor de la base de datos y descifró contraseñas de médicos que se repetían en cientos de cuentas. Durante días descargó historias clínicas haciéndose pasar por ellos. <strong>El 19 de noviembre borró las bases de datos de tres de ellas, con las copias de seguridad que tenía a su alcance</strong>, y dejó un plazo de 24 horas. Según el grupo, nadie respondió; cuatro días después lo había publicado todo.</p>
+<p class="rv">Los archivos describen a <strong>742.729 pacientes</strong>. Puede haber duplicados, pero la pérdida de confidencialidad es irreversible: el operador dejó sus servidores abiertos durante casi un mes y más de cinco mil direcciones los consultaron.</p>
+<p class="rv">La segunda mitad de la historia la aportó CloudSEK un día después, tras entrar en el panel que usan los afiliados. <strong>La marca tiene también un cifrador propio</strong>, para Windows y Linux, con una característica que debería figurar en cualquier plan de crisis: en dos de sus tres modos destruye la mayor parte de cada archivo. El descifrador que entregaría a quien pague no puede devolver lo que ya no existe.</p>
+<p class="rv">No se conoce ninguna víctima cifrada con ese programa. El propio grupo dice, al reclamar el hospital brasileño, que prefiere robar datos y extorsionar. <strong>Pero en Colombia destruyó sin necesidad de cifrar</strong>, y la herramienta está terminada.</p>
+<p class="rv">Para Chile no hay ninguna víctima publicada. El riesgo viene por otra vía: la sanidad de dos países vecinos en seis semanas, y un método que no depende de nada específico de Colombia. Bases de datos con permisos excesivos, contraseñas compartidas entre médicos y copias en el mismo servidor existen en cualquier país.</p>
+<div class="grid g3 rv">
+<div class="card tight" style="border-top:2px solid var(--amber)"><div class="pill p-amber" style="margin-bottom:9px">15 días</div>
+<h4 style="margin:0 0 6px"><strong>Comprobar que existe una copia que nadie pueda borrar desde la red</strong></h4><p style="font-size:13.8px;margin:0">Es la única vía de recuperación frente a este actor (<code>KJ-1</code>, <code>KJ-3</code>)</p></div>
+<div class="card tight" style="border-top:2px solid var(--sky)"><div class="pill p-sky" style="margin-bottom:9px">30 días</div>
+<h4 style="margin:0 0 6px"><strong>Quitar a las aplicaciones el permiso de administrador de su base de datos</strong></h4><p style="font-size:13.8px;margin:0">Corta el paso de un fallo web al control del servidor (<code>KJ-1</code>)</p></div>
+<div class="card tight" style="border-top:2px solid var(--mint)"><div class="pill p-mint" style="margin-bottom:9px">30 días</div>
+<h4 style="margin:0 0 6px"><strong>Preguntar al proveedor de historia clínica qué comparte con otros clientes</strong></h4><p style="font-size:13.8px;margin:0">El ataque escala por plataforma (<code>KJ-2</code>)</p></div></div>
+</section>
+<section id="3-alcance-fuentes-y-veredicto" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">3</span><div><h2>Alcance, fuentes y veredicto</h2></div></div>
+<h3 class="rv">3.1 Qué pregunta responde</h3><ol class="rv"><li>¿Qué hace WhiteArmor cuando entra, y se puede recuperar lo perdido? §O-2 y §X-1.</li><li>¿Quién ejecutó la operación colombiana? §O-4.</li><li>¿Qué debe hacer una institución de salud chilena? §E-3.</li></ol>
+<h3 class="rv">3.2 Qué no responde</h3><ul class="rv"><li><strong>No identifica a ninguna persona</strong> (<code>G-1</code>).</li><li><strong>No acredita que el cifrador se haya usado</strong> contra una víctima (<code>G-2</code>).</li><li><strong>No nombra a las instituciones colombianas.</strong> ZenoX las nombra; ninguna ha confirmado el incidente y el dato no cambia ninguna medida. <strong>Sí se nombra a Maersk y ClickBus</strong>, que lo han reconocido públicamente. El hospital brasileño confirmó el acceso pero no el autor, y se describe sin nombre. Se nombra el producto UROSOFT porque sus demás clientes necesitan saberlo.</li></ul>
+<h3 class="rv">3.3 Dos fuentes que vieron mitades distintas</h3>
+<div class="tw rv"><table><thead>
+<tr><th></th><th>ZenoX, 16-12-2026</th><th>CloudSEK, 17-12-2026</th></tr></thead><tbody>
+<tr><td>Qué observó</td><td>El servidor desde el que se atacó a las clínicas</td><td>El panel de afiliados y las muestras que genera</td></tr>
+<tr><td>Qué concluyó sobre el cifrado</td><td>«Ninguna muestra de cifrador documentada públicamente»</td><td><strong>Hay cifrador, uno por víctima</strong></td></tr>
+<tr><td>Qué concluyó sobre el autor</td><td>Alguien con acceso a la marca; no decide entre núcleo y afiliado</td><td>No se pronuncia sobre Colombia</td></tr>
+<tr><td>Límite principal</td><td>Ve sólo el lado del atacante; otros entraron en el servidor el 15 y 16 de diciembre</td><td>No observó ninguna víctima cifrada</td></tr></tbody></table></div>
+<p class="rv"><strong>No se contradicen: se completan.</strong> La frase de ZenoX era correcta el día en que se escribió y dejó de serlo al siguiente. Quien lea sólo el primero concluirá que basta con vigilar la fuga de datos; quien lea sólo el segundo, que es un programa de cifrado más. <strong>La marca hace las dos cosas y decide según el caso.</strong></p>
+<p class="rv">CloudSEK tiene un conflicto que conviene declarar: el 22-12-2026 WhiteArmor publicó que había robado 18 GB a la propia CloudSEK, y la acusó de haber intentado negociar la no publicación. Es la palabra de un extorsionador contra la de quien lo investigó. <strong>No afecta al análisis de las muestras</strong>, que cualquiera puede repetir con los hashes y las reglas publicadas.</p>
+<h3 class="rv">3.4 Una corrección a la cronología publicada</h3>
+<p class="rv">ZenoX sitúa la reclamación de una de las cinco instituciones «más tarde», después del grupo de cuatro clínicas. <strong>El censo registra lo contrario: fue la primera, el 08-11-2026, once días antes.</strong> El propio actor lo confirma en la entrada del 19-11-2026, donde escribe que «la última vez» nadie contestó, y al llamarla después «cliente cero». La copia de sus datos es del 6 y 7 de noviembre, lo que encaja.</p>
+<p class="rv"><strong>No es un detalle.</strong> Cambia el relato: hubo once días entre la primera reclamación pública y el borrado en las demás. Quien usara la misma plataforma tuvo ese margen para reaccionar.</p>
+<h3 class="rv">3.5 Veredicto</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Dimensión</th><th>Veredicto</th><th>Base</th></tr></thead><tbody>
+<tr><td><strong>Relevancia para Chile — victimología</strong></td><td><strong>NINGUNA medida</strong></td><td><code>KJ-7</code></td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Relevancia para Chile — sector y método</strong></td><td><strong>ALTA</strong> para sanidad y para quien comparta plataforma con otros</td><td><code>KJ-2</code>, <code>KJ-6</code></td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Relevancia para Latinoamérica</strong></td><td><strong>ALTA</strong></td><td>Ocho entradas de 39, el 21 %</td></tr>
+<tr><td><strong>Robo de datos</strong></td><td><strong>CONFIRMADO</strong> por víctimas en al menos tres casos</td><td>§O-5</td></tr>
+<tr><td><strong>Destrucción de datos</strong></td><td><strong>SOSTENIDA</strong> por análisis primario en tres instituciones</td><td><code>KJ-1</code></td></tr>
+<tr><td><strong>Uso del cifrador</strong></td><td><strong>NO DEMOSTRADO</strong></td><td><code>KJ-3</code>, <code>G-2</code></td></tr>
+<tr><td><strong>Recuperación pagando</strong></td><td><strong>NO FIABLE</strong></td><td><code>KJ-3</code></td></tr>
+<tr><td><strong>Actividad</strong></td><td><strong>EN CURSO</strong></td><td>Última entrada, 22-12-2026</td></tr></tbody></table></div>
+</section>
+<div class="level lv-e rv" id="nivel-e"><div class="kicker">Nivel 01</div><h2>Estratégico</h2></div>
+<section id="e-1-una-marca-que-castiga-el-silencio" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-1</span><div><h2>Una marca que castiga el silencio</h2></div></div>
+<p class="rv">Casi todas las marcas de extorsión amenazan con publicar. WhiteArmor añade dos cosas. <strong>Destruye antes de negociar</strong>, para que la presión no dependa de que la víctima tema la publicidad. Y publica gratis con rapidez: en Colombia pasaron cuatro días entre el ultimátum y la publicación total.</p>
+<p class="rv">Su conducta es errática. Exige desde 140.000 hasta 20 millones de dólares, insulta a sus víctimas, publica datos sin negociar y responde a quienes lo investigan. <strong>Eso tiene una consecuencia práctica: no se puede negociar suponiendo que cumplirá.</strong> Quien necesite ganar tiempo debe hacerlo restaurando, no conversando.</p>
+</section>
+<section id="e-2-el-riesgo-de-plataforma" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-2</span><div><h2>El riesgo de plataforma</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Lo que tenían en común</th><th>Qué permitió</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td>El mismo sistema de historia clínica</td><td>Un solo estudio de fallos sirvió para <strong>todas</strong></td></tr>
+<tr><td>La aplicación entraba en la base de datos como administrador</td><td>Un fallo web se convirtió en control del servidor</td></tr>
+<tr><td>Contraseñas por defecto repetidas</td><td>Cinco contraseñas abrían cerca de 990 cuentas en una institución; una sola abría 532 en otra</td></tr>
+<tr><td>Copias de seguridad en el mismo servidor o al alcance de la red</td><td>Se robaron en un caso y se borraron en otros</td></tr></tbody></table></div>
+<p class="rv"><strong>En Chile la pregunta es de concentración.</strong> Muchas instituciones de salud medianas contratan el mismo sistema a proveedores locales. Un fallo en ese producto no produce un incidente: produce tantos como clientes. Ninguna institución puede verlo sola, y por eso la medida 5 de §E-3 es sectorial.</p>
+</section>
+<section id="e-3-decisiones" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-3</span><div><h2>Decisiones</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>#</th><th>Decisión</th><th>A quién</th><th>Coste</th><th>Contra qué</th></tr></thead><tbody>
+<tr><td><strong>1</strong></td><td><strong>Una copia fuera de línea o inmutable, probada con una restauración real</strong></td><td>Operaciones</td><td>Medio</td><td>El borrado y el cifrador</td></tr>
+<tr><td><strong>2</strong></td><td><strong>Retirar el permiso de administrador a la cuenta con que la aplicación entra en la base de datos</strong></td><td>Desarrollo · Bases de datos</td><td>Bajo</td><td>El paso de fallo web a control del servidor</td></tr>
+<tr><td><strong>3</strong></td><td><strong>Impedir que los servidores de base de datos y de copias salgan a internet</strong></td><td>Redes</td><td>Bajo</td><td>La extracción de cientos de gigabytes</td></tr>
+<tr><td><strong>4</strong></td><td><strong>Eliminar cuentas clínicas compartidas y contraseñas por defecto; segundo factor para el acceso externo</strong></td><td>Identidad · Dirección médica</td><td>Medio, por el cambio de hábitos</td><td>La descarga masiva con cuentas de médicos</td></tr>
+<tr><td><strong>5</strong></td><td><strong>Exigir al proveedor de historia clínica</strong>: contraseñas con función lenta y sal, secretos únicos por cliente y aviso inmediato a todos si cae uno</td><td>Compras, idealmente varias instituciones juntas</td><td>Bajo</td><td>El riesgo de plataforma</td></tr>
+<tr><td><strong>6</strong></td><td><strong>Bloquear el controlador <code>pxscan.sys</code></strong> con la lista de controladores vulnerables</td><td>Ingeniería de puesto</td><td>Bajo</td><td>La ceguera de la defensa en Windows</td></tr>
+<tr><td><strong>7</strong></td><td><strong>Escribir en el plan de crisis que pagar a este actor no garantiza recuperar</strong></td><td>Dirección · Legal</td><td>Cero</td><td>Una decisión tomada a ciegas</td></tr></tbody></table></div>
+<p class="rv"><strong>Las decisiones 1 y 2 habrían bastado en Colombia</strong> para que el robo no se convirtiera en destrucción. No habrían evitado la fuga de datos; para eso están la 3 y la 4.</p>
+</section>
+<div class="level lv-o rv" id="nivel-o"><div class="kicker">Nivel 02</div><h2>Operacional</h2></div>
+<section id="o-1-el-catalogo-depurado" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-1</span><div><h2>El catálogo, depurado</h2></div></div>
+<div class="grid g4 rv">
+<div class="stat" style="--c:var(--amber)"><div class="n" data-count="39">0</div><div class="l">Entradas en el censo público, del 23-10 al 22-12-2026</div><div class="s">Por fecha de observación. ZenoX recogió de 25 a 41 según el rastreador</div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n" data-count="4">0</div><div class="l">Entradas que no son ninguna víctima</div><div class="s">Anuncio del dominio, compra de accesos y dos de «verificación»</div></div>
+<div class="stat" style="--c:var(--mint)"><div class="n" data-count="8">0</div><div class="l">Entradas que repiten una víctima ya publicada</div><div class="s">Segundas entregas, ampliaciones y contraseñas de archivos</div></div>
+<div class="stat" style="--c:var(--deep)"><div class="n" data-count="27">0</div><div class="l"><strong>Organizaciones distintas reclamadas, aproximadamente</strong></div><div class="s">Contando como una el grupo de cuatro clínicas</div></div>
+<div class="stat" style="--c:var(--amber)"><div class="n" data-count="8">0</div><div class="l">Entradas latinoamericanas</div><div class="s">Colombia 4 y Brasil 4. <strong>Una de las brasileñas figura en el censo como argentina</strong>: es un partido político de Brasil</div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n" data-count="0">0</div><div class="l">Entradas chilenas</div><div class="s">Revisado por país, dominio y texto</div></div></div>
+</section>
+<section id="o-2-colombia-dia-por-dia" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-2</span><div><h2>Colombia, día por día</h2></div></div>
+<div class="tlfilter rv" data-for="timeline"><button class="chip on" data-tl="all">Todo</button><button class="chip" data-tl="zenox">ZenoX</button><button class="chip" data-tl="censomedicin">Censo, medición propia</button><button class="chip" data-tl="censo">Censo</button><button class="chip" data-tl="big">Hitos</button></div>
+<div class="tl rv" id="timeline">
+<div class="ev gl big" data-k="zenox big"><div class="d">2026-11-06</div><div class="x">Copia de la primera institución desde su servidor de respaldo, en 17 minutos. <strong>No se sabe cómo entró en él</strong></div></div>
+<div class="ev gl big" data-k="censomedicin big"><div class="d">2026-11-08</div><div class="x"><strong>Primera reclamación pública</strong>: dos millones de dólares</div></div>
+<div class="ev gl" data-k="zenox"><div class="d">2026-11-10</div><div class="x">Exploración de dominios de clínicas con la misma plataforma</div></div>
+<div class="ev gl" data-k="zenox"><div class="d">2026-11-13</div><div class="x">Volcado completo de la segunda institución</div></div>
+<div class="ev gl big" data-k="zenox big"><div class="d">2026-11-15</div><div class="x">Caen otras dos. En una obtiene control total y <strong>desactiva la copia diaria, cuatro días antes de borrar</strong></div></div>
+<div class="ev gl" data-k="zenox"><div class="d">2026-11-17</div><div class="x">Intento fallido contra un almacenamiento en red con una vulnerabilidad publicada cinco días antes</div></div>
+<div class="ev gl big" data-k="zenox big"><div class="d">2026-11-19</div><div class="x"><strong>Borrado en tres instituciones</strong> entre las 11:54 y las 12:30 UTC. En una cuarta se preparó y no consta que se ejecutara</div></div>
+<div class="ev gl" data-k="censo"><div class="d">2026-11-19</div><div class="x">Reclamación contra el grupo de cuatro clínicas: cuatro millones de dólares y 24 horas</div></div>
+<div class="ev gl" data-k="censo"><div class="d">2026-11-20</div><div class="x">Primera entrega de datos</div></div>
+<div class="ev gl big" data-k="censo big"><div class="d">2026-11-23</div><div class="x"><strong>Publicación total de las cinco</strong>, observada a las 04:21 UTC</div></div>
+<div class="ev gl" data-k="zenox"><div class="d">2026-12-16</div><div class="x">Los servidores del operador seguían abiertos</div></div></div>
+<p class="rv"><strong>La copia desactivada el día 15 fue el aviso.</strong> Una alerta sobre la tarea de respaldo habría dado cuatro días.</p>
+<p class="rv"><strong>Sobre los datos de pacientes.</strong> La exposición abierta duró al menos desde el 21-11-2026 y registró más de cinco mil direcciones distintas. Las instituciones afectadas deben considerar la fuga completa desde esa fecha, y avisar a los pacientes sin esperar a ninguna negociación.</p>
+</section>
+<section id="o-3-como-se-organiza-la-marca" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-3</span><div><h2>Cómo se organiza la marca</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Pieza</th><th>Qué se sabe</th><th>Fuente</th></tr></thead><tbody>
+<tr><td><strong>Compra de accesos</strong></td><td>Anuncio propio del 03-11-2026: busca VPN, Okta, Azure, raíz de nube, herramientas de clientes y servidores de integración. <strong>Excluye empresas de menos de 500 millones de dólares y de la Comunidad de Estados Independientes</strong></td><td>Censo</td></tr>
+<tr><td><strong>Personal interno</strong></td><td>Recluta empleados de banca, seguros, telecomunicaciones, comercio, hoteles, transporte y educación</td><td>Censo</td></tr>
+<tr><td><strong>Panel de afiliados</strong></td><td>Generador de cifradores, sala de negociación, publicación con temporizador y direcciones de cobro</td><td>CloudSEK</td></tr>
+<tr><td><strong>Reparto</strong></td><td>Casi todo para el afiliado; una fuente habla de un 5 % para la marca</td><td>CloudSEK · fuente única citada por ZenoX</td></tr>
+<tr><td><strong>Dos niveles de usuario</strong></td><td>Administrador y afiliado. El generador se restringió a los administradores durante el periodo observado</td><td>CloudSEK</td></tr></tbody></table></div>
+<p class="rv"><strong>Las clínicas colombianas incumplen la regla de los 500 millones.</strong> O la regla es publicidad, o quien atacó no estaba sujeto a ella. Es un indicio menor a favor del núcleo en §O-4.</p>
+</section>
+<section id="o-4-nucleo-o-afiliado" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-4</span><div><h2>¿Núcleo o afiliado?</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Evidencia</th><th>Apunta a</th><th>Peso</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td>Los dos servidores de la operación colombiana <strong>coinciden</strong> con los que CloudSEK identifica como publicación de la marca</td><td>Núcleo</td><td><strong>Alto.</strong> Dos proveedores, dos vías, mismas direcciones</td></tr>
+<tr><td>De las 25 entradas que publican un identificador de Session, <strong>24 llevan el mismo</strong>, clínicas incluidas. Sólo una lleva otro, la de una empresa de inteligencia artificial del 01-11-2026</td><td>Núcleo</td><td><strong>Medio-alto.</strong> Muestra que un tercero puede publicar con contacto propio, y que en Colombia no fue así</td></tr>
+<tr><td>La página de datos llama «cliente cero» a la primera institución, término que usa el panel</td><td>Núcleo, o afiliado que conoce el panel</td><td>Medio</td></tr>
+<tr><td>Escribe en español, trabaja con hora de Bogotá y calcula en pesos colombianos</td><td>Un hispanohablante, probablemente en Colombia; <strong>no dice qué papel tiene</strong></td><td>Medio</td></tr>
+<tr><td>El resto de víctimas son multinacionales y las técnicas declaradas son otras</td><td>Afiliado</td><td>Medio</td></tr></tbody></table></div>
+<div class="grid g3 rv">
+<div class="card tight" style="border-top:2px solid var(--amber)"><div class="pill p-amber" style="margin-bottom:9px">Probable · 55–80 %</div>
+<h4 style="margin:0 0 6px"><strong>H1 — Núcleo de la marca, o alguien muy cercano</strong></h4><p style="font-size:13.8px;margin:0">Comparte servidores y canal de contacto con el resto de la marca</p></div>
+<div class="card tight" style="border-top:2px solid var(--sky)"><div class="pill p-sky" style="margin-bottom:9px">Poco probable · 20–45 %</div>
+<h4 style="margin:0 0 6px"><strong>H2 — Afiliado con autonomía</strong></h4><p style="font-size:13.8px;margin:0">El modelo existe y el perfil regional es distinto. Los servidores pudieron cederse a la marca para publicar</p></div>
+<div class="card tight" style="border-top:2px solid var(--mint)"><div class="pill p-mint" style="margin-bottom:9px">Casi imposible · ≤ 1 %</div>
+<h4 style="margin:0 0 6px"><strong>H3 — Imitador</strong></h4><p style="font-size:13.8px;margin:0">Las cifras y el sitio coinciden exactamente</p></div></div>
+</section>
+<section id="o-5-que-esta-confirmado-por-las-victimas" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-5</span><div><h2>Qué está confirmado por las víctimas</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Organización</th><th>Qué reconoce</th><th>Qué no reconoce</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Maersk</strong></td><td><strong>Confirmado</strong>: acceso a un sistema heredado de una adquisición</td><td>Que se hayan expuesto datos sensibles</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>ClickBus</strong>, Brasil</td><td><strong>Confirmado</strong> el 22-12-2026: acceso a parte de su base de datos, con nombres y correos</td><td>El volumen que alega el grupo, de 20,3 millones de consumidores</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Un hospital privado de São Paulo</strong></td><td><strong>Confirmado</strong> el 09-12-2026: acceso y extracción de parte de su base. Es su segundo incidente en dos meses</td><td>El volumen; <strong>niega evidencia de acceso a la historia clínica</strong>, mientras el grupo alega 225.035 historias. No nombra al grupo</td></tr>
+<tr><td><strong>Foxconn</strong></td><td>Compromiso de servidores, según CloudSEK</td><td>No verificado aquí en la fuente original</td></tr>
+<tr><td><strong>Cinco instituciones colombianas</strong></td><td><strong>Nada público</strong> al 23-12-2026</td><td>—</td></tr></tbody></table></div>
+<p class="rv"><strong>El patrón es consistente: el acceso resulta cierto y el volumen resulta discutido.</strong> Ante una reclamación de esta marca, lo prudente es dar por probable el acceso e investigar, sin aceptar sus cifras.</p>
+</section>
+<div class="level lv-t rv" id="nivel-t"><div class="kicker">Nivel 03</div><h2>Táctico</h2></div>
+<section id="t-1-dos-formas-de-hacer-dano" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-1</span><div><h2>Dos formas de hacer daño</h2></div></div>
+<div class="kill rv">
+<div class="kill-head">
+<h4 style="margin:0">Operación colombiana, sin programa malicioso</h4><span class="count">pulsa una etapa para fijarla</span></div>
+<div class="kill-stage">
+<div class="stage s-edge"><div class="st">1 · Entrada</div><h5>Inyección SQL y descarga de ficheros sin autenticación</h5><ul><li>Errores de base de datos en respuestas web</li></ul></div>
+<div class="stage s-dom"><div class="st">2 · Control</div><h5>Órdenes de sistema con <code>COPY … TO PROGRAM</code> desde la base de datos</h5><ul><li><strong>Registro de PostgreSQL</strong></li><li>un intérprete de órdenes hijo de <code>postgres</code></li></ul></div>
+<div class="stage s-imp"><div class="st">3 · Credenciales</div><h5>Contraseñas en MD5 sin sal, descifradas en horas</h5><ul><li>No se ve: ocurre en su servidor</li></ul></div>
+<div class="stage s-edge"><div class="st">4 · Recogida</div><h5>Historias clínicas en PDF con cuentas de médicos, a intervalos de 0,5 a 2 segundos</h5><ul><li>Un usuario que abre miles de ingresos distintos de madrugada</li></ul></div>
+<div class="stage s-dom"><div class="st">5 · Salida</div><h5>Cientos de gigabytes por HTTP y SSH</h5><ul><li>Tráfico saliente desde servidores que no deberían tenerlo</li></ul></div>
+<div class="stage s-imp"><div class="st">6 · Destrucción</div><h5>Desactiva la copia, borra bases, usuarios y respaldos, y sustituye la portada</h5><ul><li>Cambio en la tarea programada, <strong>cuatro días antes</strong></li></ul></div></div><div class="dwell"><span>⏱</span><span>Cuando el afiliado usa el cifrador, el final es distinto: ciega la defensa, borra copias, cifra o destruye y llena el disco para impedir la recuperación. §X-1 lo detalla.</span></div></div>
+</section>
+<section id="t-2-mapa-mitre-att-ck" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-2</span><div><h2>Mapa MITRE ATT&amp;CK</h2><p>La columna de procedimiento distingue la fuente: <strong>[Z]</strong> observado en Colombia por ZenoX; <strong>[C]</strong> presente en las muestras analizadas por CloudSEK, sin víctima conocida.</p></div></div>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="attckSearch" type="search" placeholder="Buscar: técnica, ID, herramienta…" autocomplete="off"></label><span class="count" id="attckCount"></span></div>
+<div class="matrix" id="matrix">
+<div class="mcol" data-col><h5>Reconocimiento <i>1</i></h5>
+<div class="tq" data-s="reconocimiento t1595 active scanning dominios de clínicas con la misma plataforma [z]"><div class="tid">T1595</div><div class="tn">Active Scanning</div><div class="tp">Dominios de clínicas con la misma plataforma [Z]</div></div></div>
+<div class="mcol" data-col><h5>Desarrollo de recursos <i>2</i></h5>
+<div class="tq" data-s="desarrollo de recursos t1650 acquire access anuncio de compra de accesos e internos; medición propia"><div class="tid">T1650</div><div class="tn">Acquire Access</div><div class="tp">Anuncio de compra de accesos e internos; medición propia</div></div>
+<div class="tq" data-s="desarrollo de recursos t1587.001 develop capabilities: malware cifrador propio en rust para windows y linux [c]"><div class="tid">T1587.001</div><div class="tn">Develop Capabilities: Malware</div><div class="tp">Cifrador propio en Rust para Windows y Linux [C]</div></div></div>
+<div class="mcol" data-col><h5>Acceso inicial <i>2</i></h5>
+<div class="tq" data-s="acceso inicial t1190 exploit public-facing application inyección sql y descarga sin autenticación en la historia clínica [z]"><div class="tid">T1190</div><div class="tn">Exploit Public-Facing Application</div><div class="tp">Inyección SQL y descarga sin autenticación en la historia clínica [Z]</div></div>
+<div class="tq" data-s="acceso inicial t1078 valid accounts cuentas de médicos con contraseñas descifradas o compartidas [z]"><div class="tid">T1078</div><div class="tn">Valid Accounts</div><div class="tp">Cuentas de médicos con contraseñas descifradas o compartidas [Z]</div></div></div>
+<div class="mcol" data-col><h5>Ejecución <i>1</i></h5>
+<div class="tq" data-s="ejecución t1059.004 command and scripting interpreter: unix shell órdenes como postgres mediante copy … to program [z]"><div class="tid">T1059.004</div><div class="tn">Command and Scripting Interpreter: Unix Shell</div><div class="tp">Órdenes como <code>postgres</code> mediante <code>COPY … TO PROGRAM</code> [Z]</div></div></div>
+<div class="mcol" data-col><h5>Persistencia <i>4</i></h5>
+<div class="tq" data-s="persistencia t1098.004 account manipulation: ssh authorized keys claves propias en servidores de base de datos y de copias [z]"><div class="tid">T1098.004</div><div class="tn">Account Manipulation: SSH Authorized Keys</div><div class="tp">Claves propias en servidores de base de datos y de copias [Z]</div></div>
+<div class="tq" data-s="persistencia t1136 create account usuarios de base de datos whitearmor y zqdump [z]"><div class="tid">T1136</div><div class="tn">Create Account</div><div class="tp">Usuarios de base de datos <code>whitearmor</code> y <code>zqdump</code> [Z]</div></div>
+<div class="tq" data-s="persistencia t1547.001 boot or logon autostart execution: registry run keys / startup folder valor windowsupdate en las claves run [c]"><div class="tid">T1547.001</div><div class="tn">Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder</div><div class="tp">Valor <code>WindowsUpdate</code> en las claves <code>Run</code> [C]</div></div>
+<div class="tq" data-s="persistencia t1053.005 scheduled task/job: scheduled task tarea windowsupdatetask al iniciar sesión [c]"><div class="tid">T1053.005</div><div class="tn">Scheduled Task/Job: Scheduled Task</div><div class="tp">Tarea <code>WindowsUpdateTask</code> al iniciar sesión [C]</div></div></div>
+<div class="mcol" data-col><h5>Escalada de privilegios <i>1</i></h5>
+<div class="tq" data-s="escalada de privilegios t1068 exploitation for privilege escalation controlador vulnerable pxscan.sys, cve-2025-60349 [c]"><div class="tid">T1068</div><div class="tn">Exploitation for Privilege Escalation</div><div class="tp">Controlador vulnerable <code>pxscan.sys</code>, <code>CVE-2025-60349</code> [C]</div></div></div>
+<div class="mcol" data-col><h5>Acceso a credenciales <i>2</i></h5>
+<div class="tq" data-s="acceso a credenciales t1110.002 brute force: password cracking contraseñas en md5 sin sal [z]"><div class="tid">T1110.002</div><div class="tn">Brute Force: Password Cracking</div><div class="tp">Contraseñas en MD5 sin sal [Z]</div></div>
+<div class="tq" data-s="acceso a credenciales t1552.001 unsecured credentials: credentials in files fichero de configuración con la clave de la base de datos [z]"><div class="tid">T1552.001</div><div class="tn">Unsecured Credentials: Credentials In Files</div><div class="tp">Fichero de configuración con la clave de la base de datos [Z]</div></div></div>
+<div class="mcol" data-col><h5>Descubrimiento <i>1</i></h5>
+<div class="tq" data-s="descubrimiento t1046 network service discovery red interna desde el servidor de base de datos [z]"><div class="tid">T1046</div><div class="tn">Network Service Discovery</div><div class="tp">Red interna desde el servidor de base de datos [Z]</div></div></div>
+<div class="mcol" data-col><h5>Movimiento lateral <i>1</i></h5>
+<div class="tq" data-s="movimiento lateral t1021.004 remote services: ssh del servidor de base de datos al web [z]"><div class="tid">T1021.004</div><div class="tn">Remote Services: SSH</div><div class="tp">Del servidor de base de datos al web [Z]</div></div></div>
+<div class="mcol" data-col><h5>Recolección <i>1</i></h5>
+<div class="tq" data-s="recolección t1119 automated collection descarga automática de historias clínicas [z]"><div class="tid">T1119</div><div class="tn">Automated Collection</div><div class="tp">Descarga automática de historias clínicas [Z]</div></div></div>
+<div class="mcol" data-col><h5>Exfiltración <i>1</i></h5>
+<div class="tq" data-s="exfiltración t1048 exfiltration over alternative protocol http a puertos altos y sincronización por ssh [z]"><div class="tid">T1048</div><div class="tn">Exfiltration Over Alternative Protocol</div><div class="tp">HTTP a puertos altos y sincronización por SSH [Z]</div></div></div>
+<div class="mcol" data-col><h5>Degradación de defensas <i>2</i></h5>
+<div class="tq" data-s="degradación de defensas t1685 disable or modify tools termina procesos de bitdefender y congela sensores en linux [c]"><div class="tid">T1685</div><div class="tn">Disable or Modify Tools</div><div class="tp">Termina procesos de Bitdefender y congela sensores en Linux [C]</div></div>
+<div class="tq" data-s="degradación de defensas t1685.005 disable or modify tools: clear windows event logs borra los registros principales, de powershell y de sysmon [c]"><div class="tid">T1685.005</div><div class="tn">Disable or Modify Tools: Clear Windows Event Logs</div><div class="tp">Borra los registros principales, de PowerShell y de Sysmon [C]</div></div></div>
+<div class="mcol" data-col><h5>Impacto <i>5</i></h5>
+<div class="tq" data-s="impacto t1490 inhibit system recovery copia diaria desactivada y respaldos borrados [z]; instantáneas y arranque de recuperación [c]"><div class="tid">T1490</div><div class="tn">Inhibit System Recovery</div><div class="tp">Copia diaria desactivada y respaldos borrados [Z]; instantáneas y arranque de recuperación [C]</div></div>
+<div class="tq" data-s="impacto t1485 data destruction bases, usuarios y motor de base de datos eliminados [z]; destrucción de la mayor parte de cada archivo [c]"><div class="tid">T1485</div><div class="tn">Data Destruction</div><div class="tp">Bases, usuarios y motor de base de datos eliminados [Z]; destrucción de la mayor parte de cada archivo [C]</div></div>
+<div class="tq" data-s="impacto t1486 data encrypted for impact extensión .wa [c]"><div class="tid">T1486</div><div class="tn">Data Encrypted for Impact</div><div class="tp">Extensión <code>.wa</code> [C]</div></div>
+<div class="tq" data-s="impacto t1491.002 defacement: external defacement portada sustituida por el mensaje de extorsión [z]"><div class="tid">T1491.002</div><div class="tn">Defacement: External Defacement</div><div class="tp">Portada sustituida por el mensaje de extorsión [Z]</div></div>
+<div class="tq" data-s="impacto t1657 financial theft extorsión por publicación, en bitcoin o monero"><div class="tid">T1657</div><div class="tn">Financial Theft</div><div class="tp">Extorsión por publicación, en Bitcoin o Monero</div></div></div></div>
+</section>
+<div class="level lv-x rv" id="nivel-x"><div class="kicker">Nivel 04</div><h2>Técnico</h2></div>
+<section id="x-1-por-que-pagar-puede-no-servir" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-1</span><div><h2>Por qué pagar puede no servir</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Modo del cifrador</th><th>Qué cifra</th><th>Qué devuelve el descifrador del grupo</th></tr></thead><tbody>
+<tr><td>Completo</td><td>Todo el archivo</td><td>El archivo, si el grupo entrega la clave</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Parcial</strong></td><td>Los primeros 8 KiB y un bloque de 4 KiB por cada megabyte</td><td>Esos fragmentos. <strong>Nada más</strong></td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Sólo cabecera</strong></td><td>Los primeros 4 KiB</td><td>Esos 4 KiB. <strong>Nada más</strong></td></tr></tbody></table></div>
+<p class="rv">El programa escribe el resultado en un archivo nuevo, sobrescribe el original con datos aleatorios y lo borra. En los dos modos rápidos <strong>sólo guarda los fragmentos</strong>, de modo que el resto desaparece. En una base de datos de 100 GB, el modo parcial conservaría unos 400 MB.</p>
+<p class="rv"><strong>No se sabe si es un error o una decisión.</strong> Para la víctima da igual. <strong>Sí importa comprobarlo antes de pagar</strong>: un archivo <code>.wa</code> de tamaño muy inferior al original indica que los datos ya no están ahí. Es una comparación de tamaños que se hace en minutos.</p>
+<p class="rv">Otros rasgos relevantes para la respuesta:</p><ul class="rv"><li><strong>No se activa sin un valor secreto</strong> en la línea de órdenes. Un entorno de análisis automático que lo ejecute sin él no verá nada y lo dará por inofensivo.</li><li><strong>Cada víctima recibe un programa distinto</strong>, por lo que los hashes del cifrador no sirven entre casos.</li><li><strong>En Linux altera el arranque</strong>: escribe <code>init=/bin/false</code> en la configuración de GRUB. El servidor parece sano hasta la siguiente actualización del núcleo. <strong>Revisarlo antes de reiniciar.</strong></li><li><strong>Llena el disco</strong> con un fichero de relleno para impedir la recuperación forense.</li></ul>
+</section>
+<section id="x-2-estado-de-la-infraestructura-el-23-12-2026" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-2</span><div><h2>Estado de la infraestructura el 23-12-2026</h2><p>Medición propia por DNS y encaminamiento. <strong>No se accedió a ningún servidor ni sitio del actor.</strong></p></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Objeto</th><th>Estado</th></tr></thead><tbody>
+<tr><td>Dominio <code>whitearmor[.]cc</code></td><td>Registrado, con servidores de nombres activos y <strong>sin dirección asignada</strong></td></tr>
+<tr><td>Dos servidores de la operación colombiana</td><td>Prefijos anunciados por el AS 27176, el mismo que declaran ZenoX y CloudSEK</td></tr>
+<tr><td>Servidor que entrega el controlador y recibe claves</td><td>Prefijo anunciado por el AS 198189</td></tr></tbody></table></div>
+</section>
+<section id="x-3-logica-de-deteccion" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-3</span><div><h2>Lógica de detección</h2></div></div>
+<div class="det d-crit rv"><div class="dh"><span class="did">D-1</span><span class="dn">La base de datos ejecuta órdenes del sistema</span><span class="pill p-amber">CRÍTICO</span></div>
+<pre><code>parent_process.name == &quot;postgres&quot;
+AND process.name IN (&quot;sh&quot;,&quot;bash&quot;,&quot;dash&quot;,&quot;curl&quot;,&quot;wget&quot;,&quot;base64&quot;,&quot;python3&quot;,&quot;setsid&quot;)</code></pre><div class="act">Contención: aislar el servidor. En una aplicación clínica no hay motivo legítimo. Complementar con <code>COPY … TO PROGRAM</code>, <code>pg_read_file</code> y <code>CREATE ROLE … SUPERUSER</code> en el registro de PostgreSQL.</div></div>
+<div class="det d-crit rv"><div class="dh"><span class="did">D-2</span><span class="dn">Alguien toca la copia de seguridad</span><span class="pill p-amber">CRÍTICO</span></div>
+<pre><code>file.path IN (&quot;/etc/crontab&quot;,&quot;/var/spool/cron/*&quot;,&quot;/etc/cron.d/*&quot;)
+AND file.change == true AND la línea modificada contiene (pg_dump, backup, respaldo)</code></pre><div class="act">Llamada inmediata al responsable. <strong>En Colombia habría avisado cuatro días antes.</strong></div></div>
+<div class="det d-high rv"><div class="dh"><span class="did">D-3</span><span class="dn">Controlador vulnerable</span><span class="pill p-sky">ALTO</span></div>
+<pre><code>driver.load.name == &quot;pxscan.sys&quot; OR service.name == &quot;pxscan&quot;
+OR registry.path CONTAINS &quot;\\Services\\pxscan\\Files&quot;</code></pre><div class="act">Contención automática. Prevx es un producto retirado; no debería existir en ningún equipo.</div></div>
+<div class="det d-high rv"><div class="dh"><span class="did">D-4</span><span class="dn">Médico que no duerme</span><span class="pill p-sky">ALTO</span></div>
+<pre><code>portal_clinico WHERE accion == &quot;ver_ingreso&quot;
+GROUP BY usuario, 1 h HAVING count_distinct(ingreso) &gt; 200</code></pre><div class="act">Bloquear la sesión y llamar al titular. Ajustar el umbral al percentil 99 propio.</div></div>
+<div class="det d-high rv"><div class="dh"><span class="did">D-5</span><span class="dn">Sensor de seguridad detenido en Linux</span><span class="pill p-sky">ALTO</span></div>
+<pre><code>process.name IN (&lt;agentes propios&gt;) AND process.state == &quot;stopped&quot;
+OR file.path == &quot;/etc/default/grub&quot; AND file.content CONTAINS &quot;init=/bin/false&quot;</code></pre><div class="act">El programa reanuda los sensores al terminar: <strong>la ventana de observación es corta</strong>. Vigilar desde fuera la falta de latido.</div></div>
+<div class="note gap rv"><div class="t">⬛ Son plantillas sin probar contra muestras</div><p>CloudSEK publica además seis reglas YARA en su análisis; conviene tomarlas de la fuente.</p></div>
+</section>
+<section id="14-brechas-de-inteligencia-y-requisitos-de-coleccion" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">14</span><div><h2>Brechas de inteligencia y requisitos de colección</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Id</th><th>Brecha</th><th>Efecto</th><th>Cómo se cierra</th><th>Prioridad</th></tr></thead><tbody>
+<tr><td><strong>G-1</strong></td><td>Identidad del operador</td><td><code>KJ-5</code></td><td>Investigación penal</td><td><span class="pill p-sky">Media</span></td></tr>
+<tr><td><strong>G-2</strong></td><td>Ninguna víctima cifrada conocida</td><td><code>KJ-3</code> describe diseño, no daño</td><td>Caso de respuesta a incidentes</td><td><span class="pill p-amber">Alta</span></td></tr>
+<tr><td><strong>G-3</strong></td><td>Cómo entró en el servidor de copias de la primera institución</td><td>Falta un vector de entrada entero</td><td>Análisis de la institución</td><td><span class="pill p-amber">Alta</span></td></tr>
+<tr><td><strong>G-4</strong></td><td>Si el fallo de UROSOFT está corregido</td><td><code>KJ-2</code></td><td>Comunicado del fabricante</td><td><span class="pill p-amber">Alta</span></td></tr>
+<tr><td><strong>G-5</strong></td><td>Doce entradas sin país</td><td><code>KJ-7</code>, <code>KJ-8</code></td><td>Segunda fuente de rastreo</td><td><span class="pill p-sky">Media</span></td></tr>
+<tr><td><strong>G-6</strong></td><td>Qué sistemas de historia clínica comparten las instituciones chilenas</td><td>§E-2 no se puede cuantificar</td><td>Consulta sectorial</td><td><span class="pill p-amber">Alta</span></td></tr></tbody></table></div>
+<p class="rv"><strong>Disparadores de reevaluación.</strong> <code>I-1</code>: primera víctima cifrada. <code>I-2</code>: reclamación chilena. <code>I-3</code>: reaparición de las claves del Anexo A en otra infraestructura. <code>I-4</code>: noventa días sin víctimas sanitarias latinoamericanas. <code>I-5</code>: incautación de los servidores. <code>I-6</code>: confirmación de cualquiera de las instituciones colombianas.</p>
+</section>
+<div class="level  rv" id="nivel-an" style="--lv:var(--ink-3);--lv-soft:rgba(130,148,184,.12)"><h2>Anexos</h2></div>
+<section id="anexo-a-indicadores" class="wrap"><div class="sec-head rv"><div><h2>Anexo A — Indicadores</h2></div></div>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="iocSearch" type="search" placeholder="Filtrar indicadores…" autocomplete="off"></label><span class="count" id="iocCount"></span></div>
+<div class="card rv" style="padding:0">
+<div class="ioc-row" data-s="ipv4 172.93.215[.]118 servidor de ataque y custodia. contiene datos clínicos: no acceder · alta · 60 días bloqueo y retrohunt desde 2026-11-01"><span class="ty">ipv4</span><span class="vv">172.93.215[.]118<em>Servidor de ataque y custodia. Contiene datos clínicos: no acceder · Alta · 60 días</em></span><span class="pill p-grey">Bloqueo y retrohunt desde 2026-11-01</span></div>
+<div class="ioc-row" data-s="ipv4 198.44.118[.]17 servidor intermedio y de publicación. contiene datos clínicos: no acceder · alta · 60 días bloqueo y retrohunt desde 2026-11-01"><span class="ty">ipv4</span><span class="vv">198.44.118[.]17<em>Servidor intermedio y de publicación. Contiene datos clínicos: no acceder · Alta · 60 días</em></span><span class="pill p-grey">Bloqueo y retrohunt desde 2026-11-01</span></div>
+<div class="ioc-row" data-s="ipv4 94.183.156[.]10 entrega del controlador y recepción de claves de cifrado · alta · 60 días bloqueo y retrohunt desde 2026-10-15"><span class="ty">ipv4</span><span class="vv">94.183.156[.]10<em>Entrega del controlador y recepción de claves de cifrado · Alta · 60 días</em></span><span class="pill p-grey">Bloqueo y retrohunt desde 2026-10-15</span></div>
+<div class="ioc-row" data-s="ipv4 91.210.146[.]185 servidor asociado a la marca, sin función publicada · media · 60 días bloqueo y retrohunt desde 2026-10-15"><span class="ty">ipv4</span><span class="vv">91.210.146[.]185<em>Servidor asociado a la marca, sin función publicada · Media · 60 días</em></span><span class="pill p-grey">Bloqueo y retrohunt desde 2026-10-15</span></div>
+<div class="ioc-row" data-s="domain whitearmor[.]cc copia del sitio en la web abierta. sin dirección el 23-12-2026 · alta · 90 días bloqueo"><span class="ty">domain</span><span class="vv">whitearmor[.]cc<em>Copia del sitio en la web abierta. Sin dirección el 23-12-2026 · Alta · 90 días</em></span><span class="pill p-mint">Bloqueo</span></div>
+<div class="ioc-row" data-s="email whitearmorxd@onionmail[.]org contacto de extorsión · alta · 180 días alerta en correo entrante"><span class="ty">email</span><span class="vv">whitearmorxd@onionmail[.]org<em>Contacto de extorsión · Alta · 180 días</em></span><span class="pill p-mint">Alerta en correo entrante</span></div>
+<div class="ioc-row" data-s="email whitearmorrxd@proton[.]me contacto publicado en la reclamación del 02-12-2026. lleva doble erre, tal como aparece en el censo · media · 180 días alerta en correo entrante"><span class="ty">email</span><span class="vv">whitearmorrxd@proton[.]me<em>Contacto publicado en la reclamación del 02-12-2026. Lleva doble erre, tal como aparece en el censo · Media · 180 días</em></span><span class="pill p-mint">Alerta en correo entrante</span></div>
+<div class="ioc-row" data-s="pattern 0547b7f96d469ecb332e89d0108e71c92df5bacff6c4ed5b9801ab5fffe872ee67 identificador de session, presente en 24 de las 39 entradas y en los mensajes dejados en colombia · alta · 180 días búsqueda en notas y correos"><span class="ty">pattern</span><span class="vv">0547b7f96d469ecb332e89d0108e71c92df5bacff6c4ed5b9801ab5fffe872ee67<em>Identificador de Session, presente en 24 de las 39 entradas y en los mensajes dejados en Colombia · Alta · 180 días</em></span><span class="pill p-mint">Búsqueda en notas y correos</span></div>
+<div class="ioc-row" data-s="artefacto 154.47.16[.]35 · 154.47.16[.]37 · 154.47.16[.]43 · 154.47.16[.]53 · 154.47.16[.]56 · 146.70.187[.]41 salidas de vpn comercial compartidas con usuarios ajenos · alta · 30 días correlación con otros indicios. nunca bloqueo"><span class="ty">artefacto</span><span class="vv">154.47.16[.]35 · 154.47.16[.]37 · 154.47.16[.]43 · 154.47.16[.]53 · 154.47.16[.]56 · 146.70.187[.]41<em>Salidas de VPN comercial compartidas con usuarios ajenos · Alta · 30 días</em></span><span class="pill p-mint">Correlación con otros indicios. NUNCA bloqueo</span></div>
+<div class="ioc-row" data-s="artefacto 138.117.109[.]101 dirección de un operador colombiano de internet, autorizada en una clave del atacante. puede ser de un tercero · media · 30 días correlación. nunca bloqueo"><span class="ty">artefacto</span><span class="vv">138.117.109[.]101<em>Dirección de un operador colombiano de internet, autorizada en una clave del atacante. Puede ser de un tercero · Media · 30 días</em></span><span class="pill p-mint">Correlación. NUNCA bloqueo</span></div>
+<div class="ioc-row" data-s="sha256 b854c4c2c860b8cf00808ba07b9ebbfff66d483b8a2aa15a94211e57b84ee1f2 controlador vulnerable pxscan.sys 3.0.5.220 · alta · — bloqueo por política de controladores"><span class="ty">sha256</span><span class="vv">b854c4c2c860b8cf00808ba07b9ebbfff66d483b8a2aa15a94211e57b84ee1f2<em>Controlador vulnerable pxscan.sys 3.0.5.220 · Alta · —</em></span><span class="pill p-mint">Bloqueo por política de controladores</span></div>
+<div class="ioc-row" data-s="sha256 b47411036ca3832f70c70755420dbcbe565b4fc4cd8490e08c2226beab119bcf script de borrado · alta · — bloqueo y retrohunt"><span class="ty">sha256</span><span class="vv">b47411036ca3832f70c70755420dbcbe565b4fc4cd8490e08c2226beab119bcf<em>Script de borrado · Alta · —</em></span><span class="pill p-grey">Bloqueo y retrohunt</span></div>
+<div class="ioc-row" data-s="sha256 bfde3dc366b8bcd653fad880e8e3c00340f0d98d5f65b0d2b78c1ed21fcb5c35 script de borrado · alta · — bloqueo y retrohunt"><span class="ty">sha256</span><span class="vv">bfde3dc366b8bcd653fad880e8e3c00340f0d98d5f65b0d2b78c1ed21fcb5c35<em>Script de borrado · Alta · —</em></span><span class="pill p-grey">Bloqueo y retrohunt</span></div>
+<div class="ioc-row" data-s="sha256 43f85ab2a147c46a1959f4e5757c338826c9df34f41e0bd4ae0a049cc0d6dc24 script de borrado · alta · — bloqueo y retrohunt"><span class="ty">sha256</span><span class="vv">43f85ab2a147c46a1959f4e5757c338826c9df34f41e0bd4ae0a049cc0d6dc24<em>Script de borrado · Alta · —</em></span><span class="pill p-grey">Bloqueo y retrohunt</span></div>
+<div class="ioc-row" data-s="sha256 becffa7cfec70af41624da2985e710196f56fd34fe9a50fe9c0c5bfa1260be33 script de borrado web · alta · — bloqueo y retrohunt"><span class="ty">sha256</span><span class="vv">becffa7cfec70af41624da2985e710196f56fd34fe9a50fe9c0c5bfa1260be33<em>Script de borrado web · Alta · —</em></span><span class="pill p-grey">Bloqueo y retrohunt</span></div>
+<div class="ioc-row" data-s="cve cve-2025-60349 prevx pxscan.sys: termina procesos desde el núcleo · alta · — bloqueo del controlador"><span class="ty">cve</span><span class="vv">CVE-2025-60349<em>Prevx pxscan.sys: termina procesos desde el núcleo · Alta · —</em></span><span class="pill p-mint">Bloqueo del controlador</span></div>
+<div class="ioc-row" data-s="cve cve-2026-76954 synology dsm, inyección sql. intentada sin éxito cinco días después de publicarse · alta · — actualización"><span class="ty">cve</span><span class="vv">CVE-2026-76954<em>Synology DSM, inyección SQL. Intentada sin éxito cinco días después de publicarse · Alta · —</em></span><span class="pill p-mint">Actualización</span></div>
+<div class="ioc-row" data-s="artefacto huellas ssh bgvrljoltopcdno4fnusdmeyj4bytsoakuhwqtfbr+o · jaspubsoreor80zn3y7wpvmfveyakfa/0h50kj9xkxm · csis966+uw8y1wk6qmojtushpznq4rbsg9rqjafwmdg claves del operador. el indicador más duradero de la operación colombiana · alta · 180 días búsqueda en authorized_keys de todos los servidores"><span class="ty">artefacto</span><span class="vv">Huellas SSH bgvrLjoLTOPCDnO4FnuSdMeYJ4BYTsoaKuhWqTfbr+o · jAsPUbsoreOR80zN3y7WPVmfVEyaKFA/0H50kJ9XKxM · CSis966+Uw8Y1wK6QmoJTuSHpZnq4rbsg9RqJAfwmDg<em>Claves del operador. El indicador más duradero de la operación colombiana · Alta · 180 días</em></span><span class="pill p-mint">Búsqueda en authorized_keys de todos los servidores</span></div>
+<div class="ioc-row" data-s="pattern zc-dump-to-vps comentario de la clave dejada en un servidor de copias · alta · 180 días búsqueda en authorized_keys"><span class="ty">pattern</span><span class="vv">zc-dump-to-vps<em>Comentario de la clave dejada en un servidor de copias · Alta · 180 días</em></span><span class="pill p-mint">Búsqueda en authorized_keys</span></div>
+<div class="ioc-row" data-s="artefacto usuarios de base de datos whitearmor y zqdump creados en las víctimas · alta · 180 días búsqueda en pg_roles"><span class="ty">artefacto</span><span class="vv">Usuarios de base de datos whitearmor y zqdump<em>Creados en las víctimas · Alta · 180 días</em></span><span class="pill p-mint">Búsqueda en pg_roles</span></div>
+<div class="ioc-row" data-s="filename readme_recovery.txt nota de rescate del cifrador · media · 180 días detección por contexto"><span class="ty">filename</span><span class="vv">README_RECOVERY.txt<em>Nota de rescate del cifrador · Media · 180 días</em></span><span class="pill p-mint">Detección por contexto</span></div>
+<div class="ioc-row" data-s="filename .igcache.dat clave de cifrado oculta entre la caché gráfica de windows. conservarla: es necesaria para descifrar · alta · 180 días preservar como evidencia; no borrar"><span class="ty">filename</span><span class="vv">.igcache.dat<em>Clave de cifrado oculta entre la caché gráfica de Windows. Conservarla: es necesaria para descifrar · Alta · 180 días</em></span><span class="pill p-mint">Preservar como evidencia; no borrar</span></div>
+<div class="ioc-row" data-s="pattern .wa extensión de archivos cifrados · alta · 180 días detección de creación masiva"><span class="ty">pattern</span><span class="vv">.wa<em>Extensión de archivos cifrados · Alta · 180 días</em></span><span class="pill p-mint">Detección de creación masiva</span></div>
+<div class="ioc-row" data-s="filename system-update.timer persistencia del cifrador en linux · media · 180 días detección por contexto"><span class="ty">filename</span><span class="vv">system-update.timer<em>Persistencia del cifrador en Linux · Media · 180 días</em></span><span class="pill p-mint">Detección por contexto</span></div>
+<div class="ioc-row" data-s="useragent zcu1-pentest/1.0 peticiones de explotación en colombia · alta · 90 días búsqueda en registros web"><span class="ty">useragent</span><span class="vv">zcu1-pentest/1.0<em>Peticiones de explotación en Colombia · Alta · 90 días</em></span><span class="pill p-mint">Búsqueda en registros web</span></div>
+<div class="ioc-row" data-s="servicio ntfy[.]sh servicio público de avisos usado para seguir la descarga · alta · — alerta si lo usa un servidor. nunca bloqueo automático"><span class="ty">servicio</span><span class="vv">ntfy[.]sh<em>Servicio público de avisos usado para seguir la descarga · Alta · —</em></span><span class="pill p-mint">Alerta si lo usa un servidor. NUNCA bloqueo automático</span></div></div>
+</section>
+<section id="anexo-b-fuentes-y-valoracion" class="wrap"><div class="sec-head rv"><div><h2>Anexo B — Fuentes y valoración</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Fuente</th><th>Disciplina</th><th>Fiab.</th><th>Cred.</th><th>Notas</th></tr></thead><tbody>
+<tr><td><strong>ZenoX</strong>, «Operation WhiteArmor», 16-12-2026, https://zenox.ai/en/operation-whitearmor/</td><td>OSINT comercial · TECHINT</td><td><strong>B</strong></td><td><strong>2</strong></td><td>Leída en original. Primaria sobre Colombia. Declara lo que no pudo confirmar. <strong>Su orden de las reclamaciones no coincide con el censo</strong> (§3.4)</td></tr>
+<tr><td><strong>CloudSEK</strong>, «Cracks in the Armor», 17-12-2026, https://www.cloudsek.com/blog/whitearmor-ransomware-affiliate-panel-inside-extortion-operations</td><td>OSINT comercial · TECHINT</td><td><strong>B</strong></td><td><strong>2</strong></td><td>Leída en original. Primaria sobre el panel y el cifrador. Parte en conflicto con el actor (§3.3)</td></tr>
+<tr><td><strong>Medición propia</strong> — censo público de reclamaciones, 39 entradas, 23-12-2026</td><td>Propia</td><td><strong>A</strong></td><td><strong>1</strong></td><td>Base de <code>KJ-4</code>, <code>KJ-6</code>, <code>KJ-7</code> y <code>KJ-8</code>. Lo que contienen las entradas es palabra del actor</td></tr>
+<tr><td><strong>Medición propia</strong> — DNS y encaminamiento, 23-12-2026</td><td>Propia</td><td><strong>A</strong></td><td><strong>1</strong></td><td>Base de §X-2</td></tr>
+<tr><td><strong>NVD</strong>, <code>CVE-2025-60349</code> y <code>CVE-2026-76954</code></td><td>Oficial</td><td><strong>A</strong></td><td><strong>1</strong></td><td>Fechas, producto y efecto</td></tr>
+<tr><td><strong>The Record</strong>, sobre Maersk, https://therecord.media/shipping-giant-maersk-says-recent-incident-affected-legacy-system</td><td>OSINT</td><td><strong>B</strong></td><td><strong>2</strong></td><td>Cita la declaración de la empresa</td></tr>
+<tr><td><strong>Diário do Transporte</strong>, 22-12-2026, sobre ClickBus</td><td>OSINT</td><td><strong>B</strong></td><td><strong>2</strong></td><td>Confirmación dada al propio medio</td></tr>
+<tr><td>Prensa tecnológica brasileña, sobre el hospital de São Paulo</td><td>OSINT</td><td><strong>C</strong></td><td><strong>2</strong></td><td>Reproduce la nota del 09-12-2026. <strong>La nota no se leyó en original</strong></td></tr></tbody></table></div>
+</section>
+<section id="anexo-c-lo-que-no-se-publica-y-por-que" class="wrap"><div class="sec-head rv"><div><h2>Anexo C — Lo que no se publica, y por qué</h2></div></div><ul class="rv"><li><strong>La dirección del sitio de filtración y las rutas de los datos.</strong> Contienen historias clínicas, y el informe no debe servir de índice.</li><li><strong>Los nombres de las instituciones colombianas y del hospital brasileño</strong>, y los indicadores que los llevan dentro: el comentario de una clave, el nombre de tres scripts y los canales de avisos. Se dan sus huellas y hashes, que detectan lo mismo.</li><li><strong>Los nombres de personas</strong> a las que el actor señala en sus mensajes.</li><li><strong>Las direcciones residenciales</strong> que CloudSEK vincula al ataque contra ella misma: son de particulares cuyas conexiones se usaron como puente.</li></ul>
+</section>
+<section id="anexo-d-como-saber-si-dos-informes-hablan-del-mismo-operador" class="wrap"><div class="sec-head rv"><div><h2>Anexo D — Cómo saber si dos informes hablan del mismo operador</h2><p>Dos proveedores publicaron con un día de diferencia, sin citarse. Este es el orden en que se comparó, del indicio más fuerte al más débil:</p></div></div><ol class="rv"><li><strong>Infraestructura con función.</strong> ¿La misma dirección cumple el mismo papel en ambos? Aquí, dos de dos.</li><li><strong>Canal de contacto.</strong> ¿El identificador para negociar es el mismo? Aquí, sí, y además en reclamaciones de otros países.</li><li><strong>Vocabulario interno.</strong> Palabras que no están en público, como «cliente cero».</li><li><strong>Nombre de la marca.</strong> Lo más visible y lo que menos prueba: se copia.</li></ol>
+<p class="rv">Y un control que evita el error contrario: <strong>comprobar que las fuentes no beben una de otra.</strong> Tenían accesos distintos, un servidor y un panel, y ninguna menciona a la otra.</p>
+</section>
+<section id="anexo-g-control-de-cambios" class="wrap"><div class="sec-head rv"><div><h2>Anexo G — Control de cambios</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Versión</th><th>Fecha</th><th>Cambio</th><th>Autor</th></tr></thead><tbody>
+<tr><td><strong>1.0</strong></td><td><strong>2026-12-23</strong></td><td>Primera emisión. Ocho juicios. Reúne dos análisis publicados con un día de diferencia que describen mitades distintas de la marca, y muestra que comparten servidores y canal de contacto. Corrige el orden de las reclamaciones colombianas, depura el catálogo de 39 entradas a unas 27 organizaciones y registra que la sanidad brasileña ya está entre las víctimas</td><td>Célula CTI</td></tr></tbody></table></div>
+<p class="rv"><em>Fin de <code>CTI-2026-077</code> v1.0. <code>TLP:CLEAR</code> · <code>PAP:WHITE</code>.</em></p>
+</section>
+<footer class="wrap"><div class="fg"><div><strong style="color:var(--ink-2)">CTI-2026-077 · v1.0 · 2026-12-23</strong> · caduca 2027-02-21</div><div style="display:flex;gap:8px;align-items:center"><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div></div><p style="margin:14px 0 0;font-size:12.6px;max-width:74ch">Dos análisis primarios leídos en original: ZenoX, sobre el servidor de la operación colombiana, y CloudSEK, sobre el panel de afiliados y el cifrador. Se cruzan con las 39 entradas del censo público, medición propia del 23-12-2026. ATENCIÓN: hay datos clínicos de pacientes expuestos en infraestructura del operador. Este informe no reproduce su ruta, ni el sitio de filtración, ni el nombre de instituciones que no han confirmado el incidente. Quien investigue NO debe acceder a ese material.</p></footer>
+<div class="fab" id="toTop" title="Volver arriba" role="button" tabindex="0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+</main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $  = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in"); animateIn(e.target); io.unobserve(e.target);
+    });
+  },{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  $$(".rv").forEach(function(el){io.observe(el);});
+
+  function animateIn(root){
+    $$(".gauge",root).concat(root.classList&&root.classList.contains("gauge")?[root]:[]).forEach(function(g){
+      var p = Math.max(0,Math.min(100, parseFloat(g.getAttribute("data-p"))||0));
+      var bar = $(".track i",g); if(bar) setTimeout(function(){bar.style.width = p+"%";},60);
+    });
+    $$("[data-bars] i[data-w]",root).forEach(function(i,k){
+      setTimeout(function(){ i.style.width = i.getAttribute("data-w")+"%"; }, 40+k*55);
+    });
+    $$("[data-count]",root).forEach(countUp);
+  }
+
+  function countUp(el){
+    if(el.dataset.done) return; el.dataset.done="1";
+    var target = parseFloat(el.getAttribute("data-count"))||0;
+    var suf = el.querySelector("small"); var sufHTML = suf ? suf.outerHTML : "";
+    if(reduce){ el.innerHTML = target.toLocaleString("es-CL")+sufHTML; return; }
+    var dur = 1100, t0 = performance.now();
+    (function step(t){
+      var k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3);
+      el.innerHTML = Math.round(target*e).toLocaleString("es-CL")+sufHTML;
+      if(k<1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  var prog = $("#prog"), fab = $("#toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(prog) prog.style.width = (h>0 ? (window.scrollY/h)*100 : 0).toFixed(2)+"%";
+    if(fab) fab.classList.toggle("show", window.scrollY > 700);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  if(fab){
+    var up=function(){ window.scrollTo({top:0,behavior: reduce?"auto":"smooth"}); };
+    fab.addEventListener("click", up);
+    fab.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();up();} });
+  }
+
+  var links = $$("nav.toc a"), map = {};
+  links.forEach(function(a){
+    var s = document.getElementById(a.getAttribute("href").slice(1));
+    if(s) map[s.id] = a;
+  });
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting || !map[e.target.id]) return;
+      links.forEach(function(l){l.classList.remove("on");});
+      map[e.target.id].classList.add("on");
+    });
+  },{rootMargin:"-88px 0px -72% 0px",threshold:0});
+  Object.keys(map).forEach(function(k){ spy.observe(document.getElementById(k)); });
+
+  var toc = $("#toc"), toggle = $("#navToggle"), scrim = null;
+  function closeNav(){ if(toc) toc.classList.remove("open"); if(scrim){scrim.remove(); scrim=null;} }
+  if(toggle) toggle.addEventListener("click", function(){
+    if(toc.classList.contains("open")) return closeNav();
+    toc.classList.add("open");
+    scrim = document.createElement("div"); scrim.className="scrim";
+    scrim.addEventListener("click", closeNav); document.body.appendChild(scrim);
+  });
+  links.forEach(function(a){ a.addEventListener("click", function(){ if(window.innerWidth<=1080) closeNav(); }); });
+
+  /* escena 3D de portada */
+  (function(){
+    var scene = $("#scene"), host = $("#hero3d"); if(!scene||!host) return;
+    var planes = [$("#plane1"),$("#plane2"),$("#plane3")], G=5, nodes=[];
+    planes.forEach(function(pl,pi){
+      for(var r=0;r<G;r++) for(var c=0;c<G;c++){
+        if(pi===0 && (r+c)%2===1) continue;
+        if(pi===2 && (r%2===1||c%2===1)) continue;
+        var n=document.createElement("i"); n.className="node host";
+        n.style.left=(12+c*19)+"%"; n.style.top=(12+r*19)+"%";
+        pl.appendChild(n); nodes.push({el:n,p:pi,r:r,c:c,on:false});
+      }
+    });
+    function neighbours(n){
+      return nodes.filter(function(m){
+        if(m.on) return false;
+        var dp=Math.abs(m.p-n.p), dr=Math.abs(m.r-n.r), dc=Math.abs(m.c-n.c);
+        if(dp===0) return dr+dc<=2 && dr+dc>0;
+        if(dp===1) return dr<=2 && dc<=2;
+        return false;
+      });
+    }
+    var queue=[];
+    function seed(){
+      nodes.forEach(function(n){n.on=false;n.el.className="node host";});
+      queue=[];
+      var start=nodes.filter(function(n){return n.p===0;});
+      var s=start[Math.floor(Math.random()*start.length)];
+      s.on=true; s.el.className="node seed"; queue.push(s); step();
+    }
+    function step(){
+      if(reduce) return;
+      setTimeout(function(){
+        if(!queue.length){ setTimeout(seed,1600); return; }
+        var batch=queue.splice(0,2), next=[];
+        batch.forEach(function(n){
+          neighbours(n).slice(0,3).forEach(function(m){
+            if(m.on) return; m.on=true; m.el.className="node hit"; next.push(m);
+          });
+        });
+        queue=queue.concat(next); step();
+      },220);
+    }
+    if(!reduce) seed(); else nodes.forEach(function(n,i){ if(i%3===0) n.el.className="node hit"; });
+    drag(host, scene, 58, -34, 24, 80);
+  })();
+
+  /* pirámide 3D, alimentada por data-* */
+  (function(){
+    var pyr=$("#pyr"), inner=$("#pyrIn"); if(!pyr||!inner) return;
+    var slabs=$$(".slab",inner), infoEl=$("#pyrInfo");
+    function darken(hex,f){
+      var n=parseInt(hex.slice(1),16);
+      return "rgb("+Math.round(((n>>16)&255)*f)+","+Math.round(((n>>8)&255)*f)+","+Math.round((n&255)*f)+")";
+    }
+    slabs.forEach(function(s){
+      var col=s.style.getPropertyValue("--col").trim();
+      s.style.width=s.style.getPropertyValue("--w").trim();
+      s.style.height=s.style.getPropertyValue("--d").trim();
+      s.style.background="linear-gradient(135deg,"+col+","+darken(col,.78)+")";
+      s.style.transform="translate(-50%,-50%) translateZ("+s.style.getPropertyValue("--z").trim()+")";
+      var side=darken(col,.5), sh=[];
+      for(var i=1;i<=13;i++) sh.push("0 "+i+"px 0 "+side);
+      sh.push("0 22px 34px -12px rgba(0,0,0,.75)");
+      s.style.boxShadow=sh.join(",");
+    });
+    function select(i){
+      slabs.forEach(function(s){ s.classList.toggle("act", +s.getAttribute("data-i")===i); });
+      var s=slabs.filter(function(x){return +x.getAttribute("data-i")===i;})[0]; if(!s) return;
+      infoEl.style.setProperty("--pc", s.style.getPropertyValue("--col").trim());
+      $("#pyrLv").textContent = s.getAttribute("data-lv")||"";
+      $("#pyrTitle").textContent = s.getAttribute("data-t")||"";
+      $("#pyrBody").innerHTML = s.getAttribute("data-b")||"";
+      var src=$("#pyrSrc"); if(src) src.innerHTML = s.getAttribute("data-s")||"";
+    }
+    slabs.forEach(function(s){
+      s.addEventListener("click", function(){ select(+s.getAttribute("data-i")); });
+    });
+    if(slabs.length) select(slabs.length-1);
+    drag(pyr, inner, 64, 0, 20, 84);
+  })();
+
+  /* rotación por arrastre, compartida */
+  function drag(host, target, rx0, rz0, minX, maxX){
+    var rx=rx0, rz=rz0, on=false, sx=0, sy=0;
+    function apply(){ target.style.transform="rotateX("+rx+"deg) rotateZ("+rz+"deg)"; }
+    function pt(e){ var t=e.touches&&e.touches[0]; return {x:t?t.clientX:e.clientX, y:t?t.clientY:e.clientY}; }
+    function down(e){ on=true; var p=pt(e); sx=p.x; sy=p.y; target.style.transition="none"; }
+    function move(e){
+      if(!on) return; var p=pt(e);
+      rz += (p.x-sx)*0.44; rx = Math.max(minX, Math.min(maxX, rx-(p.y-sy)*0.3));
+      sx=p.x; sy=p.y; apply();
+      if(e.type==="touchmove" && e.cancelable) e.preventDefault();
+    }
+    function up(){ on=false; target.style.transition=""; }
+    host.addEventListener("mousedown",down);
+    host.addEventListener("touchstart",down,{passive:true});
+    window.addEventListener("mousemove",move);
+    window.addEventListener("touchmove",move,{passive:false});
+    window.addEventListener("mouseup",up);
+    window.addEventListener("touchend",up);
+    apply();
+  }
+
+  /* cronologías con filtros */
+  $$(".tlfilter").forEach(function(bar){
+    var tl = document.getElementById(bar.getAttribute("data-for")); if(!tl) return;
+    var evs = $$(".ev", tl);
+    $$("[data-tl]", bar).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var k = btn.getAttribute("data-tl");
+        $$("[data-tl]", bar).forEach(function(b){ b.classList.remove("on","a"); });
+        btn.classList.add("on");
+        if(k!=="all" && k!=="gl") btn.classList.add("a");
+        evs.forEach(function(ev){
+          var keys=(ev.getAttribute("data-k")||"").split(" ");
+          ev.hidden = !(k==="all" || keys.indexOf(k)>=0);
+        });
+      });
+    });
+  });
+
+  /* buscadores */
+  function wire(inputId, counterId, itemSel, groupSel, noun){
+    var input=$("#"+inputId); if(!input) return;
+    var items=$$(itemSel), groups=groupSel?$$(groupSel):[], counter=$("#"+counterId);
+    function run(){
+      var q=input.value.trim().toLowerCase(), shown=0;
+      items.forEach(function(t){
+        var hay=((t.getAttribute("data-s")||"")+" "+t.textContent).toLowerCase();
+        var ok = !q || hay.indexOf(q)>=0; t.hidden=!ok; if(ok) shown++;
+      });
+      groups.forEach(function(g){ g.hidden = $$(itemSel,g).every(function(t){return t.hidden;}); });
+      if(counter) counter.textContent = shown+" de "+items.length+" "+noun;
+    }
+    input.addEventListener("input", run); run();
+  }
+  wire("attckSearch","attckCount",".tq","[data-col]","técnicas");
+  wire("iocSearch","iocCount",".ioc-row",null,"indicadores");
+
+  $$(".ioc-row .vv").forEach(function(v){
+    v.style.cursor="copy"; v.title="Pulsa para copiar";
+    v.addEventListener("click", function(){
+      var txt = v.childNodes[0] ? v.childNodes[0].textContent.trim() : v.textContent.trim();
+      copy(txt, function(ok){
+        var old=v.style.color; v.style.color= ok?"#4db99c":"#f7a400";
+        setTimeout(function(){ v.style.color=old; },700);
+      });
+    });
+  });
+
+  $$(".acc > button").forEach(function(b){
+    b.addEventListener("click", function(){ b.parentElement.classList.toggle("open"); });
+  });
+
+  $$(".stage").forEach(function(s){
+    s.addEventListener("click", function(){
+      var on=s.classList.contains("fixed");
+      $$(".stage").forEach(function(o){ o.classList.remove("fixed"); });
+      if(!on) s.classList.add("fixed");
+    });
+  });
+
+  function copy(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){cb(true);},function(){cb(false);}); return;
+    }
+    try{
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); cb(true);
+    }catch(e){ cb(false); }
+  }
+  $$(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var wrap=btn.closest(".codewrap"), pre=wrap?wrap.querySelector("pre"):null; if(!pre) return;
+      copy(pre.innerText, function(ok){
+        btn.textContent = ok?"copiado ✓":"error"; btn.classList.toggle("ok",ok);
+        setTimeout(function(){ btn.textContent="copiar"; btn.classList.remove("ok"); },1500);
+      });
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key==="/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+      var vis=$$(".search input").filter(function(i){
+        var r=i.getBoundingClientRect(); return r.top>0 && r.top<window.innerHeight;
+      });
+      if(vis.length){ e.preventDefault(); vis[0].focus(); }
+    }
+    if(e.key==="Escape") closeNav();
+  });
+})();
+</script>
+</body>
+</html>

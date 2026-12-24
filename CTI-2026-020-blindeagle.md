@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-020"
-version: "1.1"
+version: "1.2"
 tipo: "Perfil de actor"
 foco_regional: "Latinoamérica · Chile"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -10,7 +10,7 @@ actor: "Blind Eagle · APT-C-36 · TAG-144 · AguilaCiega · APT-Q-98"
 fecha: "2026-11-16"
 caduca: "2027-02-16"
 autor: "Célula CTI"
-distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. No incorpora el contenido de la alerta TLP:AMBER del ColCERT citada en §O-5 y el Anexo B, cuyo marcado se respeta: se consigna su existencia, no su contenido. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas de §3."
+distribucion: "Actualizado el 2026-12-23 con el análisis de primera mano de la campaña de octubre y noviembre de 2026, que activa los disparadores `I-5` e `I-6` y modifica `KJ-3` y `KJ-4` (`KJ-8`, §O-3.1). Elaborado íntegramente con fuentes abiertas TLP:CLEAR. No incorpora el contenido de la alerta TLP:AMBER del ColCERT citada en §O-5 y el Anexo B, cuyo marcado se respeta: se consigna su existencia, no su contenido. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas de §3."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-020
@@ -30,7 +30,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. No incorp
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-020` |
-| Versión / fecha | `1.1` — 2026-11-21 |
+| Versión / fecha | `1.2` — 2026-12-23 |
 | Tipo de producto | Perfil de actor |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Latinoamérica, con lectura específica para Chile |
@@ -39,11 +39,11 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. No incorp
 | Requisitos atendidos | `PIR-01` (actores con intención y capacidad contra nuestro sector), `PIR-02` (superficie de phishing y suplantación institucional), `PIR-04` (amenazas con foco regional hispanohablante), `PIR-08` (abuso de servicios legítimos como infraestructura) |
 | Solicitante / consumidor primario | CISO · Jefatura de SOC · Ingeniería de Detección · Seguridad del Correo · Asuntos Corporativos |
 | Ventana de observación | 2018 (primera actividad atribuida) → 2026-11-16, con detalle técnico desde 2024-08 |
-| Base de colección | 10 fuentes. De primera mano: MITRE ATT&CK G0099 v2.0 (31-jul-2026), Check Point Research (10-mar-2025), Kaspersky GReAT (19-ago-2024), LevelBlue/Trustwave SpiderLabs (27-jun-2025 y 17-jul-2026), Zscaler ThreatLabz (16-dic-2025), Darktrace (25-jun-2025). De segunda mano: Recorded Future Insikt (26-ago-2025, no accesible en original), prensa técnica sobre la campaña de oct-nov 2026. **Citada pero no incorporada:** alerta ColCERT `AL-20260925-119`, marcada TLP:AMBER. **Sin telemetría propia incorporada** |
+| Base de colección | 11 fuentes. De primera mano: ZenoX (campaña de oct-nov 2026, leída el 23-dic-2026), MITRE ATT&CK G0099 v2.0 (31-jul-2026), Check Point Research (10-mar-2025), Kaspersky GReAT (19-ago-2024), LevelBlue/Trustwave SpiderLabs (27-jun-2025 y 17-jul-2026), Zscaler ThreatLabz (16-dic-2025), Darktrace (25-jun-2025). De segunda mano: Recorded Future Insikt (26-ago-2025, no accesible en original), prensa técnica sobre la campaña de oct-nov 2026. **Citada pero no incorporada:** alerta ColCERT `AL-20260925-119`, marcada TLP:AMBER. **Sin telemetría propia incorporada** |
 | Autor (analista) | Célula CTI |
 | Revisión por pares | Pendiente |
 | Aprobación | Pendiente |
-| Caducidad / revisión | 2027-02-16, o antes si se documenta una víctima chilena nombrada, si aparece señuelo localizado a instituciones chilenas, o si un proveedor publica el análisis técnico de la campaña de oct-nov 2026 |
+| Caducidad / revisión | 2027-02-16, o antes si se documenta una víctima chilena nombrada, si aparece señuelo localizado a instituciones chilenas, o si un proveedor publica el análisis técnico de la campaña de oct-nov 2026. **Esta última condición se cumplió y motivó la versión 1.2; la fecha no se extiende** |
 | Productos relacionados | `CTI-2026-014` (TheGentlemen), `CTI-2026-015` (Qilin), `CTI-2026-016` (LockBit 5.0), `CTI-2026-017` (FamousSparrow), `CTI-2026-018` (abuso de TLD), `CTI-2026-019` (ARTEX). **Contrapunto deliberado de `CTI-2026-019`:** donde ARTEX representa la amenaza por velocidad, este actor representa la amenaza por fluidez cultural. Ninguno de los dos se detiene con el control que detiene al otro |
 | Paquete legible por máquina | Pendiente de generar (véase §14) |
 
@@ -81,15 +81,17 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR. No incorp
 
 **KJ-2.** El vector que derrota nuestros controles de correo no es el adjunto, es el **remitente**. En las dos campañas mejor documentadas de 2025 y 2026 el correo salió de una cuenta institucional legítima comprometida de la propia organización objetivo, dirigida a un buzón compartido del área de TI. Zscaler constata que remitente y destinatario tenían DMARC, DKIM y SPF correctamente configurados y sin fallos: el mensaje no cruzó el perímetro, nació dentro. Valoramos **muy probable** *(80–95 %)*. **Confianza: alta.** *Base:* Zscaler (dic-2025) y MITRE `T1534` y `T1586.002`, corroborado por Insikt vía fuente secundaria.
 
-**KJ-3.** La cadena de ejecución es la misma desde 2019 y por eso es detectable: `script de Visual Basic → PowerShell oculto → vaciado de proceso sobre una utilidad .NET del propio Windows`. Los nombres rotan —`RegSvcs.exe`, `MSBuild.exe`, `InstallUtil.exe`, `jsc.exe`, `AppLaunch.exe`, `csc.exe`— pero el patrón no. **Es un conjunto cerrado de binarios que no tienen ninguna razón legítima para abrir conexiones de red en una flota administrada.** Valoramos **casi con certeza** *(95–99 %)*. **Confianza: alta.** *Base:* Kaspersky (2024), Check Point (2025), Zscaler (2025) y SpiderLabs (2026) describen la misma cadena con cuatro conjuntos de muestras distintos.
+**KJ-3.** La cadena de ejecución es la misma desde 2019 y por eso es detectable: `script de Visual Basic → PowerShell oculto → vaciado de proceso sobre una utilidad .NET del propio Windows`. Los nombres rotan —`RegSvcs.exe`, `MSBuild.exe`, `InstallUtil.exe`, `jsc.exe`, `AppLaunch.exe`, `csc.exe`— pero el patrón no. **Es un conjunto cerrado de binarios que no tienen ninguna razón legítima para abrir conexiones de red en una flota administrada.** Valoramos **casi con certeza** *(95–99 %)*. **Confianza: alta.** *Base:* Kaspersky (2024), Check Point (2025), Zscaler (2025) y SpiderLabs (2026) describen la misma cadena con cuatro conjuntos de muestras distintos. **Modificado en la versión 1.2: la última etapa ya no es universal.** En la campaña de octubre y noviembre de 2026 el troyano se carga en memoria por reflexión desde PowerShell, y el análisis publicado no menciona ninguna de esas seis utilidades. Lo que sigue siendo constante es el tramo `script → PowerShell`; la certeza de este juicio queda limitada a ese tramo y a las campañas anteriores (`KJ-8`).
 
-**KJ-4.** Chile está en el conjunto de objetivos declarados y en ningún caso público documentado. Kaspersky lo nombra como objetivo secundario junto a Ecuador y Panamá; MITRE lo cubre bajo «otros países latinoamericanos»; la prensa técnica sobre la campaña de oct-nov 2026 lo sitúa entre los tres países principales junto a Colombia y México. **Ninguna fuente publica una víctima chilena nombrada ni un señuelo localizado a instituciones chilenas.** Valoramos **posibilidad real** *(45–55 %)* de que exista actividad contra Chile no documentada públicamente. **Confianza: baja.** *Base:* cuatro fuentes que listan el país, ninguna que documente un caso; ausencia de alerta pública del CSIRT Nacional.
+**KJ-4.** Chile está en el conjunto de objetivos declarados y en ningún caso público documentado. Kaspersky lo nombra como objetivo secundario junto a Ecuador y Panamá; MITRE lo cubre bajo «otros países latinoamericanos»; la prensa técnica sobre la campaña de oct-nov 2026 lo sitúa entre los tres países principales junto a Colombia y México, **pero el análisis de primera mano de esa campaña no nombra a Chile ni a México en ningún punto** *(comprobado en la versión 1.2)*. **Ninguna fuente publica una víctima chilena nombrada ni un señuelo localizado a instituciones chilenas.** Valoramos **posibilidad real** *(45–55 %)* de que exista actividad contra Chile no documentada públicamente. **Confianza: baja.** *Base:* cuatro fuentes que listan el país —la de la campaña de 2026, sólo de segunda mano—, ninguna que documente un caso; ausencia de alerta pública del CSIRT Nacional.
 
 **KJ-5.** El actor se está integrando en el ecosistema criminal brasileño, no solo en el colombiano. Cuatro fuentes independientes a lo largo de dos años apuntan en la misma dirección: artefactos con cadenas en portugués (2024), alojamiento de imágenes brasileño (2024), panel de botnet con interfaz en portugués de Brasil (2025), el cargador Caminho con identificadores en portugués y origen hipotético en ese ecosistema (2025), y la atribución de la campaña de 2026 a un clúster brasileño. Valoramos **probable** *(55–80 %)*. **Confianza: moderada.** *Base:* convergencia de cuatro fuentes de primera mano más una secundaria; ninguna lo afirma de forma concluyente y Kaspersky lo plantea explícitamente como hipótesis de colaboración o subcontratación.
 
 **KJ-6.** El grupo compra capacidad en lugar de desarrollarla, y eso acelera su evolución sin aumentar su pericia. Paga un servicio de criptado por suscripción anunciado en Telegram, un empaquetador como servicio (`HeartCrypt`), un cargador como servicio (`Caminho`), alojamiento a prueba de balas (Proton66) y usa DNS dinámico gratuito. **Su arsenal mejora al ritmo del mercado criminal, no al de sus propios programadores.** Valoramos **muy probable** *(80–95 %)*. **Confianza: alta.** *Base:* SpiderLabs identifica el solapamiento con `Vbs-Crypter`; MITRE registra `HeartCrypt` y `PureCrypter` bajo `T1588.001`; Zscaler documenta `Caminho`.
 
 **KJ-7.** Los indicadores atómicos de este actor son inútiles y sus artefactos de nombre son excepcionalmente duraderos. SpiderLabs es explícito: los hashes «caducan en el momento en que una muestra se ejecuta una vez», porque el dropper se automuta y regenera su clave XOR y sus identificadores en cada ejecución. En cambio la tarea programada `Photo Studio`, la carpeta `PhotoStudioVBS`, el prefijo `zv`, el decodificador `Wales()`, el exportado `VAI` o los marcadores `BaseStart-`/`-BaseEnd` llevan meses sin cambiar. Valoramos **muy probable** *(80–95 %)*. **Confianza: alta.** *Base:* SpiderLabs (jul-2026) y Zscaler (dic-2025).
+
+**KJ-8.** **En su campaña de octubre y noviembre de 2026 Blind Eagle dejó de necesitar las utilidades .NET de Windows, y con ello esquiva la detección basada en vigilar esos binarios.** La cadena documentada es `XHTML que en realidad es SVG → ZIP generado dentro del navegador → JavaScript → Visual Basic → PowerShell → troyano cargado en memoria por reflexión`. El ZIP nunca pasa por la pasarela de correo porque lo fabrica la propia página, y el troyano —una derivación de AsyncRAT con linaje de DCRat— no toca ninguno de los seis binarios que vigilan `D-2` y `D-3`. **`D-1` sigue viéndola**, porque el tramo de script a PowerShell no cambió. Valoramos **muy probable** *(80–95 %)* que esas dos reglas no se activen ante esta cadena, y **probable** *(55–80 %)* que el grupo la reutilice, porque ya venía comprando cargadores con esa capacidad parcial. **Confianza: alta para la cadena, moderada para su continuidad.** *Base:* §O-3.1, análisis de laboratorio de ZenoX sobre 12 correos; es un solo proveedor y no confirmó ningún compromiso real. *Consecuencia:* activar `D-13`, y no dar por cubierta a la organización si sólo tiene desplegadas `D-2` y `D-3`.
 
 **Qué cambiaría estos juicios:** la aparición de un señuelo específicamente localizado a instituciones chilenas —Poder Judicial, Ministerio Público, Servicio de Impuestos Internos, Dirección del Trabajo— con terminología procesal chilena correcta elevaría KJ-4 de «posibilidad real» a «probable» y convertiría este informe en un producto de alerta y no de perfil. Es el indicador `I-1` de §O-7, y es el que hay que vigilar.
 
@@ -101,7 +103,7 @@ Blind Eagle es un actor hispanohablante que ataca Latinoamérica desde 2018, con
 
 Su eficacia viene de otro sitio. Este actor entiende la burocracia latinoamericana mejor que nuestros filtros de correo. Suplanta la Fiscalía, la administración de impuestos, los juzgados laborales y los ministerios con una precisión terminológica que un modelo entrenado en inglés no detecta como anómala, y lo hace sobre el único asunto que un empleado no puede archivar sin leer: una citación judicial con número de proceso. En diciembre de 2025, Zscaler documentó el caso completo contra una agencia del Ministerio de Comercio colombiano: el correo salió de un buzón compartido de la propia entidad, con DMARC, DKIM y SPF en regla, porque nunca cruzó un perímetro.
 
-Para nosotros el problema tiene tres caras. La primera es que el control que nos protegería no es técnico sino de proceso: cómo verifica un empleado una notificación judicial que llega por correo. La segunda es que la cadena de ejecución del actor —script de Visual Basic, PowerShell oculto, vaciado de proceso sobre una utilidad .NET de Windows— es idéntica desde 2019 y nuestra flota debería estar detectándola ya; si no lo hace, el problema no es este actor. La tercera es que Chile aparece listado como objetivo en cuatro fuentes y en ningún caso documentado, lo que no es una buena noticia sino una brecha de visibilidad.
+Para nosotros el problema tiene tres caras. La primera es que el control que nos protegería no es técnico sino de proceso: cómo verifica un empleado una notificación judicial que llega por correo. La segunda es que la cadena de ejecución del actor —script de Visual Basic, PowerShell oculto, vaciado de proceso sobre una utilidad .NET de Windows— es la misma desde 2019 y nuestra flota debería estar detectándola ya; si no lo hace, el problema no es este actor. **Con una excepción reciente que obliga a actuar: en la campaña de octubre y noviembre de 2026 la última etapa cambió, y el troyano se carga en memoria sin tocar esas utilidades (`KJ-8`).** La tercera es que Chile aparece listado como objetivo en cuatro fuentes y en ningún caso documentado, lo que no es una buena noticia sino una brecha de visibilidad.
 
 <!-- cti:cards -->
 
@@ -109,7 +111,7 @@ Para nosotros el problema tiene tres caras. La primera es que el control que nos
 |---|---|---|
 | Fluidez burocrática, no destreza técnica | El señuelo es culturalmente nativo y nuestros filtros, entrenados en otro idioma y otra administración, lo leen como correo legítimo | `01 · pretexto` |
 | Entra desde dentro del tenant | Remitente institucional comprometido, correo intra-tenant, DMARC y SPF intactos. El perímetro no participa | `02 · remitente` |
-| Cadena de ejecución inmutable desde 2019 | Si no la detectamos hoy, llevamos siete años sin detectarla. Es la deuda de detección más barata de pagar de este informe | `03 · cadena` |
+| Cadena de ejecución estable desde 2019, salvo su última etapa en la campaña de oct-nov 2026 (`KJ-8`) | Si no la detectamos hoy, llevamos siete años sin detectarla. Es la deuda de detección más barata de pagar de este informe | `03 · cadena` |
 | Compra capacidad en lugar de crearla | Evoluciona al ritmo del mercado criminal: criptador por suscripción, empaquetador y cargador como servicio, alojamiento a prueba de balas | `04 · mercado` |
 | Indicadores inútiles, artefactos duraderos | Los hashes caducan al primer arranque por automutación; los nombres de tarea y carpeta llevan meses intactos. Invertir al revés es el error habitual | `05 · detección` |
 
@@ -121,7 +123,7 @@ Para nosotros el problema tiene tres caras. La primera es que el control que nos
 | `9000` | Infecciones aproximadas en una semana de campañas de dic-2024 | Más de 1.600 en una sola de ellas |
 | `8075` | Registros válidos de datos personales que el actor filtró por error desde su propio repositorio | Incluían 1.634 direcciones de correo, cinco de ellas de dominios `.gov.co` |
 | `6` | Días que tardó en adoptar la técnica del fichero `.url` tras el parche de Microsoft | Parche el 12-nov-2024, primera muestra el 18-nov-2024 |
-| `3300` | Correos maliciosos contabilizados entre finales de octubre y principios de noviembre de 2026 | Cifra de fuente única, sin corroboración independiente |
+| `3300` | Correos maliciosos contabilizados entre finales de octubre y principios de noviembre de 2026 | Atribuida por la prensa a ZenoX; **no figura en su análisis publicado**, que trabaja sobre 12 correos. Sin corroboración independiente |
 | `38` | Técnicas de MITRE ATT&CK atribuidas al grupo en su ficha G0099 | Nueve familias de herramientas asociadas |
 
 <!-- cti:note type="good" -->
@@ -144,7 +146,7 @@ Para nosotros el problema tiene tres caras. La primera es que el control que nos
 
 **3.2 Fuera de alcance.** No se evalúa: la actividad del actor contra el sector bancario minorista colombiano y ecuatoriano, que está bien documentada y no nos aplica directamente; la atribución nominal de los operadores; y el ecosistema brasileño de crimeware por sí mismo, que merece producto propio si se confirma KJ-5.
 
-**3.3 Limitaciones de la colección.** (i) **Sin telemetría propia.** (ii) **La fuente más reciente y específica no está incorporada por decisión de manejo**, no por falta de acceso: la alerta del ColCERT es TLP:AMBER y este producto es público (brecha `G-1`). (iii) **La campaña en curso de oct-nov 2026 descansa en fuentes secundarias.** El informe original de Trustwave y el recuento de 3.300 correos atribuido a Zenox se conocen a través de prensa técnica; no se accedió a ninguno de los dos originales, y la cifra no tiene corroboración independiente. Se consigna con valoración C/3 y así debe tratarse. (iv) **El informe de Recorded Future Insikt sobre los cinco clústeres no pudo leerse en original**: el PDF está publicado pero su codificación tipográfica impidió la extracción de texto, de modo que lo que se dice de él proviene de resúmenes de terceros. (v) **Sesgo de visibilidad hacia Colombia.** Los proveedores que investigan este actor tienen clientes y sensores en Colombia; la ausencia de casos chilenos documentados puede reflejar ausencia de sensores y no ausencia de actividad. Es la razón por la que KJ-4 se formula como «posibilidad real» y no como «poco probable». (vi) **Discrepancias sin resolver en los datos de origen**, consignadas donde aparecen: Check Point publica «1.600 afectados» y «1.600 infectados» para la misma campaña y da 8.000 y 8.400 registros filtrados en dos lugares distintos; Darktrace publica dos versiones del mismo agente de usuario WebDAV; Zscaler describe el estatus comercial de Caminho como «probablemente» de mercado clandestino en el cuerpo y como servicio en su tabla ATT&CK.
+**3.3 Limitaciones de la colección.** (i) **Sin telemetría propia.** (ii) **La fuente más reciente y específica no está incorporada por decisión de manejo**, no por falta de acceso: la alerta del ColCERT es TLP:AMBER y este producto es público (brecha `G-1`). (iii) **La campaña de oct-nov 2026 descansa desde la versión 1.2 en una fuente de primera mano, y sólo una.** El análisis de ZenoX se leyó en original el 23-dic-2026: documenta la cadena técnica, pero **no contiene el recuento de 3.300 correos —que el proveedor comunicó a la prensa— ni nombra a Chile**. Esas dos afirmaciones siguen en C/3. El original de Trustwave no se ha localizado. (iv) **El informe de Recorded Future Insikt sobre los cinco clústeres no pudo leerse en original**: el PDF está publicado pero su codificación tipográfica impidió la extracción de texto, de modo que lo que se dice de él proviene de resúmenes de terceros. (v) **Sesgo de visibilidad hacia Colombia.** Los proveedores que investigan este actor tienen clientes y sensores en Colombia; la ausencia de casos chilenos documentados puede reflejar ausencia de sensores y no ausencia de actividad. Es la razón por la que KJ-4 se formula como «posibilidad real» y no como «poco probable». (vi) **Discrepancias sin resolver en los datos de origen**, consignadas donde aparecen: Check Point publica «1.600 afectados» y «1.600 infectados» para la misma campaña y da 8.000 y 8.400 registros filtrados en dos lugares distintos; Darktrace publica dos versiones del mismo agente de usuario WebDAV; Zscaler describe el estatus comercial de Caminho como «probablemente» de mercado clandestino en el cuerpo y como servicio en su tabla ATT&CK.
 
 **3.4 Metodología.** Disciplinas: OSINT comercial de proveedor (seis informes de primera mano), OSINT de marco de referencia (MITRE ATT&CK G0099 v2.0), OSINT gubernamental (existencia de la alerta del ColCERT, sin su contenido). Técnicas analíticas estructuradas: análisis de hipótesis competidoras (§O-6), comprobación de supuestos clave, pre-mortem. Marcos: MITRE ATT&CK v18, Pirámide del Dolor, Cadena de Intrusión, ICD 203, código Admiralty.
 
@@ -311,6 +313,21 @@ La trayectoria técnica del grupo a lo largo de dos años muestra un patrón cla
 
 **Lo que esto implica para la defensa.** Un adversario que compra capacidad evoluciona a saltos y sin previo aviso, porque su arsenal depende de lo que salga al mercado y no de lo que sepa programar. Pero también significa que **su cadena de entrega y ejecución es conservadora**: lo que compra son capas de ofuscación y de carga, no formas nuevas de ejecutar. De ahí que la cadena de KJ-3 lleve siete años intacta, y de ahí que la detección conductual envejezca bien frente a este actor en particular.
 
+### O-3.1 La campaña de octubre y noviembre de 2026, leída en original *(añadido en la versión 1.2)*
+
+| Etapa | Qué hace | Qué control la ve |
+|---|---|---|
+| Correo | Señuelo judicial colombiano, de tutela o de circular administrativa, en español y portugués. Adjunto `.xhtml` de unos 4,2 MB que es un SVG disfrazado. En un mensaje SPF, DKIM y DMARC figuran como superados | Bloqueo del tipo de adjunto (`D-12`) |
+| Navegador | La página imita una consulta de la Fiscalía colombiana y **fabrica el ZIP en el propio equipo**, con la contraseña a la vista | **La pasarela de correo no lo ve nunca** |
+| Script | JavaScript que se presenta como «Network Configuration Auditor»; borra el adjunto original y retira la marca de procedencia web | Puesto de trabajo |
+| Persistencia | Visual Basic en la carpeta de Inicio, con copia de reconstrucción bajo `%APPDATA%` y `C:\Users\Public\`; anula AMSI y ETW | `D-1`, `D-13` |
+| Carga | PowerShell descifra —AES-256-ECB, Base85 propio y GZIP— y **carga el troyano en memoria por reflexión** | `D-1`, `D-13`. **Ni `D-2` ni `D-3`** |
+| Control | Escritorio oculto, registro de pulsaciones, captura de pantalla, bloqueo de teclado y ratón, suplantación de token | Red: C2 en puerto 4782 sobre DNS dinámico |
+
+**Qué se sabe de su alcance, y qué no.** Los destinatarios visibles pertenecen a justicia, administración pública y educación, y los señuelos localizados son colombianos. El proveedor declara que doce correos no permiten estimar el alcance total y que **no observó ningún compromiso real**. Atribuye la campaña a APT-C-36 con confianza alta, y al operador brasileño también con confianza alta; la segunda afirmación refuerza `KJ-5`, aunque **no añade una fuente independiente**, porque ese clúster brasileño ya se contaba allí de segunda mano.
+
+**Estado de la infraestructura el 23-dic-2026, medición propia.** `crp2026[.]online` ha dejado de existir en el DNS y `vpfinal142[.]myvnc[.]com` ya no resuelve a ninguna dirección. El prefijo que contiene `45.146.81[.]142` lo anuncia el AS 265919, el mismo sistema autónomo brasileño que declara el proveedor. **La infraestructura de esta oleada está retirada: sus indicadores sirven para mirar hacia atrás, a octubre y noviembre, y no para prevenir la siguiente.**
+
 ## O-4. Nuestra exposición
 
 <!-- cti:note type="gap" -->
@@ -357,8 +374,9 @@ La trayectoria técnica del grupo a lo largo de dos años muestra un patrón cla
 | `2026-07-17` | SpiderLabs publica la evolución del utillaje: dropper con **automutación**, suplantación del proceso padre, inyección por notificación de estado del núcleo, evasión del cifrado vinculado a aplicación de Chrome y persistencia mediante la tarea `Photo Studio` | Global |
 | `2026-07-31` | MITRE actualiza la ficha `G0099` a la versión 2.0: 38 técnicas y nueve familias de herramientas atribuidas | Global |
 | `2026-09-25` | **El ColCERT emite la alerta `AL-20260925-119`** sobre una campaña contra entidades públicas colombianas, atribuida con alto nivel de confianza. Documento marcado TLP:AMBER: su contenido no se incorpora a este informe | LATAM |
-| `2026-10` → `11` | **Campaña en curso con señuelo de notificación judicial en español y portugués**, atribuida a un clúster brasileño del grupo. Unos 3.300 correos contabilizados; **Colombia, Chile y México** entre los países afectados, con objetivos en administración pública, despachos jurídicos e instituciones financieras. Fuentes secundarias, sin corroboración independiente | Chile |
+| `2026-10` → `11` | **Campaña en curso con señuelo de notificación judicial en español y portugués**, atribuida a un clúster brasileño del grupo. Unos 3.300 correos contabilizados; **Colombia, Chile y México** entre los países afectados, con objetivos en administración pública, despachos jurídicos e instituciones financieras. Países y recuento, de fuentes secundarias; **el análisis de primera mano documenta señuelos colombianos y no nombra a Chile** (§O-3.1) | Chile |
 | `2026-11-16` | Cierre de este informe. **Sin caso con víctima chilena nombrada, sin señuelo localizado a instituciones chilenas y sin alerta pública del CSIRT Nacional** sobre este actor | Chile |
+| `2026-12-23` | **Revisión 1.2.** Leído el análisis de primera mano de la campaña de octubre y noviembre: cadena nueva sin utilidades .NET (`KJ-8`), sin mención de Chile y sin compromiso confirmado | LATAM |
 
 ## O-6. Hipótesis alternativas consideradas
 
@@ -373,7 +391,7 @@ La trayectoria técnica del grupo a lo largo de dos años muestra un patrón cla
 | H5 — La ausencia de casos chilenos documentados indica que Chile no es un objetivo real | **Inconsistente con la evidencia disponible.** Cuatro fuentes listan el país; la victimología publicada refleja dónde tienen sensores los proveedores, y Chile no es un mercado principal para ninguno de los seis. La ausencia de casos es compatible tanto con ausencia de actividad como con ausencia de visibilidad, y no distingue entre ambas | `Poco probable · 20–45 %` |
 | H6 — El grupo evolucionará hacia extorsión con cifrado | Sin indicios. Ocho años de robo y espionaje sin un solo incidente destructivo documentado. El acceso que obtienen sería suficiente, de modo que la ausencia es una elección de modelo de negocio y no una limitación de capacidad | `Remoto · 5–15 %` |
 
-**Supuesto clave.** Que la cadena de ejecución `script → PowerShell → vaciado de proceso sobre utilidad .NET` seguirá siendo el patrón dominante. **Si es falso** —si el actor adopta cargadores que ejecuten sin tocar ninguno de esos binarios, por ejemplo mediante ensamblados cargados por reflexión en un proceso arbitrario, algo que `Caminho` ya hace parcialmente— entonces las detecciones D-1 y D-2 de §X-3 pierden la mayor parte de su valor y la defensa se desplaza al correo y al proceso, es decir a E-b y E-c.
+**Supuesto clave.** Que la cadena de ejecución `script → PowerShell → vaciado de proceso sobre utilidad .NET` seguirá siendo el patrón dominante. **Si es falso** —si el actor adopta cargadores que ejecuten sin tocar ninguno de esos binarios, por ejemplo mediante ensamblados cargados por reflexión en un proceso arbitrario, algo que `Caminho` ya hace parcialmente— entonces las detecciones D-1 y D-2 de §X-3 pierden la mayor parte de su valor y la defensa se desplaza al correo y al proceso, es decir a E-b y E-c. **Este supuesto falló en la campaña de octubre y noviembre de 2026, tal como se describe aquí** (`KJ-8`), con un matiz a favor de la defensa: `D-1` conserva su valor porque la cadena sigue pasando de un intérprete de scripts a PowerShell. Las que lo pierden son `D-2` y `D-3`.
 
 **Pre-mortem.** Es mayo de 2027 y este informe resultó equivocado. Los tres finales más probables: **(1)** nos concentramos en la cadena de ejecución, el actor adoptó un cargador que no usa utilidades .NET y entró igual; **(2)** acertamos en todo lo técnico y el compromiso llegó por un buzón funcional de una filial que nadie había inventariado, con un correo interno que ningún control inspeccionó; **(3)** Chile nunca fue objetivo real, dedicamos esfuerzo de detección a un actor que no nos apuntaba, y el coste de oportunidad lo pagó otra amenaza que sí lo hacía — por eso KJ-4 se formula con confianza baja y por eso la decisión E-f es consultar antes que desplegar.
 
@@ -385,8 +403,8 @@ La trayectoria técnica del grupo a lo largo de dos años muestra un patrón cla
 | I-2 | Caso público con víctima chilena nombrada, o alerta del CSIRT Nacional sobre este actor | Cierre de la brecha `G-2`; activa revisión anticipada de este informe | OSINT gubernamental | Célula CTI |
 | I-3 | Correo con señuelo judicial procedente de un dominio institucional chileno legítimo (`.gob.cl`, `.gov.cl`, `.cl` de institución pública) | Compromiso de una cuenta institucional en el país, el vector de KJ-2 aplicado localmente | Telemetría de correo · intercambio sectorial | Seguridad del Correo |
 | I-4 | Aparición de credenciales de nuestros buzones funcionales o compartidos en volcados públicos | Precondición directa del vector de remitente comprometido | Vigilancia de filtraciones | Identidad |
-| I-5 | Publicación del análisis técnico de la campaña de oct-nov 2026 por un proveedor de primera mano | Permite sustituir las fuentes secundarias de §3.3 y confirmar o descartar la cifra de 3.300 correos y el alcance a Chile | OSINT comercial | Célula CTI |
-| I-6 | Adopción por el grupo de un cargador que ejecute sin usar utilidades .NET de Windows | Rompe el supuesto clave de §O-6 y obliga a rehacer §X-3 | OSINT comercial | Ingeniería de Detección |
+| I-5 | Publicación del análisis técnico de la campaña de oct-nov 2026 por un proveedor de primera mano | **CUMPLIDO el 2026-12-23** (ZenoX). Sustituye las fuentes secundarias en lo técnico; no confirma la cifra de 3.300 correos ni el alcance a Chile | OSINT comercial | Célula CTI |
+| I-6 | Adopción por el grupo de un cargador que ejecute sin usar utilidades .NET de Windows | **CUMPLIDO en la campaña de oct-nov 2026** (`KJ-8`). Rompe el supuesto clave de §O-6; §X-3 incorpora `D-13` | OSINT comercial | Ingeniería de Detección |
 | I-7 | Convergencia observable con familias de banca brasileñas | Confirma H4 y KJ-5; obliga a ampliar la cobertura de detección más allá del perfil colombiano | OSINT comercial | Célula CTI |
 | I-8 | Uso de este actor, o de su infraestructura, como acceso inicial revendido a un grupo de extorsión | Materializa H6 y cambia el perfil de impacto de robo a interrupción | OSINT · foros criminales | Célula CTI |
 
@@ -456,7 +474,11 @@ La trayectoria técnica del grupo a lo largo de dos años muestra un patrón cla
 | Evasión | T1027.003 | Obfuscated Files or Information: Steganography | Carga en base64 dentro de un PNG alojado en Internet Archive, delimitada por `BaseStart-` y `-BaseEnd`; código en la sección de recursos de ejecutables |
 | Evasión | T1027.013 | Obfuscated Files or Information: Encrypted/Encoded File | XOR con clave que se regenera en cada ejecución, AES-256-ECB, base64 invertido |
 | Evasión | T1027.016 | Obfuscated Files or Information: Junk Code Insertion | Inserción de caracteres y código basura para ofuscar los scripts |
+| Evasión | T1027.006 | Obfuscated Files or Information: HTML Smuggling | **La página adjunta fabrica el ZIP dentro del navegador**; la pasarela de correo no llega a verlo (ZenoX, oct-nov 2026) |
 | Evasión | T1055.012 | Process Injection: Process Hollowing | **Vaciado de proceso sobre `RegSvcs.exe`, `MSBuild.exe`, `InstallUtil.exe`, `jsc.exe`, `AppLaunch.exe` y `csc.exe`** |
+| Evasión | T1620 | Reflective Code Loading | **PowerShell carga el troyano en memoria sin utilidad .NET ni fichero final en disco** (ZenoX, oct-nov 2026) |
+| Evasión | T1070.004 | Indicator Removal: File Deletion | El dropper borra el adjunto XHTML original (ZenoX, oct-nov 2026) |
+| Evasión | T1553.005 | Subvert Trust Controls: Mark-of-the-Web Bypass | Retira `Zone.Identifier` de los ficheros descargados (ZenoX, oct-nov 2026) |
 | Evasión | T1134.004 | Access Token Manipulation: Parent PID Spoofing | Suplantación del proceso padre a `explorer.exe` mediante `PROC_THREAD_ATTRIBUTE_PARENT_PROCESS` |
 | Degradación de defensas | T1685 | Disable or Modify Tools | Exclusión de Defender para todo el volumen `C:\`; desactivación de Defender; técnica de evasión de AMSI para 32 y 64 bits |
 | Evasión | T1548.002 | Abuse Elevation Control Mechanism: Bypass UAC | Cinco mecanismos observados: `fodhelper`, `cmstp`, `eventvwr`, `computerdefaults` y XML del Programador de tareas |
@@ -465,6 +487,7 @@ La trayectoria técnica del grupo a lo largo de dos años muestra un patrón cla
 | Acceso a credenciales | T1555.003 | Credentials from Password Stores: Credentials from Web Browsers | Robo de credenciales y cookies en más de 20 perfiles de navegadores Chromium, con evasión del cifrado vinculado a aplicación |
 | Acceso a credenciales | T1555.004 | Credentials from Password Stores: Windows Credential Manager | Volcado del Administrador de credenciales de Windows |
 | Acceso a credenciales | T1056.001 | Input Capture: Keylogging | Registro de pulsaciones activado al coincidir el título de la ventana del navegador con el de una de diez entidades financieras colombianas |
+| Recolección | T1113 | Screen Capture | Captura de pantalla por `d3d11` en el troyano de la campaña de oct-nov 2026 (ZenoX) |
 | Descubrimiento | T1083 | File and Directory Discovery | Reconocimiento del sistema de ficheros previo a la recolección |
 | Mando y control | T1105 | Ingress Tool Transfer | Descarga de la carga desde dominio especificado tras abrir el documento |
 | Mando y control | T1568 | Dynamic Resolution | DNS dinámico: `DuckDNS`, `noip[.]com`, `con-ip[.]com`, `ip-ddns[.]com`, `ddns-ip[.]net`, `ydns[.]eu` |
@@ -727,9 +750,22 @@ AND email.attachment.extension IN ("url","svg","xhtml","js","vbs","vbe","bat","c
 > magnitud más. El criterio de reversión y el responsable nominal del impacto operativo de
 > un falso positivo deben estar designados antes de activar las reglas.
 
+**D-13 · CRÍTICO — Cadena sin utilidad .NET: script en la carpeta de Inicio y PowerShell con carga reflexiva** *(añadida en la versión 1.2)*
+
+```
+(file.path CONTAINS "\\Start Menu\\Programs\\Startup\\"
+ AND file.extension IN ("vbs","vbe","js","lnk")
+ AND process.name IN ("wscript.exe","cscript.exe","powershell.exe"))
+OR (process.name IN ("powershell.exe","pwsh.exe")
+    AND parent_process.name IN ("wscript.exe","cscript.exe")
+    AND script_block CONTAINS "Reflection.Assembly")
+```
+
+→ Alerta con aislamiento manual hasta calibrar. Cubre el hueco que `D-2` y `D-3` dejan ante la campaña de octubre y noviembre de 2026 (`KJ-8`). **La segunda condición depende del registro de bloques de script, y esta cadena anula AMSI y ETW antes de llegar ahí**: la primera, que mira el fichero en disco, es la fiable. No se ha probado contra una muestra.
+
 <!-- cti:note type="gap" -->
 
-> ⬛ **Estado de este material.** Las doce reglas son **plantillas en pseudocódigo, no
+> ⬛ **Estado de este material.** Las trece reglas son **plantillas en pseudocódigo, no
 > reglas probadas**, y los nombres de campo deben traducirse al esquema real de nuestro
 > SIEM y de nuestro EDR. D-1 exige calibración obligatoria con línea base previa: activarla
 > en frío generará ruido suficiente para que el equipo la desactive, que es el peor
@@ -905,7 +941,7 @@ level: critical
 | Inspección de adjuntos y reescritura de enlaces en el correo **intra-tenant**, incluidos buzones compartidos | El vector de remitente institucional comprometido (`T1534`, `T1586.002`), que hoy no pasa por ningún control |
 | Autenticación multifactor y acceso condicional en buzones compartidos y funcionales | La precondición del vector anterior: el compromiso de la cuenta que luego sirve de remitente |
 | Denegación por defecto del egreso a sufijos de DNS dinámico gratuito desde estaciones | El canal de mando y control que el actor ha usado durante ocho años (`T1568`) |
-| Protección contra manipulación de Defender activada y gestionada centralmente | La exclusión de volumen completo y la desactivación del antivirus (`T1562.001`) |
+| Protección contra manipulación de Defender activada y gestionada centralmente | La exclusión de volumen completo y la desactivación del antivirus (`T1685`) |
 | Reglas de reducción de superficie de ataque que bloqueen la creación de procesos hijo por parte de scripts y de Office | La transición de la etapa 01 a la etapa 02 |
 | Registro de línea de comandos y de creación de procesos habilitado con 90 días de retención | No corta nada: **habilita** D-1, D-6, D-7 y las hipótesis `H-1`, `H-8`, `H-9` |
 | Eliminación de `AutoIt3.exe` de la flota, o control por lista de permitidos de aplicaciones | La cadena de 2026 basada en el intérprete legítimo con script remoto |
@@ -920,8 +956,8 @@ level: critical
 |---|---|---|---|---|
 | G-1 | La alerta `AL-20260925-119` del ColCERT es TLP:AMBER y no se ha incorporado | El análisis más reciente y específico del actor queda fuera del producto. Puede contener indicadores vivos que no tenemos | Solicitar acceso al ColCERT por el canal entre equipos de respuesta, y si se obtiene, emitir anexo de circulación restringida separado de este informe | Crítica |
 | G-2 | Sin visibilidad sobre actividad de este actor contra Chile | KJ-4 queda en confianza baja; no podemos afirmar ni descartar exposición nacional | Consulta al CSIRT Nacional; participación en el canal sectorial de intercambio; vigilancia activa del indicador `I-1` | Crítica |
-| G-3 | Sin telemetría propia de ningún tipo | §O-4 vacía; las doce reglas de §X-3 sin calibrar | Ejecutar el cuestionario X-1 a X-10 de §O-4 y emitir la versión 1.1 | Crítica |
-| G-4 | La campaña en curso de oct-nov 2026 solo se conoce por fuentes secundarias | El alcance a Chile, la cifra de 3.300 correos y la familia del implante final no están verificados | Vigilar la publicación del informe original de Trustwave; si no aparece en 60 días, rebajar esas afirmaciones a «no confirmado» en la versión siguiente | Alta |
+| G-3 | Sin telemetría propia de ningún tipo | §O-4 vacía; las trece reglas de §X-3 sin calibrar | Ejecutar el cuestionario X-1 a X-10 de §O-4 y emitir la versión 1.1 | Crítica |
+| G-4 | **CERRADA EN PARTE en la versión 1.2.** La cadena y la familia del implante de la campaña de oct-nov 2026 constan ya de primera mano; el alcance a Chile y la cifra de 3.300 correos, no | Las dos afirmaciones quedan como **no confirmadas** (`KJ-4`) | Localizar el original de Trustwave, que es a quien la prensa atribuye los países | Media |
 | G-5 | El informe de Insikt sobre los cinco clústeres no se pudo leer en original | La estructura interna del actor se describe de oído; no sabemos qué TTP corresponde a qué clúster | Obtener el PDF con extracción de texto fiable o acceso al portal del proveedor | Alta |
 | G-6 | Sin inventario de buzones compartidos y funcionales ni de sus controles | La decisión E-b no se puede ejecutar ni medir | Extracción desde la plataforma de identidad con responsable y controles por buzón | Alta |
 | G-7 | Sin línea base de ejecución de scripts en la flota | D-1 no se puede activar sin generar ruido; `H-1` no es interpretable | Campaña de 30 días de recolección y caracterización | Alta |
@@ -973,6 +1009,14 @@ level: critical
 | domain | `diciembrenotasenclub[.]longmusic[.]com` | C2 observado en puerto 1512, no estándar (Darktrace, feb-2025) | Alta | Bloqueo |
 | domain | `rema200426[.]duckdns[.]org` | C2 de la compilación `JC-46` de AsyncRAT; el patrón de registro en DuckDNS sugiere uso desde abr-2020 (SpiderLabs, jul-2026) | Alta | Bloqueo |
 | domain | `startmenuexperiencehost[.]ydns[.]eu` | C2 de DCRAT; resuelve a direcciones suecas en el AS 42708 (Zscaler, dic-2025) | Alta | Bloqueo |
+| domain | `crp2026[.]online` | Distribución de la campaña de oct-nov 2026, tras Cloudflare (ZenoX). **Fuera del DNS el 23-dic-2026** | Alta | Bloqueo y retrohunt desde 2026-10-20 |
+| domain | `vpfinal142.myvnc[.]com` | C2 del troyano de la campaña de oct-nov 2026 (ZenoX). Sin dirección asignada el 23-dic-2026 | Alta | Bloqueo y retrohunt desde 2026-10-20 |
+| ipv4 | `45.146.81[.]142` | Servidor dedicado al que apuntaba `vpfinal142.myvnc[.]com`, puerto 4782; AS 265919, Brasil (ZenoX). Es alojamiento alquilado y puede reasignarse | Alta | Bloqueo y retrohunt desde 2026-10-20 |
+| artefacto | `104.21.16[.]229` · `172.67.216[.]190` | **Direcciones de borde de Cloudflare, compartidas por miles de sitios ajenos.** Se consignan para que nadie las ingiera desde la fuente original | Alta | **NUNCA bloqueo** |
+| filename | `43262 CONSTANCIA-Despacho.COL.97-126.xhtml` | Adjunto inicial de la campaña de oct-nov 2026 (ZenoX) | Alta | Detección y caza |
+| pattern | `Demanda_Ejecutiva_*__EXP2026-*.zip` | ZIP que fabrica el navegador; aparece en la carpeta de descargas y no en la pasarela de correo (ZenoX) | Alta | Detección y caza |
+| pattern | `SvcConfig*.vbs` | Script de persistencia en la carpeta de Inicio (ZenoX) | Media | Detección y caza |
+| artefacto | Marcas de compilación `Boss/Client77` · `Client77` · `client77_rat.bin` · nombre visible `Network Configuration Auditor` 2.7.298 | Huella de desarrollo del troyano de la campaña de oct-nov 2026 (ZenoX). **El proveedor sólo publica prefijos de hash, que no son utilizables** | Alta | Caza por cadena en binarios y memoria |
 | domain | `servicioseguroenlineabb[.]com` | Dominio de phishing que suplanta banca colombiana (mar-2024) | Alta | Bloqueo |
 | servicio | `cort[.]as` · `acortaurl[.]com` · `gtly[.]to` | Acortadores con filtrado por geolocalización usados en la entrega. **Servicios legítimos de terceros** | Media | Solo retrohunt y correlación |
 | url | `hxxp://62.60.226[.]64/file/4025_3980.exe` | Etapa 2 referenciada desde el fichero `.url` | Alta | Bloqueo |
@@ -1043,7 +1087,8 @@ level: critical
 | Zscaler ThreatLabz, «BlindEagle Targets Colombian Government Agency with Caminho and DCRAT», 16-dic-2025 | OSINT comercial / TECHINT | B | 1 | Cadena de ataque completa de extremo a extremo, con el conjunto de indicadores más limpio del informe. Atribución declarada con **confianza media**, no alta. Advierte expresamente que solo un subconjunto de las 24 direcciones es de este actor. Inconsistencia sobre el estatus comercial de `Caminho` consignada en §3.3 |
 | Darktrace, «Patch and Persist», 25-jun-2025 | OSINT comercial / TECHINT | B | 2 | Única fuente con un caso observado en red de cliente y con duración publicada. Atribución declarada con **confianza media**. Dos defectos consignados: publica dos versiones del mismo agente de usuario, y su tabla ATT&CK mezcla identificadores del dominio industrial sin justificación, que este informe ha descartado |
 | Recorded Future / Insikt Group, «TAG-144's Persistent Grip on South American Organizations», 26-ago-2025 | OSINT comercial | B | 3 | **No se pudo leer en original.** El PDF está publicado pero su codificación tipográfica impidió la extracción de texto. Todo lo que este informe dice de él proviene de resúmenes de terceros, de ahí la credibilidad 3. Es la única fuente sobre la estructura en cinco clústeres, lo que convierte su inaccesibilidad en la brecha `G-5` |
-| Prensa técnica sobre la campaña de oct-nov 2026, atribuida a investigación de Trustwave y a un recuento de Zenox | OSINT comercial derivado | C | 3 | **Fuente secundaria sin acceso a los originales.** Es la única que sitúa a Chile entre los países principales y la única que aporta la cifra de 3.300 correos. Ninguna de las dos afirmaciones tiene corroboración independiente. Tratar como no confirmado y vigilar la publicación del informe original (`G-4`) |
+| ZenoX, «LAST HEIST: New APT-C-36 infection wave in LATAM», leído en original el 23-dic-2026 | OSINT comercial / TECHINT | B | 2 | **Fuente de primera mano de la campaña de oct-nov 2026.** Cadena completa reproducida en laboratorio sobre 12 correos. Declara lo que no observó: ni compromiso real, ni movimiento lateral, ni alcance total. Censura hashes, clave, mutex y certificado, lo que impide verificar la familia de forma independiente. Vende servicios de inteligencia en Brasil |
+| Prensa técnica sobre la campaña de oct-nov 2026, atribuida a investigación de Trustwave y a un recuento de Zenox | OSINT comercial derivado | C | 3 | **Fuente secundaria.** Es la única que sitúa a Chile entre los países principales y la única que aporta la cifra de 3.300 correos. **El original de ZenoX, ya leído, no contiene ninguna de las dos.** Tratar como no confirmado (`G-4`) |
 | ColCERT, alerta `AL-20260925-119`, 25-sep-2026 | OSINT gubernamental | A | — | **Marcada TLP:AMBER. Citada por su existencia, no por su contenido.** Su credibilidad no se valora porque no se ha incorporado ningún dato suyo. Véase la nota de §0 y la brecha `G-1` |
 | Comprobación propia de ausencia de caso chileno documentado y de alerta del CSIRT Nacional, 16-nov-2026 | Análisis propio / OSINT | B | 3 | **Hallazgo negativo:** la ausencia en fuentes abiertas no prueba la ausencia de actividad. Consignado como brecha `G-2`, no como conclusión. Es la base de que KJ-4 se formule con confianza baja |
 
@@ -1102,13 +1147,14 @@ estimativo) · `ACH, supuestos clave, pre-mortem` · `TLP 2.0` · `PAP` ·
 
 - Bundle STIX 2.1: pendiente de generar. Debe incluir `intrusion-set` (uno solo, con los cinco alias equivalentes como `aliases`, y **sin** fusionar `Hive0131`), `malware` y `tool` (las nueve entradas del Anexo D), `attack-pattern` (las técnicas de §T-2), `indicator` (Anexo A, con `valid_until` y marcado explícito de servicio legítimo) y relaciones `uses`.
 - Evento MISP: pendiente. Taxonomías a aplicar: `tlp`, `pap`, `admiralty-scale`, `estimative-language`, y etiqueta propia `actor-regional-hispanohablante`.
-- Reglas: las dos reglas Sigma de §X-4 y las doce plantillas de detección de §X-3, versionadas con el identificador `CTI-2026-020` y estado `experimental` hasta su calibración.
+- Reglas: las dos reglas Sigma de §X-4 y las trece plantillas de detección de §X-3, versionadas con el identificador `CTI-2026-020` y estado `experimental` hasta su calibración.
 - Capa de ATT&CK Navigator: pendiente, a partir de §T-2, **sin** las técnicas del dominio industrial descartadas.
 
 ## Anexo G — Control de cambios
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.2** | **2026-12-23** | **El actor cambió la última etapa de su cadena, y dos de las tres detecciones críticas de este informe no la verían.** La lectura en original del análisis de ZenoX sobre la campaña de octubre y noviembre activa los disparadores `I-5` e `I-6`, los dos CUMPLIDO: el troyano se carga en memoria por reflexión y no toca ninguna de las seis utilidades .NET. **Se modifica `KJ-3`**, cuya certeza queda limitada al tramo `script → PowerShell`; **se modifica `KJ-4`**, porque el original no nombra a Chile y ese apoyo era sólo de prensa —la probabilidad no cambia—; se añaden `KJ-8`, §O-3.1, la regla `D-13`, cinco técnicas ATT&CK y ocho filas de indicadores. `G-4` se cierra en parte. Comprobado el mismo día que la infraestructura de la oleada está retirada. **`caduca` no se extiende**: sólo se revalidó lo relativo a esta campaña | Célula CTI |
 | **1.1** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1562.001` → `T1685`. Son referencias que un `Tnnnn` bien formado no delata y que se copian de informes viejos. **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` contra el catálogo oficial | Célula CTI |
 | 1.0 | 2026-11-16 | Emisión inicial. Elaborado sobre seis informes de proveedor de primera mano y la ficha `G0099` v2.0 de MITRE. La alerta TLP:AMBER del ColCERT se cita por su existencia y no se incorpora. Sin telemetría propia: §O-4 sin evaluar | Célula CTI |
 

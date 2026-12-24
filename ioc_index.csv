@@ -311,9 +311,14 @@ CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,useragent,norma/0.4,,Moderada,,Detec
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,useragent,python-requests/2.31.0,,Baja,,Solo retrohunt y correlación,,Agentes por defecto de las herramientas invocadas por los agentes. Genéricos: el proveedor advierte explícitamente que no son exclusivos de este actor
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,useragent,python-requests/2.34.2,,Baja,,Solo retrohunt y correlación,,Agentes por defecto de las herramientas invocadas por los agentes. Genéricos: el proveedor advierte explícitamente que no son exclusivos de este actor
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,-BaseEnd,,Alta,,Detección y caza,,Los artefactos de mayor vida útil de este informe. Véase §T-3
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,104.21.16.229,,Alta,,NUNCA bloqueo,,"Direcciones de borde de Cloudflare, compartidas por miles de sitios ajenos. Se consignan para que nadie las ingiera desde la fuente original"
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,172.67.216.190,,Alta,,NUNCA bloqueo,,"Direcciones de borde de Cloudflare, compartidas por miles de sitios ajenos. Se consignan para que nadie las ingiera desde la fuente original"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,BaseStart-,,Alta,,Detección y caza,,Los artefactos de mayor vida útil de este informe. Véase §T-3
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,Boss/Client77,,Alta,,Caza por cadena en binarios y memoria,,"Huella de desarrollo del troyano de la campaña de oct-nov 2026 (ZenoX). El proveedor sólo publica prefijos de hash, que no son utilizables"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,ClassLibrary1.Home,,Alta,,Detección y caza,,Los artefactos de mayor vida útil de este informe. Véase §T-3
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,Client77,,Alta,,Caza por cadena en binarios y memoria,,"Huella de desarrollo del troyano de la campaña de oct-nov 2026 (ZenoX). El proveedor sólo publica prefijos de hash, que no son utilizables"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,CoutureFlow,,Alta,,Detección y caza,,Los artefactos de mayor vida útil de este informe. Véase §T-3
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,Network Configuration Auditor,,Alta,,Caza por cadena en binarios y memoria,,"Huella de desarrollo del troyano de la campaña de oct-nov 2026 (ZenoX). El proveedor sólo publica prefijos de hash, que no son utilizables"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,NextActivator,,Alta,,Detección y caza,,Los artefactos de mayor vida útil de este informe. Véase §T-3
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,PARAISO,,Alta,,Caza en configuración de muestras,,Identificadores de campaña en la configuración de los implantes
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,PARAISO2,,Alta,,Caza en configuración de muestras,,Identificadores de campaña en la configuración de los implantes
@@ -325,6 +330,7 @@ CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,StyleInjection,,Alta,,Dete
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,VAI,,Alta,,Detección y caza,,Los artefactos de mayor vida útil de este informe. Véase §T-3
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,Wales(),,Alta,,Detección y caza,,Los artefactos de mayor vida útil de este informe. Véase §T-3
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,aPZ0ze9qOhazFFqspYVRZ8BW14nGuRUe,,Alta,,Detección y caza,,Los artefactos de mayor vida útil de este informe. Véase §T-3
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,client77_rat.bin,,Alta,,Caza por cadena en binarios y memoria,,"Huella de desarrollo del troyano de la campaña de oct-nov 2026 (ZenoX). El proveedor sólo publica prefijos de hash, que no son utilizables"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,marte,,Alta,,Caza en configuración de muestras,,Identificadores de campaña en la configuración de los implantes
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,miami,,Alta,,Caza en configuración de muestras,,Identificadores de campaña en la configuración de los implantes
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,artefacto,redtube,,Alta,,Caza en configuración de muestras,,Identificadores de campaña en la configuración de los implantes
@@ -335,6 +341,7 @@ CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,17dic.ydns.eu,,Alta,,Bloqueo,
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,21ene.ip-ddns.com,,Alta,,Bloqueo,ioc_url.txt,C2 de Remcos (feb-2025); confirmado también en red de cliente con unos 60 MiB exfiltrados (Darktrace)
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,amuntgroupfree.ip-ddns.com,,Alta,,Bloqueo,ioc_url.txt,C2 de Remcos
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,comina998.ddns-ip.net,,Alta,,Bloqueo,ioc_url.txt,C2 de Remcos
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,crp2026.online,,Alta,,Bloqueo y retrohunt desde 2026-10-20,ioc_url.txt,"Distribución de la campaña de oct-nov 2026, tras Cloudflare (ZenoX). Fuera del DNS el 23-dic-2026"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,diciembrenotasenclub.longmusic.com,,Alta,,Bloqueo,ioc_url.txt,"C2 observado en puerto 1512, no estándar (Darktrace, feb-2025)"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,donato.con-ip.com,,Alta,,Bloqueo,ioc_url.txt,C2 de Remcos
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,elyeso.ip-ddns.com,,Alta,,Bloqueo,ioc_url.txt,"C2 de Remcos, puerto 30204"
@@ -343,8 +350,10 @@ CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,rema200426.duckdns.org,,Alta,
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,republicadominica2025.ip-ddns.com,,Alta,,Bloqueo,ioc_url.txt,"C2 del descargador .NET, campaña socialismo (ene-2025)"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,servicioseguroenlineabb.com,,Alta,,Bloqueo,ioc_url.txt,Dominio de phishing que suplanta banca colombiana (mar-2024)
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,startmenuexperiencehost.ydns.eu,,Alta,,Bloqueo,ioc_url.txt,"C2 de DCRAT; resuelve a direcciones suecas en el AS 42708 (Zscaler, dic-2025)"
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,domain,vpfinal142.myvnc.com,,Alta,,Bloqueo y retrohunt desde 2026-10-20,ioc_url.txt,C2 del troyano de la campaña de oct-nov 2026 (ZenoX). Sin dirección asignada el 23-dic-2026
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,filename,31agosto.vbs,,Alta,,Detección y caza,,Droppers de Visual Basic alojados en los cuatro servidores con directorio abierto de 2026
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,filename,31diciembre.vbs,,Alta,,Detección y caza,,Droppers de Visual Basic alojados en los cuatro servidores con directorio abierto de 2026
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,filename,43262 CONSTANCIA-Despacho.COL.97-126.xhtml,,Alta,,Detección y caza,,Adjunto inicial de la campaña de oct-nov 2026 (ZenoX)
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,filename,AGT27.txt,,Media,,Detección,,Portadores de carga de la cadena de dic-2025
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,filename,PhotoStudio.vbs,,Alta,,Detección y caza,,Script de persistencia de la tarea Photo Studio (jul-2026)
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,filename,System3.vbs,,Alta,,Detección y caza,,Droppers de Visual Basic alojados en los cuatro servidores con directorio abierto de 2026
@@ -385,6 +394,7 @@ CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,ipv4,203.104.42.92,,Baja,,Solo retro
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,ipv4,45.133.180.138,,Baja,,Solo retrohunt,ioc_ipv4.txt,"Equipos que comparten el emisor del certificado de DCRAT. El propio proveedor advierte que solo un subconjunto es probablemente de este actor (Zscaler, dic-2025)"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,ipv4,45.133.180.154,,Baja,,Solo retrohunt,ioc_ipv4.txt,"Equipos que comparten el emisor del certificado de DCRAT. El propio proveedor advierte que solo un subconjunto es probablemente de este actor (Zscaler, dic-2025)"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,ipv4,45.135.232.38,,Alta,,Bloqueo,ioc_ipv4.txt,"Infraestructura de entrega por Visual Basic en Proton66; bloque asociado a ese proveedor a prueba de balas (SpiderLabs, jun-2025)"
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,ipv4,45.146.81.142,,Alta,,Bloqueo y retrohunt desde 2026-10-20,ioc_ipv4.txt,"Servidor dedicado al que apuntaba vpfinal142.myvnc[.]com, puerto 4782; AS 265919, Brasil (ZenoX). Es alojamiento alquilado y puede reasignarse"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,ipv4,45.153.34.67,,Baja,,Solo retrohunt,ioc_ipv4.txt,"Equipos que comparten el emisor del certificado de DCRAT. El propio proveedor advierte que solo un subconjunto es probablemente de este actor (Zscaler, dic-2025)"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,ipv4,45.74.34.32,,Baja,,Solo retrohunt,ioc_ipv4.txt,"Equipos que comparten el emisor del certificado de DCRAT. El propio proveedor advierte que solo un subconjunto es probablemente de este actor (Zscaler, dic-2025)"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,ipv4,46.246.6.9,,Baja,,Solo retrohunt,ioc_ipv4.txt,"Equipos que comparten el emisor del certificado de DCRAT. El propio proveedor advierte que solo un subconjunto es probablemente de este actor (Zscaler, dic-2025)"
@@ -399,6 +409,8 @@ CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,md5,53231da42b6f19d2a6b59700f822be6a
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,md5,69d218a3cd86a194d8fbc22c487096bc,,Media,,Retrohunt,ioc_hash.txt,Muestra de las campañas de espionaje de may-jun 2024 (Kaspersky)
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,md5,7b72f2775b7bf33c9778533480d34e04,,Media,,Retrohunt,ioc_hash.txt,Muestra de las campañas de espionaje de may-jun 2024 (Kaspersky)
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,mutex,mono1234,,Alta,,Detección y caza,,"Mutex del descargador .NET, usado también como contraseña de derivación de la clave AES"
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,pattern,Demanda_Ejecutiva_*__EXP2026-*.zip,,Alta,,Detección y caza,,ZIP que fabrica el navegador; aparece en la carpeta de descargas y no en la pasarela de correo (ZenoX)
+CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,pattern,SvcConfig*.vbs,,Media,,Detección y caza,,Script de persistencia en la carpeta de Inicio (ZenoX)
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,puerto,1512,,Media,,Detección por contexto,,"Puertos no estándar observados en C2. Detectar por combinación con dominio de DNS dinámico, no por puerto suelto"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,puerto,30201,,Media,,Detección por contexto,,"Puertos no estándar observados en C2. Detectar por combinación con dominio de DNS dinámico, no por puerto suelto"
 CTI-2026-020,2026-11-16,TLP:CLEAR,PAP:AMBER,puerto,30204,,Media,,Detección por contexto,,"Puertos no estándar observados en C2. Detectar por combinación con dominio de DNS dinámico, no por puerto suelto"
@@ -4018,3 +4030,74 @@ CTI-2026-075,2026-12-14,TLP:CLEAR,PAP:WHITE,pattern,**Diferencia menor de dos mi
 CTI-2026-075,2026-12-14,TLP:CLEAR,PAP:WHITE,pattern,Marca nueva con solape alto contra los **136** dominios de este expediente,,,,Vigilancia. Procedimiento de rebautizo de esta cartera,,
 CTI-2026-075,2026-12-14,TLP:CLEAR,PAP:WHITE,pattern,Punto de publicación cuya ruta contiene el **dominio de la víctima en claro**,,,,"Comprobación de exposición propia, con el procedimiento del Anexo F. No requiere entrar en el sitio",,
 CTI-2026-075,2026-12-14,TLP:CLEAR,PAP:WHITE,pattern,Rótulo de servicio oculto que es una **página de error** sobre un espejo del inventario,,,,"Control de vigilancia, para CUALQUIER actor. El rótulo se lee junto al estado: aquí describe un error y no un sitio (O-4, I-3)",,
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,"""sandbox"": true",,Alta,—,Rechazar en producción y buscar en registros,,Saltaba el control de direcciones en una plataforma de pagos
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,cve,CVE-2021-29441,,Media,—,Parche,,"Omisión de autenticación en Nacos. Intentado, sin éxito acreditado"
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,cve,CVE-2021-39226,,Media,—,Parche,,"Omisión de autenticación en Grafana. Intentado, sin éxito acreditado"
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,cve,CVE-2021-43798,,Media,—,Parche,,"Lectura de ficheros en Grafana. Intentado, sin éxito acreditado"
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,cve,CVE-2021-44228,,Alta,—,Parche y búsqueda de conexiones LDAP salientes,,Log4Shell. Tres conexiones reales de un sistema sin identificar
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,domain,correos.cl-app.beer,,Alta,90 días,"Bloqueo, denuncia y retrohunt desde 2026-05-01",ioc_url.txt,Phishing que suplanta a Correos de Chile. Resolvía el 23-12-2026
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,206.206.103.117,,Alta,60 días,Bloqueo y retrohunt desde 2026-05-01,ioc_ipv4.txt,"Servidor de bots, escucha de Log4Shell e intrusión en el procesador; AS 197959"
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,45.142.141.207,,Alta,60 días,Bloqueo y retrohunt desde 2026-05-01,ioc_ipv4.txt,Servidor de herramientas contra pasarelas SMS y de pago; AS 39287
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,82.29.129.5,,Alta,60 días,Bloqueo y retrohunt desde 2026-05-01,ioc_ipv4.txt,"Servidor de origen del phishing; AS 142036, alojamiento alquilado"
+CTI-2026-076,2026-12-23,TLP:CLEAR,PAP:WHITE,servicio,proxy.proxiware.com,,Alta,90 días,Alerta por uso desde servidores propios. NUNCA bloqueo automático en listas compartidas,,Servicio comercial de proxy rotatorio usado en las tres carpetas. No es del operador
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,138.117.109.101,,Media,30 días,Correlación. NUNCA bloqueo,,"Dirección de un operador colombiano de internet, autorizada en una clave del atacante. Puede ser de un tercero"
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,146.70.187.41,,Alta,30 días,Correlación con otros indicios. NUNCA bloqueo,,Salidas de VPN comercial compartidas con usuarios ajenos
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,154.47.16.35,,Alta,30 días,Correlación con otros indicios. NUNCA bloqueo,,Salidas de VPN comercial compartidas con usuarios ajenos
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,154.47.16.37,,Alta,30 días,Correlación con otros indicios. NUNCA bloqueo,,Salidas de VPN comercial compartidas con usuarios ajenos
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,154.47.16.43,,Alta,30 días,Correlación con otros indicios. NUNCA bloqueo,,Salidas de VPN comercial compartidas con usuarios ajenos
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,154.47.16.53,,Alta,30 días,Correlación con otros indicios. NUNCA bloqueo,,Salidas de VPN comercial compartidas con usuarios ajenos
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,154.47.16.56,,Alta,30 días,Correlación con otros indicios. NUNCA bloqueo,,Salidas de VPN comercial compartidas con usuarios ajenos
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,CSis966+Uw8Y1wK6QmoJTuSHpZnq4rbsg9RqJAfwmDg,,Alta,180 días,Búsqueda en authorized_keys de todos los servidores,,Claves del operador. El indicador más duradero de la operación colombiana
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,bgvrLjoLTOPCDnO4FnuSdMeYJ4BYTsoaKuhWqTfbr+o,,Alta,180 días,Búsqueda en authorized_keys de todos los servidores,,Claves del operador. El indicador más duradero de la operación colombiana
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,jAsPUbsoreOR80zN3y7WPVmfVEyaKFA/0H50kJ9XKxM,,Alta,180 días,Búsqueda en authorized_keys de todos los servidores,,Claves del operador. El indicador más duradero de la operación colombiana
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,whitearmor,,Alta,180 días,Búsqueda en pg_roles,,Creados en las víctimas
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,zqdump,,Alta,180 días,Búsqueda en pg_roles,,Creados en las víctimas
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,cve,CVE-2025-60349,,Alta,—,Bloqueo del controlador,,Prevx pxscan.sys: termina procesos desde el núcleo
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,cve,CVE-2026-76954,,Alta,—,Actualización,,"Synology DSM, inyección SQL. Intentada sin éxito cinco días después de publicarse"
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,domain,whitearmor.cc,,Alta,90 días,Bloqueo,ioc_url.txt,Copia del sitio en la web abierta. Sin dirección el 23-12-2026
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,email,whitearmorrxd@proton.me,,Media,180 días,Alerta en correo entrante,,"Contacto publicado en la reclamación del 02-12-2026. Lleva doble erre, tal como aparece en el censo"
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,email,whitearmorxd@onionmail.org,,Alta,180 días,Alerta en correo entrante,,Contacto de extorsión
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,filename,.igcache.dat,,Alta,180 días,Preservar como evidencia; no borrar,,Clave de cifrado oculta entre la caché gráfica de Windows. Conservarla: es necesaria para descifrar
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,filename,README_RECOVERY.txt,,Media,180 días,Detección por contexto,,Nota de rescate del cifrador
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,filename,system-update.timer,,Media,180 días,Detección por contexto,,Persistencia del cifrador en Linux
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,172.93.215.118,,Alta,60 días,Bloqueo y retrohunt desde 2026-11-01,ioc_ipv4.txt,Servidor de ataque y custodia. Contiene datos clínicos: no acceder
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,198.44.118.17,,Alta,60 días,Bloqueo y retrohunt desde 2026-11-01,ioc_ipv4.txt,Servidor intermedio y de publicación. Contiene datos clínicos: no acceder
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,91.210.146.185,,Media,60 días,Bloqueo y retrohunt desde 2026-10-15,ioc_ipv4.txt,"Servidor asociado a la marca, sin función publicada"
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,94.183.156.10,,Alta,60 días,Bloqueo y retrohunt desde 2026-10-15,ioc_ipv4.txt,Entrega del controlador y recepción de claves de cifrado
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,pattern,*.wa,,Alta,180 días,Detección de creación masiva,,Extensión de archivos cifrados
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,pattern,0547b7f96d469ecb332e89d0108e71c92df5bacff6c4ed5b9801ab5fffe872ee67,,Alta,180 días,Búsqueda en notas y correos,,"Identificador de Session, presente en 24 de las 39 entradas y en los mensajes dejados en Colombia"
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,pattern,zc-dump-to-vps,,Alta,180 días,Búsqueda en authorized_keys,,Comentario de la clave dejada en un servidor de copias
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,servicio,ntfy.sh,,Alta,—,Alerta si lo usa un servidor. NUNCA bloqueo automático,,Servicio público de avisos usado para seguir la descarga
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,43f85ab2a147c46a1959f4e5757c338826c9df34f41e0bd4ae0a049cc0d6dc24,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,Script de borrado
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,b47411036ca3832f70c70755420dbcbe565b4fc4cd8490e08c2226beab119bcf,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,Script de borrado
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,b854c4c2c860b8cf00808ba07b9ebbfff66d483b8a2aa15a94211e57b84ee1f2,,Alta,—,Bloqueo por política de controladores,ioc_hash.txt,Controlador vulnerable pxscan.sys 3.0.5.220
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,becffa7cfec70af41624da2985e710196f56fd34fe9a50fe9c0c5bfa1260be33,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,Script de borrado web
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,bfde3dc366b8bcd653fad880e8e3c00340f0d98d5f65b0d2b78c1ed21fcb5c35,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,Script de borrado
+CTI-2026-077,2026-12-23,TLP:CLEAR,PAP:WHITE,useragent,zcu1-pentest/1.0,,Alta,90 días,Búsqueda en registros web,,Peticiones de explotación en Colombia
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,X-Act,,Alta,180 días,Detección en proxy inverso,,Túnel POW
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,X-Host,,Alta,180 días,Detección en proxy inverso,,Túnel POW
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,X-Port,,Alta,180 días,Detección en proxy inverso,,Túnel POW
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,X-Sid,,Alta,180 días,Detección en proxy inverso,,Túnel POW
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,svcbackup,,Media,180 días,Búsqueda en el directorio,,Creadas en el directorio por SHADOW-AETHER-064. Nombres verosímiles: comprobar antes de actuar
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,artefacto,svcmon,,Media,180 días,Búsqueda en el directorio,,Creadas en el directorio por SHADOW-AETHER-064. Nombres verosímiles: comprobar antes de actuar
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,domain,cloudservbr.com,,Alta,90 días,Bloqueo y retrohunt desde 2026-02-01,ioc_url.txt,Mando de SHADOW-AETHER-064. Activo en DNS el 23-12-2026
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,domain,infra-telemetry.com,,Alta,90 días,Bloqueo y retrohunt desde 2026-02-01,ioc_url.txt,"Mando de SHADOW-AETHER-064. Tras Cloudflare: bloquear el nombre, no la dirección"
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,filename,COAF-POLICIAFEDERAL.exe,,Alta,90 días,Bloqueo por nombre en pasarela de correo y web,,Señuelo que imita a la autoridad brasileña
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,filename,ComprovantePDF.exe,,Media,90 días,Detección por contexto,,Señuelo de comprobante de pago
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,filename,socktz_v9.exe,,Media,90 días,Detección por contexto,,Versión 9 de SockTz
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,herramienta,AnyDesk,,Alta,—,Inventario. NUNCA bloqueo automático,,Producto legítimo usado tras el falso soporte
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,herramienta,SoftEther VPN,,Alta,—,Inventario. NUNCA bloqueo automático,,Producto legítimo que instala LIGHTPAINT
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,167.148.195.53,,Alta,60 días,Bloqueo y retrohunt desde 2026-02-01,ioc_ipv4.txt,Alojó SockTz y cientos de scripts. Citado por Trend Micro y Unit 42
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,209.99.185.221,,Alta,60 días,Bloqueo y retrohunt desde 2026-02-01,ioc_ipv4.txt,Mando de SHADOW-AETHER-064
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,ipv4,209.99.185.223,,Media,60 días,Bloqueo y retrohunt desde 2026-02-01,ioc_ipv4.txt,Mando de SHADOW-AETHER-064
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,servicio,dontpad.com,,Alta,—,Alerta desde servidores. NUNCA bloqueo automático en listas compartidas,,Bloc de notas público usado para sacar secretos
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,2214907e696bad85bde1d90c943ef66e413d7a5c6d7596ced25b74441200439a,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,REALBREEZE
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,3b22605244dbace8f0c07c2c599f88c4b831bb07e9998b869a5da2759d27ceec,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,COBALTSPIN
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,447e3a131e62bd33b1297739a7b959a92358a97f58554469044636a3c4f244e8,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,XWorm usado por el grupo
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,51fdd83b3737add7f3832bd0ad0b56863c0a8f7cf9bcc16fd787d1ae4b403ce6,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,XWorm usado por el grupo
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,6d4012e0dd3b56a3e52857734fa0d582cdf3c56f0e5decc8005c882d1d1c6ceb,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,BOATBEAM
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,87bf8bc8b4a2cf34f0af1afe161f123a3d200e77f6c6f41b81bf6ae66ee172ec,,Media,—,Bloqueo y retrohunt,ioc_hash.txt,Muestra de CL-CRI-1163. Unit 42 no indica a qué programa corresponde
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,a38b2cf8beff32a276eed8783723ecf8cc53d7dc88669e1b998dddc4db6fe996,,Media,—,Bloqueo y retrohunt,ioc_hash.txt,Muestra de CL-CRI-1163. Unit 42 no indica a qué programa corresponde
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,c0db6ddd6222d02ad7490399d33c61ded0076f0037409dc8498924458646d78a,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,MILDFROST
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,d2aa40cc53b40c6e76ac0677c4a54387b3f27ee94c85d9b2c3a3d66aeef92a66,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,XWorm usado por el grupo
+CTI-2026-078,2026-12-23,TLP:CLEAR,PAP:WHITE,sha256,f139b4ca15feffb7a6633ec1a431c5c604b397576b56b5c863ae8fe4fa14db4f,,Alta,—,Bloqueo y retrohunt,ioc_hash.txt,KICKPLATE

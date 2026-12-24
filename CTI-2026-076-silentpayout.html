@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CTI-2026-076 · Operador de Silent Payout · Operation Silent Payout</title>
+<style>
+/* ============================================================
+   CTI-2026-014 — Hoja de estilo
+   Paleta: #f7a400 · #4db99c · #375d9d · #5a7ebe
+   ============================================================ */
+:root{
+  --amber:#f7a400;
+  --mint:#4db99c;
+  --deep:#375d9d;
+  --sky:#5a7ebe;
+
+  --amber-soft:rgba(247,164,0,.14);
+  --mint-soft:rgba(77,185,156,.14);
+  --deep-soft:rgba(55,93,157,.18);
+  --sky-soft:rgba(90,126,190,.16);
+
+  --bg:#080c18;
+  --bg-2:#0b1225;
+  --surface:#0f1830;
+  --surface-2:#131e3a;
+  --line:rgba(90,126,190,.22);
+  --line-strong:rgba(90,126,190,.42);
+
+  --ink:#e9eefb;
+  --ink-2:#b9c6e2;
+  --ink-3:#8294b8;
+
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Fira Code",Menlo,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --r:14px;
+  --r-s:9px;
+  --shadow:0 18px 48px -22px rgba(0,0,0,.85);
+  --nav-w:286px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 12% -8%, rgba(55,93,157,.38), transparent 62%),
+    radial-gradient(760px 560px at 92% 4%, rgba(247,164,0,.10), transparent 60%),
+    radial-gradient(900px 700px at 60% 108%, rgba(77,185,156,.10), transparent 62%),
+    linear-gradient(180deg,#080c18 0%,#080c18 40%,#070a14 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42;
+  background-image:linear-gradient(rgba(90,126,190,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.055) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid rgba(90,126,190,.35);transition:color .18s,border-color .18s}
+a:hover{color:var(--mint);border-color:var(--mint)}
+
+/* ---------- Barra superior ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  padding-top:env(safe-area-inset-top,0px);
+  background:rgba(8,12,24,.82);backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:11px 20px;max-width:1560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.01em;font-size:14.5px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft);flex:none}
+.brand small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.topbar .spacer{flex:1}
+.tlp{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;
+  padding:5px 10px;border-radius:6px;background:var(--amber);color:#1a1200;white-space:nowrap
+}
+.pap{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;padding:5px 10px;border-radius:6px;
+  background:var(--amber-soft);color:var(--amber);border:1px solid rgba(247,164,0,.45);white-space:nowrap}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--sky),var(--mint),var(--amber));transition:width .1s linear}
+.navtoggle{
+  display:none;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);
+  border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)
+}
+
+/* ---------- Layout ---------- */
+.shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);gap:0;max-width:1560px;margin:0 auto}
+nav.toc{
+  position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;
+  padding:26px 14px 60px 22px;border-right:1px solid var(--line);scrollbar-width:thin
+}
+nav.toc::-webkit-scrollbar{width:7px}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(90,126,190,.3);border-radius:4px}
+nav.toc h6{
+  margin:20px 0 8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:700;
+  display:flex;align-items:center;gap:8px
+}
+nav.toc h6::before{content:"";width:16px;height:2px;border-radius:2px;background:currentColor;opacity:.5}
+nav.toc h6:first-child{margin-top:0}
+nav.toc a{
+  display:block;padding:6px 12px;margin:1px 0;border-radius:8px;font-size:13.4px;line-height:1.4;
+  color:var(--ink-2);border:0;border-left:2px solid transparent;transition:all .16s
+}
+nav.toc a:hover{background:rgba(90,126,190,.12);color:var(--ink)}
+nav.toc a.on{background:rgba(90,126,190,.16);color:#fff;border-left-color:var(--sky);font-weight:600}
+nav.toc .g-e h6{color:var(--deep)} nav.toc .g-e a.on{border-left-color:var(--deep)}
+nav.toc .g-o h6{color:var(--sky)}  nav.toc .g-o a.on{border-left-color:var(--sky)}
+nav.toc .g-t h6{color:var(--mint)} nav.toc .g-t a.on{border-left-color:var(--mint)}
+nav.toc .g-x h6{color:var(--amber)}nav.toc .g-x a.on{border-left-color:var(--amber)}
+
+main{padding:0 clamp(16px,3.2vw,52px) 120px;min-width:0}
+section{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto}
+
+/* ---------- Tipografía ---------- */
+h1,h2,h3,h4{letter-spacing:-.022em;line-height:1.18;margin:0}
+h2{font-size:clamp(25px,3.1vw,35px);font-weight:700;margin:0 0 6px}
+h3{font-size:clamp(19px,2.2vw,23px);font-weight:670;margin:44px 0 12px;color:#fff}
+h4{font-size:16.5px;font-weight:650;margin:28px 0 8px;color:var(--ink)}
+p{margin:0 0 16px;color:var(--ink-2)}
+strong{color:#fff;font-weight:650}
+em{color:var(--ink);font-style:italic}
+code{font-family:var(--mono);font-size:.875em;background:rgba(90,126,190,.15);border:1px solid var(--line);
+  padding:1.5px 6px;border-radius:5px;color:#cfe0ff;white-space:nowrap}
+ul,ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+li{margin:5px 0}
+li::marker{color:var(--sky)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+
+/* ---------- Encabezado de sección ---------- */
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin:0 0 26px;padding-top:8px}
+.sec-num{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;
+  padding:6px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line-strong);
+  color:var(--sky);flex:none;margin-top:6px
+}
+.sec-head p{margin:6px 0 0;font-size:15px;color:var(--ink-3)}
+
+/* Divisores de nivel */
+.level{
+  position:relative;margin:86px 0 40px;padding:30px 30px 28px;border-radius:var(--r);
+  border:1px solid var(--line);overflow:hidden;background:var(--surface)
+}
+.level::before{content:"";position:absolute;inset:0;opacity:.9;
+  background:linear-gradient(115deg,var(--lv-soft) 0%,transparent 58%)}
+.level::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lv)}
+.level>*{position:relative}
+.level .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lv);font-weight:700}
+.level h2{margin:8px 0 8px;color:#fff}
+.level .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--ink-3)}
+.level .meta b{color:var(--ink-2);font-weight:600}
+.lv-e{--lv:var(--deep);--lv-soft:var(--deep-soft)}
+.lv-o{--lv:var(--sky);--lv-soft:var(--sky-soft)}
+.lv-t{--lv:var(--mint);--lv-soft:var(--mint-soft)}
+.lv-x{--lv:var(--amber);--lv-soft:var(--amber-soft)}
+
+/* ---------- Tarjetas ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin:0 0 18px}
+.card.tight{padding:16px 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+
+/* Cifras */
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-34px;top:-34px;width:104px;height:104px;border-radius:50%;background:var(--c,var(--sky));opacity:.09}
+.stat .n{font-size:clamp(28px,4.2vw,38px);font-weight:750;letter-spacing:-.03em;line-height:1;color:var(--c,var(--sky));font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.44em;font-weight:600;letter-spacing:0;margin-left:3px;color:var(--ink-3)}
+.stat .l{margin-top:9px;font-size:13px;color:var(--ink-2);line-height:1.45}
+.stat .s{margin-top:5px;font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em}
+
+/* Notas */
+.note{
+  border-radius:var(--r);padding:16px 20px;margin:20px 0;border:1px solid var(--line);
+  background:var(--surface-2);position:relative;padding-left:22px
+}
+.note::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--nc,var(--sky))}
+.note p:last-child{margin-bottom:0}
+.note .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--nc,var(--sky));margin-bottom:8px}
+.note.warn{--nc:var(--amber);background:rgba(247,164,0,.07);border-color:rgba(247,164,0,.3)}
+.note.good{--nc:var(--mint);background:rgba(77,185,156,.07);border-color:rgba(77,185,156,.28)}
+.note.info{--nc:var(--sky)}
+.note.gap{--nc:#8294b8;background:rgba(130,148,184,.08)}
+
+/* ---------- Tablas ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:18px 0;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;min-width:520px}
+thead th{
+  text-align:left;padding:12px 15px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:700;background:rgba(90,126,190,.09);border-bottom:1px solid var(--line-strong);white-space:nowrap
+}
+tbody td{padding:11px 15px;border-bottom:1px solid rgba(90,126,190,.12);color:var(--ink-2);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(90,126,190,.06)}
+tbody td strong{color:#fff}
+table.mono td:nth-child(2){font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+
+/* ---------- Píldoras ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;letter-spacing:.03em;
+  padding:3px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;line-height:1.5}
+.p-amber{color:var(--amber);background:var(--amber-soft)}
+.p-mint{color:var(--mint);background:var(--mint-soft)}
+.p-sky{color:var(--sky);background:var(--sky-soft)}
+.p-deep{color:#7d9fdd;background:var(--deep-soft)}
+.p-grey{color:var(--ink-3);background:rgba(130,148,184,.1)}
+.p-red{color:#ff8b7a;background:rgba(255,139,122,.12)}
+
+/* ---------- Código ---------- */
+pre{
+  background:#060a14;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;overflow-x:auto;
+  font-family:var(--mono);font-size:12.6px;line-height:1.62;color:#c6d6f2;margin:16px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03)
+}
+pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
+.codewrap{position:relative;margin:16px 0}
+.codewrap pre{margin:0}
+.codehead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface-2);border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;
+  padding:8px 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase
+}
+.codewrap .codehead+pre{border-radius:0 0 var(--r) var(--r)}
+.copy{background:rgba(90,126,190,.16);border:1px solid var(--line-strong);color:var(--ink-2);border-radius:6px;
+  padding:3px 9px;font-size:11px;font-family:var(--mono);cursor:pointer;transition:.16s;letter-spacing:.04em}
+.copy:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+.copy.ok{background:var(--mint);color:#04140f;border-color:var(--mint)}
+.tok-k{color:var(--amber)} .tok-s{color:var(--mint)} .tok-c{color:#5f7296;font-style:italic} .tok-n{color:#d8a6ff}
+
+/* ---------- Animación de entrada ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  :root{--nav-w:0px}
+  .shell{grid-template-columns:1fr}
+  nav.toc{
+    position:fixed;top:0;left:0;bottom:0;width:284px;z-index:70;background:var(--bg-2);
+    height:100dvh;padding-top:calc(24px + env(safe-area-inset-top,0px));
+    transform:translateX(-102%);transition:transform .3s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow)
+  }
+  nav.toc.open{transform:none}
+  .navtoggle{display:block}
+  .scrim{position:fixed;inset:0;background:rgba(4,7,14,.66);z-index:69;backdrop-filter:blur(2px)}
+}
+@media (max-width:560px){
+  body{font-size:15.3px}
+  .card{padding:17px 15px}
+  .level{padding:22px 18px}
+  .topbar-in{padding:9px 14px;gap:9px}
+  .brand small{display:none}
+}
+
+/* ---------- Impresión ---------- */
+@media print{
+  body{background:#fff;color:#111}
+  body::before,body::after,nav.toc,.topbar,.scrim,.hero-3d,.fab{display:none!important}
+  .shell{display:block}
+  .card,.note,.tw,pre{break-inside:avoid;border-color:#ccc;background:#fff;color:#111}
+  a{color:#375d9d}
+  .rv{opacity:1;transform:none}
+}
+
+/* ============================================================
+   COMPONENTES ESPECIALES
+   ============================================================ */
+
+/* ---------- Portada ---------- */
+.hero{position:relative;padding:clamp(46px,8vw,92px) 0 46px;overflow:hidden}
+.hero .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:22px}
+.hero h1{font-size:clamp(33px,6.1vw,64px);font-weight:760;letter-spacing:-.036em;line-height:1.03;margin:0 0 6px;max-width:15ch}
+.hero h1 .hl{
+  background:linear-gradient(105deg,var(--amber) 0%,#ffd06b 42%,var(--mint) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero .sub{font-size:clamp(16px,2.1vw,20.5px);color:var(--ink-2);max-width:62ch;margin:16px 0 0;line-height:1.55}
+.hero .sub2{font-size:15px;color:var(--ink-3);max-width:58ch;margin:10px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+
+/* Escena 3D de portada: red que se auto-propaga */
+.hero-3d{position:relative;height:clamp(290px,38vw,392px);perspective:1100px;user-select:none}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-34deg);
+  transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.scene .plane{
+  position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;
+  border:1px solid rgba(90,126,190,.34);border-radius:10px;transform-style:preserve-3d;
+  background-image:linear-gradient(rgba(90,126,190,.1) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.1) 1px,transparent 1px);
+  background-size:37.5px 37.5px
+}
+.scene .plane.p1{transform:translateZ(0);background-color:rgba(55,93,157,.1)}
+.scene .plane.p2{transform:translateZ(62px);background-color:rgba(90,126,190,.07)}
+.scene .plane.p3{transform:translateZ(124px);background-color:rgba(247,164,0,.05);border-color:rgba(247,164,0,.3)}
+.scene .plabel{
+  position:absolute;left:308px;top:132px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);white-space:nowrap;transform:rotateZ(90deg) rotateY(0deg);transform-origin:0 0
+}
+.node{
+  position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:3px;
+  background:var(--sky);box-shadow:0 0 0 0 rgba(90,126,190,.5);transform-style:preserve-3d;transition:background .35s,box-shadow .35s
+}
+.node.host{background:rgba(90,126,190,.42)}
+.node.seed{background:var(--amber);box-shadow:0 0 14px 2px rgba(247,164,0,.6)}
+.node.hit{background:var(--amber);box-shadow:0 0 12px 1px rgba(247,164,0,.55)}
+.node.edr{background:var(--mint)}
+.hero-3d .legend{
+  position:absolute;left:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.3px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.03em
+}
+.hero-3d .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.hero-3d .hint{position:absolute;right:0;top:0;font-size:11px;color:var(--ink-3);font-family:var(--mono);opacity:.75}
+
+/* Metadatos de portada */
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:36px 0 0}
+.meta-grid div{background:var(--bg-2);padding:14px 16px}
+.meta-grid dt{font-size:10.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin:0 0 5px}
+.meta-grid dd{margin:0;font-size:14px;color:var(--ink);font-weight:600}
+.meta-grid dd.m{font-family:var(--mono);font-size:13px}
+
+/* ---------- Juicios clave ---------- */
+.kj{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
+  position:relative;overflow:hidden;transition:border-color .2s,transform .2s
+}
+.kj:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.kj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--kc,var(--sky))}
+.kj .id{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--kc,var(--sky))}
+.kj h4{margin:8px 0 10px;font-size:16.5px;line-height:1.38;color:#fff}
+.kj p{font-size:14.4px;margin:0 0 12px}
+.kj .base{font-size:12.6px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:10px;margin:12px 0 0}
+.kj .base b{color:var(--ink-2)}
+.kj-hi{--kc:var(--amber)} .kj-md{--kc:var(--sky)} .kj-lo{--kc:var(--ink-3)}
+
+/* Medidor de probabilidad */
+.gauge{margin:12px 0 6px}
+.gauge .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11.4px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.05em;margin-bottom:6px;gap:12px}
+.gauge .lab b{color:var(--kc,var(--sky));font-weight:700}
+.gauge .track{height:7px;border-radius:99px;background:rgba(90,126,190,.16);overflow:hidden;position:relative}
+.gauge .track i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.16,1,.3,1);
+  background:linear-gradient(90deg,var(--deep),var(--kc,var(--sky)))}
+.gauge .track::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 19px,rgba(8,12,24,.55) 19px 20px)}
+
+/* ---------- Gráfico de crecimiento ---------- */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 14px;margin:18px 0}
+.chart h4{margin:0 0 4px}
+.chart .cap{font-size:12.8px;color:var(--ink-3);margin:0 0 16px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.7s cubic-bezier(.22,1,.3,1)}
+.in .ln{stroke-dashoffset:0}
+.pt{cursor:pointer;transition:r .18s}
+.pt:hover{r:7}
+.gtxt{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3);letter-spacing:.04em}
+.gval{font-family:var(--mono);font-size:12px;font-weight:700;fill:#fff}
+
+/* Barras horizontales */
+.bars{display:grid;gap:9px;margin:14px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(96px,auto) 1fr minmax(38px,auto);gap:12px;align-items:center;font-size:13.4px}
+.bar .bn{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt{height:9px;border-radius:99px;background:rgba(90,126,190,.13);overflow:hidden}
+.bar .bt i{display:block;height:100%;width:0;border-radius:99px;background:var(--bc,var(--sky));
+  transition:width 1.05s cubic-bezier(.16,1,.3,1)}
+.bar .bv{font-family:var(--mono);font-size:12.4px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Cronología ---------- */
+.tl{position:relative;margin:22px 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--deep),var(--sky) 42%,var(--mint) 72%,var(--amber))}
+.tl .ev{position:relative;padding:0 0 20px 6px}
+.tl .ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2.4px solid var(--ec,var(--sky));box-shadow:0 0 0 4px rgba(8,12,24,.9)}
+.tl .ev.big::before{background:var(--ec,var(--amber));box-shadow:0 0 0 4px rgba(8,12,24,.9),0 0 14px 2px var(--ec)}
+.tl .d{font-family:var(--mono);font-size:11.6px;letter-spacing:.06em;color:var(--ec,var(--sky));font-weight:700}
+.tl .x{font-size:14.3px;color:var(--ink-2);margin-top:3px}
+.tl .x b{color:#fff}
+.tl .ev.cl{--ec:var(--amber)} .tl .ev.gl{--ec:var(--sky)} .tl .ev.ok{--ec:var(--mint)}
+.tlfilter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{
+  font-size:12.4px;font-weight:600;padding:5px 13px;border-radius:99px;cursor:pointer;
+  background:rgba(90,126,190,.1);border:1px solid var(--line);color:var(--ink-2);transition:.17s;font-family:var(--sans)
+}
+.chip:hover{border-color:var(--line-strong);color:#fff}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#06101f}
+.chip.on.a{background:var(--amber);border-color:var(--amber);color:#1a1200}
+
+/* ---------- Cadena de intrusión isométrica ---------- */
+.kill{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;overflow:hidden}
+.kill-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.kill-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:760px){.kill-stage{grid-template-columns:1fr}}
+.stage{
+  position:relative;border-radius:12px;padding:16px 16px 14px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--sc-soft),transparent 72%);transition:transform .22s,border-color .22s
+}
+.stage:hover,.stage.fixed{transform:translateY(-3px);border-color:var(--sc)}
+.stage.fixed{box-shadow:0 0 0 1px var(--sc),0 18px 40px -22px rgba(0,0,0,.9)}
+.stage .st{font-family:var(--mono);font-size:10.6px;letter-spacing:.15em;text-transform:uppercase;color:var(--sc);font-weight:700}
+.stage h5{margin:7px 0 10px;font-size:15.6px;color:#fff;font-weight:650;letter-spacing:-.01em}
+.stage ul{margin:0;padding-left:16px;font-size:13.2px}
+.stage li{margin:4px 0;color:var(--ink-2)}
+.stage li::marker{color:var(--sc)}
+.s-edge{--sc:var(--deep);--sc-soft:var(--deep-soft)}
+.s-dom{--sc:var(--sky);--sc-soft:var(--sky-soft)}
+.s-imp{--sc:var(--amber);--sc-soft:var(--amber-soft)}
+.dwell{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border-radius:10px;
+  background:rgba(247,164,0,.08);border:1px solid rgba(247,164,0,.26);font-size:13.6px;color:var(--ink-2)}
+.dwell b{color:var(--amber)}
+
+/* ---------- Pirámide del Dolor 3D ---------- */
+.pyr-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:20px 0}
+@media (max-width:820px){.pyr-wrap{grid-template-columns:1fr}}
+.pyr{perspective:900px;height:330px;position:relative;user-select:none}
+.pyr-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(64deg) rotateZ(0deg);
+  transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.slab{
+  position:absolute;left:50%;top:50%;border-radius:8px;transform-style:preserve-3d;cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,filter .3s;
+  display:flex;align-items:center;justify-content:center
+}
+.slab span{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none
+}
+.slab.act{box-shadow:0 0 0 2px #fff, 0 16px 40px -12px rgba(0,0,0,.8);filter:brightness(1.18)}
+.pyr-info{min-height:132px}
+.pyr-info .lv{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pc,var(--sky))}
+.pyr-info h4{margin:7px 0 8px;color:#fff}
+.pyr-info p{margin:0 0 10px;font-size:14.3px}
+.pyr-info .pv{font-size:13px;color:var(--ink-3)}
+
+/* ---------- Matriz ATT&CK ---------- */
+.attck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
+.search{
+  flex:1;min-width:190px;display:flex;align-items:center;gap:9px;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:9px 13px
+}
+.search input{
+  flex:1;background:none;border:0;outline:none;color:var(--ink);font-family:var(--sans);font-size:14px;min-width:0
+}
+.search input::placeholder{color:var(--ink-3)}
+.search svg{flex:none;opacity:.6}
+.count{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px;margin:12px 0}
+.mcol{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+.mcol h5{margin:0 0 9px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);font-weight:700;
+  display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mcol h5 i{font-style:normal;font-family:var(--mono);font-size:10.6px;color:var(--ink-3);
+  background:rgba(90,126,190,.14);border-radius:5px;padding:1px 6px}
+.tq{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:7px;
+  cursor:default;transition:.16s
+}
+.tq:hover{border-color:var(--mint);background:rgba(77,185,156,.08)}
+.tq .tid{font-family:var(--mono);font-size:10.8px;color:var(--amber);font-weight:700;letter-spacing:.04em}
+.tq .tn{font-size:13px;color:#fff;font-weight:600;margin:2px 0 3px;line-height:1.3}
+.tq .tp{font-size:11.8px;color:var(--ink-3);line-height:1.45}
+.tq .tp code{font-size:10.8px;white-space:normal}
+
+/* ---------- Acordeón de hipótesis ---------- */
+.acc{border:1px solid var(--line);border-radius:11px;background:var(--surface);margin-bottom:9px;overflow:hidden}
+.acc>button{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:none;border:0;cursor:pointer;
+  padding:14px 16px;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:620;line-height:1.4;transition:background .16s
+}
+.acc>button:hover{background:rgba(90,126,190,.08)}
+.acc .hid{font-family:var(--mono);font-size:11.6px;font-weight:700;color:var(--hc,var(--mint));flex:none;margin-top:2px;
+  background:var(--hc-soft,var(--mint-soft));border-radius:6px;padding:2px 7px;letter-spacing:.05em}
+.acc .ht{flex:1;min-width:0}
+.acc .ar{flex:none;transition:transform .25s;color:var(--ink-3);margin-top:3px}
+.acc.open .ar{transform:rotate(180deg)}
+.acc .body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.16,1,.3,1),padding .34s}
+.acc.open .body{padding:0 16px 16px;max-height:1400px}
+.acc .body p,.acc .body ul{font-size:14.1px;margin-bottom:10px}
+.acc .body p:last-child,.acc .body ul:last-child{margin-bottom:0}
+.h-crit{--hc:var(--amber);--hc-soft:var(--amber-soft)}
+.h-reg{--hc:#7d9fdd;--hc-soft:var(--deep-soft)}
+
+/* ---------- Detecciones ---------- */
+.det{border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden;margin-bottom:11px}
+.det .dh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,var(--dc-soft),transparent 60%)}
+.det .did{font-family:var(--mono);font-size:12.4px;font-weight:700;color:var(--dc);letter-spacing:.06em}
+.det .dn{font-size:14.4px;font-weight:620;color:#fff;flex:1;min-width:140px}
+.det pre{border:0;border-radius:0;margin:0;background:#060a14;font-size:12.2px}
+.det .act{padding:10px 15px;font-size:13.2px;color:var(--ink-2);border-top:1px solid var(--line);background:rgba(90,126,190,.05)}
+.det .act b{color:var(--dc)}
+.d-crit{--dc:var(--amber);--dc-soft:var(--amber-soft)}
+.d-high{--dc:var(--sky);--dc-soft:var(--sky-soft)}
+.d-med{--dc:var(--ink-3);--dc-soft:rgba(130,148,184,.1)}
+
+/* ---------- IOC ---------- */
+.ioc-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px;
+  border-bottom:1px solid rgba(90,126,190,.12);font-size:13.4px}
+.ioc-row:last-child{border-bottom:0}
+.ioc-row .ty{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.07em;text-transform:uppercase;
+  background:rgba(90,126,190,.12);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.ioc-row .vv{font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all;line-height:1.5}
+.ioc-row .vv em{display:block;font-family:var(--sans);font-style:normal;font-size:12.4px;color:var(--ink-3);margin-top:2px}
+
+/* ---------- Fuentes ---------- */
+.src{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:13px 15px;
+  border-bottom:1px solid rgba(90,126,190,.12)}
+.src:last-child{border-bottom:0}
+.src .rank{font-family:var(--mono);font-size:13px;font-weight:700;border-radius:7px;padding:4px 8px;white-space:nowrap;
+  background:var(--rc-soft,rgba(90,126,190,.14));color:var(--rc,var(--sky));border:1px solid currentColor}
+.src .sn{font-size:14.2px;color:#fff;font-weight:600;line-height:1.35}
+.src .sm{font-size:12.4px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+.r-a{--rc:var(--mint);--rc-soft:var(--mint-soft)}
+.r-b{--rc:var(--sky);--rc-soft:var(--sky-soft)}
+.r-c{--rc:var(--amber);--rc-soft:var(--amber-soft)}
+.r-d{--rc:var(--ink-3);--rc-soft:rgba(130,148,184,.12)}
+
+/* ---------- Botón flotante ---------- */
+.fab{
+  position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s,background .2s;transform:translateY(8px)
+}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+.fab:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+
+/* ---------- Pie ---------- */
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 10px;color:var(--ink-3);font-size:13.2px}
+footer .fg{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><button class="navtoggle" id="navToggle" aria-label="Abrir índice">&#9776; Índice</button><div class="brand"><span class="dot"></span><span>CTI-2026-076<small>Operador de Silent Payout · Operation Silent Payout</small></span></div><div class="spacer"></div><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div><div class="progress"><i id="prog"></i></div></header>
+<div class="shell">
+<nav class="toc" id="toc"><div class="g-top"><h6>Apertura</h6><a href="#portada">Portada y control</a><a href="#0-cabecera-de-control">0. Cabecera de control</a><a href="#1-juicios-clave">1. Juicios clave</a><a href="#2-resumen-ejecutivo">2. Resumen ejecutivo</a><a href="#3-alcance-fuentes-y-veredicto">3. Alcance, fuentes y veredicto</a></div><div class="g-e"><h6>Estratégico</h6><a href="#e-1-que-cambia-para-una-organizacion-chilena">E-1. Qué cambia para una organización chilena</a><a href="#e-2-exposicion-por-tipo-de-organizacion">E-2. Exposición por tipo de organización</a><a href="#e-3-decisiones">E-3. Decisiones</a></div><div class="g-o"><h6>Operacional</h6><a href="#o-1-cronologia">O-1. Cronología</a><a href="#o-2-el-robo-orden-por-orden">O-2. El robo, orden por orden</a><a href="#o-3-las-otras-tres-lineas-de-negocio">O-3. Las otras tres líneas de negocio</a><a href="#o-4-que-paso-realmente-en-cada-pais">O-4. Qué pasó realmente en cada país</a><a href="#o-5-hipotesis-de-autoria">O-5. Hipótesis de autoría</a></div><div class="g-t"><h6>Táctico</h6><a href="#t-1-las-cinco-cadenas">T-1. Las cinco cadenas</a><a href="#t-2-mapa-mitre-att-ck">T-2. Mapa MITRE ATT&amp;CK</a></div><div class="g-x"><h6>Técnico</h6><a href="#x-1-los-fallos-que-lo-hicieron-posible">X-1. Los fallos que lo hicieron posible</a><a href="#x-2-estado-de-la-infraestructura-el-23-12-2026">X-2. Estado de la infraestructura el 23-12-2026</a><a href="#x-3-logica-de-deteccion">X-3. Lógica de detección</a><a href="#14-brechas-de-inteligencia-y-requisitos-de-coleccion">14. Brechas de inteligencia y requisitos de colección</a></div><div class="g-an"><h6>Anexos</h6><a href="#anexo-a-indicadores">Anexo A — Indicadores</a><a href="#anexo-b-fuentes-y-valoracion">Anexo B — Fuentes y valoración</a><a href="#anexo-c-lo-que-no-se-publica-y-por-que">Anexo C — Lo que no se publica, y por qué</a><a href="#anexo-d-como-leer-un-directorio-de-atacante-sin-exagerar">Anexo D — Cómo leer un directorio de atacante sin exagerar</a><a href="#anexo-g-control-de-cambios">Anexo G — Control de cambios</a><a href="#anexo-h-glosario">Anexo H — Glosario</a></div></nav>
+<main>
+<section id="portada" class="hero">
+<div class="wrap"><div class="hero-grid"><div><div class="eyebrow"><span class="pill p-amber">Perfil de operación sin atribuir</span><span class="pill p-mint">Chile como centro · Argentina, Honduras, Perú, México, Colombia, Brasil y Uruguay con grados de evidencia muy distintos</span><span class="pill p-sky">v1.0 · 2026-12-23</span></div><h1>Operador de Silent Payout · Operation Silent Payout</h1><p class="sub">Silent Payout ordenó 249 millones de pesos chilenos en menos de una hora con el certificado de pago de otra empresa</p><p class="sub2">Un mismo operador leyó códigos de un solo uso desde tres pasarelas SMS, suplantó a Correos de Chile y preparó una herramienta para tomar cuentas de ClaveÚnica</p></div><div class="hero-3d" id="hero3d">
+  <div class="scene" id="scene">
+    <div class="plane p1" id="plane1"></div>
+    <div class="plane p2" id="plane2"></div>
+    <div class="plane p3" id="plane3"></div>
+  </div>
+  <div class="hint">arrastra para girar &#8635;</div>
+  <div class="legend">
+    <span><i style="background:var(--amber)"></i>host comprometido</span>
+    <span><i style="background:var(--sky)"></i>alcanzable</span>
+    <span><i style="background:rgba(90,126,190,.42)"></i>no alcanzado</span>
+  </div>
+</div></div>
+<dl class="meta-grid rv"><div><dt>Identificador</dt><dd class="m">CTI-2026-076</dd></div><div><dt>Caducidad / revisión</dt><dd class="m">2027-03-23</dd></div><div><dt>Niveles cubiertos</dt><dd>Estratégico · Operacional · Táctico · Técnico</dd></div><div><dt>Autor (analista)</dt><dd>Célula CTI</dd></div><div><dt>Marcado de difusión</dt><dd class="m" style="color:var(--amber)">TLP:CLEAR · PAP:WHITE</dd></div></dl></div>
+</section>
+<section id="0-cabecera-de-control" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">0</span><div><h2>Cabecera de control</h2></div></div>
+<dl class="meta-grid rv" style="margin-top:0"><div><dt>Identificador</dt><dd class="m"><code>CTI-2026-076</code></dd></div><div><dt>Versión</dt><dd><strong>1.0 — 2026-12-23</strong></dd></div><div><dt>Clasificación</dt><dd class="m"><code>TLP:CLEAR</code> · <code>PAP:WHITE</code></dd></div><div><dt>Tipo</dt><dd class="m">Perfil de operación sin atribuir</dd></div><div><dt>Actor</dt><dd>Operador sin identificar. «Silent Payout» es el nombre que Hunt.io da a la operación, no una marca que él use</dd></div><div><dt>Lo que la distingue</dt><dd><strong>No atacó a los bancos: atacó lo que los bancos y sus clientes dan por bueno.</strong> El mensajero que entrega el código, el certificado que identifica al pagador y la consola que recupera la identidad digital</dd></div><div><dt>Foco regional</dt><dd><strong>Chile es el centro.</strong> Hay acceso demostrado en Argentina y una orden internacional aceptada desde Honduras; en el resto de países, intentos o preparación</dd></div><div><dt>Horizonte</dt><dd class="m">Actividad documentada entre mayo y septiembre de 2026. <strong>No consta detención ni cese</strong></dd></div><div><dt>Caducidad</dt><dd><strong>2027-03-23 (90 días)</strong>, o antes si se cumple cualquier disparador de §14</dd></div><div><dt>Origen de los datos</dt><dd>Análisis de Hunt.io leído en original; búsqueda de confirmaciones públicas; medición propia de DNS y encaminamiento del 23-12-2026</dd></div><div><dt>Relación con otros informes</dt><dd class="m"><code>CTI-2026-078</code>: otro actor que también roba la identidad del pagador en lugar de su dinero, en Brasil. <strong>Sin relación demostrada entre ambos</strong> (§O-5)</dd></div><div><dt>Autor</dt><dd class="m">Célula CTI</dd></div></dl>
+</section>
+<section id="1-juicios-clave" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">1</span><div><h2>Juicios clave</h2></div></div>
+<div class="grid g2">
+<div class="kj kj-md rv"><div class="id">KJ-1</div>
+<h4>El operador consiguió que un proveedor chileno de mensajería de pagos aceptara 49 órdenes por 249 millones de pesos, unos 265.000 dólares, a nombre de una empresa a la que había robado el certificado. Las órdenes salieron en menos de una hora, desde el 24-07-2026, hacia 44 empresas</h4><p>Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que ocurriera como se describe, porque cada orden aceptada lleva un identificador de transacción del proveedor. , por ser fuente única.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> §O-2, registro del propio operador analizado por Hunt.io. <em>Consecuencia:</em> la aceptación prueba que la orden entró en el sistema de pagos, <strong>no que el dinero se liquidara ni que no se recuperase</strong>.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-2</div>
+<h4>El certificado de cliente identificó a la empresa, y nada más comprobó si era ella quien pagaba. Con el certificado y su clave privada, el proveedor vio a un cliente legítimo</h4><p>No hizo falta vulnerar al banco ni engañar a una persona. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que cualquier empresa que ordene pagos por interfaz con el certificado guardado en un servidor de aplicación tenga el mismo riesgo. para el mecanismo, que es una propiedad del diseño.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> §T-1, cadena quinta. <em>Consecuencia:</em> el control que falta es una segunda aprobación fuera del sistema que emite la orden, con límites por importe, frecuencia y beneficiario nuevo.</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-3</div>
+<h4>Tres pasarelas SMS que usan bancos, administradoras de pensiones y comercios chilenos entregaron al operador el texto íntegro de los códigos de un solo uso. En la primera fabricó una sesión de administrador válida hasta 2030 con una clave de firma escrita en el código; en la segunda dejó un acceso remoto; en la tercera usó credenciales robadas</h4><p>Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que el código por SMS deba tratarse como legible por terceros mientras no se acredite lo contrario.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> §T-1, cadenas primera y segunda. <em>Consecuencia:</em> el problema no lo resuelve el banco endureciendo su aplicación: está en un proveedor que quizá no figura en su lista de críticos.</p></div>
+<div class="kj kj-lo rv"><div class="id">KJ-4</div>
+<h4>El operador construyó y desplegó una herramienta para cambiar el correo de recuperación de una cuenta de ClaveÚnica, y no se sabe si la usó. Funcionaba desde un bot de Telegram, con credenciales robadas de personal con acceso a una consola del Registro Civil, y se conectaba a través de un servidor ajeno comprometido para ocultar su origen</h4><p>Valoramos <strong>posible</strong> <em>(40–60 %)</em> que se usara contra personas reales. , porque no hay registro de ejecuciones.</p><div class="gauge" data-p="50"><div class="lab"><span>Probabilidad estimada</span><b>40–60 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: baja.</b> §O-3. <em>Consecuencia:</em> quien controla ese correo puede pedir el restablecimiento de la clave que abre impuestos, salud y pensiones. <strong>La capacidad está documentada; el daño, no.</strong></p></div>
+<div class="kj kj-md rv"><div class="id">KJ-5</div>
+<h4>El phishing de Correos de Chile recogió al menos 983 tarjetas y 79 códigos, y su dominio seguía activo en el DNS el 23-12-2026. El panel guardaba 23.259 registros de sesiones, que son visitas y no víctimas</h4><p>Valoramos <strong>probable</strong> <em>(55–80 %)</em> que el dominio pueda volver a servir la página, porque conserva la resolución veinte días después de publicarse el caso.</p><div class="gauge" data-p="68"><div class="lab"><span>Probable</span><b>55–80 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> §O-3 para las cifras; §X-2, medición propia, para el estado. <em>Consecuencia:</em> es el único indicador de este caso con valor preventivo hoy: hay que bloquearlo y pedir su retirada.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-6</div>
+<h4>La mayor parte de lo que se le atribuye fuera de Chile son intentos, no robos. Sólo dos resultados pasan de ahí: la ejecución de órdenes dentro del entorno de un banco argentino, con una transferencia de prueba de mil pesos argentinos cuyo resultado se desconoce, y una orden internacional en dólares aceptada por la pasarela de un banco hondureño</h4><p>En el procesador de pagos regional hubo acceso, pero <strong>212 intentos de aprobar pagos y ninguno aprobado</strong>. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que la cifra de «nueve países» describa alcance y no daño. para la distinción, que la propia fuente hace.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> §O-4. <em>Consecuencia:</em> citar nueve países como nueve países robados es un error que ya circula.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-7</div>
+<h4>Nada de esto exigió una vulnerabilidad desconocida. Claves escritas en el código, contraseñas reutilizadas, un certificado al alcance de una aplicación web, fallos públicos desde 2021 y una marca de «entorno de pruebas» que saltaba un control en producción</h4><p>Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que otro grupo pueda repetirlo sin capacidad especial.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> §T-1 y §X-1. <em>Consecuencia:</em> la prevención es barata y conocida; lo que falta es exigirla a los proveedores.</p></div>
+<div class="kj kj-lo rv"><div class="id">KJ-8</div>
+<h4>No se sabe quién es, y las pistas disponibles sólo apuntan a que trabaja en español. Hay cadenas en español en sus programas y un conocimiento detallado de los medios de pago chilenos</h4><p>Valoramos <strong>probable</strong> <em>(55–80 %)</em> que sea un operador hispanohablante con experiencia previa en el mercado chileno, y <strong>no evaluada</strong> su nacionalidad.</p><div class="gauge" data-p="68"><div class="lab"><span>Probable</span><b>55–80 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: baja.</b> §O-5. <em>Consecuencia:</em> no hay base para vincularlo con ningún grupo conocido, y hacerlo desviaría la investigación.</p></div></div>
+<div class="note info rv"><div class="t">Qué cambiaría estos juicios</div><p>Cuatro hechos: <strong>(1)</strong> que la empresa pagadora, el proveedor o un banco confirmen cuánto se liquidó y cuánto se recuperó, lo que movería <code>KJ-1</code>; <strong>(2)</strong> que el Registro Civil o la autoridad de ciberseguridad informen de cambios no autorizados en ClaveÚnica, lo que convertiría <code>KJ-4</code> en daño; <strong>(3)</strong> que una segunda fuente analice los mismos directorios, porque hoy todo depende de una; <strong>(4)</strong> que aparezca infraestructura nueva con las mismas herramientas.</p></div>
+</section>
+<section id="2-resumen-ejecutivo" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">2</span><div><h2>Resumen ejecutivo</h2></div></div>
+<p class="rv">En julio de 2026 alguien ordenó 49 pagos por <strong>249 millones de pesos</strong> en nombre de una empresa chilena de logística y comercio electrónico. No entró en su banco. Entró en su aplicación web, encontró el certificado con el que la empresa se identifica ante su proveedor de pagos, y lo usó. El proveedor vio a su cliente de siempre y aceptó las órdenes, varias en el mismo segundo. <strong>Terminó en menos de una hora.</strong></p>
+<p class="rv">Se conoce porque el operador cometió un error elemental: dejó tres carpetas de trabajo abiertas en internet. La empresa Hunt.io recuperó de ellas más de 2.200 ficheros entre mayo y septiembre, avisó a los equipos nacionales de respuesta de los países implicados y publicó el caso el 3 de diciembre.</p>
+<p class="rv">El robo es la parte más vistosa. <strong>La más importante para una organización chilena es otra.</strong> El mismo operador había tomado tres pasarelas de mensajería que entregan códigos de un solo uso por cuenta de bancos, administradoras de pensiones y comercios. Leía los códigos sin tocar el teléfono de nadie. Y tenía lista una orden para cambiar el correo de recuperación de cualquier cuenta de ClaveÚnica a partir de un RUT; no se sabe si llegó a usarla.</p>
+<p class="rv">Las tres cosas comparten un rasgo. El banco, la persona y el Estado confiaban en un intermediario —un mensajero, un certificado, una consola interna— que nadie vigilaba como si fuera crítico. <strong>Silent Payout robó la confianza, no la contraseña.</strong></p>
+<p class="rv">Conviene no exagerar el alcance. La operación tocó nueve países, pero en casi todos hay intentos fallidos o herramientas sin resultado. Contra el procesador de pagos regional hizo 212 intentos de aprobar pagos y no consiguió ninguno. Tampoco se sabe si los 249 millones se liquidaron por completo o si una parte se recuperó.</p>
+<p class="rv">Ninguna de las organizaciones afectadas ha confirmado públicamente los hechos, y al 23 de diciembre no se ha encontrado un pronunciamiento oficial chileno. Todo descansa en una sola fuente, competente y transparente sobre sus límites.</p>
+<div class="grid g3 rv">
+<div class="card tight" style="border-top:2px solid var(--amber)"><div class="pill p-amber" style="margin-bottom:9px">30 días</div>
+<h4 style="margin:0 0 6px"><strong>Exigir una segunda aprobación fuera de línea para todo pago por interfaz</strong> a beneficiario nuevo o por encima de un umbral</h4><p style="font-size:13.8px;margin:0">Es lo único que habría detenido los 49 pagos (<code>KJ-2</code>)</p></div>
+<div class="card tight" style="border-top:2px solid var(--sky)"><div class="pill p-sky" style="margin-bottom:9px">90 días</div>
+<h4 style="margin:0 0 6px"><strong>Dejar de aprobar pagos y recuperar cuentas con código por SMS</strong></h4><p style="font-size:13.8px;margin:0">Tres pasarelas chilenas lo entregaban en claro (<code>KJ-3</code>)</p></div>
+<div class="card tight" style="border-top:2px solid var(--mint)"><div class="pill p-mint" style="margin-bottom:9px">45 días</div>
+<h4 style="margin:0 0 6px"><strong>Incluir a la pasarela SMS y al proveedor de pagos entre los terceros críticos</strong></h4><p style="font-size:13.8px;margin:0">Hoy suelen quedar fuera (<code>KJ-3</code>, <code>KJ-7</code>)</p></div></div>
+</section>
+<section id="3-alcance-fuentes-y-veredicto" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">3</span><div><h2>Alcance, fuentes y veredicto</h2></div></div>
+<h3 class="rv">3.1 Qué pregunta responde</h3><ol class="rv"><li>¿Qué robó realmente esta operación y qué sólo intentó? §O-2 y §O-4.</li><li>¿Qué debe cambiar una organización chilena que paga, cobra o envía códigos? §E-3.</li><li>¿Cómo se detecta en registros propios? §X-3.</li></ol>
+<h3 class="rv">3.2 Qué no responde</h3><ul class="rv"><li><strong>No identifica al operador</strong> (<code>G-2</code>).</li><li><strong>No acredita la liquidación</strong> de los pagos ni su recuperación (<code>G-1</code>).</li><li><strong>No nombra a las organizaciones afectadas.</strong> La fuente oculta a la mayoría y nombra a algunas plataformas; aquí se omiten todas, porque ninguna ha confirmado nada y el nombre no cambia ninguna medida. Las excepciones son Correos de Chile, que es la marca suplantada, y los servicios públicos ClaveÚnica y Registro Civil, sin los cuales <code>KJ-4</code> no sería accionable.</li></ul>
+<h3 class="rv">3.3 Fuentes y sus límites</h3>
+<p class="rv">Hay <strong>una</strong> fuente primaria. Una decena de medios ha publicado el caso, pero todos citan a Hunt.io: <strong>son una sola fuente repetida</strong>. Su base es sólida, porque trabaja con ficheros y registros del propio operador, y distingue en cada hallazgo entre lo confirmado, lo intentado y lo preparado. Tiene tres límites que conviene recordar:</p><ul class="rv"><li><strong>Ve lo que el atacante anotó</strong>, no lo que ocurrió en las víctimas.</li><li><strong>Oculta nombres</strong>, de modo que nadie externo puede contrastar cada caso.</li><li><strong>Vende la plataforma</strong> con la que hizo el hallazgo.</li></ul>
+<p class="rv">Se buscaron expresamente desmentidos, confirmaciones y pronunciamientos oficiales el 23-12-2026. No se encontró ninguno. <strong>La ausencia no confirma ni desmiente nada</strong>: las organizaciones avisadas pueden estar gestionándolo sin publicidad.</p>
+<h3 class="rv">3.4 Dos discrepancias dentro de la propia fuente</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Punto</th><th>Qué dice</th><th>Cómo se trata aquí</th></tr></thead><tbody>
+<tr><td>Número de países</td><td>«Nueve países» en el resumen; «doce hallazgos en ocho países» en la tabla de detalle</td><td>Se cita «nueve» sólo como alcance declarado. La tabla de §O-4 enumera lo que se puede distinguir</td></tr>
+<tr><td>Orden internacional desde Honduras</td><td>La interpreta como «aceptada para su proceso». El código que aparece, <code>ACSC</code>, significa en la norma ISO 20022 que <strong>el cargo en la cuenta del ordenante se completó</strong></td><td>Podría ser un resultado más grave de lo que la fuente afirma. No se eleva el juicio, porque el código procede de una nota del operador y no de un registro del banco (<code>G-5</code>)</td></tr></tbody></table></div>
+<h3 class="rv">3.5 Veredicto</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Dimensión</th><th>Veredicto</th><th>Base</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Relevancia para Chile</strong></td><td><strong>ALTA</strong></td><td>Pagos, códigos, identidad digital y una marca nacional suplantada en la misma operación</td></tr>
+<tr><td><strong>Robo de 249 millones de pesos</strong></td><td><strong>ÓRDENES ACEPTADAS; liquidación sin confirmar</strong></td><td><code>KJ-1</code></td></tr>
+<tr><td><strong>Lectura de códigos SMS</strong></td><td><strong>SOSTENIDO por la fuente</strong>, con salida real en el historial del operador</td><td><code>KJ-3</code></td></tr>
+<tr><td><strong>Toma de cuentas de ClaveÚnica</strong></td><td><strong>CAPACIDAD, no hecho</strong></td><td><code>KJ-4</code></td></tr>
+<tr><td><strong>«Robó en nueve países»</strong></td><td><strong>NO SOSTENIDO</strong></td><td><code>KJ-6</code></td></tr>
+<tr><td><strong>Autoría</strong></td><td><strong>DESCONOCIDA</strong></td><td><code>KJ-8</code></td></tr>
+<tr><td><strong>Confirmación independiente</strong></td><td><strong>NINGUNA</strong></td><td>§3.3</td></tr>
+<tr><td><strong>Actividad actual</strong></td><td><strong>SIN DATOS desde septiembre</strong>; el dominio de phishing sigue en el DNS</td><td><code>KJ-5</code></td></tr></tbody></table></div>
+</section>
+<div class="level lv-e rv" id="nivel-e"><div class="kicker">Nivel 01</div><h2>Estratégico</h2></div>
+<section id="e-1-que-cambia-para-una-organizacion-chilena" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-1</span><div><h2>Qué cambia para una organización chilena</h2></div></div>
+<p class="rv">El fraude de pagos en la región se ha entendido durante años como un problema del cliente: alguien instala un troyano o entrega su clave. <strong>Aquí el cliente no hizo nada.</strong> El fallo estuvo en tres intermediarios, y en los tres casos la organización perjudicada había delegado una decisión de confianza sin controlarla.</p>
+<div class="grid g3 rv">
+<div class="card tight" style="border-top:2px solid var(--amber)"><div class="pill p-amber" style="margin-bottom:9px">Casi nadie</div>
+<h4 style="margin:0 0 6px"><strong>«El código llegó al teléfono del cliente»</strong></h4><p style="font-size:13.8px;margin:0">El texto se leía en el panel de la pasarela que lo enviaba</p></div>
+<div class="card tight" style="border-top:2px solid var(--sky)"><div class="pill p-sky" style="margin-bottom:9px">El proveedor de pagos, no la empresa</div>
+<h4 style="margin:0 0 6px"><strong>«La orden viene con el certificado de la empresa»</strong></h4><p style="font-size:13.8px;margin:0">El certificado y su clave estaban al alcance de la aplicación web</p></div>
+<div class="card tight" style="border-top:2px solid var(--mint)"><div class="pill p-mint" style="margin-bottom:9px">El organismo, desde dentro</div>
+<h4 style="margin:0 0 6px"><strong>«El cambio se hizo desde la consola interna»</strong></h4><p style="font-size:13.8px;margin:0">Credenciales de personal y un servidor intermedio que ocultaba el origen</p></div></div>
+<p class="rv"><strong>La consecuencia es contractual antes que técnica.</strong> Una organización puede tener su propia casa en orden y perder igualmente, porque el punto débil está en un proveedor al que nunca pidió pruebas de cómo guarda sus claves.</p>
+</section>
+<section id="e-2-exposicion-por-tipo-de-organizacion" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-2</span><div><h2>Exposición por tipo de organización</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Si su organización…</th><th>Exposición</th><th>Qué comprobar primero</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td>Ordena pagos por interfaz con certificado propio</td><td><strong>Directa</strong></td><td>Dónde está la clave privada y quién puede leerla</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td>Envía códigos por una pasarela SMS</td><td><strong>Directa</strong></td><td>Si el proveedor guarda el texto de los mensajes y quién lo ve</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td>Presta servicios de mensajería o de pagos</td><td><strong>Directa</strong></td><td>Claves de firma en el código; marcas de «pruebas» aceptadas en producción</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td>Acepta ClaveÚnica como prueba de identidad</td><td>Indirecta</td><td>Si un cambio reciente del correo de recuperación genera alguna alerta</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td>Recibe un pago inesperado de una empresa desconocida</td><td>Indirecta</td><td><strong>Pudo ser una de las 44 cuentas destinatarias.</strong> Avisar al banco antes de devolver nada</td></tr></tbody></table></div>
+<p class="rv">Las 44 empresas que recibieron dinero son pequeñas y medianas, de construcción, comercio, logística y servicios. <strong>No se sabe si eran cómplices, cuentas prestadas o terceros que ignoraban el origen</strong>, y no debe presumirse ninguna de las tres cosas.</p>
+</section>
+<section id="e-3-decisiones" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-3</span><div><h2>Decisiones</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>#</th><th>Decisión</th><th>A quién</th><th>Coste</th><th>Qué habría evitado</th></tr></thead><tbody>
+<tr><td><strong>1</strong></td><td><strong>Segunda aprobación por un canal que el sistema emisor no controle</strong>, para beneficiario nuevo, importe alto o ráfaga</td><td>Tesorería · Pagos</td><td>Medio</td><td>Los 49 pagos</td></tr>
+<tr><td><strong>2</strong></td><td><strong>Límites en el proveedor de pagos</strong>: número de órdenes por minuto, importe diario y lista de beneficiarios</td><td>Tesorería, con el proveedor</td><td>Bajo</td><td>47 de las 49 órdenes eran idénticas, de cinco millones</td></tr>
+<tr><td><strong>3</strong></td><td><strong>Sacar la clave privada del servidor de aplicación</strong> y guardarla en un módulo o servicio que firme sin entregarla</td><td>Seguridad · Desarrollo</td><td>Medio</td><td>El robo del certificado. <strong>No basta por sí sola</strong>: véase <code>CTI-2026-078</code></td></tr>
+<tr><td><strong>4</strong></td><td><strong>Sustituir el SMS</strong> por aplicación autenticadora o llave física en aprobación de pagos y recuperación de cuentas</td><td>Identidad</td><td>Medio</td><td>La cadena de lectura de códigos</td></tr>
+<tr><td><strong>5</strong></td><td><strong>Pedir a la pasarela SMS tres pruebas</strong>: que enmascara el código al guardarlo, que sus claves de firma son únicas y rotan, y que registra quién consulta mensajes</td><td>Compras · Riesgo de terceros</td><td>Bajo</td><td>Las tres pasarelas</td></tr>
+<tr><td><strong>6</strong></td><td><strong>Avisar al personal del correo de recuperación de ClaveÚnica</strong>: revisarlo hoy y no aprobar cambios no solicitados</td><td>Comunicaciones · Personas</td><td>Muy bajo</td><td>Reduce el daño de <code>KJ-4</code></td></tr></tbody></table></div>
+<p class="rv"><strong>Si sólo se puede hacer una este mes, la segunda.</strong> No requiere cambiar ningún sistema propio.</p>
+</section>
+<div class="level lv-o rv" id="nivel-o"><div class="kicker">Nivel 02</div><h2>Operacional</h2></div>
+<section id="o-1-cronologia" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-1</span><div><h2>Cronología</h2></div></div>
+<div class="tlfilter rv" data-for="timeline"><button class="chip on" data-tl="all">Todo</button><button class="chip" data-tl="huntio">Hunt.io</button><button class="chip" data-tl="registrodelo">Registro del operador</button><button class="chip" data-tl="huntioprensa">Hunt.io · prensa</button><button class="chip" data-tl="medicinpropi">Medición propia · búsqueda propia</button><button class="chip" data-tl="big">Hitos</button></div>
+<div class="tl rv" id="timeline">
+<div class="ev gl" data-k="huntio"><div class="d">2026-05-29</div><div class="x">Hunt.io detecta la primera carpeta abierta: herramientas contra pasarelas SMS y de pago</div></div>
+<div class="ev gl big" data-k="registrodelo big"><div class="d">2026-07-24</div><div class="x"><strong>Empiezan a aceptarse las órdenes de pago</strong> tras varios intentos rechazados por errores de formato</div></div>
+<div class="ev gl" data-k="huntio"><div class="d">2026-07-30</div><div class="x">Segunda carpeta: 1.201 ficheros, con los bots de pago y el phishing</div></div>
+<div class="ev gl" data-k="huntio"><div class="d">2026-09-05</div><div class="x">Tercera carpeta: 979 ficheros, con la intrusión en el procesador de pagos</div></div>
+<div class="ev gl" data-k="huntioprensa"><div class="d">2026-12-03</div><div class="x">Publicación del caso, tras avisar a los equipos nacionales de respuesta</div></div>
+<div class="ev gl big" data-k="medicinpropi big"><div class="d">2026-12-23</div><div class="x"><strong>El dominio de phishing sigue resolviendo.</strong> Sin confirmaciones públicas de afectados</div></div></div>
+</section>
+<section id="o-2-el-robo-orden-por-orden" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-2</span><div><h2>El robo, orden por orden</h2></div></div>
+<div class="grid g4 rv">
+<div class="stat" style="--c:var(--amber)"><div class="n" data-count="54">0</div><div class="l">Intentos de pago registrados</div><div class="s">Los primeros fallaron por errores del operador: cabeceras, tipo de cuenta, un RUT mal formado</div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n" data-count="49">0</div><div class="l">Órdenes aceptadas con identificador de transacción</div><div class="s">Dos de 7 millones y 47 de 5 millones de pesos</div></div>
+<div class="stat" style="--c:var(--mint)"><div class="n" data-count="249">0</div><div class="l">Millones de pesos ordenados</div><div class="s">Unos 265.000 dólares. <strong>La suma cuadra con el detalle</strong>: 14 más 235</div></div>
+<div class="stat" style="--c:var(--deep)"><div class="n" data-count="44">0</div><div class="l">Empresas destinatarias</div><div class="s">Cinco recibieron más de una orden, como máximo</div></div></div>
+<p class="rv"><strong>Los intentos fallidos son la oportunidad perdida.</strong> El operador aprendió a formar la orden equivocándose contra el sistema real. Varios rechazos por errores de formato, a nombre de un cliente que ya operaba con el servicio, son una señal que casi nadie vigila y que llegó <strong>antes</strong> del robo.</p>
+</section>
+<section id="o-3-las-otras-tres-lineas-de-negocio" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-3</span><div><h2>Las otras tres líneas de negocio</h2></div></div>
+<p class="rv"><strong>Códigos de un solo uso.</strong> Un único programa reunía las tres pasarelas y permitía elegir cuál leer. El historial del operador conserva salidas con códigos reales de instituciones financieras chilenas. La primera pasarela daba acceso a diez combinaciones de empresa y área; la tercera, a 19 organizaciones, entre ellas administradoras de pensiones, una sanitaria y una fundación. Aparte, una cuenta robada en un agregador internacional servía para buscar códigos de 42 marcas globales.</p>
+<p class="rv"><strong>Phishing de Correos de Chile.</strong> La página pedía tarjeta y códigos con el pretexto de una entrega. Cada dato llegaba al operador por Telegram en el momento. <strong>983 tarjetas y 79 códigos</strong> es lo que consta como reenviado.</p>
+<p class="rv"><strong>Identidad digital.</strong> El bot aceptaba órdenes de sólo dos usuarios. Permitía consultar fotografías de cédula y datos de inscripción a partir del RUT, y cambiar el correo de recuperación de ClaveÚnica. Un comentario del propio operador explica que pasaba por un servidor ajeno para que el Registro Civil viera esa dirección y no la suya.</p>
+<p class="rv"><strong>Otros datos expuestos en las carpetas:</strong> 1.027 cuentas de un proveedor de pagos, con las semillas de su segundo factor, y 11.102 fichas de clientes de una plataforma de punto de venta. <strong>Quien haya usado ese proveedor de pagos debe regenerar el segundo factor</strong>, no sólo cambiar la contraseña: con la semilla, el código se calcula.</p>
+</section>
+<section id="o-4-que-paso-realmente-en-cada-pais" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-4</span><div><h2>Qué pasó realmente en cada país</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>País</th><th>Lo que consta</th><th>Lo que no consta</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Chile</strong></td><td>49 órdenes <strong>aceptadas</strong>; lectura de códigos; phishing con tarjetas; un control de direcciones que se saltaba marcando la orden como «de pruebas»</td><td>Liquidación; uso de la herramienta de ClaveÚnica</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Argentina</strong></td><td>Acceso <strong>demostrado</strong> al entorno de un banco y consulta de la red interbancaria</td><td>Resultado de una transferencia de prueba de mil pesos argentinos</td></tr>
+<tr><td><strong>Honduras</strong></td><td>Orden internacional en dólares <strong>aceptada</strong> según las notas del operador; una transferencia local rechazada</td><td>Importe y destino</td></tr>
+<tr><td><strong>México</strong></td><td>Bot de retiros operativo</td><td>Ningún retiro confirmado</td></tr>
+<tr><td><strong>Colombia · Perú</strong></td><td>Intento de transferencia de 31.000 pesos colombianos; bots contra carteras y bancos</td><td>Ningún resultado</td></tr>
+<tr><td><strong>Brasil</strong></td><td>Capacidad de falsificar avisos de pago</td><td>Ninguna víctima concreta</td></tr>
+<tr><td><strong>Uruguay</strong></td><td>Reconocimiento</td><td>Ningún avance</td></tr>
+<tr><td><strong>Grecia</strong></td><td>Uso de credenciales robadas de un comercio como puente hacia el procesador</td><td>Acceso efectivo</td></tr></tbody></table></div>
+<p class="rv"><strong>El procesador de pagos regional merece nota aparte</strong>, porque es donde el operador llegó más hondo sin cobrar. Suplantó administradores en el entorno de certificación, capturó un testigo de supervisor y dejó un bot listo para disparar pagos en cuanto apareciera uno con permiso suficiente. De <strong>212 respuestas a sus intentos de aprobación, 194 fueron error 400, nueve 401, una 403 y ocho fallos</strong>. Capturó 78 códigos de un solo uso y no pudo emplear ninguno, porque la aprobación exigía además un supervisor. <strong>Es la demostración de que una segunda autorización funciona.</strong></p>
+</section>
+<section id="o-5-hipotesis-de-autoria" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-5</span><div><h2>Hipótesis de autoría</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Hipótesis</th><th>A favor</th><th>En contra</th><th>Estado</th></tr></thead><tbody>
+<tr><td><strong>H1 — Un solo operador o equipo pequeño</strong></td><td>Mismo proxy, misma credencial falsificada en dos servidores y el mismo estilo de bots</td><td>La fuente lo infiere; no hay identidad</td><td><code>Probable · 55–80 %</code></td></tr>
+<tr><td><strong>H2 — Varios actores que comparten servidor</strong></td><td>Variedad de objetivos y países</td><td>La reutilización de credenciales entre líneas</td><td><code>Poco probable · 20–45 %</code></td></tr>
+<tr><td><strong>H3 — Vinculado a los grupos brasileños de fraude de pagos</strong></td><td>Ambos roban la identidad del pagador</td><td>Idioma, herramientas e infraestructura distintos; <strong>ningún indicador en común</strong> con <code>CTI-2026-078</code>, comprobado</td><td><code>Remoto · 5–15 %</code></td></tr>
+<tr><td><strong>H4 — Participación de alguien con acceso interno en Chile</strong></td><td>Credenciales de personal y conocimiento fino de los medios de pago</td><td>Las mismas credenciales se obtienen por robo, y la fuente no lo plantea</td><td><code>Sin evidencia suficiente</code></td></tr></tbody></table></div>
+<p class="rv"><strong>Pre-mortem.</strong> Si este análisis se equivoca, será probablemente porque: <strong>(1)</strong> los pagos se bloquearon o devolvieron y el daño real fue mucho menor; <strong>(2)</strong> la fuente única leyó como hecho una nota del operador que era un deseo; o <strong>(3)</strong> ClaveÚnica ya tenía un control que impedía el cambio y la herramienta nunca funcionó.</p>
+</section>
+<div class="level lv-t rv" id="nivel-t"><div class="kicker">Nivel 03</div><h2>Táctico</h2></div>
+<section id="t-1-las-cinco-cadenas" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-1</span><div><h2>Las cinco cadenas</h2></div></div>
+<div class="kill rv">
+<div class="kill-head">
+<h4 style="margin:0">Del secreto escrito en el código al pago aceptado</h4><span class="count">pulsa una etapa para fijarla</span></div>
+<div class="kill-stage">
+<div class="stage s-edge"><div class="st">1 · Pasarela SMS</div><h5>Contraseña robada, clave de firma recuperada y sesión de administrador fabricada para todos los clientes</h5><ul><li>Clave única por entorno</li><li>permisos comprobados en base de datos y no en la sesión</li></ul></div>
+<div class="stage s-dom"><div class="st">2 · Códigos y phishing</div><h5>Tres pasarelas en un programa; página falsa de Correos de Chile</h5><ul><li>Enmascarar el código al guardarlo</li></ul></div>
+<div class="stage s-imp"><div class="st">3 · Procesador de pagos</div><h5>Fallos de 2021, orquestador de datos expuesto y credenciales de base de datos</h5><ul><li>Aislar servicios internos y el servicio de metadatos de la nube</li></ul></div>
+<div class="stage s-edge"><div class="st">4 · Log4Shell</div><h5>Un sistema sin identificar respondió tres veces a su servidor. <strong>No obtuvo control de ninguno</strong></h5><ul><li>Bloquear salidas no autorizadas desde servidores</li></ul></div>
+<div class="stage s-dom"><div class="st">5 · Pago</div><h5>Clave de sesión de la aplicación, sesión de empleado, certificado y clave privada, orden de pago</h5><ul><li><strong>Segunda aprobación y límites</strong></li></ul></div></div><div class="dwell"><span>⏱</span><span>next</span></div></div>
+</section>
+<section id="t-2-mapa-mitre-att-ck" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-2</span><div><h2>Mapa MITRE ATT&amp;CK</h2></div></div>
+<p class="rv">La fuente publica su propia tabla. Se han corregido tres filas: asignaba la lectura de códigos a una técnica de interceptación de funciones del sistema, el uso de un contenedor ajeno a la de desplegar uno nuevo, y el control saltado en producción a un cortafuegos de nube.</p>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="attckSearch" type="search" placeholder="Buscar: técnica, ID, herramienta…" autocomplete="off"></label><span class="count" id="attckCount"></span></div>
+<div class="matrix" id="matrix">
+<div class="mcol" data-col><h5>Reconocimiento <i>1</i></h5>
+<div class="tq" data-s="reconocimiento t1595 active scanning sondeo de servicios internos, orquestadores y extensiones de base de datos"><div class="tid">T1595</div><div class="tn">Active Scanning</div><div class="tp">Sondeo de servicios internos, orquestadores y extensiones de base de datos</div></div></div>
+<div class="mcol" data-col><h5>Desarrollo de recursos <i>2</i></h5>
+<div class="tq" data-s="desarrollo de recursos t1587.001 develop capabilities: malware 39 variantes de bots de pago controlados por telegram"><div class="tid">T1587.001</div><div class="tn">Develop Capabilities: Malware</div><div class="tp">39 variantes de bots de pago controlados por Telegram</div></div>
+<div class="tq" data-s="desarrollo de recursos t1583.001 acquire infrastructure: domains dominio que imita a correos de chile"><div class="tid">T1583.001</div><div class="tn">Acquire Infrastructure: Domains</div><div class="tp">Dominio que imita a Correos de Chile</div></div></div>
+<div class="mcol" data-col><h5>Acceso inicial <i>2</i></h5>
+<div class="tq" data-s="acceso inicial t1190 exploit public-facing application fallos públicos de 2021 en servicios expuestos e inclusión de ficheros en un generador de pdf"><div class="tid">T1190</div><div class="tn">Exploit Public-Facing Application</div><div class="tp">Fallos públicos de 2021 en servicios expuestos e inclusión de ficheros en un generador de PDF</div></div>
+<div class="tq" data-s="acceso inicial t1078 valid accounts credenciales de personal de pasarelas, bancos y registro civil"><div class="tid">T1078</div><div class="tn">Valid Accounts</div><div class="tp">Credenciales de personal de pasarelas, bancos y Registro Civil</div></div></div>
+<div class="mcol" data-col><h5>Ejecución <i>1</i></h5>
+<div class="tq" data-s="ejecución t1609 container administration command órdenes dentro de un contenedor de un banco argentino con una configuración robada"><div class="tid">T1609</div><div class="tn">Container Administration Command</div><div class="tp">Órdenes dentro de un contenedor de un banco argentino con una configuración robada</div></div></div>
+<div class="mcol" data-col><h5>Persistencia <i>1</i></h5>
+<div class="tq" data-s="persistencia t1505.003 server software component: web shell acceso remoto en la segunda pasarela y servidor intermedio hacia la consola del registro civil"><div class="tid">T1505.003</div><div class="tn">Server Software Component: Web Shell</div><div class="tp">Acceso remoto en la segunda pasarela y servidor intermedio hacia la consola del Registro Civil</div></div></div>
+<div class="mcol" data-col><h5>Acceso a credenciales <i>5</i></h5>
+<div class="tq" data-s="acceso a credenciales t1552.001 unsecured credentials: credentials in files claves de firma y secretos de aplicación en código y configuración"><div class="tid">T1552.001</div><div class="tn">Unsecured Credentials: Credentials In Files</div><div class="tp">Claves de firma y secretos de aplicación en código y configuración</div></div>
+<div class="tq" data-s="acceso a credenciales t1552.004 unsecured credentials: private keys certificado de cliente y clave privada de la empresa pagadora"><div class="tid">T1552.004</div><div class="tn">Unsecured Credentials: Private Keys</div><div class="tp"><strong>Certificado de cliente y clave privada de la empresa pagadora</strong></div></div>
+<div class="tq" data-s="acceso a credenciales t1606.001 forge web credentials: web cookies sesiones de administrador y de empleado fabricadas con la clave de firma"><div class="tid">T1606.001</div><div class="tn">Forge Web Credentials: Web Cookies</div><div class="tp">Sesiones de administrador y de empleado fabricadas con la clave de firma</div></div>
+<div class="tq" data-s="acceso a credenciales t1111 multi-factor authentication interception lectura de códigos de un solo uso en tres pasarelas"><div class="tid">T1111</div><div class="tn">Multi-Factor Authentication Interception</div><div class="tp">Lectura de códigos de un solo uso en tres pasarelas</div></div>
+<div class="tq" data-s="acceso a credenciales t1552.005 unsecured credentials: cloud instance metadata api intentos de obtener credenciales temporales de la nube"><div class="tid">T1552.005</div><div class="tn">Unsecured Credentials: Cloud Instance Metadata API</div><div class="tp">Intentos de obtener credenciales temporales de la nube</div></div></div>
+<div class="mcol" data-col><h5>Mando y control <i>1</i></h5>
+<div class="tq" data-s="mando y control t1090.002 proxy: external proxy servicio comercial de proxy rotatorio en las tres carpetas"><div class="tid">T1090.002</div><div class="tn">Proxy: External Proxy</div><div class="tp">Servicio comercial de proxy rotatorio en las tres carpetas</div></div></div>
+<div class="mcol" data-col><h5>Exfiltración <i>1</i></h5>
+<div class="tq" data-s="exfiltración t1567 exfiltration over web service tarjetas, códigos y confirmaciones reenviados a telegram"><div class="tid">T1567</div><div class="tn">Exfiltration Over Web Service</div><div class="tp">Tarjetas, códigos y confirmaciones reenviados a Telegram</div></div></div>
+<div class="mcol" data-col><h5>Impacto <i>1</i></h5>
+<div class="tq" data-s="impacto t1657 financial theft 49 órdenes aceptadas por 249 millones de pesos"><div class="tid">T1657</div><div class="tn">Financial Theft</div><div class="tp">49 órdenes aceptadas por 249 millones de pesos</div></div></div></div>
+</section>
+<div class="level lv-x rv" id="nivel-x"><div class="kicker">Nivel 04</div><h2>Técnico</h2></div>
+<section id="x-1-los-fallos-que-lo-hicieron-posible" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-1</span><div><h2>Los fallos que lo hicieron posible</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Fallo</th><th>Dónde</th><th>Corrección</th></tr></thead><tbody>
+<tr><td>Clave de firma con un valor de prueba, escrita en el código</td><td>Primera pasarela SMS</td><td>Generar una por entorno; rotarla si ha estado en un repositorio</td></tr>
+<tr><td>Permiso de administrador aceptado porque lo dice la sesión</td><td>Primera pasarela SMS</td><td>Comprobar el permiso en el servidor en cada petición</td></tr>
+<tr><td>Enmascaramiento sólo en pantalla</td><td>Primera pasarela SMS</td><td>Guardar el mensaje ya enmascarado</td></tr>
+<tr><td>Servidor de origen accesible sin pasar por la protección web</td><td>Primera pasarela SMS</td><td>Aceptar sólo tráfico de la capa de protección</td></tr>
+<tr><td>Certificado de pago legible por la aplicación</td><td>Empresa pagadora</td><td>Módulo de firma, o servicio separado con identidad propia</td></tr>
+<tr><td>Marca <code>sandbox</code> aceptada en producción</td><td>Plataforma de pagos</td><td>Entornos con credenciales distintas; rechazar la marca en producción</td></tr>
+<tr><td>Semillas del segundo factor junto a las contraseñas</td><td>Proveedor de pagos</td><td>Cifrarlas con una clave ajena a la base de datos</td></tr></tbody></table></div>
+</section>
+<section id="x-2-estado-de-la-infraestructura-el-23-12-2026" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-2</span><div><h2>Estado de la infraestructura el 23-12-2026</h2><p>Medición propia, por consulta de DNS y de encaminamiento. <strong>No se visitó ninguna página del operador ni se descargó nada.</strong></p></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Objeto</th><th>Estado</th><th>Lectura</th></tr></thead><tbody>
+<tr><td>Dominio de phishing</td><td><strong>Resuelve</strong>, a través de Cloudflare</td><td>Puede reactivarse; es bloqueable y denunciable</td></tr>
+<tr><td>Servidor de origen del phishing</td><td>Prefijo anunciado por el AS 142036</td><td>Alojamiento alquilado</td></tr>
+<tr><td>Servidor de herramientas</td><td>Prefijo anunciado por el AS 39287</td><td>Ídem. <strong>Que se anuncie el prefijo no dice que siga siendo suyo</strong></td></tr>
+<tr><td>Servidor de bots y de la intrusión</td><td>Prefijo anunciado por el AS 197959</td><td>Ídem</td></tr></tbody></table></div>
+<p class="rv">Las direcciones que devuelve el dominio son de borde de Cloudflare, compartidas con miles de sitios. <strong>No se incluyen como indicador.</strong></p>
+</section>
+<section id="x-3-logica-de-deteccion" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-3</span><div><h2>Lógica de detección</h2></div></div>
+<div class="det d-crit rv"><div class="dh"><span class="did">D-1</span><span class="dn">Ráfaga de órdenes de pago</span><span class="pill p-amber">CRÍTICO</span></div>
+<pre><code>eventos = ordenes_pago WHERE estado == &quot;aceptada&quot; AND canal == &quot;interfaz&quot;
+ALERTA SI count(eventos, por ordenante, 10 min) &gt; 3 x su máximo histórico
+       O count_distinct(beneficiario NUEVO, 1 h) &gt;= 3</code></pre><div class="act">Retener las siguientes hasta confirmación telefónica. Con la secuencia documentada habría saltado en los primeros segundos.</div></div>
+<div class="det d-high rv"><div class="dh"><span class="did">D-2</span><span class="dn">Un cliente estable empieza a equivocarse</span><span class="pill p-sky">ALTO</span></div>
+<pre><code>ordenes_pago WHERE estado == &quot;rechazada&quot; AND motivo IN (esquema, cabecera, tipo_cuenta, identificador)
+ALERTA SI count(1 h) &gt;= 3 AND el ordenante no tuvo rechazos de esa clase en 30 días</code></pre><div class="act">Es la única señal <strong>anterior</strong> al robo. Requiere que el proveedor la comparta.</div></div>
+<div class="det d-high rv"><div class="dh"><span class="did">D-3</span><span class="dn">Uso del certificado desde un origen nuevo</span><span class="pill p-sky">ALTO</span></div>
+<pre><code>autenticacion_mtls WHERE huella_certificado == &lt;propia&gt;
+AND origen NOT IN (&lt;direcciones de salida propias&gt;)</code></pre><div class="act">Pedir al proveedor que rechace, no sólo que avise.</div></div>
+<div class="det d-med rv"><div class="dh"><span class="did">D-4</span><span class="dn">Sesión de duración imposible</span><span class="pill p-grey">MEDIO</span></div>
+<pre><code>sesion WHERE (expiracion - emision) &gt; 24 h OR rol_admin == true AND origen NOT IN (&lt;administración&gt;)</code></pre><div class="act">La credencial falsificada caducaba en 2030.</div></div>
+<div class="det d-med rv"><div class="dh"><span class="did">D-5</span><span class="dn">Lectura masiva de mensajes en la pasarela</span><span class="pill p-grey">MEDIO</span></div>
+<pre><code>consulta_mensajes GROUP BY usuario, 1 h HAVING count_distinct(cliente) &gt; 1</code></pre><div class="act">Un usuario que consulta mensajes de varios clientes es soporte o es un intruso. Se comprueba con una llamada.</div></div>
+<div class="note gap rv"><div class="t">⬛ Son plantillas, no reglas probadas</div><p>Los nombres de campo deben traducirse a cada sistema y calibrarse con 30 días de datos propios.</p></div>
+</section>
+<section id="14-brechas-de-inteligencia-y-requisitos-de-coleccion" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">14</span><div><h2>Brechas de inteligencia y requisitos de colección</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Id</th><th>Brecha</th><th>Efecto</th><th>Cómo se cierra</th><th>Prioridad</th></tr></thead><tbody>
+<tr><td><strong>G-1</strong></td><td>No se sabe cuánto se liquidó ni cuánto se recuperó</td><td><code>KJ-1</code> queda en «órdenes aceptadas»</td><td>Confirmación de la empresa, el proveedor o el regulador</td><td><span class="pill p-amber">Crítica</span></td></tr>
+<tr><td><strong>G-2</strong></td><td>Operador sin identificar</td><td><code>KJ-8</code></td><td>Segunda fuente, o investigación penal</td><td><span class="pill p-amber">Alta</span></td></tr>
+<tr><td><strong>G-3</strong></td><td>No se sabe si la herramienta de ClaveÚnica se usó</td><td><code>KJ-4</code></td><td>Revisión de cambios de correo por el organismo responsable</td><td><span class="pill p-amber">Crítica</span></td></tr>
+<tr><td><strong>G-4</strong></td><td>Fuente única</td><td>Toda la confianza queda en moderada</td><td>Análisis independiente de los mismos ficheros</td><td><span class="pill p-amber">Alta</span></td></tr>
+<tr><td><strong>G-5</strong></td><td>El código <code>ACSC</code> de la orden hondureña puede indicar cargo completado</td><td><code>KJ-6</code> podría quedarse corto</td><td>Registro del banco</td><td><span class="pill p-sky">Media</span></td></tr>
+<tr><td><strong>G-6</strong></td><td>Sin telemetría propia: no sabemos si nuestras cuentas o proveedores están entre los afectados</td><td>§E-2 es una guía, no un diagnóstico</td><td>Preguntar por escrito a la pasarela SMS y al proveedor de pagos</td><td><span class="pill p-amber">Crítica</span></td></tr></tbody></table></div>
+<p class="rv"><strong>Disparadores de reevaluación.</strong> <code>I-1</code>: una organización afectada confirma o desmiente. <code>I-2</code>: aviso de la autoridad chilena. <code>I-3</code>: el dominio de phishing deja de resolver o aparece otro con el mismo patrón. <code>I-4</code>: se publica una detención. <code>I-5</code>: un segundo proveedor describe herramientas coincidentes.</p>
+</section>
+<div class="level  rv" id="nivel-an" style="--lv:var(--ink-3);--lv-soft:rgba(130,148,184,.12)"><h2>Anexos</h2></div>
+<section id="anexo-a-indicadores" class="wrap"><div class="sec-head rv"><div><h2>Anexo A — Indicadores</h2></div></div>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="iocSearch" type="search" placeholder="Filtrar indicadores…" autocomplete="off"></label><span class="count" id="iocCount"></span></div>
+<div class="card rv" style="padding:0">
+<div class="ioc-row" data-s="domain correos[.]cl-app[.]beer phishing que suplanta a correos de chile. resolvía el 23-12-2026 · alta · 90 días bloqueo, denuncia y retrohunt desde 2026-05-01"><span class="ty">domain</span><span class="vv">correos[.]cl-app[.]beer<em>Phishing que suplanta a Correos de Chile. Resolvía el 23-12-2026 · Alta · 90 días</em></span><span class="pill p-grey">Bloqueo, denuncia y retrohunt desde 2026-05-01</span></div>
+<div class="ioc-row" data-s="ipv4 82.29.129[.]5 servidor de origen del phishing; as 142036, alojamiento alquilado · alta · 60 días bloqueo y retrohunt desde 2026-05-01"><span class="ty">ipv4</span><span class="vv">82.29.129[.]5<em>Servidor de origen del phishing; AS 142036, alojamiento alquilado · Alta · 60 días</em></span><span class="pill p-grey">Bloqueo y retrohunt desde 2026-05-01</span></div>
+<div class="ioc-row" data-s="ipv4 45.142.141[.]207 servidor de herramientas contra pasarelas sms y de pago; as 39287 · alta · 60 días bloqueo y retrohunt desde 2026-05-01"><span class="ty">ipv4</span><span class="vv">45.142.141[.]207<em>Servidor de herramientas contra pasarelas SMS y de pago; AS 39287 · Alta · 60 días</em></span><span class="pill p-grey">Bloqueo y retrohunt desde 2026-05-01</span></div>
+<div class="ioc-row" data-s="ipv4 206.206.103[.]117 servidor de bots, escucha de log4shell e intrusión en el procesador; as 197959 · alta · 60 días bloqueo y retrohunt desde 2026-05-01"><span class="ty">ipv4</span><span class="vv">206.206.103[.]117<em>Servidor de bots, escucha de Log4Shell e intrusión en el procesador; AS 197959 · Alta · 60 días</em></span><span class="pill p-grey">Bloqueo y retrohunt desde 2026-05-01</span></div>
+<div class="ioc-row" data-s="servicio proxy[.]proxiware[.]com servicio comercial de proxy rotatorio usado en las tres carpetas. no es del operador · alta · 90 días alerta por uso desde servidores propios. nunca bloqueo automático en listas compartidas"><span class="ty">servicio</span><span class="vv">proxy[.]proxiware[.]com<em>Servicio comercial de proxy rotatorio usado en las tres carpetas. No es del operador · Alta · 90 días</em></span><span class="pill p-mint">Alerta por uso desde servidores propios. NUNCA bloqueo automático en listas compartidas</span></div>
+<div class="ioc-row" data-s="cve cve-2021-44228 log4shell. tres conexiones reales de un sistema sin identificar · alta · — parche y búsqueda de conexiones ldap salientes"><span class="ty">cve</span><span class="vv">CVE-2021-44228<em>Log4Shell. Tres conexiones reales de un sistema sin identificar · Alta · —</em></span><span class="pill p-mint">Parche y búsqueda de conexiones LDAP salientes</span></div>
+<div class="ioc-row" data-s="cve cve-2021-29441 omisión de autenticación en nacos. intentado, sin éxito acreditado · media · — parche"><span class="ty">cve</span><span class="vv">CVE-2021-29441<em>Omisión de autenticación en Nacos. Intentado, sin éxito acreditado · Media · —</em></span><span class="pill p-mint">Parche</span></div>
+<div class="ioc-row" data-s="cve cve-2021-43798 lectura de ficheros en grafana. intentado, sin éxito acreditado · media · — parche"><span class="ty">cve</span><span class="vv">CVE-2021-43798<em>Lectura de ficheros en Grafana. Intentado, sin éxito acreditado · Media · —</em></span><span class="pill p-mint">Parche</span></div>
+<div class="ioc-row" data-s="cve cve-2021-39226 omisión de autenticación en grafana. intentado, sin éxito acreditado · media · — parche"><span class="ty">cve</span><span class="vv">CVE-2021-39226<em>Omisión de autenticación en Grafana. Intentado, sin éxito acreditado · Media · —</em></span><span class="pill p-mint">Parche</span></div>
+<div class="ioc-row" data-s="artefacto marca &quot;sandbox&quot;: true en órdenes contra producción saltaba el control de direcciones en una plataforma de pagos · alta · — rechazar en producción y buscar en registros"><span class="ty">artefacto</span><span class="vv">Marca &quot;sandbox&quot;: true en órdenes contra producción<em>Saltaba el control de direcciones en una plataforma de pagos · Alta · —</em></span><span class="pill p-mint">Rechazar en producción y buscar en registros</span></div></div>
+</section>
+<section id="anexo-b-fuentes-y-valoracion" class="wrap"><div class="sec-head rv"><div><h2>Anexo B — Fuentes y valoración</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Fuente</th><th>Disciplina</th><th>Fiab.</th><th>Cred.</th><th>Notas</th></tr></thead><tbody>
+<tr><td><strong>Hunt.io</strong>, «Operation Silent Payout: Payment Fraud Across Latin America and Beyond», 03-12-2026, https://hunt.io/blog/operation-silent-payout-payment-fraud-latin-america</td><td>OSINT comercial · TECHINT</td><td><strong>B</strong></td><td><strong>2</strong></td><td>Leída en original. Primaria y única. Distingue confirmado, intentado y preparado</td></tr>
+<tr><td><strong>Medición propia</strong> de DNS y encaminamiento, 23-12-2026</td><td>Propia</td><td><strong>A</strong></td><td><strong>1</strong></td><td>Base de §X-2</td></tr>
+<tr><td><strong>Búsqueda propia</strong> de confirmaciones y desmentidos, 23-12-2026</td><td>Propia</td><td><strong>B</strong></td><td><strong>2</strong></td><td>Sin resultados. No equivale a inexistencia</td></tr>
+<tr><td>Prensa y blogs que reproducen el caso, entre ellos SC World y un integrador chileno</td><td>OSINT</td><td><strong>C</strong></td><td><strong>3</strong></td><td><strong>Derivados de Hunt.io.</strong> No suman corroboración; se usan sólo para la fecha de publicación</td></tr></tbody></table></div>
+</section>
+<section id="anexo-c-lo-que-no-se-publica-y-por-que" class="wrap"><div class="sec-head rv"><div><h2>Anexo C — Lo que no se publica, y por qué</h2></div></div><ul class="rv"><li><strong>Nombres de organizaciones afectadas o destinatarias de pagos.</strong> No han confirmado nada, y las destinatarias pueden ser terceros de buena fe.</li><li><strong>Direcciones de servidores de víctimas</strong> que la fuente menciona como objetivo: el servidor de la primera pasarela, el equipo de salto de la tercera y un relé de pagos. Publicarlas como indicador llevaría a bloquear a los atacados.</li><li><strong>Claves, testigos y nombres de personas</strong> que aparecen en las capturas de la fuente.</li></ul>
+</section>
+<section id="anexo-d-como-leer-un-directorio-de-atacante-sin-exagerar" class="wrap"><div class="sec-head rv"><div><h2>Anexo D — Cómo leer un directorio de atacante sin exagerar</h2><p>Un caso reconstruido con ficheros del agresor tiende a contarse por lo que éste quería hacer. Cuatro preguntas separan hecho de intención, y se han aplicado a cada fila de §O-4:</p></div></div><ol class="rv"><li><strong>¿Hay respuesta del otro lado?</strong> Un identificador de transacción pesa más que un programa que lo pide.</li><li><strong>¿Quién escribió la prueba?</strong> Un registro automático pesa más que una nota del operador.</li><li><strong>¿Se midió el fracaso?</strong> Los 212 rechazos valen tanto como los 49 éxitos: dicen qué control funcionó.</li><li><strong>¿El verbo es del atacante o del analista?</strong> «Capaz de», «diseñado para» y «dirigido a» no son «hizo».</li></ol>
+</section>
+<section id="anexo-g-control-de-cambios" class="wrap"><div class="sec-head rv"><div><h2>Anexo G — Control de cambios</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Versión</th><th>Fecha</th><th>Cambio</th><th>Autor</th></tr></thead><tbody>
+<tr><td><strong>1.0</strong></td><td><strong>2026-12-23</strong></td><td>Primera emisión. Ocho juicios sobre una operación de fraude con centro en Chile. Se separa lo aceptado —49 órdenes, 249 millones de pesos— de lo intentado en otros países, se corrigen tres asignaciones ATT&amp;CK de la fuente y se mide que el dominio que suplanta a Correos de Chile seguía resolviendo</td><td>Célula CTI</td></tr></tbody></table></div>
+</section>
+<section id="anexo-h-glosario" class="wrap"><div class="sec-head rv"><div><h2>Anexo H — Glosario</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Término</th><th>Significado</th></tr></thead><tbody>
+<tr><td>Certificado de cliente</td><td>Documento digital con que una empresa se identifica ante un servicio. Quien tiene también la clave privada <strong>es</strong>, para el servicio, esa empresa</td></tr>
+<tr><td>Pasarela SMS</td><td>Empresa que envía mensajes masivos por cuenta de otras</td></tr>
+<tr><td>Código de un solo uso</td><td>Clave temporal que confirma una operación</td></tr>
+<tr><td>Semilla del segundo factor</td><td>Secreto con el que una aplicación calcula esos códigos</td></tr></tbody></table></div>
+<p class="rv"><em>Fin de <code>CTI-2026-076</code> v1.0. <code>TLP:CLEAR</code> · <code>PAP:WHITE</code>.</em></p>
+</section>
+<footer class="wrap"><div class="fg"><div><strong style="color:var(--ink-2)">CTI-2026-076 · v1.0 · 2026-12-23</strong> · caduca 2027-03-23</div><div style="display:flex;gap:8px;align-items:center"><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div></div><p style="margin:14px 0 0;font-size:12.6px;max-width:74ch">Se apoya en UNA fuente primaria, el análisis de Hunt.io del 03-12-2026 sobre tres directorios que el propio operador dejó abiertos, leído en original. No hay confirmación pública de ninguna organización afectada ni de la autoridad chilena. No se nombra a ninguna empresa afectada, aunque la fuente nombre a varias, ni se reproduce ningún dato personal, credencial o código. El estado de la infraestructura es medición propia del 23-12-2026.</p></footer>
+<div class="fab" id="toTop" title="Volver arriba" role="button" tabindex="0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+</main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $  = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in"); animateIn(e.target); io.unobserve(e.target);
+    });
+  },{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  $$(".rv").forEach(function(el){io.observe(el);});
+
+  function animateIn(root){
+    $$(".gauge",root).concat(root.classList&&root.classList.contains("gauge")?[root]:[]).forEach(function(g){
+      var p = Math.max(0,Math.min(100, parseFloat(g.getAttribute("data-p"))||0));
+      var bar = $(".track i",g); if(bar) setTimeout(function(){bar.style.width = p+"%";},60);
+    });
+    $$("[data-bars] i[data-w]",root).forEach(function(i,k){
+      setTimeout(function(){ i.style.width = i.getAttribute("data-w")+"%"; }, 40+k*55);
+    });
+    $$("[data-count]",root).forEach(countUp);
+  }
+
+  function countUp(el){
+    if(el.dataset.done) return; el.dataset.done="1";
+    var target = parseFloat(el.getAttribute("data-count"))||0;
+    var suf = el.querySelector("small"); var sufHTML = suf ? suf.outerHTML : "";
+    if(reduce){ el.innerHTML = target.toLocaleString("es-CL")+sufHTML; return; }
+    var dur = 1100, t0 = performance.now();
+    (function step(t){
+      var k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3);
+      el.innerHTML = Math.round(target*e).toLocaleString("es-CL")+sufHTML;
+      if(k<1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  var prog = $("#prog"), fab = $("#toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(prog) prog.style.width = (h>0 ? (window.scrollY/h)*100 : 0).toFixed(2)+"%";
+    if(fab) fab.classList.toggle("show", window.scrollY > 700);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  if(fab){
+    var up=function(){ window.scrollTo({top:0,behavior: reduce?"auto":"smooth"}); };
+    fab.addEventListener("click", up);
+    fab.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();up();} });
+  }
+
+  var links = $$("nav.toc a"), map = {};
+  links.forEach(function(a){
+    var s = document.getElementById(a.getAttribute("href").slice(1));
+    if(s) map[s.id] = a;
+  });
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting || !map[e.target.id]) return;
+      links.forEach(function(l){l.classList.remove("on");});
+      map[e.target.id].classList.add("on");
+    });
+  },{rootMargin:"-88px 0px -72% 0px",threshold:0});
+  Object.keys(map).forEach(function(k){ spy.observe(document.getElementById(k)); });
+
+  var toc = $("#toc"), toggle = $("#navToggle"), scrim = null;
+  function closeNav(){ if(toc) toc.classList.remove("open"); if(scrim){scrim.remove(); scrim=null;} }
+  if(toggle) toggle.addEventListener("click", function(){
+    if(toc.classList.contains("open")) return closeNav();
+    toc.classList.add("open");
+    scrim = document.createElement("div"); scrim.className="scrim";
+    scrim.addEventListener("click", closeNav); document.body.appendChild(scrim);
+  });
+  links.forEach(function(a){ a.addEventListener("click", function(){ if(window.innerWidth<=1080) closeNav(); }); });
+
+  /* escena 3D de portada */
+  (function(){
+    var scene = $("#scene"), host = $("#hero3d"); if(!scene||!host) return;
+    var planes = [$("#plane1"),$("#plane2"),$("#plane3")], G=5, nodes=[];
+    planes.forEach(function(pl,pi){
+      for(var r=0;r<G;r++) for(var c=0;c<G;c++){
+        if(pi===0 && (r+c)%2===1) continue;
+        if(pi===2 && (r%2===1||c%2===1)) continue;
+        var n=document.createElement("i"); n.className="node host";
+        n.style.left=(12+c*19)+"%"; n.style.top=(12+r*19)+"%";
+        pl.appendChild(n); nodes.push({el:n,p:pi,r:r,c:c,on:false});
+      }
+    });
+    function neighbours(n){
+      return nodes.filter(function(m){
+        if(m.on) return false;
+        var dp=Math.abs(m.p-n.p), dr=Math.abs(m.r-n.r), dc=Math.abs(m.c-n.c);
+        if(dp===0) return dr+dc<=2 && dr+dc>0;
+        if(dp===1) return dr<=2 && dc<=2;
+        return false;
+      });
+    }
+    var queue=[];
+    function seed(){
+      nodes.forEach(function(n){n.on=false;n.el.className="node host";});
+      queue=[];
+      var start=nodes.filter(function(n){return n.p===0;});
+      var s=start[Math.floor(Math.random()*start.length)];
+      s.on=true; s.el.className="node seed"; queue.push(s); step();
+    }
+    function step(){
+      if(reduce) return;
+      setTimeout(function(){
+        if(!queue.length){ setTimeout(seed,1600); return; }
+        var batch=queue.splice(0,2), next=[];
+        batch.forEach(function(n){
+          neighbours(n).slice(0,3).forEach(function(m){
+            if(m.on) return; m.on=true; m.el.className="node hit"; next.push(m);
+          });
+        });
+        queue=queue.concat(next); step();
+      },220);
+    }
+    if(!reduce) seed(); else nodes.forEach(function(n,i){ if(i%3===0) n.el.className="node hit"; });
+    drag(host, scene, 58, -34, 24, 80);
+  })();
+
+  /* pirámide 3D, alimentada por data-* */
+  (function(){
+    var pyr=$("#pyr"), inner=$("#pyrIn"); if(!pyr||!inner) return;
+    var slabs=$$(".slab",inner), infoEl=$("#pyrInfo");
+    function darken(hex,f){
+      var n=parseInt(hex.slice(1),16);
+      return "rgb("+Math.round(((n>>16)&255)*f)+","+Math.round(((n>>8)&255)*f)+","+Math.round((n&255)*f)+")";
+    }
+    slabs.forEach(function(s){
+      var col=s.style.getPropertyValue("--col").trim();
+      s.style.width=s.style.getPropertyValue("--w").trim();
+      s.style.height=s.style.getPropertyValue("--d").trim();
+      s.style.background="linear-gradient(135deg,"+col+","+darken(col,.78)+")";
+      s.style.transform="translate(-50%,-50%) translateZ("+s.style.getPropertyValue("--z").trim()+")";
+      var side=darken(col,.5), sh=[];
+      for(var i=1;i<=13;i++) sh.push("0 "+i+"px 0 "+side);
+      sh.push("0 22px 34px -12px rgba(0,0,0,.75)");
+      s.style.boxShadow=sh.join(",");
+    });
+    function select(i){
+      slabs.forEach(function(s){ s.classList.toggle("act", +s.getAttribute("data-i")===i); });
+      var s=slabs.filter(function(x){return +x.getAttribute("data-i")===i;})[0]; if(!s) return;
+      infoEl.style.setProperty("--pc", s.style.getPropertyValue("--col").trim());
+      $("#pyrLv").textContent = s.getAttribute("data-lv")||"";
+      $("#pyrTitle").textContent = s.getAttribute("data-t")||"";
+      $("#pyrBody").innerHTML = s.getAttribute("data-b")||"";
+      var src=$("#pyrSrc"); if(src) src.innerHTML = s.getAttribute("data-s")||"";
+    }
+    slabs.forEach(function(s){
+      s.addEventListener("click", function(){ select(+s.getAttribute("data-i")); });
+    });
+    if(slabs.length) select(slabs.length-1);
+    drag(pyr, inner, 64, 0, 20, 84);
+  })();
+
+  /* rotación por arrastre, compartida */
+  function drag(host, target, rx0, rz0, minX, maxX){
+    var rx=rx0, rz=rz0, on=false, sx=0, sy=0;
+    function apply(){ target.style.transform="rotateX("+rx+"deg) rotateZ("+rz+"deg)"; }
+    function pt(e){ var t=e.touches&&e.touches[0]; return {x:t?t.clientX:e.clientX, y:t?t.clientY:e.clientY}; }
+    function down(e){ on=true; var p=pt(e); sx=p.x; sy=p.y; target.style.transition="none"; }
+    function move(e){
+      if(!on) return; var p=pt(e);
+      rz += (p.x-sx)*0.44; rx = Math.max(minX, Math.min(maxX, rx-(p.y-sy)*0.3));
+      sx=p.x; sy=p.y; apply();
+      if(e.type==="touchmove" && e.cancelable) e.preventDefault();
+    }
+    function up(){ on=false; target.style.transition=""; }
+    host.addEventListener("mousedown",down);
+    host.addEventListener("touchstart",down,{passive:true});
+    window.addEventListener("mousemove",move);
+    window.addEventListener("touchmove",move,{passive:false});
+    window.addEventListener("mouseup",up);
+    window.addEventListener("touchend",up);
+    apply();
+  }
+
+  /* cronologías con filtros */
+  $$(".tlfilter").forEach(function(bar){
+    var tl = document.getElementById(bar.getAttribute("data-for")); if(!tl) return;
+    var evs = $$(".ev", tl);
+    $$("[data-tl]", bar).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var k = btn.getAttribute("data-tl");
+        $$("[data-tl]", bar).forEach(function(b){ b.classList.remove("on","a"); });
+        btn.classList.add("on");
+        if(k!=="all" && k!=="gl") btn.classList.add("a");
+        evs.forEach(function(ev){
+          var keys=(ev.getAttribute("data-k")||"").split(" ");
+          ev.hidden = !(k==="all" || keys.indexOf(k)>=0);
+        });
+      });
+    });
+  });
+
+  /* buscadores */
+  function wire(inputId, counterId, itemSel, groupSel, noun){
+    var input=$("#"+inputId); if(!input) return;
+    var items=$$(itemSel), groups=groupSel?$$(groupSel):[], counter=$("#"+counterId);
+    function run(){
+      var q=input.value.trim().toLowerCase(), shown=0;
+      items.forEach(function(t){
+        var hay=((t.getAttribute("data-s")||"")+" "+t.textContent).toLowerCase();
+        var ok = !q || hay.indexOf(q)>=0; t.hidden=!ok; if(ok) shown++;
+      });
+      groups.forEach(function(g){ g.hidden = $$(itemSel,g).every(function(t){return t.hidden;}); });
+      if(counter) counter.textContent = shown+" de "+items.length+" "+noun;
+    }
+    input.addEventListener("input", run); run();
+  }
+  wire("attckSearch","attckCount",".tq","[data-col]","técnicas");
+  wire("iocSearch","iocCount",".ioc-row",null,"indicadores");
+
+  $$(".ioc-row .vv").forEach(function(v){
+    v.style.cursor="copy"; v.title="Pulsa para copiar";
+    v.addEventListener("click", function(){
+      var txt = v.childNodes[0] ? v.childNodes[0].textContent.trim() : v.textContent.trim();
+      copy(txt, function(ok){
+        var old=v.style.color; v.style.color= ok?"#4db99c":"#f7a400";
+        setTimeout(function(){ v.style.color=old; },700);
+      });
+    });
+  });
+
+  $$(".acc > button").forEach(function(b){
+    b.addEventListener("click", function(){ b.parentElement.classList.toggle("open"); });
+  });
+
+  $$(".stage").forEach(function(s){
+    s.addEventListener("click", function(){
+      var on=s.classList.contains("fixed");
+      $$(".stage").forEach(function(o){ o.classList.remove("fixed"); });
+      if(!on) s.classList.add("fixed");
+    });
+  });
+
+  function copy(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){cb(true);},function(){cb(false);}); return;
+    }
+    try{
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); cb(true);
+    }catch(e){ cb(false); }
+  }
+  $$(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var wrap=btn.closest(".codewrap"), pre=wrap?wrap.querySelector("pre"):null; if(!pre) return;
+      copy(pre.innerText, function(ok){
+        btn.textContent = ok?"copiado ✓":"error"; btn.classList.toggle("ok",ok);
+        setTimeout(function(){ btn.textContent="copiar"; btn.classList.remove("ok"); },1500);
+      });
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key==="/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+      var vis=$$(".search input").filter(function(i){
+        var r=i.getBoundingClientRect(); return r.top>0 && r.top<window.innerHeight;
+      });
+      if(vis.length){ e.preventDefault(); vis[0].focus(); }
+    }
+    if(e.key==="Escape") closeNav();
+  });
+})();
+</script>
+</body>
+</html>

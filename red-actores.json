@@ -2261,7 +2261,7 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-046",
-   "d": "La operación con el MEJOR respaldo documental del lote de ocho y la MENOR relevancia regional: 1,7 % de víctimas latinoamericanas y NINGUNA chilena de 420 registros de 2026.",
+   "d": "Perdió más de 300 servidores y dominios el 09-12-2026 en una operación de doce países; su núcleo sigue libre. Exposición regional mínima: 1,7 % de víctimas latinoamericanas y ninguna chilena.",
    "a": "oficial",
    "af": "Aviso conjunto del FBI, CISA y socios (nov. 2025): 244,17 M USD en ingresos a finales de septiembre de 2025, variante Akira_v2, y explotación de CVE-2024-40766 (SonicWall) con alcance a un entorno Nutanix."
   },
@@ -2762,7 +2762,7 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-071",
-   "d": "Cifrador en Rust que varios grupos despliegan. Guarda la direccion de su servidor de conversacion y el contenido de su blog de filtraciones en dos contratos de una cadena de bloques publica: no hay sitio que incautar. 116 entradas, dos chilenas, y la mayor proporcion latinoamericana de su lote.",
+   "d": "Cifrador en Rust que varios grupos despliegan. Guarda la dirección de su servidor de conversación y su blog de filtraciones en dos contratos de una cadena de bloques pública. 116 reclamaciones, ninguna chilena. En diciembre de 2026 cifró la Universidad Tecnológica Nacional argentina.",
    "a": "proveedor",
    "af": "Analisis de malware de un fabricante de sistema operativo del 10-08-2026 leido en original, que publica las dos direcciones de contrato y es verificable por cualquiera. Los recuentos y el reparto regional son medicion propia del 02-12-2026."
   },
@@ -2862,6 +2862,135 @@
    "d": "Familia de proxy residencial con 34 direcciones de mando y control repartidas en siete sistemas autónomos. El 16-12-2026 entra en el proveedor singapurense de SZJL con tres direcciones, una de ellas recién soltada por esa familia.",
    "a": "-",
    "af": "Medición propia del 16-12-2026. Comparte seis bloques /24 con LinkFog, que es el vínculo más fuerte entre dos familias del expediente, y es la primera familia en recibir una dirección que otra acababa de dejar de reconfirmar."
+  },
+  {
+   "id": "silentpayout",
+   "l": "Silent Payout",
+   "t": "crimen",
+   "p": "latam",
+   "r": "CTI-2026-076",
+   "d": "Operador sin identificar. 49 órdenes por 249 M CLP con un certificado robado; lectura de códigos SMS en Chile",
+   "a": "proveedor",
+   "af": "Hunt.io, fuente única, sobre tres directorios que el propio operador dejó abiertos"
+  },
+  {
+   "id": "proxiware",
+   "l": "Proxiware",
+   "t": "servicio",
+   "p": "-",
+   "r": "CTI-2026-076",
+   "d": "Proxy comercial rotatorio usado en las tres carpetas. Servicio de terceros",
+   "a": "-"
+  },
+  {
+   "id": "whitearmor",
+   "l": "WhiteArmor",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-077",
+   "d": "Extorsión desde octubre de 2026. Borró bases clínicas en Colombia; panel de afiliados y cifrador propio",
+   "a": "proveedor",
+   "af": "ZenoX y CloudSEK, por accesos distintos, coinciden en dos servidores"
+  },
+  {
+   "id": "pxscan",
+   "l": "pxscan.sys · CVE-2025-60349",
+   "t": "cve",
+   "p": "-",
+   "r": "CTI-2026-077",
+   "d": "Controlador retirado de Prevx: termina procesos desde el núcleo. Lo usa contra Bitdefender",
+   "a": "-"
+  },
+  {
+   "id": "breezecomet",
+   "l": "Breeze Comet · UNC5669",
+   "t": "crimen",
+   "p": "latam",
+   "r": "CTI-2026-078",
+   "d": "Ordena transferencias desde dentro de instituciones brasileñas con sus certificados de pago",
+   "a": "proveedor",
+   "af": "Google y Mandiant, por respuesta a incidentes"
+  },
+  {
+   "id": "shadowaether064",
+   "l": "SHADOW-AETHER-064",
+   "t": "clúster",
+   "p": "latam",
+   "r": "CTI-2026-078",
+   "d": "Clúster de Trend Micro, en portugués. Google declara solapamiento, no identidad",
+   "a": "proveedor"
+  },
+  {
+   "id": "clcri1163",
+   "l": "CL-CRI-1163",
+   "t": "clúster",
+   "p": "latam",
+   "r": "CTI-2026-078",
+   "d": "Clúster de Unit 42. Comparte SockTz y un servidor con SHADOW-AETHER-064",
+   "a": "proveedor"
+  },
+  {
+   "id": "cobaltspin",
+   "l": "COBALTSPIN",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-078",
+   "d": "Túnel inverso en Rust sobre WebSocket hacia la red financiera",
+   "a": "-"
+  },
+  {
+   "id": "realbreeze",
+   "l": "REALBREEZE",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-078",
+   "d": "Fuerza bruta contra el directorio",
+   "a": "-"
+  },
+  {
+   "id": "lightpaint",
+   "l": "LIGHTPAINT",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-078",
+   "d": "Puerta trasera Java que instala SoftEther",
+   "a": "-"
+  },
+  {
+   "id": "mildfrost",
+   "l": "MILDFROST",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-078",
+   "d": "Puerta trasera Java con órdenes por DNS",
+   "a": "-"
+  },
+  {
+   "id": "kickplate",
+   "l": "KICKPLATE",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-078",
+   "d": "Puerta trasera Nim que imita la actualización de Windows",
+   "a": "-"
+  },
+  {
+   "id": "boatbeam",
+   "l": "BOATBEAM",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-078",
+   "d": "Puerta trasera Go: falso servidor web en el puerto 443",
+   "a": "-"
+  },
+  {
+   "id": "socktz",
+   "l": "SockTz",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-078",
+   "d": "Túnel inverso en Go; nueve versiones en dos horas",
+   "a": "-"
   }
  ],
  "aristas": [
@@ -4958,6 +5087,90 @@
    "hotota",
    "solapa",
    "propio"
+  ],
+  [
+   "silentpayout",
+   "proxiware",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "whitearmor",
+   "pxscan",
+   "abusa",
+   "proveedor"
+  ],
+  [
+   "breezecomet",
+   "shadowaether064",
+   "solapa",
+   "proveedor"
+  ],
+  [
+   "shadowaether064",
+   "clcri1163",
+   "solapa",
+   "proveedor"
+  ],
+  [
+   "shadowaether064",
+   "chisel",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "lightpaint",
+   "softether",
+   "despliega",
+   "proveedor"
+  ],
+  [
+   "shadowaether064",
+   "socktz",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "clcri1163",
+   "socktz",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "breezecomet",
+   "cobaltspin",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "breezecomet",
+   "realbreeze",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "breezecomet",
+   "lightpaint",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "breezecomet",
+   "mildfrost",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "breezecomet",
+   "kickplate",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "breezecomet",
+   "boatbeam",
+   "usa",
+   "proveedor"
   ]
  ],
  "_evidencia": {

@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-046"
-version: "1.2"
+version: "1.3"
 tipo: "Perfil de operación de extorsión"
 foco_regional: "Global · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -10,14 +10,14 @@ actor: "Akira · Akira_v2 · Megazord · (linaje discutido) Conti"
 fecha: "2026-11-19"
 caduca: "2027-02-19"
 autor: "Célula CTI"
-distribucion: "Actualizado el 2026-12-01 con la medición que resuelve la disyuntiva que §O-3.1 dejó abierta: el campo de fecha de ataque del rastreador es un valor derivado y no una declaración del adversario, de modo que la coincidencia de las dos bases de conteo NO es un control de fiabilidad (§O-3.2, `KJ-9`, y modificación de `KJ-1`). Elaborado con fuentes abiertas y con medición propia sobre la interfaz pública de consulta de un rastreador de sitios de filtración. No contiene telemetría de la organización emisora ni datos de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades de §3. Se mantiene PAP:AMBER: las herramientas del Anexo A.3 son legítimas y de uso administrativo normal, y no deben cargarse en bloqueo."
+distribucion: "Actualizado el 2026-12-23 con la operación policial del 09-12-2026 contra su infraestructura, que modifica `KJ-1`, `KJ-2` y `KJ-8` (`KJ-10`, §E-2.1). Actualizado antes el 2026-12-01 con la medición que resuelve la disyuntiva que §O-3.1 dejó abierta: el campo de fecha de ataque del rastreador es un valor derivado y no una declaración del adversario, de modo que la coincidencia de las dos bases de conteo NO es un control de fiabilidad (§O-3.2, `KJ-9`, y modificación de `KJ-1`). Elaborado con fuentes abiertas y con medición propia sobre la interfaz pública de consulta de un rastreador de sitios de filtración. No contiene telemetría de la organización emisora ni datos de terceros. Difusión libre, conservando la atribución de las fuentes y las salvedades de §3. Se mantiene PAP:AMBER: las herramientas del Anexo A.3 son legítimas y de uso administrativo normal, y no deben cargarse en bloqueo."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-046
 
 ## Akira recauda 245 millones de dólares y lleva cinco meses cayendo, y su exposición regional es la menor de todo este lote
 
-### De ~50 víctimas al mes entre enero y junio de 2026 a ~29 entre julio y octubre: una caída del 43 % que el dinero acumulado no refleja
+### Doce países le retiraron más de 300 servidores y dominios el 9 de diciembre de 2026; su núcleo sigue libre, y las cifras oficiales dicen que ingresaba más mientras publicaba menos
 
 ---
 
@@ -28,7 +28,7 @@ distribucion: "Actualizado el 2026-12-01 con la medición que resuelve la disyun
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-046` |
-| Versión | 1.0 — 2026-11-19 |
+| Versión | 1.3 — 2026-12-23 |
 | Clasificación | `TLP:CLEAR` · `PAP:AMBER` |
 | Objeto | **Akira**, cuarta operación del año por volumen acumulado y **décima en la ventana de siete días** que motiva este lote. El contraste entre esas dos posiciones es el informe |
 | Foco regional | **La exposición regional más baja de los ocho actores de este lote: 7 víctimas latinoamericanas de 420, el 1,7 %, y ninguna chilena** |
@@ -64,9 +64,9 @@ distribucion: "Actualizado el 2026-12-01 con la medición que resuelve la disyun
 
 <!-- cti:kj -->
 
-**KJ-1.** **Akira está en declive medido y sostenido, y ésa es la noticia que su cifra acumulada esconde.** Un proveedor sitúa su media mensual de reclamaciones en **unas 50 entre enero y junio de 2026 y unas 29 entre julio y octubre: una caída del 43 %**. Nuestra medición propia es consistente y la extiende hasta la fecha de emisión: **420 víctimas reclamadas en 2026, de las cuales sólo 42 en los últimos treinta días y 8 en los últimos siete**. Es decir, el 10 % de su año en el último mes. **Y las dos formas de contar una ventana de siete días que §O-3.1 trató como independientes —por fecha de publicación y por el campo de fecha de ataque— dan para Akira el mismo número, 8.** *Lo que la versión 1.2 corrige es la lectura de ese hecho:* la coincidencia **no corrobora** la curva, porque las dos cuentas no son independientes —el campo de fecha de ataque coincide con el de observación en el 66 % de los registros de Akira y en el 66,3 % de los 9.778 del año— (§O-3.2, `KJ-9`). El declive sigue sostenido, pero **por las dos mediciones de método distinto —la del proveedor y la nuestra—, no por la concordancia entre las dos bases**. Valoramos **muy probable** *(80–95 %)* que el declive sea real y no un artefacto de la ventana, porque **dos mediciones independientes con métodos distintos coinciden en la dirección y en el orden de magnitud**. **Confianza: alta.** *La lectura que importa:* Akira es **cuarta del año por volumen y décima en la semana**, y un programa que la priorice por su cifra acumulada estará defendiéndose del Akira de marzo.
+**KJ-1.** **Akira está en declive medido y sostenido, y ésa es la noticia que su cifra acumulada esconde.** Un proveedor sitúa su media mensual de reclamaciones en **unas 50 entre enero y junio de 2026 y unas 29 entre julio y octubre: una caída del 43 %**. Nuestra medición propia es consistente y la extiende hasta la fecha de emisión: **420 víctimas reclamadas en 2026, de las cuales sólo 42 en los últimos treinta días y 8 en los últimos siete**. Es decir, el 10 % de su año en el último mes. **Y las dos formas de contar una ventana de siete días que §O-3.1 trató como independientes —por fecha de publicación y por el campo de fecha de ataque— dan para Akira el mismo número, 8.** *Lo que la versión 1.2 corrige es la lectura de ese hecho:* la coincidencia **no corrobora** la curva, porque las dos cuentas no son independientes —el campo de fecha de ataque coincide con el de observación en el 66 % de los registros de Akira y en el 66,3 % de los 9.778 del año— (§O-3.2, `KJ-9`). El declive sigue sostenido, pero **por las dos mediciones de método distinto —la del proveedor y la nuestra—, no por la concordancia entre las dos bases**. Valoramos **muy probable** *(80–95 %)* que el declive sea real y no un artefacto de la ventana, porque **dos mediciones independientes con métodos distintos coinciden en la dirección y en el orden de magnitud**. **Confianza: alta.** *La lectura que importa:* Akira es **cuarta del año por volumen y décima en la semana**, y un programa que la priorice por su cifra acumulada estará defendiéndose del Akira de marzo. **Modificado en la versión 1.3:** lo que cae son las **publicaciones**. Las cifras oficiales de diciembre de 2026 apuntan a que los ingresos subieron en el mismo periodo (§E-2.1), de modo que este juicio **no debe leerse como que atacara menos**.
 
-**KJ-2.** **El declive es de actividad, no de capacidad: conserva 244 millones de dólares en ingresos declarados y el inventario de herramientas más amplio de los ocho actores del lote.** El aviso conjunto de noviembre de 2025 le atribuía **244,17 millones de dólares en ingresos por extorsión a finales de septiembre de 2025**, y fuentes de proveedor de 2026 hablan de **más de 1.400 víctimas desde 2023 y unos 245 millones**. Su inventario de herramientas, tal como lo documenta el rastreador, es **el más amplio de los ocho actores de este lote: 48 técnicas repartidas en 13 tácticas**, con **seis productos de administración remota**, diez herramientas de descubrimiento y siete de evasión. Valoramos **casi con certeza** *(≥99 %)* que conserva la capacidad de operar al ritmo de principios de año si decide hacerlo. **Confianza: alta para el inventario, que es dato publicado; moderada para la inferencia de capacidad latente.**
+**KJ-2.** **El declive es de actividad, no de capacidad: conserva 244 millones de dólares en ingresos declarados y el inventario de herramientas más amplio de los ocho actores del lote.** El aviso conjunto de noviembre de 2025 le atribuía **244,17 millones de dólares en ingresos por extorsión a finales de septiembre de 2025**, y fuentes de proveedor de 2026 hablan de **más de 1.400 víctimas desde 2023 y unos 245 millones**. Su inventario de herramientas, tal como lo documenta el rastreador, es **el más amplio de los ocho actores de este lote: 48 técnicas repartidas en 13 tácticas**, con **seis productos de administración remota**, diez herramientas de descubrimiento y siete de evasión. **Modificado en la versión 1.3:** la v1.0 daba casi por cierto que podía volver al ritmo de principios de año. Tras perder más de 300 servidores y dominios el 09-12-2026, valoramos **probable** *(55–80 %)* que conserve personal, herramientas y dinero para reconstruirse, con esta marca o con otra. **Confianza: alta para el inventario, que es dato publicado; moderada para la capacidad de reconstrucción.**
 
 **KJ-3.** **Y el hallazgo regional es un negativo, que conviene enunciar con precisión porque es útil: Akira apenas toca esta región, y en 2026 no tiene ninguna víctima chilena.** De 420 registros, **7 son latinoamericanos —el 1,7 %—**: tres mexicanos, tres brasileños y uno argentino. **Ninguno chileno.** Para contraste dentro del mismo conjunto de datos y la misma metodología: Qilin acumula **122 víctimas latinoamericanas (10,0 %)** y TheGentlemen **129 (12,6 %)**. Valoramos **probable** *(55–80 %)* que la baja exposición regional sea una propiedad estable de esta operación y no un hueco del rastreador, porque **el mismo rastreador sí detecta victimología regional abundante en otros actores**. **Confianza: moderada** — es una ausencia, y una ausencia medida con una sola fuente. *Consecuencia:* para una organización de la región, **Akira es el menos probable de los ocho**, y eso es información presupuestaria.
 
@@ -78,13 +78,17 @@ distribucion: "Actualizado el 2026-12-01 con la medición que resuelve la disyun
 
 **KJ-7.** **Hay una variante posterior y declarada, `Akira_v2`, y el aviso la añadió sin reclasificar la operación.** Valoramos **probable** *(55–80 %)* que esto indique evolución continua del cifrador bajo la misma marca, frente a la alternativa de un cambio de operador. **Confianza: moderada.** *Y conviene anotar la precaución del propio aviso:* **el vínculo con el linaje de Conti se trata como valoración analítica y no como hecho confirmado**, y este informe lo mantiene así (`O-5`).
 
-**KJ-8.** **Sus afiliados trabajan también para otras marcas, lo que hace de «Akira» una etiqueta de herramienta y no de equipo.** Fuentes de proveedor describen afiliados de Akira operando además con otras operaciones de extorsión. Valoramos **probable** *(55–80 %)* el solapamiento de personal. **Confianza: moderada** — es afirmación de proveedor sin base técnica publicada. *Consecuencia defensiva, que es la de toda esta cartera:* **las TTP observadas en un incidente de Akira son transferibles a incidentes de otras marcas**, y por tanto la detección construida contra este actor rinde más allá de él.
+**KJ-8.** **Sus afiliados trabajan también para otras marcas, lo que hace de «Akira» una etiqueta de herramienta y no de equipo.** Fuentes de proveedor describen afiliados de Akira operando además con otras operaciones de extorsión. **Modificado en la versión 1.3:** Europol describe lo contrario, una organización **muy estructurada**, con miembros contratados, evaluados y con funciones asignadas, e ingresos en común. Las dos cosas pueden convivir —un núcleo estable y colaboradores externos—, pero la lectura de «etiqueta y no equipo» pierde apoyo: valoramos **posibilidad real** *(45–55 %)* el solapamiento de personal. **Confianza: baja**, porque la afirmación de proveedor carece de base técnica publicada y la oficial la contradice. *Consecuencia defensiva, que es la de toda esta cartera:* **las TTP observadas en un incidente de Akira son transferibles a incidentes de otras marcas**, y por tanto la detección construida contra este actor rinde más allá de él.
 
 **KJ-9.** **El campo «fecha de ataque» del rastreador es un valor derivado, no una declaración del adversario, y por tanto las dos bases de conteo de §O-3.1 nunca fueron independientes.** Lo medimos el 01-12-2026 sobre los **9.778 registros de 2026** de la interfaz pública: **ninguno carece del campo** —un dato que el adversario declarase tendría huecos—, **el 66,3 % lo tiene igual al día de observación**, y **27 registros sitúan el ataque *después* de haber sido observado**, lo que es imposible y prueba que el valor no se valida en origen. La ficha pública lo rotula **«Est. attack date»** —estimada—, la documentación de la interfaz no dice cómo se calcula, y dos clientes independientes de la misma fuente lo documentan como «fecha estimada de ataque **o de publicación**» y como «fecha de publicación en el sitio de filtración». Valoramos **casi con certeza** *(≥99 %)* que el campo sea un valor por omisión igual a la fecha de observación cuando no hay dato mejor. **Confianza: alta** — medición propia reproducible sobre el censo completo del año, con convergencia de una medición independiente de tercero que obtuvo el 65 % donde nosotros obtenemos el 66,3 %. *La consecuencia, y es la que reordena §O-3.1:* **una proporción alta de fechas coincidentes no describe la conducta de publicación del actor, describe que el campo no aporta información sobre ese actor** — de modo que la tabla de §O-3.1 hay que leerla al revés de como la leyó la versión 1.0: **el 0 % de `settra` es el dato más informativo del lote y el 100 % de `pixelleaks` el menos** (§O-3.2).
+
+**KJ-10.** **Akira perdió su infraestructura el 9 de diciembre de 2026, no a su gente, y siguió publicando víctimas durante cinco días.** Doce países coordinados por Eurojust y Europol incautaron o inutilizaron **más de 300 servidores y dominios**, copiaron más de 750 servidores y retuvieron más de tres millones de euros. **El único detenido es un proveedor de alojamiento**; el núcleo, que Europol sitúa probablemente en Rusia, sigue libre. Su sitio muestra desde entonces el rótulo de la operación, pero el rastreador registró **nueve reclamaciones entre el 10 y el 14 de diciembre, seis de ellas el último día, y ninguna después**. Valoramos **muy probable** *(80–95 %)* que la marca quede parada o muy reducida a corto plazo, y **probable** *(55–80 %)* que sus miembros reaparezcan con esta u otra marca en seis meses. **Confianza: alta para el golpe, moderada para el pronóstico.** *Base:* §E-2.1, comunicado de Eurojust por vía de prensa y medición propia del 23-12-2026. *Consecuencia:* **no retirar las detecciones de Akira**, y revisar los accesos remotos de cualquier incidente anterior, porque la retirada de servidores no devuelve las credenciales robadas.
 
 ---
 
 ## 2. Resumen ejecutivo
+
+**Akira fue golpeada el 9 de diciembre de 2026: más de 300 servidores y dominios retirados, un proveedor de alojamiento detenido y su sitio de filtración fuera de línea.** Nadie del núcleo está detenido, de modo que lo prudente es esperar una reconstrucción o un cambio de marca, no una desaparición. Lo que sigue describe la operación hasta ese golpe, con las cifras medidas el 19 de noviembre.
 
 Akira es la cuarta operación de extorsión del año por volumen acumulado y la décima de la última semana. **Esa diferencia de seis puestos es todo el informe.**
 
@@ -158,7 +162,7 @@ La operación Akira: su curva de actividad medida, su victimología global y reg
 | 1 | Akira está entre los actores de extorsión más activos | **CORROBORADO con matiz decisivo** | Cuarta del año, **décima de la semana** (`KJ-1`) |
 | 2 | Su actividad crece | **NO SOSTENIDO** | **Cae un 43 %** en media mensual, por dos mediciones independientes |
 | 3 | Es una amenaza relevante para la región | **NO SOSTENIDO** | **1,7 % de víctimas latinoamericanas y ninguna chilena** (`KJ-3`) |
-| 4 | Ha perdido capacidad | **NO SOSTENIDO** | 48 técnicas, 6 herramientas de administración remota, aviso conjunto (`KJ-2`) |
+| 4 | Ha perdido capacidad | **CORROBORADO en infraestructura, NO en personal** *(cambiado en la versión 1.3)* | Más de 300 servidores y dominios retirados; núcleo en libertad (`KJ-10`) |
 | 5 | Se detecta con firmas de malware | **NO SOSTENIDO** | La cadena es casi toda software legítimo (`KJ-4`) |
 | 6 | Alcanza entornos de virtualización | **CORROBORADO oficialmente** | `CVE-2024-40766` → entorno Nutanix, en el aviso conjunto (`KJ-6`) |
 | 7 | Es una derivación de Conti | **SIN RESOLVER** | El propio aviso lo trata como valoración analítica, no como hecho (`O-5`) |
@@ -229,6 +233,30 @@ Aplicando los criterios de su `Anexo D`:
 > parchear— **sigue abierta en cualquier organización que no haya parcheado**.
 > El declive es una ventana de respiro, no un cambio de postura defensiva.
 
+### E-2.1 El golpe del 9 de diciembre de 2026, y lo que sus cifras revelan *(añadido en la versión 1.3)*
+
+| Qué | Dato | Fuente |
+|---|---|---|
+| Alcance | Doce países; más de 300 servidores y dominios incautados o inutilizados; más de 750 servidores copiados | Eurojust, por vía de prensa |
+| Detenidos | **Uno**, en Rumanía: proveedor de alojamiento, no miembro del núcleo | Ídem |
+| Dinero retenido | Más de 3 millones de euros | Ídem |
+| Víctimas totales | Más de 12.000 según Europol; más de 1.830 según el FBI. **No miden lo mismo y no se deben promediar** | Prensa que cita a ambas |
+| Ingresos | Más de 355 millones de euros en total, de ellos más de 224 millones **desde septiembre de 2025** | Eurojust, por vía de prensa |
+| Sitio de filtración | Rótulo `DISRUPTION // OPERATION DYSTOPIA`; las dos direcciones conocidas, no disponibles | Medición propia, 23-12-2026 |
+| Publicaciones tras el golpe | 1 el día 10, 2 el 12 y 6 el 14; ninguna hasta el 23. Todas fuera de Latinoamérica o sin país | Medición propia, por fecha de observación |
+
+**Publicaba menos y cobraba más.** Si Eurojust acierta, cerca de dos tercios de todo lo ingresado
+desde 2023 entró en los últimos quince meses, justo el periodo en que sus publicaciones caían un
+43 %. Es lo que cabe esperar de `H-2` —más víctimas que pagan y por eso no se publican— y no de
+una operación en retirada. **La salvedad es seria:** el aviso conjunto de noviembre de 2025 ya le
+atribuía 244 millones de dólares hasta septiembre de ese año, y esa cifra no encaja con el reparto
+de Eurojust. Las series se construyeron con métodos distintos; la dirección es creíble, la
+proporción exacta no.
+
+**Las nueve reclamaciones posteriores no prueban que resistiera.** Se cuentan por la fecha en que
+el rastreador las vio, y pueden corresponder a intrusiones anteriores al día 9. Lo que sí
+muestran es que alguien conservó durante cinco días la capacidad de publicar.
+
 ## E-3. Exposición regional: el negativo más claro de este lote
 
 | Actor del lote | Víctimas 2026 | Latinoamericanas | % | Chilenas |
@@ -258,7 +286,8 @@ La segunda, y es la que conviene llevarse: **los dos actores que esta cartera ya
 | **3** | **Parchear el borde de red con prioridad sobre el parcheo interno** | Operaciones | Medio | `KJ-6`: de SonicWall a un hipervisor Nutanix, oficialmente documentado |
 | **4** | **No priorizar Akira por su cifra acumulada** | CTI | Cero | Cuarta del año, décima de la semana, 1,7 % regional |
 | **5** | **Tratar las TTP de este expediente como transferibles a otras marcas** | SOC | Cero | `KJ-8`: afiliados compartidos |
-| **6** | **Vigilar una reaceleración**, no una desaparición | CTI | Bajo | El declive es de actividad; la capacidad está intacta (`E-2`) |
+| **6** | **Vigilar un regreso o una marca sucesora, y no dar a Akira por desaparecida** | CTI | Bajo | Perdió infraestructura, no personal (`KJ-10`, `H-6`) |
+| **7** | **Mantener activas las detecciones de este expediente y rotar credenciales de acceso remoto expuestas en incidentes previos** | SOC · Identidad | Bajo | La incautación de servidores no invalida lo que ya se robó (`KJ-10`) |
 
 ---
 
@@ -481,11 +510,11 @@ Lo que hay: fuentes de proveedor que relacionan a Akira con el linaje de Conti, 
 | Hipótesis | Argumento y estado | Etiqueta |
 |---|---|---|
 | **H-1 — El declive es real** | **Retenida como principal.** Dos mediciones independientes, métodos distintos, misma dirección y magnitud | `Muy probable · 80–95 %` |
-| **H-2 — El declive refleja más pagos, no menos ataques** | **Retenida y no refutable con estos datos.** Un sitio de filtración publica a quien **no** paga: una caída es compatible con una tasa de pago mayor. **Es la hipótesis más incómoda de este informe y no se puede descartar** | `Posibilidad real · 40–60 %` |
+| **H-2 — El declive refleja más pagos, no menos ataques** | **Retenida y no refutable con estos datos.** Un sitio de filtración publica a quien **no** paga: una caída es compatible con una tasa de pago mayor. **Reforzada en la versión 1.3:** las cifras oficiales sitúan la mayor parte de los ingresos en el periodo de la caída (§E-2.1) | `Probable · 55–80 %` |
 | **H-3 — La baja exposición regional es un hueco del rastreador** | **Rebajada.** El mismo rastreador detecta 122 víctimas regionales de Qilin y 129 de TheGentlemen, de modo que su cobertura regional existe | `Poco probable · 20–45 %` |
 | **H-4 — El 26 % sin país está sesgado hacia la región** | **Retenida como limitación.** Si los 109 registros sin país fueran desproporcionadamente latinoamericanos, `KJ-3` se debilitaría. No hay forma de comprobarlo con estos datos | `Poco probable · 20–45 %` |
-| **H-5 — «Akira» es un equipo estable** | **Poco probable.** Afiliados compartidos con otras marcas (`KJ-8`) | `Poco probable · 20–45 %` |
-| **H-6 — Hay un sucesor ya operando bajo otro nombre** | **Sin evidencia, y se consigna porque es el patrón de la cartera.** `CTI-2026-040` y `042` documentan cuatro casos en que la marca se apaga y la capacidad sigue. **Aquí no hay ningún indicio**, pero es lo que habría que buscar | `Aprox. igual de probable · 40–60 %` |
+| **H-5 — «Akira» es un equipo estable** | **Elevada en la versión 1.3.** Europol describe miembros contratados, con funciones e ingresos en común; en contra, los colaboradores compartidos que afirma un proveedor (`KJ-8`) | `Posibilidad real · 45–55 %` |
+| **H-6 — Hay un sucesor ya operando bajo otro nombre** | **Sin evidencia, y se consigna porque es el patrón de la cartera.** `CTI-2026-040` y `042` documentan cuatro casos en que la marca se apaga y la capacidad sigue. **Aquí no hay ningún indicio**, pero tras el golpe del 09-12-2026 es lo primero que hay que buscar (`KJ-10`) | `Aprox. igual de probable · 40–60 %` |
 
 **Pre-mortem — si este informe se equivoca, será porque:**
 
@@ -530,9 +559,9 @@ Lo que hay: fuentes de proveedor que relacionan a Akira con el linaje de Conti, 
 | Descubrimiento | T1135 | Network Share Discovery | ShareFinder · SharpShares |
 | Credenciales | T1003.001 | OS Credential Dumping: LSASS Memory | Mimikatz |
 | Credenciales | T1555 | Credentials from Password Stores | LaZagne · DonPAPI |
-| Evasión | **T1562.001** | **Impair Defenses: Disable or Modify Tools** | PowerTool |
+| Evasión | **T1685** | **Disable or Modify Tools** | PowerTool |
 | Evasión | **T1068** | **Exploitation for Privilege Escalation (BYOVD)** | Controladores de ThrottleStop y Zemana · `churchill_driver.sys` / `fidget.sys` |
-| Evasión | **T1574.002** | **Hijack Execution Flow: DLL Side-Loading** | `icardagt.exe`+`version.dll` · `mfpmp.exe`+`rtworkq.dll` · `consent.exe`+`msimg32.dll`/`wmsgapi.dll` |
+| Evasión | **T1574.001** | **Hijack Execution Flow: DLL** | `icardagt.exe`+`version.dll` · `mfpmp.exe`+`rtworkq.dll` · `consent.exe`+`msimg32.dll`/`wmsgapi.dll` |
 | Movimiento lateral | T1021.001 | Remote Services: RDP | — |
 | Movimiento lateral | T1021.002 | SMB/Windows Admin Shares | Impacket · CrackMapExec · NetExec |
 | Mando y control | T1572 | Protocol Tunneling | **Cloudflared · Ngrok · OpenSSH** |
@@ -647,11 +676,11 @@ si linea_de_ordenes contiene "vssadmin" y contiene "delete shadows":
 | **G-2** | **No tenemos ningún indicador de red ni de fichero** | El informe no aporta nada ingerible salvo patrones | **Leer el anexo técnico del aviso conjunto en original**, que no se consultó | **1** |
 | **G-3** | **El inventario de capacidades es de un rastreador y no está verificado** | Afirmaciones como los tres controladores son de tercero | Muestras; o análisis de proveedor leído en original | 2 |
 | **G-4** | **No sabemos si el declive es menos ataques o más pagos** | Es `H-2` y cambia el pronóstico por completo | Datos de pagos en cadena de bloques; o telemetría de respuesta a incidentes | 2 |
-| **G-5** | **No localizamos aviso oficial posterior a noviembre de 2025** | Todo 2026 es de proveedor, con cifras discrepantes | Vigilar publicaciones oficiales | 2 |
+| **G-5** **(CERRADA en 1.3)** | **Ya hay fuente oficial de 2026**: el comunicado de Eurojust y Europol de diciembre | `KJ-10` | Queda por leer en original: Europol no sirve su página a lecturas programáticas | — |
 | **G-7** | **No sabemos sobre qué fecha cuenta el ranking del sitio su ventana de siete días** | Es el punto de partida del requisito de toda la serie, y las dos bases defendibles divergen hasta ×8,3 (§O-3.1) | **Una pregunta al operador del rastreador**, o leer su documentación de la API. Barato y cierra la duda para los ocho informes | **1** |
 | **G-6** | **Sin telemetría propia** | Limitación estructural de la cartera | Retención de registros de flujo y de puesto | 2 |
 
-**Disparadores de reevaluación.** `I-1`: que la media mensual vuelva por encima de 40 —fin del declive—. `I-2`: aparición de la primera víctima chilena, que refutaría la parte más concreta de `KJ-3`. `I-3`: un aviso oficial nuevo. `I-4`: una variante `Akira_v3` o un cifrador con esquema distinto, que indicaría cambio de desarrollador. `I-5`: aparición de un sucesor con inventario de herramientas solapado (`H-6`). `I-6`: que el rastreador reduzca su proporción de registros sin país y la cifra regional cambie.
+**Disparadores de reevaluación.** `I-1`: que la media mensual vuelva por encima de 40 —fin del declive—. `I-2`: aparición de la primera víctima chilena, que refutaría la parte más concreta de `KJ-3`. `I-3`: un aviso oficial nuevo —**cumplido en diciembre de 2026, motivó la versión 1.3**—. `I-7`: cualquier reclamación nueva posterior al 14-12-2026, que indicaría reconstrucción. `I-4`: una variante `Akira_v3` o un cifrador con esquema distinto, que indicaría cambio de desarrollador. `I-5`: aparición de un sucesor con inventario de herramientas solapado (`H-6`). `I-6`: que el rastreador reduzca su proporción de registros sin país y la cifra regional cambie.
 
 ---
 
@@ -721,6 +750,7 @@ si linea_de_ordenes contiene "vssadmin" y contiene "delete shadows":
 |---|---|---|---|---|---|
 | **`B-1` — Medición propia** sobre la interfaz pública de un rastreador de sitios de filtración: 420 registros de 2026, contadores por ventana, países, sectores | OSINT técnico · **medición propia** | **B** | **2** | **Medición propia** | Base de `KJ-1` y `KJ-3`. Sesgos: fuente única; **26 % sin país**; son reclamaciones y no brechas; y el recuento incluye lo que el adversario decide publicar |
 | **`B-2` — Aviso conjunto del FBI, CISA y socios** (actualización de noviembre de 2025) | GOVINT · **oficial** | **A** | **1** | **Oficial** | **La fuente de más autoridad del informe.** De aquí salen los 244,17 M$ a finales de septiembre de 2025, la variante `Akira_v2`, y `CVE-2024-40766` con alcance a un entorno Nutanix. **Trata el linaje de Conti como valoración analítica, y este informe respeta ese grado.** No leímos su anexo técnico en original: es `G-2` |
+| **`B-6` — Comunicado de Eurojust y Europol sobre la Operación Dystopia** (diciembre de 2026) | GOVINT · **oficial, por vía de prensa** | **A** | **2** | **Oficial** | Base de `KJ-10`. Leído a través de EuropaWire y The Record, que lo citan extensamente; **el original de Europol no se pudo leer**. Son cifras de investigación, no hechos probados en juicio, y proceden de quien ejecutó la operación |
 | **`B-3` — Perfiles de proveedor** (Brandefense, CybelAngel, Adaptive Security, Halcyon por referencia) | OSINT comercial | **C** | **3** | Proveedor | Fuente del **declive del 43 %** —~50/mes ene–jun → ~29/mes jul–oct de 2026— y de las cifras de +1.400 víctimas y ~245 M$. **Las cifras discrepan entre ellos y con el aviso**, y están medidas en momentos y con métodos distintos: **no se deben sumar** |
 | **`B-4` — Inventario de capacidades del rastreador** | OSINT · compilación técnica | **C** | **3** | Proveedor | 48 técnicas en 13 tácticas y las veintiocho herramientas de `O-2`. **Nada de esto lo verificamos** (`G-3`), y es la base de `KJ-4` y `KJ-5` |
 | **`B-5` — Datos comparativos del mismo rastreador para los otros siete actores del lote** | OSINT técnico · medición propia | **B** | **2** | Medición propia | Lo que hace utilizable la tabla de `E-1` y `E-3`: **todas las filas, el mismo día, la misma metodología** |
@@ -815,6 +845,7 @@ Las tablas `cti:ioc` alimentan `ioc_index.csv`. **Cinco advertencias:**
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.3** | **2026-12-23** | **Akira perdió su infraestructura el 09-12-2026 y este informe no lo decía.** Se añaden `KJ-10` y §E-2.1. **Se modifican tres juicios:** `KJ-2` baja de casi con certeza a probable; `KJ-8` baja a posibilidad real, porque Europol describe un equipo estructurado; y `KJ-1` se precisa: caían las publicaciones, no necesariamente los ataques. `H-2` y `H-5` suben por las mismas cifras. `G-5` se cierra, `I-3` se cumple y se añade `I-7`. Medido el mismo día: nueve reclamaciones después del golpe y ninguna desde el 14-12-2026. **Las tablas de victimología siguen siendo las del 19-11-2026**, y `caduca` no se extiende | Célula CTI |
 | **1.2** | **2026-12-01** | **Se resuelve la disyuntiva que §O-3.1 dejó abierta, y el resultado invierte una lectura de la versión 1.0.** Medición propia sobre los **9.778 registros de 2026** del rastreador: el campo «fecha de ataque» **es un valor derivado y no una declaración del adversario** —cero registros sin el campo, el 66,3 % igual al día de observación, 27 registros con el ataque posterior a su propia observación, rótulo público «Est. attack date», y dos clientes independientes de la fuente que lo documentan como fecha de publicación—, con convergencia de una medición de tercero que obtiene el 65 % donde nosotros obtenemos el 66,3 %. Se añade `KJ-9` y la subsección **§O-3.2** con la medición, las cuatro pruebas y el reparto por grupo —seis grupos sin relación entre el 92 % y el 100 %, y `settra` en el 0,0 % sobre 122 registros—. **Se MODIFICAN tres afirmaciones de la versión 1.0, y conviene decir cuáles:** (a) `KJ-1` ya **no** sostiene que la coincidencia de las dos bases haga de la curva de Akira «la más fiable del lote», porque las dos bases no son independientes —el declive se sigue sosteniendo, pero por la concordancia de las dos mediciones de método distinto, que es la razón que `KJ-1` daba primero—; (b) la tercera conclusión de §O-3.1, que hacía de Akira «el control del lote», **se retira** con su razón; (c) la contramedida 1 del `Anexo D` pasa de «contar las dos bases» a contar las dos **sabiendo que no son independientes**. **No se extiende `caduca`:** sigue en 2027-02-19, porque esta versión corrige un método de medición y no revalida ningún juicio técnico sobre el actor | Célula CTI |
 | 1.1 | 2026-11-19 | **Corrección de una cifra y de un razonamiento, detectados al medir el segundo informe de la serie.** La cuenta de siete días de Akira pasa de 11 a **8**: las 11 salían de contar por fecha de publicación con un corte propio, y 8 es lo que dan **las dos bases de conteo**, que en este actor coinciden. Se añade §O-3.1 con el hallazgo que lo motivó: **un registro tiene dos fechas —publicación y ataque declarado— y para algunos actores del lote las dos cuentas divergen hasta ×8,3** (INC Ransom: 7 frente a 58, por una tanda de cincuenta entradas publicadas el 12 de noviembre). Se corrige en consecuencia la distorsión 1 del `Anexo D`, que afirmaba que una tanda infla el ranking **sin señalar que eso depende de qué fecha use el ranking**, algo que §O-3.1 declara **no determinable desde fuera** (`G-7`). Y se registra un eje nuevo: `settra` declara fecha de ataque distinta en el **100 %** de sus entradas, `pixelleaks` y `curious worm` en **ninguna** | Célula CTI |
 | 1.0 | 2026-11-19 | Emisión inicial, primera de la serie `046`–`053` construida sobre el top 10 de actividad de siete días de un rastreador público. Incluye: el **declive medido y corroborado por dos métodos** —43 % de caída en media mensual, y el 10 % del año en el último mes— (`KJ-1`, `O-3`); la **separación entre declive de actividad y pérdida de capacidad** (`KJ-2`, `E-2`); la **exposición regional como la más baja del lote: 1,7 % y cero víctimas chilenas**, con el contraste medido frente a Qilin (10,0 %) y TheGentlemen (12,6 %) sobre los mismos datos (`KJ-3`, `E-3`); la lectura del **inventario como cadena casi íntegramente legítima** y la consecuencia de que la detección sea un inventario y no una firma (`KJ-4`, `X-1`); los **artefactos nombrados de evasión** —tres controladores y tres pares de carga lateral— (`KJ-5`, `A.2`); la **vía oficialmente documentada de borde a hipervisor** (`KJ-6`); el tratamiento del **linaje como no resuelto**, siguiendo la cautela del propio aviso (`O-5`); la **posición relativa dentro del lote de ocho** que permite priorizar (`E-1`); y el método del `Anexo D` para leer un ranking de ventana corta | Célula CTI |
@@ -838,4 +869,4 @@ Las tablas `cti:ioc` alimentan `ioc_index.csv`. **Cinco advertencias:**
 7. **¿Es la red de gestión del hipervisor alcanzable desde la red de usuarios?** Es `H-8` y `KJ-6`.
 8. **Y la pregunta de método, que es la que más vale:** el `Anexo D` sostiene que un ranking de siete días mide publicaciones y no operaciones. **¿Alguien ha encontrado un caso en que la ventana corta acertara y el acumulado del año se equivocara?** Un contraejemplo así valdría más que este informe, porque el método se aplica a los siete que siguen.
 
-*Fin del informe `CTI-2026-046` v1.0.*
+*Fin del informe `CTI-2026-046` v1.3.*
