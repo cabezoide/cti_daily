@@ -565,8 +565,9 @@ aplicarEje();
    dispersa el cúmulo mucho más de lo que suponía la fórmula. Un planeta que no
    contiene a los suyos no significa nada.
 
-   Ahora el centro es el centroide de sus actores y el radio el percentil 80 de
-   sus distancias, con un margen. Así la burbuja sigue al cúmulo, lo contiene
+   Ahora el centro es el centroide de sus actores y el radio la distancia al MÁS
+   ALEJADO, con un margen que cubre el tamaño del propio nodo. Fue el percentil
+   80 hasta que, al crecer la cartera, 11 nodos quedaron fuera de su país. Así la burbuja sigue al cúmulo, lo contiene
    por construcción y encoge cuando el sector se compacta. Se suaviza con una
    interpolación para que no tiemble mientras la física se asienta. */
 function ajustarPlanetas(){
@@ -575,11 +576,9 @@ function ajustarPlanetas(){
     let cx = 0, cy = 0, cz = 0;
     for (const i of q.hijos){ cx += N[i].x; cy += N[i].y; cz += N[i].z; }
     cx /= q.hijos.length; cy /= q.hijos.length; cz /= q.hijos.length;
-    const ds = q.hijos
-      .map(i => Math.hypot(N[i].x - cx, N[i].y - cy, N[i].z - cz))
-      .sort((a, b) => a - b);
-    const p80 = ds[Math.min(ds.length - 1, Math.floor(ds.length * 0.8))];
-    const objetivo = Math.max(42, p80 + 26);
+    const lejos = Math.max(...q.hijos
+      .map(i => Math.hypot(N[i].x - cx, N[i].y - cy, N[i].z - cz)));
+    const objetivo = Math.max(42, lejos + 26);
     const k = 0.06;                        // suavizado: sigue sin dar saltos
     q.x += (cx - q.x) * k;
     q.y += (cy - q.y) * k;
@@ -797,7 +796,7 @@ function dibujar(){
     for (const q of orbe){
       if (filtroP.size && filtroP.has(q.p)) continue;
       const prof = Math.max(0.12, Math.min(1.2, q.pe));
-      const r = Math.max(6, q.rad * prof * (Math.min(W,H)/780) * vista.zoom);
+      const r = Math.max(6, q.rad * q.pe * q.esc);   // sin el tope de `prof`: misma escala que sus nodos
       const base = col(q.c);
       const g = cx2.createRadialGradient(q.px, q.py, r*0.15, q.px, q.py, r);
       /* hueco por dentro: el degradado es casi nulo en el centro y sólo coge
@@ -938,7 +937,7 @@ function dibujar(){
     for (const q of PLANETA.slice().sort((a,b) => b.cuenta - a.cuenta)){
       if (filtroP.size && filtroP.has(q.p)) continue;
       const prof = Math.max(0.12, Math.min(1.2, q.pe));
-      const r = Math.max(6, q.rad * prof * (Math.min(W,H)/780) * vista.zoom);
+      const r = Math.max(6, q.rad * q.pe * q.esc);   // sin el tope de `prof`: misma escala que sus nodos
       /* En la mirilla el zoom es 0,78 y el lienzo mide 340 px de alto: con la
          escala normal el rótulo caía al mínimo de 10 px y los nombres se
          amontonaban en el centro, ilegibles. Incrustado se fija un suelo más
