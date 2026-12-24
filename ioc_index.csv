@@ -246,10 +246,13 @@ CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,appid,*(cuarto identificador no publ
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,appid,0de14c77-b9b0-4137-9360-34878a929827,,Alta,,Revisión obligatoria en el tenant,,Aplicación multiinquilino ConnectWise - MS Graph
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,appid,24205314-2b89-4e07-a2a4-579e898a5640,,Alta,,Revisión obligatoria en el tenant,,Aplicación multiinquilino ConnectWise - MS Teams
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,appid,506e08f9-6e9a-4da4-942b-a099a03644ae,,Alta,,Revisión obligatoria en el tenant,,"Aplicación multiinquilino ConnectWise Cloud Backup — buscar por este identificador, no por nombre visible"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,190.47.106.10,,Baja,,Retrohunt y aviso al titular; NUNCA bloqueo,,"Direcciones de proveedores de acceso chilenos en la lista del aviso I-120526-PSA del FBI. Posibles equipos comprometidos: NUNCA bloqueo. Las otras 100 direcciones se consultan en el aviso, que pide verificarlas antes de actuar"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,45.71.45.246,,Baja,,Retrohunt y aviso al titular; NUNCA bloqueo,,"Direcciones de proveedores de acceso chilenos en la lista del aviso I-120526-PSA del FBI. Posibles equipos comprometidos: NUNCA bloqueo. Las otras 100 direcciones se consultan en el aviso, que pide verificarlas antes de actuar"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,ArtexProbe,,Alta,,Detección y caza,,Marcadores autoidentificativos creados por el framework por descuido
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,art18-,,Alta,,Detección y caza,,Marcadores autoidentificativos creados por el framework por descuido
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,artex-probe-*,,Alta,,Detección y caza,,Marcadores autoidentificativos creados por el framework por descuido
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,artx-,,Alta,,Detección y caza,,Marcadores autoidentificativos creados por el framework por descuido
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,pentest_20261031_,,Moderada,,Caza,,Prefijo de los ficheros que el operador dejó en la financiera sudamericana. La fecha cambiará en otra intrusión: buscar el patrón pentest_AAAAMMDD_
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,【ARTEX 平台管控·非目标防御】,,Alta,,Caza en instalaciones propias,,Marcador escrito en el registro de auditoría del framework en cada llamada de herramienta bloqueada por su capa de guarda. Solo aparece en el host del operador
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,domain,nginxmysql.com,,Alta,,Bloqueo,ioc_url.txt,Dominio C2 de BLOODALCHEMY
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,domain,sqlserver-sqlite.com,,Alta,,Bloqueo,ioc_url.txt,Dominio C2 de BLOODALCHEMY
@@ -274,9 +277,16 @@ CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,124.155.252.63,,Moderada,,Solo 
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,144.172.64.128,,Alta,,Bloqueo,ioc_ipv4.txt,Inicios de sesión y actividad de Microsoft Graph en entornos de cliente — campaña ConnectWise
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,144.172.64.60,,Alta,,Bloqueo,ioc_ipv4.txt,Inicios de sesión y actividad de Microsoft Graph en entornos de cliente — campaña ConnectWise
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,144.172.64.99,,Alta,,Bloqueo,ioc_ipv4.txt,"Origen de la pulverización entre tenants del 10 al 14-oct-2026 y, desde el 15-oct, del uso de credenciales de aplicación de ConnectWise. Coincide exactamente con la IP del aviso del proveedor"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,148.66.13.106,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Consola ARTEX en el puerto 8787 — servidor vinculado por Group-IB a CyberSuperMan
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,148.66.13.70,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Scope Sentry en el puerto 8082 y pasarela Sub2API en el 18080 — servidor vinculado por Group-IB a CyberSuperMan
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,148.66.59.46,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Consola ARTEX en el puerto 8787 — servidor vinculado por Group-IB a CyberSuperMan
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,154.201.79.246,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,154.36.161.241,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,"Consola «airsuperMAN» (19000), con una ruta /leak que recibe datos en base64"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,156.233.235.221,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Consola ARTEX en el puerto 8787 — servidor de CyberSuperMan
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,156.240.9.93,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Servidor de CyberSuperMan con la consola CyberStrikeAI y directorios abiertos — intrusión en la financiera sudamericana. Observado entre el 31-oct y el 3-nov-2026
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,167.88.172.97,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Infraestructura de pulverización y abuso de identidad contra proveedores de TI y software
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,178.16.54.129,,Baja,,Solo retrohunt,ioc_ipv4.txt,"Servidor ARTEX — campaña Storm-3358, visto por primera vez el 19-oct-2026. Discrepancia en origen: la consulta de Sentinel del proveedor indica 178.15.54.129. Verificar antes de bloquear"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,182.16.82.194,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Consola ARTEX en el puerto 8787 — servidor vinculado por Group-IB a CyberSuperMan
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,187.15.88.186,,Moderada,,Solo retrohunt,ioc_ipv4.txt,"Acceso a Microsoft Graph vía aplicaciones comprometidas — IP de VPN transitoria, relevante solo para el 15 y 16-oct-2026"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,187.15.89.186,,Moderada,,Solo retrohunt,ioc_ipv4.txt,"Acceso a Microsoft Graph vía aplicaciones comprometidas — IP de VPN transitoria, 15–16-oct-2026"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,187.15.90.217,,Moderada,,Solo retrohunt,ioc_ipv4.txt,"Acceso a Microsoft Graph vía aplicaciones comprometidas — IP de VPN transitoria, 15–16-oct-2026"
@@ -287,6 +297,7 @@ CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,199.19.95.68,,Alta,,Bloqueo,ioc
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,203.160.133.172,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,205.214.59.31,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,209.209.85.38,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.132.132.30,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Consolas «airsuperMAN» (19000) y «CyberSuperMan» (18080)
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.158.220.98,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.248.249.90,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,31.77.229.35,,Alta,,Bloqueo,ioc_ipv4.txt,"Servidor ARTEX — campaña Storm-3358, visto por primera vez el 28-oct-2026"

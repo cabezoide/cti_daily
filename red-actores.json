@@ -457,6 +457,26 @@
    "af": "Microsoft Threat Intelligence, 25-11-2026, lectura parcial: enumera seis actores que lo han integrado, cuatro mas de los que recogia la version 1.2 del informe."
   },
   {
+   "id": "cyberstrikeai",
+   "l": "CyberStrikeAI",
+   "t": "marco",
+   "p": "-",
+   "r": "CTI-2026-019",
+   "d": "Framework ofensivo agéntico. En él corrió el agente que recorrió una financiera sudamericana durante 54 horas",
+   "a": "proveedor",
+   "af": "Group-IB, 10-12-2026, fuente única leída en parte"
+  },
+  {
+   "id": "cybersuperman",
+   "l": "CyberSuperMan",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-019",
+   "d": "Operador con motivación financiera. Entró en una financiera sudamericana y siguió con credenciales de máquina",
+   "a": "proveedor",
+   "af": "Group-IB, 10-12-2026, sobre los registros del propio agente"
+  },
+  {
    "id": "softether",
    "l": "SoftEther",
    "t": "publica",
@@ -5067,6 +5087,24 @@
   [
    "salttyphoon",
    "artex",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "cybersuperman",
+   "artex",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "cybersuperman",
+   "cyberstrikeai",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "cybersuperman",
+   "chisel",
    "usa",
    "proveedor"
   ],
