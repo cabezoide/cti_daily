@@ -665,6 +665,38 @@ TIPOS_PROHIBIDOS = {"modelo"}
 # suministrador, y el tipo tapaba lo que eran.
 FUENTES_PROPIAS = {"ctifyi", "ctiwatch", "botnetcl", "zenlayerc2"}
 
+# **Quinta corrección del usuario** (24-12-2026): había 14 nodos que no eran ni
+# grupo ni herramienta. El rótulo era un nombre correcto; lo que nombraba no era
+# un objeto del adversario sino una técnica, un formato, un componente de la
+# víctima o una categoría. Un producto con nombre —ArcGIS, ClickFix— sí se queda.
+RE_NO_OBJETO = re.compile(
+    "|".join([
+        # técnica: va en la tabla de ATT&CK del informe
+        r"^(?:Elusi[oó]n|Evasi[oó]n|Redirecci[oó]n|Secuestro|Suplantaci[oó]n|"
+        r"Inyecci[oó]n|Abuso|Explotaci[oó]n|Escalada|Exfiltraci[oó]n|"
+        r"Persistencia|Robo|Movimiento lateral)\b",
+        r"\bcomo\s+(?:adjunto|empaquetador|vector|se[nñ]uelo)\b",
+        # formato de fichero
+        r"^(?:Fichero|Archivo|Formato|Documento)\b",
+        # componente de la víctima o de su entorno
+        r"^(?:Directiva|Pol[ií]tica) de\b", r"^Portal cautivo\b", r"^Punto de\b",
+        r"\bdel (?:dispositivo|equipo|sistema|cliente)$",
+        # categoría
+        r"^(?:Plataformas|Servicios|Granjas|Redes|Familias|Ecosistema)\s+(?:\w+\s+)?de\b",
+    ]), re.I)
+
+# Los que ya se retiraron, por si vuelven con otro rótulo.
+NODOS_RETIRADOS = {
+    "gpo", "desktopfile", "veriexec", "tacacs", "guestshell", "captiveportal",
+    "svgadjunto", "genai", "granjasportatiles", "despliegue", "metadatosnube",
+    "winrarexfil", "sauronransom", "ecosistemabots"}
+
+# Comentario metido en el nombre: «Cereal2 — la familia que enmudeció»,
+# «Sauron (¿grupo?)», «Constructor (NO es el grupo)», «INC Ransom (y Lynx)»,
+# «BADBOX 3.0 (HUMAN Security, 18-11-2026)». Va en la descripción.
+RE_ROTULO_COMENTARIO = re.compile(
+    r"\s—\s|[¿?]|\(\s*NO\b|\(y\s|\b\d{2}-\d{2}-\d{4}\b")
+
 
 def g6_grafo():
     """El grafo sólo admite objetos del adversario."""
@@ -758,6 +790,37 @@ def g6_grafo():
                              "consultamos nosotros**, no una herramienta del "
                              "adversario. Las fuentes van en el Anexo B de "
                              "cada informe." % (ident, rot[:46]), ident)
+
+        # ── G6.7 · nombra algo que no es un grupo ni una herramienta
+        if ident in NODOS_RETIRADOS or RE_NO_OBJETO.search(rot):
+            ap("G6.7", True, "el nodo `%s` («%s») es una **técnica, un formato, "
+                             "un componente de la víctima o una categoría**, no "
+                             "un grupo ni una herramienta. Va en la tabla de "
+                             "ATT&CK o en el `Anexo D` del informe."
+               % (ident, rot[:46]), ident)
+
+        # ── G6.8 · comentario dentro del nombre
+        if RE_ROTULO_COMENTARIO.search(rot):
+            ap("G6.8", True, "el nodo `%s` lleva un comentario en el nombre "
+                             "(«%s»). El rótulo es sólo el nombre; la "
+                             "aclaración va en `d`." % (ident, rot[:60]), ident)
+
+        # ── G6.9 · `p` es el ORIGEN, no dónde están las víctimas
+        #
+        #    Siete de los 16 nodos de Latinoamérica estaban ahí por atacar la
+        #    región o por usarlos alguien de ella. En esta cartera ese es el
+        #    desliz natural, así que `latam` exige decir en `po` de dónde sale
+        #    el ORIGEN. La máquina comprueba que se diga, no que sea cierto.
+        pais = n.get("p") or "-"
+        if pais != "-" and (n.get("a") or "-") == "-":
+            ap("G6.9", True, "el nodo `%s` declara país `%s` y a la vez `a: -`, "
+                             "«sin origen atribuible». O hay quien lo atribuya, "
+                             "o `p` es `-`." % (ident, pais), ident)
+        if pais in ("latam", "chile") and not (n.get("po") or "").strip():
+            ap("G6.9", True, "el nodo `%s` está en `%s` sin decir en `po` en qué "
+                             "se apoya ese **origen**. Que ataque a la región no "
+                             "lo hace de la región: sin base, `p` es `-`."
+               % (ident, pais), ident)
 
     # ── G6.5 · integridad: sin aislados ni extremos inexistentes
     import collections as _c

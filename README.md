@@ -102,7 +102,7 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 | Caducados (exigen revisión) | 1 — `CTI-2026-056` |
 | Por caducar en 14 días | 1 — `CTI-2026-064` |
 | Informe más reciente | 2026-12-23 |
-| Nodos del mapa de relaciones | 321, con 366 relaciones — [`red-actores-3d.html`](red-actores-3d.html) |
+| Nodos del mapa de relaciones | 307, con 339 relaciones — [`red-actores-3d.html`](red-actores-3d.html) |
 
 <!-- FIN AUTO-ÍNDICE -->
 

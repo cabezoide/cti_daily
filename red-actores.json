@@ -5,11 +5,12 @@
   "id": "identificador interno",
   "l": "etiqueta visible",
   "t": "tipo",
-  "p": "alineación o país",
+  "p": "país o alineación de ORIGEN; nunca el de las víctimas. Sin base, «-»",
   "r": "informe de origen",
   "d": "descripción de la ficha",
-  "a": "grado de atribución de origen: oficial (un Estado o un tribunal la ha hecho pública) | proveedor (valoración de proveedor) | - (sin origen atribuible)",
-  "af": "en qué se apoya ese grado, cuando conviene decirlo"
+  "a": "grado de atribución de origen: oficial (un Estado o un tribunal la ha hecho pública) | proveedor (valoración de proveedor) | propio (medición propia) | - (sin origen atribuible)",
+  "af": "en qué se apoya ese grado, cuando conviene decirlo",
+  "po": "en qué se apoya el origen. Obligatorio si p es latam o chile"
  },
  "_campos_arista": "[origen, destino, relación, grado de evidencia]",
  "nodos": [
@@ -317,7 +318,8 @@
    "p": "latam",
    "r": "CTI-2026-020",
    "d": "TAG-144 · AguilaCiega · APT-Q-98. Espionaje y banca en Colombia",
-   "a": "proveedor"
+   "a": "proveedor",
+   "po": "Actor hispanohablante (CTI-2026-020)"
   },
   {
    "id": "redakodon",
@@ -326,7 +328,8 @@
    "p": "latam",
    "r": "CTI-2026-022",
    "d": "Perfil en disputa: solapa con Blind Eagle. La disputa de nombres como problema operativo",
-   "a": "proveedor"
+   "a": "proveedor",
+   "po": "Operador hispanohablante con conocimiento institucional colombiano (CTI-2026-022)"
   },
   {
    "id": "machete",
@@ -336,7 +339,8 @@
    "r": "CTI-2026-023",
    "d": "G0095. Roba cartografía y GIS militar andino. Silencio público desde 2020",
    "a": "proveedor",
-   "af": "Las fuentes no determinan el país; sólo indicios de la región andina"
+   "af": "Las fuentes no determinan el país; sólo indicios de la región andina",
+   "po": "Sólo indicios de la región andina; las fuentes no determinan el país (CTI-2026-023)"
   },
   {
    "id": "rhysida",
@@ -675,15 +679,6 @@
    "a": "proveedor"
   },
   {
-   "id": "gpo",
-   "l": "Directiva de grupo de AD",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-029",
-   "d": "El mecanismo de administración del parque, usado como vector de distribución masiva",
-   "a": "-"
-  },
-  {
    "id": "crimsonrat",
    "l": "Crimson RAT",
    "t": "herramienta",
@@ -754,15 +749,6 @@
    "r": "CTI-2026-026",
    "d": "Port directo de CrystalShell a Zig. C2 por Slack",
    "a": "proveedor"
-  },
-  {
-   "id": "desktopfile",
-   "l": "Fichero .desktop armado",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-026",
-   "d": "Estándar de escritorio Linux. Icon=application-pdf y X-GNOME-Autostart-enabled=true",
-   "a": "-"
   },
   {
    "id": "plugx",
@@ -909,15 +895,6 @@
    "a": "proveedor"
   },
   {
-   "id": "veriexec",
-   "l": "Elusión de Veriexec",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-028",
-   "d": "Escritura en /proc/<pid>/mem sobre un proceso autorizado. La firma verifica el fichero, no el proceso",
-   "a": "-"
-  },
-  {
    "id": "cmd1",
    "l": "cmd1 · cmd3 · new2 · sft",
    "t": "herramienta",
@@ -925,24 +902,6 @@
    "r": "CTI-2026-030",
    "d": "Clientes de transferencia en Go, con rutas de compilación filtradas",
    "a": "proveedor"
-  },
-  {
-   "id": "tacacs",
-   "l": "Redirección de TACACS+",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-030",
-   "d": "Las credenciales de administración de la red llegan al adversario por el camino previsto",
-   "a": "-"
-  },
-  {
-   "id": "guestshell",
-   "l": "Guest Shell del dispositivo",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-030",
-   "d": "Contenedor Linux integrado en el equipamiento Cisco",
-   "a": "-"
   },
   {
    "id": "sparrowdoor",
@@ -1041,25 +1000,27 @@
    "p": "latam",
    "r": "CTI-2026-021",
    "d": "Ecosistema de troyanos bancarios brasileños con foco Chile",
-   "a": "proveedor"
+   "a": "proveedor",
+   "po": "Código, nombres y mercado en portugués de Brasil (CTI-2026-021)"
   },
   {
    "id": "remcos",
    "l": "Remcos · AsyncRAT",
    "t": "herramienta",
-   "p": "latam",
+   "p": "-",
    "r": "CTI-2026-020",
    "d": "RAT de mercado usados por actores regionales",
-   "a": "proveedor"
+   "a": "-"
   },
   {
    "id": "shadowvector",
    "l": "Shadow Vector",
-   "t": "herramienta",
+   "t": "clúster",
    "p": "latam",
    "r": "CTI-2026-022",
    "d": "Campañas documentadas por Acronis",
-   "a": "proveedor"
+   "a": "proveedor",
+   "po": "Mismo ecosistema hispanohablante, hipótesis H1 de CTI-2026-022. Acronis no atribuye"
   },
   {
    "id": "cloudflare",
@@ -1113,15 +1074,6 @@
    "p": "-",
    "r": "CTI-2026-026",
    "d": "PaaS abusado por DOS actores no relacionados: Gamaredon y APT36",
-   "a": "-"
-  },
-  {
-   "id": "captiveportal",
-   "l": "Portal cautivo de wifi",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-027",
-   "d": "Quien controla la red controla la primera página que el usuario ve",
    "a": "-"
   },
   {
@@ -1195,7 +1147,7 @@
    "p": "lb",
    "r": "CTI-2026-031",
    "d": "Marco modular en Go, enero-julio de 2026, 249 muestras. Dos perfiles: ligero (acceso) y extendido (34 manejadores, recolección y respaldo on-chain)",
-   "a": "-"
+   "a": "proveedor"
   },
   {
    "id": "bulletproofc2",
@@ -1204,7 +1156,7 @@
    "p": "lb",
    "r": "CTI-2026-031",
    "d": "Contrato en Solidity que guarda una dirección de C2 mutable, actualizable sólo por el monedero propietario. Desplegado el 20-05-2026. No se puede retirar, y por eso tampoco se puede ocultar",
-   "a": "-"
+   "a": "proveedor"
   },
   {
    "id": "ethereum",
@@ -1231,7 +1183,7 @@
    "p": "lb",
    "r": "CTI-2026-031",
    "d": "Implante en Delphi del ciclo 2024-2025 contra empresas hispanohablantes. Atribuido al actor por solapamiento de oficio con Bandook, NO por identidad de código",
-   "a": "-"
+   "a": "proveedor"
   },
   {
    "id": "asiogate",
@@ -1240,7 +1192,7 @@
    "p": "lb",
    "r": "CTI-2026-031",
    "d": "Backdoor en C++ de la campaña de SVG de febrero de 2026. Que suceda a Poco RAT lo afirma un agregador, no Kaspersky",
-   "a": "-"
+   "a": "proveedor"
   },
   {
    "id": "crossrat",
@@ -1249,7 +1201,7 @@
    "p": "lb",
    "r": "CTI-2026-031",
    "d": "Implante en Java multiplataforma del expediente fundacional de 2018. Sin actividad reciente publicada",
-   "a": "-"
+   "a": "proveedor"
   },
   {
    "id": "pallas",
@@ -1258,16 +1210,7 @@
    "p": "lb",
    "r": "CTI-2026-031",
    "d": "Familia Android distribuida en versiones troyanizadas de aplicaciones de mensajería. Fuera del alcance del informe: el expediente de 2026 es íntegramente Windows",
-   "a": "-"
-  },
-  {
-   "id": "svgadjunto",
-   "l": "SVG como adjunto",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-031",
-   "d": "Formato legítimo que es XML y admite contenido ejecutable embebido. La URL viaja dentro en base64: la pasarela no ve ninguna URL que inspeccionar",
-   "a": "-"
+   "a": "proveedor"
   },
   {
    "id": "aeza",
@@ -1352,25 +1295,6 @@
    "r": "CTI-2026-032",
    "d": "Filtrado públicamente en febrero de 2018, tres meses antes del incidente chileno. Su guion de instalador NSIS coincide con el del borrador: por eso la atribución de ese caso es de confianza moderada, no alta",
    "a": "-"
-  },
-  {
-   "id": "genai",
-   "l": "Servicios comerciales de IA generativa",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-032",
-   "d": "Cadena de producción de ilustración, avatares y vídeo sintético. Multiplicador de volumen, NO cambio de mecanismo. Los vídeos ya no se distinguen por inspección visual: la determinación se hace por procedencia",
-   "a": "-"
-  },
-  {
-   "id": "granjasportatiles",
-   "l": "Granjas de portátiles",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-032",
-   "d": "Facilitadores que guardan encendidos en su domicilio los portátiles que entrega la empresa, para que el acceso remoto parezca doméstico. Más de cuarenta desarticuladas en Texas en septiembre de 2026",
-   "a": "oficial",
-   "af": "Operación «Lonestar Roundup» y acusación federal del Distrito Norte de Ohio, 1 de octubre de 2026"
   },
   {
    "id": "strikeshark",
@@ -1463,7 +1387,7 @@
    "p": "cn",
    "r": "CTI-2026-034",
    "d": "Aplicación web en Python con más de 1.300 guiones de prueba de intrusión, en uso desde 2017, CON PANEL DE CUENTA: software de escaneo con interfaz de cliente. Sus dominios se incautaron en octubre de 2026",
-   "a": "-"
+   "a": "oficial"
   },
   {
    "id": "fishhub",
@@ -1472,7 +1396,7 @@
    "p": "cn",
    "r": "CTI-2026-034",
    "d": "Segunda herramienta cuyos dominios se incautaron el 8 de octubre de 2026. Sólo se conoce el nombre: ni función, ni indicadores. Brecha de colección declarada",
-   "a": "-"
+   "a": "oficial"
   },
   {
    "id": "raptortrain",
@@ -1554,15 +1478,6 @@
    "p": "-",
    "r": "CTI-2026-035",
    "d": "mimilib añadido a los paquetes de seguridad del registro escribe las contraseñas en claro en kiwissp.log. Si ese fichero existe, el incidente está en curso",
-   "a": "-"
-  },
-  {
-   "id": "despliegue",
-   "l": "Plataformas de despliegue de software",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-035",
-   "d": "Infraestructura PROPIA de la víctima, usada para distribuir el encriptador a todo el parque. Es la vía por la que se cifran diez mil equipos en diez minutos: exige doble aprobación para crear paquetes",
    "a": "-"
   },
   {
@@ -2112,15 +2027,6 @@
    "a": "-"
   },
   {
-   "id": "metadatosnube",
-   "l": "Punto de metadatos de instancia",
-   "t": "servicio",
-   "p": "-",
-   "r": "CTI-2026-039",
-   "d": "NO SE PUEDE BLOQUEAR, y es el caso límite INVERSO del hueco organizativo: no es una plataforma que compró un área y nadie inventarió, es un componente de la nube al que TODA carga accede por diseño para obtener sus propias credenciales.",
-   "a": "-"
-  },
-  {
    "id": "blacksuit",
    "l": "BlackSuit",
    "t": "crimen",
@@ -2152,7 +2058,7 @@
   },
   {
    "id": "chaosbuilder",
-   "l": "Constructor «Chaos» (NO es el grupo)",
+   "l": "Constructor «Chaos»",
    "t": "marco",
    "p": "-",
    "r": "CTI-2026-040",
@@ -2217,27 +2123,8 @@
    "af": "Dos NEGATIVOS declarados, que valen más que una lista de alias: equipo nuclear reducido SIN programa amplio de afiliados, y sin solapamiento de infraestructura con Akira, Fog, Qilin ni SafePay."
   },
   {
-   "id": "sauronransom",
-   "l": "Sauron (¿grupo?)",
-   "t": "crimen",
-   "p": "-",
-   "r": "CTI-2026-042",
-   "d": "Este informe sostiene que NO es comparable con los otros dos y probablemente NO es un grupo. Lo que hay: extensión .Sauron con identificador de víctima y CORREO DEL ATACANTE, nota #HowToRecover.txt, primera observación el 01-10-2024.",
-   "a": "proveedor",
-   "af": "Juicio de confianza BAJA, y el límite es de nuestra colección tanto como del objeto: la ausencia de análisis primario puede ser un hueco propio"
-  },
-  {
-   "id": "ecosistemabots",
-   "l": "Ecosistema de 33 familias de bots",
-   "t": "clúster",
-   "p": "latam",
-   "r": "CTI-2026-044",
-   "d": "NO son 33 cosas del mismo tipo: se parten en dos negocios con economías opuestas. 26 familias venden interrupción y concentran el 90,2 % de su actividad en TRES de ellas; 7 venden ancho de banda residencial ajeno y no lanzan un solo ataque.",
-   "a": "-"
-  },
-  {
    "id": "badbox3",
-   "l": "BADBOX 3.0 (HUMAN Security, 18-11-2026)",
+   "l": "BADBOX 3.0",
    "t": "clúster",
    "p": "-",
    "r": "CTI-2026-044",
@@ -2247,7 +2134,7 @@
   },
   {
    "id": "cereal2",
-   "l": "Cereal2 — la familia que enmudeció",
+   "l": "Cereal2",
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-044",
@@ -2259,7 +2146,7 @@
    "id": "liso",
    "l": "Liso",
    "t": "crimen",
-   "p": "latam",
+   "p": "-",
    "r": "CTI-2026-045",
    "d": "La familia MÁS ACTIVA de las 33: 444.728 eventos acumulados y el 92,1 % del flujo de ataque en vivo. La estrechez de capacidad que le atribuía la fuente NO se sostiene: el análisis de Jackskid documenta un relé residencial compilado dentro del propio bot.",
    "a": "-",
@@ -2287,12 +2174,12 @@
   },
   {
    "id": "incransom",
-   "l": "INC Ransom (y Lynx)",
+   "l": "INC Ransom",
    "t": "crimen",
-   "p": "latam",
+   "p": "-",
    "r": "CTI-2026-047",
    "d": "Publicó CINCUENTA entradas en un solo día, el 12-11-2026 — el 11,5 % de su año en una jornada — de modo que su actividad semanal vale 7 o 58 según se cuente por fecha de ataque o por publicación: una divergencia de x8,3, la mayor del lote.",
-   "a": "proveedor",
+   "a": "-",
    "af": "«Lynx es el cambio de marca de INC» es FALSO en el punto que importa: las dos marcas publican en 2026 a la vez. Son marcas hermanas."
   },
   {
@@ -2309,7 +2196,7 @@
    "id": "settraactor",
    "l": "settra",
    "t": "crimen",
-   "p": "latam",
+   "p": "-",
    "r": "CTI-2026-049",
    "d": "HALLAZGO PROPIO NO DOCUMENTADO EN NINGUNA FUENTE: su palanca de extorsión no es la empresa sino el PROPIETARIO COMO PERSONA FÍSICA — sus entradas enumeran número de identificación fiscal, domicilio particular, teléfono y correo personales y declaraciones fiscales del dueño",
    "a": "-",
@@ -2329,7 +2216,7 @@
    "id": "pixelleaksactor",
    "l": "PixelLeaks",
    "t": "crimen",
-   "p": "latam",
+   "p": "-",
    "r": "CTI-2026-051",
    "d": "El único del lote sin NI UNA captura de pantalla en sus 34 entradas, y a la vez el de mayor especificidad descriptiva: describe el material por tablas y con cardinalidades exactas — 818.849 transacciones de monedero, 7.630.625 detalles de transacción",
    "a": "-",
@@ -2349,7 +2236,7 @@
    "id": "soulgroupactor",
    "l": "SoulGroup",
    "t": "crimen",
-   "p": "latam",
+   "p": "-",
    "r": "CTI-2026-053",
    "d": "Publica desde principios de noviembre de 2026. De sus 26 entradas iniciales, 18 ya estaban en el catálogo de insomnia; las 10 posteriores no aparecen en ningún otro. Una reclamación argentina y una panameña. Sin análisis técnico público.",
    "a": "-",
@@ -2447,16 +2334,6 @@
    "d": "Guion público de enumeración de recursos compartidos. El nombre es débil como indicador por estar reutilizado; lo detectable es el comportamiento desde una cuenta que no suele enumerar.",
    "a": "proveedor",
    "af": "Atribuido al actor por una ficha de proveedor sin muestra."
-  },
-  {
-   "id": "winrarexfil",
-   "l": "WinRAR como empaquetador de exfiltración",
-   "t": "herramienta",
-   "p": "-",
-   "r": "CTI-2026-058",
-   "d": "Compresión del material robado antes de la salida. Binario legítimo: lo detectable es el volumen y el destino, no la herramienta.",
-   "a": "proveedor",
-   "af": "Atribuido por ficha de proveedor sin muestra."
   },
   {
    "id": "cve202328252",
@@ -2575,7 +2452,7 @@
    "p": "ru",
    "r": "CTI-2026-064",
    "d": "Alojador ruso con AS200593. Titular de tres de las cuatro direcciones asociadas al sitio de filtración caído. Sus dos prefijos siguen anunciados y visibles el 24-11-2026",
-   "a": "-",
+   "a": "propio",
    "af": "Medición propia del 24-11-2026: RDAP para la titularidad y RIPEstat para el origen y la visibilidad, 313 de 322 pares RIS"
   },
   {
@@ -2585,7 +2462,7 @@
    "p": "ru",
    "r": "CTI-2026-064",
    "d": "Alojador ruso con AS198953. Titular de la cuarta dirección asociada al sitio de filtración, en un prefijo visto por primera vez en enero de 2026 y todavía anunciado el 24-11-2026",
-   "a": "-",
+   "a": "propio",
    "af": "Medición propia del 24-11-2026: RDAP y RIPEstat, 311 de 322 pares RIS viendo el prefijo 176.120.22.0/24"
   },
   {
@@ -2813,7 +2690,7 @@
    "p": "ru",
    "r": "CTI-2026-074",
    "d": "Extorsion por cifrado aparecida en agosto de 2026. 70 reclamaciones en cuatro meses, cero chilenas y 20 % latinoamericanas con Brasil 8. Cifrador en Rust con ChaCha20 y clave fija por compilacion. Contacta por correo y mensajeria anonima, sin portal de victima.",
-   "a": "-",
+   "a": "proveedor",
    "af": "Origen CEI de BAJA confianza: su cifrador excluye doce paises de la region, y su dominio de contacto mas usado es un .ru propio registrado el 17-08-2025, un año antes de su primera victima. Dos indicios baratos no suman uno caro."
   },
   {
@@ -2891,7 +2768,8 @@
    "r": "CTI-2026-076",
    "d": "Operador sin identificar. 49 órdenes por 249 M CLP con un certificado robado; lectura de códigos SMS en Chile",
    "a": "proveedor",
-   "af": "Hunt.io, fuente única, sobre tres directorios que el propio operador dejó abiertos"
+   "af": "Hunt.io, fuente única, sobre tres directorios que el propio operador dejó abiertos",
+   "po": "Cadenas en español y conocimiento de los medios de pago chilenos; probable (CTI-2026-076)"
   },
   {
    "id": "proxiware",
@@ -2929,7 +2807,8 @@
    "r": "CTI-2026-078",
    "d": "Ordena transferencias desde dentro de instituciones brasileñas con sus certificados de pago",
    "a": "proveedor",
-   "af": "Google y Mandiant, por respuesta a incidentes"
+   "af": "Google y Mandiant, por respuesta a incidentes",
+   "po": "CrowdStrike y Axur señalan origen brasileño, leído por fuentes secundarias (CTI-2026-078)"
   },
   {
    "id": "shadowaether064",
@@ -2938,7 +2817,8 @@
    "p": "latam",
    "r": "CTI-2026-078",
    "d": "Clúster de Trend Micro, en portugués. Google declara solapamiento, no identidad",
-   "a": "proveedor"
+   "a": "proveedor",
+   "po": "Opera en portugués, según Trend Micro (CTI-2026-078)"
   },
   {
    "id": "clcri1163",
@@ -2947,7 +2827,8 @@
    "p": "latam",
    "r": "CTI-2026-078",
    "d": "Clúster de Unit 42. Comparte SockTz y un servidor con SHADOW-AETHER-064",
-   "a": "proveedor"
+   "a": "proveedor",
+   "po": "Sólo por solapamiento con SHADOW-AETHER-064, que opera en portugués (CTI-2026-078)"
   },
   {
    "id": "cobaltspin",
@@ -3201,24 +3082,6 @@
    "proveedor"
   ],
   [
-   "sandworm",
-   "gpo",
-   "abusa",
-   "proveedor"
-  ],
-  [
-   "zerolot",
-   "gpo",
-   "sedistribuyepor",
-   "proveedor"
-  ],
-  [
-   "swiftslicer",
-   "gpo",
-   "sedistribuyepor",
-   "proveedor"
-  ],
-  [
    "badpilot",
    "sandworm",
    "entrega",
@@ -3282,12 +3145,6 @@
    "apt36",
    "zigshell",
    "usa",
-   "proveedor"
-  ],
-  [
-   "apt36",
-   "desktopfile",
-   "abusa",
    "proveedor"
   ],
   [
@@ -3399,12 +3256,6 @@
    "proveedor"
   ],
   [
-   "unc6384",
-   "captiveportal",
-   "abusa",
-   "proveedor"
-  ],
-  [
    "mustangpanda",
    "unc6384",
    "vinculado",
@@ -3472,12 +3323,6 @@
   ],
   [
    "unc3886",
-   "veriexec",
-   "abusa",
-   "proveedor"
-  ],
-  [
-   "unc3886",
    "cve21590",
    "explota",
    "proveedor"
@@ -3495,18 +3340,6 @@
    "proveedor"
   ],
   [
-   "veriexec",
-   "cve21590",
-   "usa",
-   "proveedor"
-  ],
-  [
-   "unc3886",
-   "tacacs",
-   "abusa",
-   "proveedor"
-  ],
-  [
    "salttyphoon",
    "cmd1",
    "usa",
@@ -3521,18 +3354,6 @@
   [
    "salttyphoon",
    "siet",
-   "abusa",
-   "proveedor"
-  ],
-  [
-   "salttyphoon",
-   "tacacs",
-   "abusa",
-   "proveedor"
-  ],
-  [
-   "salttyphoon",
-   "guestshell",
    "abusa",
    "proveedor"
   ],
@@ -3779,8 +3600,8 @@
   [
    "blindeagle",
    "shadowvector",
-   "usa",
-   "proveedor"
+   "disputado",
+   "inferido"
   ],
   [
    "redakodon",
@@ -3791,8 +3612,8 @@
   [
    "redakodon",
    "shadowvector",
-   "usa",
-   "proveedor"
+   "disputado",
+   "inferido"
   ],
   [
    "machete",
@@ -3864,12 +3685,6 @@
    "darkcaracal",
    "pallas",
    "usa",
-   "proveedor"
-  ],
-  [
-   "darkcaracal",
-   "svgadjunto",
-   "abusa",
    "proveedor"
   ],
   [
@@ -3966,18 +3781,6 @@
    "bluenoroff",
    "clickfix",
    "abusa",
-   "proveedor"
-  ],
-  [
-   "bluenoroff",
-   "genai",
-   "abusa",
-   "proveedor"
-  ],
-  [
-   "deceptivedev",
-   "granjasportatiles",
-   "usa",
    "proveedor"
   ],
   [
@@ -4103,12 +3906,6 @@
   [
    "medusaransom",
    "rmmcomercial",
-   "abusa",
-   "proveedor"
-  ],
-  [
-   "medusaransom",
-   "despliegue",
    "abusa",
    "proveedor"
   ],
@@ -4509,12 +4306,6 @@
    "proveedor"
   ],
   [
-   "captivecrunch",
-   "captiveportal",
-   "abusa",
-   "proveedor"
-  ],
-  [
    "apt29",
    "grapeloader",
    "usa",
@@ -4600,12 +4391,6 @@
   ],
   [
    "winntielf",
-   "metadatosnube",
-   "explota",
-   "proveedor"
-  ],
-  [
-   "winntielf",
    "dusttrap",
    "deriva",
    "proveedor"
@@ -4660,43 +4445,13 @@
   ],
   [
    "devman",
-   "sauronransom",
-   "noesalias",
-   "proveedor"
-  ],
-  [
-   "direwolf",
-   "sauronransom",
-   "noesalias",
-   "proveedor"
-  ],
-  [
-   "devman",
    "direwolf",
    "noesalias",
    "proveedor"
   ],
   [
-   "ecosistemabots",
-   "liso",
-   "contiene",
-   "propio"
-  ],
-  [
-   "ecosistemabots",
-   "cereal2",
-   "contiene",
-   "propio"
-  ],
-  [
    "liso",
    "cereal2",
-   "noesalias",
-   "propio"
-  ],
-  [
-   "ecosistemabots",
-   "volttyphoon",
    "noesalias",
    "propio"
   ],
@@ -4710,12 +4465,6 @@
    "liso",
    "aisuru",
    "noesalias",
-   "propio"
-  ],
-  [
-   "ecosistemabots",
-   "aisuru",
-   "contiene",
    "propio"
   ],
   [
@@ -4811,12 +4560,6 @@
   [
    "safepayactor",
    "sharefinder",
-   "usa",
-   "propio"
-  ],
-  [
-   "safepayactor",
-   "winrarexfil",
    "usa",
    "propio"
   ],
@@ -4945,18 +4688,6 @@
    "cloudflare",
    "abusa",
    "proveedor"
-  ],
-  [
-   "ecosistemabots",
-   "cxfj",
-   "contiene",
-   "propio"
-  ],
-  [
-   "ecosistemabots",
-   "potassium",
-   "contiene",
-   "propio"
   ],
   [
    "cxfj",
@@ -5107,18 +4838,6 @@
    "chisel",
    "usa",
    "proveedor"
-  ],
-  [
-   "ecosistemabots",
-   "szjl",
-   "contiene",
-   "propio"
-  ],
-  [
-   "ecosistemabots",
-   "hotota",
-   "contiene",
-   "propio"
   ],
   [
    "szjl",
