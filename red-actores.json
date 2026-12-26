@@ -461,6 +461,16 @@
    "af": "Microsoft Threat Intelligence, 25-11-2026, lectura parcial: enumera seis actores que lo han integrado, cuatro mas de los que recogia la version 1.2 del informe."
   },
   {
+   "id": "thecabal",
+   "l": "The Cabal",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-019",
+   "d": "Grupo de extorsión con sitio de filtración. Dice haber usado ARTEX y tokens de IA robados contra DoorDash",
+   "a": "proveedor",
+   "af": "KELA, 22-12-2026. El uso de ARTEX es declaración del propio grupo, no verificada"
+  },
+  {
    "id": "cyberstrikeai",
    "l": "CyberStrikeAI",
    "t": "marco",
@@ -4826,6 +4836,12 @@
    "artex",
    "usa",
    "proveedor"
+  ],
+  [
+   "thecabal",
+   "artex",
+   "usa",
+   "inferido"
   ],
   [
    "cybersuperman",

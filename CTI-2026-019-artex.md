@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-019"
-version: "1.4"
+version: "1.5"
 tipo: "Evaluación estratégica"
 foco_regional: "Global · Latinoamérica · Chile"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -10,7 +10,7 @@ actor: "ARTEX · framework ofensivo agéntico"
 fecha: "2026-11-16"
 caduca: "2027-02-16"
 autor: "Célula CTI"
-distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH FBI-20261113-001 (TLP:CLEAR) y los informes públicos de Microsoft, CrowdStrike, Google Threat Intelligence Group, Wiz, Zscaler, Censys, CERT-EU, Atos, Group-IB y Rapid7, el aviso FBI I-120526-PSA y las recomendaciones de la ANCI del 19-11-2026. Difusión libre conservando la atribución de las fuentes y las salvedades metodológicas de §3."
+distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH FBI-20261113-001 (TLP:CLEAR) y los informes públicos de Microsoft, CrowdStrike, Google Threat Intelligence Group, Wiz, Zscaler, Censys, CERT-EU, Atos, Group-IB y Rapid7, el aviso FBI I-120526-PSA y las recomendaciones de la ANCI del 19-11-2026. El caso de Interbank se apoya en declaraciones públicas de los supervisores peruanos y del propio banco, leídas en prensa. Difusión libre conservando la atribución de las fuentes y las salvedades metodológicas de §3."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-019
@@ -30,7 +30,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-019` |
-| Versión / fecha | `1.4` — 2026-12-23 |
+| Versión / fecha | `1.5` — 2026-12-26 |
 | Tipo de producto | Evaluación estratégica |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Global, con lectura específica para Latinoamérica y Chile |
@@ -78,7 +78,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 
 **KJ-3.** ARTEX cambia sigilo por velocidad, y por eso **es detectable**: genera cientos de eventos de registro por error y reintento, se autoidentifica en nombres de cuenta, ficheros, roles y agentes de usuario, y produce picos de volumen imposibles de confundir con actividad humana. La detección efectiva es **conductual y por velocidad**; el bloqueo por IOC fracasará. Valoramos **muy probable** *(80–95 %)*. **Confianza: alta.** *Base:* GTIG («intercambia sigilo por velocidad»), CrowdStrike (marcadores `artx`, `art18-`, `C:\ProgramData\artx5v\`), Microsoft (2.900 fallos de autenticación por minuto en el pico).
 
-**KJ-4.** Latinoamérica ya está dentro del alcance, no en el horizonte. CrowdStrike documenta que VAPOR PANDA dirigió ARTEX contra **cancillerías latinoamericanas**, con dos ministerios de exteriores de la región efectivamente atacados y un tercero **probablemente comprometido**, entre el 17 y el 28 de octubre de 2026. Desde entonces hay otras dos operaciones: una campaña contra organismos públicos y proveedores tecnológicos de **Paraguay, Brasil y Argentina**, y la intrusión en una financiera sudamericana de `KJ-10`. Valoramos **muy probable** *(80–95 %)* que la región siga figurando en campañas de los próximos seis meses. **Confianza: moderada.** *Base:* tres proveedores de primera mano, cada uno con un caso distinto (CrowdStrike, Atos, Group-IB); ninguno corrobora el caso de los otros, y Atos no distingue en su página qué accesos se consumaron. *Consecuencia:* **no hay víctima chilena publicada**, pero la ANCI ya recomienda reducir superficie expuesta y detectar conducta, que es lo que piden `E-a` y `E-b` (`E-2.1`).
+**KJ-4.** Latinoamérica ya está dentro del alcance, no en el horizonte. CrowdStrike documenta que VAPOR PANDA dirigió ARTEX contra **cancillerías latinoamericanas**, con dos ministerios de exteriores de la región efectivamente atacados y un tercero **probablemente comprometido**, entre el 17 y el 28 de octubre de 2026. Desde entonces hay otras dos operaciones: una campaña contra organismos públicos y proveedores tecnológicos de **Paraguay, Brasil y Argentina**, y la intrusión en una financiera sudamericana de `KJ-10`. A ellas se suma el ataque a un banco peruano que su supervisor atribuye a ARTEX (`KJ-13`). Valoramos **muy probable** *(80–95 %)* que la región siga figurando en campañas de los próximos seis meses. **Confianza: moderada.** *Base:* tres proveedores de primera mano, cada uno con un caso distinto (CrowdStrike, Atos, Group-IB); ninguno corrobora el caso de los otros, y Atos no distingue en su página qué accesos se consumaron. *Consecuencia:* **no hay víctima chilena publicada**, pero la ANCI ya recomienda reducir superficie expuesta y detectar conducta, que es lo que piden `E-a` y `E-b` (`E-2.1`).
 
 **KJ-5.** La retirada del repositorio original el 8 de octubre de 2026 **no redujo la disponibilidad** de la capacidad. El framework persiste en forks comunitarios —uno de ellos con más de 3.000 bifurcaciones y consola traducida al español—, copias archivadas, variantes renombradas (ScopeWeaver) y una versión comercial (ARTEX PRO). Entre 1.300 y 2.557 consolas siguen expuestas a Internet según el medidor. Valoramos **casi con certeza** *(95–99 %)*. **Confianza: alta.** *Base:* FLASH FBI, Censys (5-nov), Check Point (5-nov), GTIG, repositorio público verificado por nosotros.
 
@@ -95,6 +95,8 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 **KJ-11.** **Las plataformas de integración son un objetivo rentable porque guardan las llaves de todo lo demás.** Un operador de ARTEX reunió 174 registros de credenciales de n8n, con material de clave de cifrado, ligados a 14 identificadores de contenedor; de sus ficheros salen además 310 posibles secretos, que pueden solaparse con los anteriores. Valoramos **muy probable** *(80–95 %)* que n8n y plataformas equivalentes expuestas sigan en su lista de objetivos. **Confianza: moderada.** *Base:* Rapid7, 21-12-2026, sobre 645 ficheros del operador; no probó ningún secreto, no sabe cómo entró en n8n y no atribuye la actividad. *Consecuencia:* cambiar la contraseña de administrador de n8n no basta: hay que rotar cada credencial que la plataforma custodia (`O-3.1`).
 
 **KJ-12.** **ARTEX sí deja artefactos propios en la víctima: webshells PHP cifradas y distintas en cada instancia.** Atos las recuperó en intrusiones reales y ninguna era detectada en VirusTotal al analizarlas. Valoramos **casi con certeza** *(95–99 %)* que una lista de hashes no las detendrá. **Confianza: moderada.** *Base:* Atos, 15-12-2026, fuente única; el detalle técnico está en un PDF que no se pudo leer (`G-12`). *Consecuencia:* la detección es la escritura de PHP en rutas servidas, `H-7` y `D-8`, y no la firma del fichero (`X-1`).
+
+**KJ-13.** **Un supervisor financiero latinoamericano atribuye a ARTEX un ataque contra un banco con nombre: Interbank, en Perú, el 20-12-2026.** Según el superintendente de Banca, Seguros y AFP (SBS), el ataque buscaba las claves con las que el banco mueve sus transacciones agregadas, no las de sus clientes. El banco apagó sus canales para cambiarlas y la aplicación móvil y la banca por internet estuvieron unas 25 horas caídas. Valoramos **probable** *(55–80 %)* que se usara ARTEX. **Confianza: baja.** *Base:* declaración pública de la SBS, que no explica cómo identificó la herramienta; Interbank sólo reconoce una amenaza «potenciada por inteligencia artificial». No hay actor, vector ni indicadores publicados, y la auditoría forense está pedida, no terminada. *Consecuencia:* un banco debe poder **rotar sus claves de operación sin apagar todos sus canales**, y ensayarlo antes de necesitarlo (`E-2.1`).
 
 **Qué cambiaría estos juicios:** la publicación de un caso de intrusión con ARTEX operado a cadencia humana, con pausas de horas entre fases y volumen de registro indistinguible del tráfico normal, rompería KJ-3 y con él toda la estrategia de detección de §T-4 y §X-3. El análisis de laboratorio de Simbian —2 hallazgos en modo autónomo frente a 17 guiado por un plan experto— apunta en la dirección contraria y conviene vigilarlo: un operador competente que use ARTEX con disciplina de sigilo sería un adversario distinto y peor del que describe este informe.
 
@@ -256,6 +258,18 @@ El cambio tiene tres consecuencias estructurales, y ninguna se resuelve comprand
 | **Financiera no bancaria sudamericana** (Group-IB, 10-12-2026) | Unas 54 horas desde el 31-10-2026. Entrada por una plantilla Razor sin autenticación en un pod que generaba PDF. De ahí a tokens de Kubernetes y de Azure, y a cadenas de conexión SQL con rol `db_owner`. El agente corría sobre **CyberStrikeAI**; las consolas de ARTEX aparecen en los servidores del operador | El país, y cuánto se extrajo. **Los 15,6 millones son el recuento del agente sobre lo que podía leer.** El operador sí sacó muestras y listados de pagos |
 | **Chile** | **La ANCI publicó el 19-11-2026 «Recomendaciones ANCI ante el uso de herramientas de IA en ciberataques», que nombra ARTEX.** Pide reducir la superficie expuesta y detectar comportamientos, porque su uso «no siempre deja indicadores técnicos específicos» | Si hay organizaciones chilenas afectadas. Ninguna fuente consultada nombra una |
 
+**El caso de Interbank, según quién habla.**
+
+| Quién | Qué afirma | Qué deja abierto |
+|---|---|---|
+| **SBS** (supervisor bancario) | Fue un ataque externo con ARTEX, dirigido a las claves del banco. No hay evidencia de afectación de cuentas ni de datos personales, con carácter preliminar. Exige una auditoría forense externa | Cómo identificó la herramienta. El superintendente dice que se **quería** capturar las claves; una crónica habla de «exposición de llaves internas». No consta que se obtuvieran |
+| **BCRP** (banco central) | El banco le comunicó un «mantenimiento de emergencia» y no una alerta por incidente. Evalúa sanciones de hasta 65 UIT | No hay sanción decidida |
+| **Interbank** | Detectó el 20-12 una amenaza «potenciada por inteligencia artificial»; no fue un trabajo programado. Las cuentas están seguras | No nombra ARTEX, actor ni vector |
+
+La interrupción empezó el 20-12 a las 13:30. Cajeros, agentes y tarjetas volvieron a las cinco horas; la aplicación y la banca por internet, el 21-12 a las 15:00; las transferencias interbancarias, el 22-12.
+
+**Lo que enseña a una entidad chilena es de notificación.** El banco dio versiones distintas a dos autoridades: la SBS sostiene que desde el principio le habló de ciberataque. Con ARTEX el incidente se decide en horas, así que el texto de la alerta tiene que estar escrito de antemano y ser **el mismo para todos los reguladores** (decisión `E-e`).
+
 **Dos direcciones chilenas en la lista del FBI.** El aviso I-120526-PSA, del 05-12-2026, publica 102 direcciones vinculadas a ataques con ARTEX y marcos similares. Dos están asignadas a proveedores de acceso chilenos, según el registro de LACNIC. **Eso no prueba ni un operador ni una víctima en Chile:** el FBI no dice qué función cumplía cada dirección, y en redes de acceso lo habitual es un equipo comprometido o usado como proxy. Se tratan como posible víctima en el `Anexo A`.
 
 ## E-3. Tendencia y pronóstico
@@ -338,6 +352,7 @@ Esta sección existe para prevenir el error analítico más probable con este ma
 | `VAPOR PANDA` | CrowdStrike | Clúster de nexo chino. **Declarado explícitamente separado** de Storm-0940 por CrowdStrike |
 | `Storm-3358` | Microsoft | Clúster con base en Camboya, con motivación financiera, contra el sector financiero del sudeste asiático |
 | Actor sin nombre (campaña surcoreana) | Zscaler / CrowdStrike | Actor de habla china con motivación financiera, valorado por Zscaler con **confianza moderada**. CrowdStrike lo considera «probablemente un individuo con base en China» más que un grupo estatal confirmado |
+| `The Cabal` | Autodeclarado; recogido por KELA | Grupo de extorsión con sitio de filtración. **Dice** haber usado ARTEX y tokens de IA robados contra DoorDash. Lo contó a un tercero y KELA no lo verifica; DoorDash reconoce atacantes con herramientas de IA, sin nombrar ARTEX. Sin víctimas latinoamericanas entre las que cita KELA |
 
 <!-- cti:note type="warn" -->
 
@@ -441,7 +456,10 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 | `2026-12-07` | **Atos publica una campaña contra organizaciones de Paraguay, Brasil y Argentina** | LATAM |
 | `2026-12-10` | **Group-IB publica la intrusión de 54 horas en una financiera sudamericana**, iniciada el 31-10-2026 | LATAM |
 | `2026-12-15` | Atos publica las webshells PHP cifradas que genera el framework | Global |
+| `2026-12-20` | **Interbank apaga sus canales en Perú ante un ataque.** Recupera la banca por internet el 21-12 y las transferencias el 22-12 | LATAM |
 | `2026-12-21` | Rapid7 publica el análisis de 645 ficheros de un operador | Global |
+| `2026-12-22` | KELA publica que el grupo de extorsión The Cabal dice haber usado ARTEX contra DoorDash | Global |
+| `2026-12-23` | **La SBS de Perú atribuye a ARTEX el ataque a Interbank** ante la comisión de Economía del Congreso | LATAM |
 
 ## O-6. Hipótesis alternativas consideradas
 
@@ -467,7 +485,7 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 | I-1 | Aparición de un caso público con víctima nombrada en Chile o con sector chileno identificable | El paso de riesgo regional a riesgo propio; activa revisión de este informe antes de su caducidad | OSINT | Célula CTI |
 | I-2 | Publicación de alerta de la ANCI o del CSIRT Nacional sobre frameworks agénticos. **CUMPLIDO el 19-11-2026** (`E-2.1`): son recomendaciones, sin instrucción obligatoria. Se vigila ahora una instrucción sectorial | Cambio del marco de notificación y posible instrucción técnica sectorial aplicable | OSINT gubernamental | Célula CTI / Cumplimiento |
 | I-3 | Informe que documente ARTEX operado con cadencia humana y baja huella de registro | Rompe KJ-3; obliga a rediseñar §T-4 y §X-3 | OSINT comercial | Célula CTI / Ingeniería de Detección |
-| I-4 | Integración de un framework agéntico en un programa de ransomware como servicio | Materializa el tercer escenario de §E-3; cambia el perfil de impacto de recopilación a extorsión | OSINT + foros criminales | Célula CTI |
+| I-4 | Integración de un framework agéntico en un programa de ransomware como servicio. **No cumplido, con un primer indicio el 22-12-2026:** un grupo de extorsión dice usar ARTEX (`O-1`), pero no es un programa de afiliados ni está verificado | Materializa el tercer escenario de §E-3; cambia el perfil de impacto de recopilación a extorsión | OSINT + foros criminales | Célula CTI |
 | I-5 | Sucesor que desplace a ARTEX en los informes de respuesta a incidentes (AntiFox, HexStrike, PentAGI u otro) | Confirma KJ-6 y valida la decisión de detectar conducta en lugar de herramienta | OSINT comercial | Célula CTI |
 | I-6 | Aparición de credenciales o secretos propios en volcados públicos, repositorios o exportaciones de directorio antiguas | Precondición directa del vector de token forjado documentado por CrowdStrike | OSINT / vigilancia de filtraciones | Célula CTI / Identidad |
 | I-7 | Consola ARTEX expuesta en nuestros rangos o en los de un proveedor conocido | Instalación propia no gobernada, o proveedor comprometido u operando contra nosotros | Descubrimiento externo | SOC |
@@ -855,6 +873,14 @@ OR postgres_table IN ("exploration_nodes", "agent_prompts", "exploration_anchors
 > al esquema real de nuestro SIEM, y **todos los umbrales son valores iniciales a calibrar
 > contra al menos una semana de línea base propia**. Publicarlas como reglas activas sin ese
 > paso producirá una avalancha de falsos positivos y el descrédito de todo el informe.
+>
+> **Reglas públicas que sirven de punto de partida (revisadas el 26-12-2026).** El
+> repositorio `agentic-attack-detections` de ThreatDefence, con licencia MIT, trae para ARTEX
+> 16 reglas Sigma, 27 de Suricata y 4 de YARA, además de consultas para Sentinel, Splunk y
+> Elastic. **Sus autores declaran que ninguna se ha probado contra una intrusión real con
+> ARTEX.** `wazuh-ai-detector`, para Wazuh 4.14, detecta conducta y usa señuelos web; sólo se
+> ha probado en doce sesiones de laboratorio, y su respuesta activa opcional bloquea el
+> origen durante una hora: no activarla sin medir antes los falsos positivos propios.
 
 ## X-4. Consultas de caza
 
@@ -1037,6 +1063,8 @@ level: critical
 | G-12 | **Los dos PDF técnicos de Atos no se pudieron leer.** Sólo se leyeron sus páginas de resumen | `E-2.1` y `KJ-12` quedan sin fechas de actividad, sin indicadores y sin saber qué víctimas del Cono Sur fueron penetradas | Extraer el texto de ambos PDF y añadir sus indicadores al `Anexo A` | Alta |
 | G-13 | **Del análisis de Group-IB se leyó literalmente la primera mitad.** Los hashes y varias direcciones sólo se vieron en un resumen automático | Esos valores **no se publican** en el `Anexo A` | Leer el original completo y copiar los indicadores de él | Alta |
 | G-14 | **Dos investigaciones de Security Joes rechazan la lectura automática (403).** Una trata un operador expuesto que robaba credenciales de n8n; la otra, un operador que el título califica de habla rusa, contra infraestructura crítica suiza | Podrían aportar indicadores y un operador ajeno al ámbito chino, que ampliaría `O-1` | Leerlas en navegador | Media |
+| G-15 | **No se sabe cómo identificó la SBS a ARTEX en el ataque a Interbank**, ni el vector, ni si las claves llegaron a obtenerse | `KJ-13` queda en confianza baja y no aporta ningún indicador | Seguir la auditoría forense externa que exige la SBS y buscar una nota técnica del regulador o del banco | Alta |
+| G-16 | **Un paquete de más de 60 reglas de Wazuh para ARTEX, publicado el 25-12-2026 en Segu-Info, rechaza la lectura automática (403)** | No se ha evaluado ni se recomienda | Leerlo en navegador y revisar las reglas antes de citarlas | Media |
 
 ---
 
@@ -1209,6 +1237,10 @@ level: critical
 | Atos Threat Research Center, campaña en Latinoamérica (7-dic-2026) y webshells PHP (15-dic-2026) | OSINT comercial / TECHINT | B | 3 | Fuente única de ambos hallazgos. **Se leyeron las páginas de resumen, no los PDF** (`G-12`) |
 | Group-IB, «CyberSuperMan's Intrusion», 10-dic-2026 | OSINT comercial / TECHINT | B | 2 | Trabaja sobre los registros del propio agente, cuyos recuentos no están auditados. Lectura literal de la primera mitad (`G-13`) |
 | Rapid7, «Inside an ARTEX Operator Workflow», 21-dic-2026, actualizado el 23 | OSINT comercial / TECHINT | B | 2 | Etiqueta cada afirmación como observada, interpretada o hipótesis. No probó credenciales ni contactó sistemas. Leídos dos tercios en literal |
+| SBS y BCRP de Perú, declaraciones ante la comisión de Economía del Congreso, 23-dic-2026 | OSINT gubernamental, vía prensa (RPP, Infobae, La República, Infomercado) | B | 3 | Autoridades con competencia directa, pero **leídas en prensa y sin explicar el método**. Las dos discrepan sobre lo que les comunicó el banco |
+| Interbank, correo a clientes, 23-dic-2026 | Declaración de la víctima, vía Infobae | B | 3 | Parte interesada. Reconoce la amenaza y no nombra la herramienta |
+| KELA, «Unmasking The Cabal», 22-dic-2026 | OSINT comercial | B | 4 | El uso de ARTEX es palabra del propio grupo y KELA no lo verifica. El informe completo exige registro y no se leyó |
+| ThreatDefence, `agentic-attack-detections`, y `wazuh-ai-detector`, consultados el 26-dic-2026 | OSINT técnico | C | 3 | Se leyó la documentación, no las reglas. Ninguno acredita pruebas contra una intrusión real |
 | LACNIC, registro de asignación de `45.71.44.0/22` y `190.46.0.0/15`, 23-dic-2026 | Análisis propio / OSINT | A | 2 | Prueba la asignación a proveedores chilenos, no quién usaba la dirección |
 
 **Escalas**
@@ -1274,6 +1306,7 @@ clave, pre-mortem` · `TLP 2.0` · `PAP` · `STIX 2.1 / TAXII 2.1` · `Admiralty
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.5** | **2026-12-26** | **Primer caso latinoamericano con la víctima identificada y una autoridad que nombra ARTEX: Interbank, en Perú.** Añade `KJ-13`, con confianza baja porque la SBS no explica cómo identificó la herramienta y el banco no la nombra. **Modifica `KJ-4`**, que suma el caso sin cambiar de probabilidad ni de confianza. `E-2.1` separa lo que afirma cada parte. Añade a `O-1` el grupo de extorsión The Cabal, por declaración propia no verificada, y lo enlaza en el mapa de relaciones; `I-4` sigue sin cumplirse. Señala en `X-3` dos conjuntos públicos de detección con sus límites, y abre `G-15` y `G-16`. **Sin indicadores ni técnicas ATT&CK nuevas**: ninguna fuente publica el vector. Búsqueda repetida el 26-12: sigue sin aparecer víctima chilena. **No se extiende `caduca`** | Célula CTI |
 | **1.4** | **2026-12-23** | **La región deja de depender de una sola fuente, y se corrige un dato chileno que este informe mantenía caducado.** **Modifica `KJ-4`**, que sube de «probable» a «muy probable» con la misma confianza: Atos documenta una campaña en Paraguay, Brasil y Argentina, y Group-IB una intrusión de 54 horas en una financiera sudamericana. **Corrige la ausencia de alerta chilena:** la ANCI publicó recomendaciones que nombran ARTEX el 19-11-2026, y la versión 1.3, del 14-12-2026, no lo recogió; `I-2` pasa a cumplido. Añade `KJ-10` (credenciales de máquina en la financiera), `KJ-11` (174 registros de credenciales de n8n en manos de un operador, según Rapid7) y `KJ-12` (webshells PHP cifradas que genera el framework), que **corrige la afirmación de `X-1` de que ARTEX apenas deja artefactos propios**. Añade `E-2.1`, `O-3.1`, ocho direcciones del operador CyberSuperMan y la técnica `T1528`. `H-4` y `D-5` incorporan la API de Gemini, que faltaba. Las dos direcciones chilenas del aviso del FBI entran como posible víctima y no se bloquean. Quedan abiertas `G-12`, `G-13` y `G-14`: hay indicadores publicados que no se pudieron leer en original y **no se transcriben**. **No se extiende `caduca`: se añaden casos, no se revalida la capacidad del framework** | Célula CTI |
 | **1.3** | **2026-12-14** | **Cuatro actores estatales más y un propietario comercial, y una comprobación de vigencia que no corrobora la lista de direcciones.** Añade `KJ-8` —`Onyx Sleet`, `Pearl Sleet`, `Crystal Typhoon` y **`Salt Typhoon`**, este último con expediente propio en `CTI-2026-030`, enlazados en el mapa de relaciones— y `KJ-9` —una empresa china de seguridad reclama la propiedad del framework y vende su edición de pago, lo que **refuerza `KJ-5` y le cambia el signo**: la distribución ya no es sólo bifurcación, es venta—. Añade al `Anexo A` la **comprobación de vigencia de las dieciséis direcciones de bloqueo contra tres fuentes**, cuyo resultado es que **cero se corroboran como activas y cero son falsos positivos de servicio legítimo**, con el cambio de inquilino de `199.19.95.66` y `.67` fechado y descartado como conflicto, y el control que **evita atribuir a este expediente once direcciones vecinas que son de dos familias de red de bots**. Remide los tres dominios de BLOODALCHEMY: **siguen sin reconfirmar veintisiete días después**. Añade `CyberStrikeAI` al `Anexo D` y la brecha `G-11`. **No se extiende `caduca`: se añaden actores, indicadores de vigencia y una brecha; no se ha revalidado ningún juicio sobre la capacidad del framework.** La lectura de la fuente de `KJ-8` fue **parcial** y la sección de técnicas quedó fuera del texto literal, de modo que **no se ha incorporado ninguna técnica ATT&CK nueva**. **Sí se corrigen tres tácticas desviadas** de la tabla de `T-2`: `T1574.001` y `T1036.005` pasan de «Evasión de defensas» a **«Sigilo»** —el renombrado de la v20, que el resto de la cartera ya aplica en 74 filas— y `T1557.001` pasa de «Movimiento lateral» a **«Acceso a credenciales»**, que no es un renombrado sino una táctica mal asignada | Célula CTI |
 | **1.2** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1562.001` → `T1685`. Son referencias que un `Tnnnn` bien formado no delata y que se copian de informes viejos. **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` contra el catálogo oficial | Célula CTI |
