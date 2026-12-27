@@ -779,7 +779,7 @@ def pagina_portada(lista, ioc, indice, hoy, red_n=None):
     import html as _h
     e = _h.escape
     publicables = [i for i in lista if i["publicable"]]
-    reciente = max((i["fm"].get("fecha", "") for i in publicables), default="")
+    reciente = max((i["actualizado"] for i in publicables), default="")
 
     tarjetas = []
     for inf in sorted(publicables, key=lambda x: x["id"], reverse=True):
@@ -982,7 +982,7 @@ servicio propios. Para eso está <code>ioc_index.csv</code> y su columna
   <div class="stat"><div class="n">%(n)d</div><div class="l">informes publicados</div></div>
   <div class="stat"><div class="n">%(n_ioc)d</div><div class="l">indicadores con contexto</div></div>
   <div class="stat"><div class="n">%(caducados)d</div><div class="l">caducados, exigen revisión</div></div>
-  <div class="stat"><div class="n">%(reciente)s</div><div class="l">informe más reciente</div></div>
+  <div class="stat"><div class="n">%(reciente)s</div><div class="l">última actualización</div></div>
 </div>
 
 <footer>
@@ -1189,7 +1189,7 @@ def bloque_indice(lista, ioc, procedencia, indice, hoy, red_n=None):
     publicables = [i for i in lista if i["publicable"]]
     total_ioc = sum(len(v) for v in ioc.values())
     caducados = [i for i in publicables if vigencia(i["fm"], hoy)[0] == "caducado"]
-    reciente = max((i["fm"].get("fecha", "") for i in publicables), default="")
+    reciente = max((i["actualizado"] for i in publicables), default="")
     por_caducar = [i for i in publicables if vigencia(i["fm"], hoy)[0] == "por caducar"]
 
     partes = [
@@ -1218,7 +1218,7 @@ def bloque_indice(lista, ioc, procedencia, indice, hoy, red_n=None):
             len(por_caducar),
             " — " + ", ".join("`%s`" % i["id"] for i in por_caducar) if por_caducar else "",
         ),
-        "| Informe más reciente | %s |" % (reciente or "—"),
+        "| Última actualización | %s |" % (reciente or "—"),
     ]
     if red_n:
         partes += [

@@ -101,7 +101,7 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 | Indicadores en el índice con contexto | 4188 |
 | Caducados (exigen revisión) | 0 |
 | Por caducar en 14 días | 0 |
-| Informe más reciente | 2026-12-23 |
+| Última actualización | 2026-12-27 |
 | Nodos del mapa de relaciones | 312, con 344 relaciones — [`red-actores-3d.html`](red-actores-3d.html) |
 
 <!-- FIN AUTO-ÍNDICE -->
