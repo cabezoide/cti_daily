@@ -74,7 +74,8 @@ def inline(t):
     t = re.sub(r"`([^`]+)`", _hold, t)
     t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', t)
     # negrita no codiciosa: admite cursiva anidada («**válidas de *infostealers***»)
-    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t, flags=re.S)
+    # `(?!\*)`: en `**a *b***` los dos últimos asteriscos cierran la negrita.
+    t = re.sub(r"\*\*(.+?)\*\*(?!\*)", r"<strong>\1</strong>", t, flags=re.S)
     t = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", t)
     t = re.sub(r"(?<![\w_])_([^_\n]+)_(?![\w_])", r"<em>\1</em>", t)
     t = re.sub(r"~~([^~]+)~~", r"<s>\1</s>", t)

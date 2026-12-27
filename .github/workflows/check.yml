@@ -12,6 +12,10 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # La portada y el README dependen de la fecha y se construyen con la de
+      # Chile: en UTC, un push de las 23:00 ya se comprobaría con el día siguiente.
+      TZ: America/Santiago
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
