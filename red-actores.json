@@ -2287,9 +2287,9 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-075",
-   "d": "Publica en una ventana diaria de quince horas y nunca de madrugada. Un único sitio de filtración con 65 almacenes de ficheros y 4 portales de negociación detrás. Tres reconstrucciones del sitio sobre la misma clave onion desde 2024. Cero víctimas chilenas por tres vías.",
+   "d": "Publica en una ventana diaria de quince horas y casi nunca de madrugada. Un único sitio de filtración con 80 almacenes de ficheros y 5 portales de negociación detrás. 165 reclamaciones, 15 en Latinoamérica y ninguna chilena",
    "a": "propio",
-   "af": "Medición propia del 14-12-2026 sobre las 138 reclamaciones del histórico por grupo: una entrada nocturna frente a 24,1 esperadas según el censo completo. 94 de 138 son de 2026 y 23 de diciembre."
+   "af": "Medición propia del 27-12-2026: una reclamación nocturna de 165, y 50 publicadas en diciembre"
   },
   {
    "id": "krybitactor",
@@ -2431,7 +2431,7 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-064",
-   "d": "Marca de robo de datos y extorsión activa desde 2020. Su sitio de filtración dejó de estar disponible el 30-09-2026 tras dos detenciones; el 23-11-2026 un sitio nuevo reivindica el nombre con firmas de dos claves PGP revocadas",
+   "d": "Marca de robo de datos y extorsión activa desde 2020. Su sitio cayó el 30-09-2026 tras dos detenciones; otro reivindica el nombre desde el 23-11 con claves PGP revocadas. Entró en el FBI por un parche sin aplicar, no por un día cero",
    "a": "oficial",
    "af": "El FBI le dedica el aviso público I-051526-PSA del 15-05-2026. La continuidad del operador tras noviembre NO está acreditada: medición propia de la cadena de claves, CTI-2026-064 §X-1"
   },
@@ -2441,9 +2441,9 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-064",
-   "d": "Sitio de filtración aparecido el 16-11-2026 que publica organizaciones atacadas por el mismo clúster de llamadas fraudulentas que alimentaba el sitio anterior. Siete reclamaciones en cinco días, ninguna confirmada",
+   "d": "Sitio de extorsión activo desde el 17-11-2026: 28 reclamaciones al 27-12, 25 de ellas estadounidenses y ninguna latinoamericana. En 15 casos existía un señuelo registrado con la marca de la organización. Niega ser ShinyHunters. Ningún robo confirmado",
    "a": "proveedor",
-   "af": "Okta Threat Intelligence, 24-11-2026, que declara NO poder valorar con confianza alta quién lo opera. Suma de control de su dirección validada por medición propia"
+   "af": "Okta, 24-11-2026, sin confianza alta sobre quién lo opera. Recuento y cruce de señuelos: medición propia del 27-12-2026"
   },
   {
    "id": "ounc053",
@@ -2461,9 +2461,9 @@
    "t": "herramienta",
    "p": "-",
    "r": "CTI-2026-064",
-   "d": "Plataforma de cifrado como servicio anunciada en noviembre de 2025 contra entornos VMware ESXi. A los doce meses no tiene ninguna víctima publicada, y la dirección que un agregador le atribuye es un marcador de posición",
+   "d": "Cifrador anunciado en noviembre de 2025. Existe una muestra pública para Windows desde el 19-11-2025, pero a los trece meses no consta ninguna víctima, y la dirección que un agregador le atribuye es un marcador de posición",
    "a": "proveedor",
-   "af": "Medición propia del 24-11-2026: la consulta de víctimas devuelve «no victims found», y la dirección de 49 caracteres no es una v3 válida"
+   "af": "ColCERT publicó la muestra; VirusTotal la clasifica como shinysp1d3r (27-12-2026). «No victims found»: medición propia de la misma fecha"
   },
   {
    "id": "kitssoadaptado",
@@ -2922,6 +2922,26 @@
    "r": "CTI-2026-078",
    "d": "Túnel inverso en Go; nueve versiones en dos horas",
    "a": "-"
+  },
+  {
+   "id": "sensayq",
+   "l": "SenSayQ",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-056",
+   "d": "Marca de extorsión de junio de 2024. Sus sitios comparten tecnologías y scripts con los de BrainCipher, y su nota de rescate se le parece",
+   "a": "proveedor",
+   "af": "Group-IB, 14-08-2024, que cree que detrás están las mismas personas. Una sola fuente"
+  },
+  {
+   "id": "estateransomware",
+   "l": "EstateRansomware",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-056",
+   "d": "Marca de cifrado con primeros rastros en abril de 2024. Comparte correo de contacto con un grupo sin nombre vinculado a su vez con SenSayQ",
+   "a": "proveedor",
+   "af": "Group-IB, 14-08-2024, que lo atribuye al mismo operador que BrainCipher. Una sola fuente"
   }
  ],
  "aristas": [
@@ -4975,6 +4995,18 @@
    "breezecomet",
    "boatbeam",
    "usa",
+   "proveedor"
+  ],
+  [
+   "braincipher",
+   "sensayq",
+   "solapa",
+   "proveedor"
+  ],
+  [
+   "sensayq",
+   "estateransomware",
+   "solapa",
    "proveedor"
   ]
  ],
