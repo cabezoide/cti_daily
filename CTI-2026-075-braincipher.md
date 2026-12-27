@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-075"
-version: "1.1"
+version: "1.2"
 tipo: "Perfil de operación de extorsión"
 foco_regional: "Chile CERO comprobado por tres vías · Latinoamérica 12 de 137 dominios (8,8 %), con México 4 y Argentina 3"
 niveles: ["Estratégico", "Operacional", "Táctico"]
@@ -10,7 +10,7 @@ autor: "Célula CTI"
 actor: "BrainCipher · Brain Cipher"
 fecha: "2026-12-14"
 caduca: "2027-02-12"
-distribucion: "**EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA TERCERA VÍA DEL CERO CHILENO RESULTA SER MÁS DÉBIL DE LO QUE DECLARÓ, del 2026-12-16 (v1.1).** El actor publicó **22 reclamaciones el 15-12-2026**, dos días después de emitirse este informe y por tanto **fuera de la muestra con que se midió el patrón**: las 22 entraron entre las **18:21 y las 19:27 UTC** —sesenta y siete minutos—, que son las **dos horas de mayor densidad del catálogo**, y **ninguna de madrugada**. Sobre las 160 reclamaciones de hoy, la franja de 00:00 a 07:59 UTC sigue conteniendo **una sola entrada frente a 27,9 esperadas** por el ritmo de ingesta del propio recolector: **p ≈ 1,8 × 10⁻¹²**, y el incremento por sí solo da 0 de 22 frente a 3,83 esperadas (p = 0,015). **Y la corrección, que es sobre una afirmación propia:** la tercera vía con que `KJ-6` comprobó el cero chileno —buscar el país, su capital y el gentilicio en las descripciones— **no pudo examinar dos tercios del catálogo**, porque **104 de las 160 entradas (65,0 %) no tienen descripción utilizable**: 97 llevan el texto `[AI generated] N/A` y 7 están vacías. **El cero chileno se mantiene y se apoya en DOS vías, no en tres**; la vía del dominio queda intacta —159 de 160 entradas traen dominio y ninguno es chileno—. Se añaden **dos reclamaciones regionales del 15-12** —Brasil y México— **que ninguna de las otras dos vías corrobora**, y se desmiente la lectura fácil de **dos servicios ocultos nuevos en el catálogo**: los dos responden **no disponible y sin rótulo**, de modo que **no son puntos de publicación nuevos**. **Caducidad NO extendida.** — Elaborado el 14-12-2026 sobre el HISTÓRICO COMPLETO POR GRUPO —138 reclamaciones del 01-07-2024 al 09-12-2026—, no sobre la ventana semestral con la que se perfiló a este actor en noviembre. ADVERTENCIA DE LECTURA: el campo de fecha de ataque de este expediente NO es del adversario. En 127 de 133 entradas está escrito a menos de dos minutos del instante de ingesta del agregador, con mediana de dieciséis segundos, de modo que todo cálculo de retardo entre ataque y publicación para este actor mide el reloj del recolector. El defecto se midió sobre las 10.165 entradas del censo de 2026 y alcanza al 41,3 %, repartido de forma bimodal por marca. No se reproduce el nombre de ninguna víctima, ni el de ninguna persona física, ni los 136 dominios del catálogo: el Anexo F da el procedimiento para que cualquiera lo ejecute sobre su propio dominio. Difusión libre conservando la atribución y las salvedades de §3."
+distribucion: "**Versión 1.2, del 2026-12-27.** Incorpora dos análisis de Group-IB de 2024: el que vincula a Brain Cipher con EstateRansomware, SenSayQ y RebornRansomware (`KJ-14`) y el que documenta una intrusión de EstateRansomware por una cuenta de VPN en desuso (`KJ-15`). Las técnicas y los indicadores de esa intrusión son de EstateRansomware y se presentan aparte. **Caducidad NO extendida.** — **EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA TERCERA VÍA DEL CERO CHILENO RESULTA SER MÁS DÉBIL DE LO QUE DECLARÓ, del 2026-12-16 (v1.1).** El actor publicó **22 reclamaciones el 15-12-2026**, dos días después de emitirse este informe y por tanto **fuera de la muestra con que se midió el patrón**: las 22 entraron entre las **18:21 y las 19:27 UTC** —sesenta y siete minutos—, que son las **dos horas de mayor densidad del catálogo**, y **ninguna de madrugada**. Sobre las 160 reclamaciones de hoy, la franja de 00:00 a 07:59 UTC sigue conteniendo **una sola entrada frente a 27,9 esperadas** por el ritmo de ingesta del propio recolector: **p ≈ 1,8 × 10⁻¹²**, y el incremento por sí solo da 0 de 22 frente a 3,83 esperadas (p = 0,015). **Y la corrección, que es sobre una afirmación propia:** la tercera vía con que `KJ-6` comprobó el cero chileno —buscar el país, su capital y el gentilicio en las descripciones— **no pudo examinar dos tercios del catálogo**, porque **104 de las 160 entradas (65,0 %) no tienen descripción utilizable**: 97 llevan el texto `[AI generated] N/A` y 7 están vacías. **El cero chileno se mantiene y se apoya en DOS vías, no en tres**; la vía del dominio queda intacta —159 de 160 entradas traen dominio y ninguno es chileno—. Se añaden **dos reclamaciones regionales del 15-12** —Brasil y México— **que ninguna de las otras dos vías corrobora**, y se desmiente la lectura fácil de **dos servicios ocultos nuevos en el catálogo**: los dos responden **no disponible y sin rótulo**, de modo que **no son puntos de publicación nuevos**. **Caducidad NO extendida.** — Elaborado el 14-12-2026 sobre el HISTÓRICO COMPLETO POR GRUPO —138 reclamaciones del 01-07-2024 al 09-12-2026—, no sobre la ventana semestral con la que se perfiló a este actor en noviembre. ADVERTENCIA DE LECTURA: el campo de fecha de ataque de este expediente NO es del adversario. En 127 de 133 entradas está escrito a menos de dos minutos del instante de ingesta del agregador, con mediana de dieciséis segundos, de modo que todo cálculo de retardo entre ataque y publicación para este actor mide el reloj del recolector. El defecto se midió sobre las 10.165 entradas del censo de 2026 y alcanza al 41,3 %, repartido de forma bimodal por marca. No se reproduce el nombre de ninguna víctima, ni el de ninguna persona física, ni los 136 dominios del catálogo: el Anexo F da el procedimiento para que cualquiera lo ejecute sobre su propio dominio. Difusión libre conservando la atribución y las salvedades de §3."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-075
@@ -26,7 +26,7 @@ distribucion: "**EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA T
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-075` |
-| Versión | **1.0 — 2026-12-14** |
+| Versión | **1.2 — 2026-12-27** |
 | Clasificación | `TLP:CLEAR` · `PAP:WHITE` |
 | Tipo | Perfil de operación de extorsión |
 | Actor | **`BrainCipher`**, también escrito **`Brain Cipher`**. Alta en el censo público el **01-07-2024** |
@@ -37,7 +37,7 @@ distribucion: "**EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA T
 | Caducidad | **2027-02-12 (60 días).** Lo que caduca antes es el ritmo de diciembre |
 | Origen de los datos | **Siete mediciones propias del 14-12-2026**, enumeradas en §3.3 y reproducibles con el `Anexo E` |
 | Relación con otros informes | **Sustituye como expediente de referencia a `CTI-2026-056`**, que midió a este actor sobre otra fuente y otra ventana, y cuyo juicio sobre el prefijo legible queda **refutado** aquí. La relación completa, en el `Anexo H` |
-| Paquete legible por máquina | Las tablas `cti:ioc` del `Anexo A` alimentan `ioc_index.csv`. **Ninguna dirección entra en un agregado de bloqueo**, porque no hay ninguna: el expediente no tiene un solo indicador de red |
+| Paquete legible por máquina | Las tablas `cti:ioc` del `Anexo A` alimentan `ioc_index.csv`. **Ninguna dirección entra en un agregado de bloqueo**: las cuatro que se publican son de una intrusión de abril de 2024 y sólo sirven para búsqueda retrospectiva |
 | Autor | Célula CTI |
 
 ---
@@ -62,7 +62,7 @@ distribucion: "**EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA T
 
 **KJ-8.** **El actor publica dos magnitudes contables distintas, y por eso se le atribuyen a la vez 432 entradas y 138: la primera cifra cuenta los ficheros que expone y la segunda las víctimas que reclama.** La diferencia la produce su propia arquitectura de dos capas, la de `KJ-3`, y no un error de ninguna de las dos fuentes. Valoramos **muy probable** *(80–95 %)* esa reconciliación. **Confianza: moderada**, porque la fuente del recuento mayor no se ha podido releer hoy por falta de credencial y la reconciliación se apoya en la clasificación de sitios de la otra fuente. *Base:* comparación de los dos expedientes y del inventario de sitios. *Consecuencia:* **ninguna de las dos cifras es el número de víctimas del actor**, y la que se acerca por abajo es 136, el número de dominios distintos de su catálogo (`O-1`, `Anexo H`).
 
-**KJ-9.** **La operación no deja artefactos públicos: ninguna de las grandes fuentes abiertas de indicadores tiene un solo valor atribuido a este actor.** La consulta por término y el lote de siete días —**15.979 indicadores**— devuelven **cero**. Valoramos **casi con certeza** *(≥99 %)* la ausencia en esa fuente. **Confianza: alta.** *Base:* consulta propia del 14-12-2026, con las cuatro coincidencias por subcadena examinadas una a una y descartadas por pertenecer a familias distintas. *Consecuencia:* **contra este actor no hay detección por indicador de red**, y el nivel técnico de este expediente se omite por esa razón y no por falta de búsqueda (`G-1`, `T-1`).
+**KJ-9.** **La operación apenas deja artefactos públicos, y los pocos que hay son de 2024.** *(Modificado en v1.2.)* La consulta por término y el lote de siete días de la mayor fuente abierta —**15.979 indicadores**— devuelven **cero** valores atribuidos a este actor. Fuera de ella, Group-IB publicó un correo de contacto y el texto de su nota de rescate, y asoció sus notas a muestras detectadas como LockBit, **sin dar los hashes**. Valoramos **casi con certeza** *(≥99 %)* la ausencia en la fuente abierta. **Confianza: alta.** *Base:* consulta propia del 14-12-2026, con las cuatro coincidencias por subcadena examinadas y descartadas; Group-IB, leído el 27-12-2026. *Consecuencia:* **contra este actor no hay detección por indicador de red vigente**; lo aprovechable es la nota de rescate y el comportamiento de `KJ-15` (`G-1`, `T-1`).
 
 **KJ-10.** **Lo que el censo publica como fecha de ataque de este actor es la hora en que el recolector escribió la entrada.** En **127 de 133 entradas con las dos fechas, la de ataque precede a la de descubrimiento en menos de dos minutos**, con mediana de **16,2 segundos** y ningún valor exactamente igual a cero. Valoramos **casi con certeza** *(≥99 %)* que ese campo no procede del adversario en este expediente. **Confianza: alta.** *Base:* medición propia sobre el histórico, con control sobre las 10.165 entradas del censo de 2026, donde el fenómeno alcanza al **41,3 %** y se reparte de forma bimodal por marca —catorce marcas al 100 % y ocho al 0 % entre las de veinte entradas o más—. *Consecuencia:* **cualquier retardo entre ataque y publicación calculado para este actor mide el reloj del agregador**, y el defecto alcanza a nueve expedientes más de esta cartera (`E-5`, `I-1`).
 
@@ -73,6 +73,10 @@ distribucion: "**EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA T
 **KJ-12 (nuevo en v1.1).** **La tercera vía con que este informe comprobó el cero chileno no pudo examinar dos tercios del catálogo, porque dos tercios del catálogo no tienen descripción que examinar.** `KJ-6` declaró el cero «por país, por dominio y por texto». Medido el 16-12-2026 sobre las 160 entradas, el campo de descripción se reparte así: **97 (60,6 %) contienen literalmente `[AI generated] N/A`**, **7 (4,4 %) están vacías**, 44 (27,5 %) traen texto generado por máquina con contenido y **sólo 12 (7,5 %) traen texto que la fuente escribió**. **Sin texto utilizable: 104 de 160, el 65,0 %.** Valoramos **casi con certeza** *(≥99 %)* el recuento. **Confianza: alta.** *Base:* §O-6.1. *Consecuencia, y es una corrección de este informe sobre sí mismo:* **el cero chileno se sostiene sobre DOS vías y no sobre tres.** La vía que importa queda intacta y es la fuerte: **159 de las 160 entradas traen dominio y ninguno está bajo el dominio de primer nivel chileno**. La vía del país también. **La del texto no añade casi nada**, porque en dos de cada tres entradas no hay texto; y de las 56 que sí lo tienen, 44 las escribió un modelo de lenguaje. **La conclusión no cambia. El número de apoyos que la sostienen, sí.**
 
 **KJ-13 (nuevo en v1.1).** **Las dos reclamaciones regionales de la tanda son exactamente la clase que este expediente había avisado que no se puede corroborar.** La tanda del 15-12 trae **una entrada con país Brasil y una con país México**, que elevan el recuento regional por campo de país de 12 a **14**. Pero ninguna de las dos la corrobora otra vía: **las dos llevan un dominio genérico y no un dominio de primer nivel nacional**, y **las dos tienen `[AI generated] N/A` por descripción**, de modo que el país descansa **sólo** en el campo que esta cartera midió que se equivoca en las dos direcciones. En el censo completo de 2026, **16 entradas de país prioritario no admiten ninguna comprobación cruzada —ni dominio nacional ni descripción— y seis de esas dieciséis son de esta marca**, que es la más representada de las doce implicadas. Valoramos **casi con certeza** *(≥99 %)* los recuentos, y **no emitimos juicio** sobre si las dos organizaciones son brasileña y mexicana: **no es comprobable con lo que hay**. **Confianza: alta** para la medición, **ninguna** para la nacionalidad de las dos. *Base:* §O-6.1. *Consecuencia:* el recuento latinoamericano de `KJ-6` **se mantiene en 12 dominios comprobados** y se anota por separado que hay **dos reclamaciones regionales más sin comprobar**. Sumarlas sería reproducir el error que §O-6 documenta.
+
+**KJ-14 (nuevo en v1.2).** **Brain Cipher es probablemente una marca más de un operador que ya usó otros nombres: EstateRansomware, SenSayQ y RebornRansomware.** Group-IB lo sostiene por el parecido de las notas de rescate, por la misma tecnología en los sitios de SenSayQ y Brain Cipher y por correos compartidos entre las otras marcas. Sitúa a esas personas en activo **al menos desde abril de 2024**, y la primera nota de Brain Cipher, el 16-06-2024. Valoramos **probable** *(55–80 %)* el operador común. **Confianza: moderada**: es una sola fuente, de agosto de 2024, que habla de creencia, y ninguno de los correos compartidos es el de Brain Cipher. *Base:* §O-7. *Consecuencia:* **una nota de rescate firmada con otro de esos nombres puede ser del mismo grupo**. No contradice `KJ-4`, que mide la continuidad de la marca desde julio de 2024.
+
+**KJ-15 (nuevo en v1.2).** **La única intrusión documentada de este entorno entró por una cuenta de VPN en desuso y pasó por el servidor de copias de seguridad antes de cifrar.** Ocurrió en abril de 2024 y Group-IB la atribuye a **EstateRansomware, no a Brain Cipher**. El intruso probó contraseñas contra una pasarela FortiGate, entró con una cuenta inactiva, saltó por escritorio remoto, dejó una puerta trasera y atacó un Veeam sin actualizar. Valoramos **muy probable** *(80–95 %)* esa secuencia y **no emitimos juicio** sobre si Brain Cipher la repite hoy. **Confianza: alta** en el caso, **baja** en su traslado al actor. *Base:* §O-7.1. *Consecuencia:* **cerrar cuentas de VPN en desuso, exigir segundo factor y actualizar Veeam cubre la única vía conocida**, y vale contra cualquier otro grupo.
 
 
 ## 2. Resumen ejecutivo
@@ -87,7 +91,9 @@ distribucion: "**EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA T
 
 **Para una organización chilena, la conclusión es doble y conviene no quedarse en la primera mitad.** Por victimología, el actor es prioridad baja: Chile no aparece en su catálogo por ninguna de las tres vías con que se ha comprobado, y Latinoamérica apenas suma doce de ciento treinta y siete dominios. Por sector, en cambio, **el 41 % de su catálogo son servicios profesionales y sanidad**, dos categorías en las que la región tiene organizaciones del mismo tamaño y perfil que las que sí ataca. La exposición no viene del país.
 
-**Lo que no se puede ofrecer es detección técnica.** La mayor fuente abierta de indicadores no tiene un solo valor atribuido a este actor —cero sobre un lote de 15.979—, no hay muestra pública analizada con hashes publicados y el único elemento accionable que su perfil comercial declara es una vulnerabilidad del controlador de registro común de Windows con parche desde abril de 2023, que se traslada como hipótesis de verificación y no como explotación observada. **El actor no deja, por tanto, superficie de detección técnica**, y este expediente lo registra así en lugar de rellenarlo.
+**Detrás de la marca hay probablemente un operador con más nombres.** Group-IB vincula a Brain Cipher con EstateRansomware, SenSayQ y RebornRansomware, y documentó cómo entró el primero en una organización en abril de 2024: por una cuenta de VPN que nadie usaba, y después por un servidor de copias de seguridad sin actualizar. No está demostrado que Brain Cipher actúe igual, pero **es la única pista publicada sobre su forma de entrar**.
+
+**Lo que no se puede ofrecer es detección por indicadores vigentes.** La mayor fuente abierta de indicadores no tiene un solo valor atribuido a este actor —cero sobre un lote de 15.979—, no hay hashes publicados del actor, los de EstateRansomware son de 2024 y el único elemento accionable que su perfil comercial declara es una vulnerabilidad del controlador de registro común de Windows con parche desde abril de 2023, que se traslada como hipótesis de verificación y no como explotación observada. **La defensa pasa, por tanto, por el comportamiento y no por listas.**
 
 **Una advertencia de lectura, porque afecta a cualquiera que vuelva a los datos de origen.** El campo que el censo publica como fecha de ataque de este actor no es del adversario: en ciento veintisiete de ciento treinta y tres entradas está escrito a menos de dos minutos del instante de ingesta, con mediana de dieciséis segundos. Medido sobre las 10.165 entradas de 2026, el fenómeno alcanza al 41,3 % y se reparte de forma bimodal por marca. **Quien calcule con ese campo el tiempo que el actor tardó en publicar a una víctima estará midiendo el reloj del recolector.**
 
@@ -105,7 +111,7 @@ distribucion: "**EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA T
 
 ### 3.2 Qué NO responde
 
-- **No dice si cifra, con qué, ni cómo entra.** No hay muestra pública con hash publicado al alcance de esta colección, y el vector de acceso que circula es una sospecha sin referencia (`G-1`, `G-2`).
+- **No dice cómo entra hoy.** Que cifra lo documentó Group-IB en 2024, pero sin publicar hashes del actor, y la única intrusión descrita es de otra marca del mismo entorno (`G-1`, `G-2`).
 - **No atribuye nacionalidad.** La ventana horaria **acota** el huso y no lo determina, y un huso no es un país: ver `O-3`, donde se da el rango y se dice lo que excluye y lo que no.
 - **No confirma ni una sola víctima.** Las 138 son reclamaciones del adversario; **ninguna lleva rescate ni volumen de datos declarado**, y sólo cinco tienen referencia de prensa (`G-3`).
 - **No reverifica el recuento de 432 entradas** del expediente anterior: la fuente que lo produjo exige una credencial que hoy no está en el entorno (`G-5`).
@@ -124,6 +130,8 @@ distribucion: "**EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA T
 | F-5 | Mayor repositorio abierto de indicadores | **Cero** valores atribuidos al actor en consulta por término y en lote de 15.979 | **B2** |
 | F-6 | Catálogo MITRE ATT&CK v20.1, en caché local | Verificación de las cinco técnicas que `F-4` declara | **A1** |
 | F-7 | Cinco fichas comerciales de actor localizadas por búsqueda | El estado de la literatura pública, y su contradicción | **D4** — tres de las cinco declaran su prosa generada automáticamente |
+| F-8 | **Group-IB**, [«Deciphering the Brain Cipher Ransomware»](https://www.group-ib.com/blog/brain-cipher-ransomware/), 14-08-2024 | Primera nota, correo, familia de cifrado y vínculo con otras tres marcas | **B2** — primaria, leída en original; el vínculo es una valoración suya |
+| F-9 | **Group-IB**, [«Patch or Peril: A Veeam vulnerability incident»](https://www.group-ib.com/blog/estate-ransomware/), 10-07-2024 | Respuesta a incidentes sobre una intrusión de EstateRansomware | **B2** — primaria. **No trata de Brain Cipher** |
 
 **Lo que no se ha podido usar:** el rastreador con el que se construyó `CTI-2026-056` requiere una clave de licencia que no está en el entorno de hoy, y respondió con `A license key is required.` Eso impide reverificar las 432 entradas (`G-5`).
 
@@ -150,10 +158,10 @@ distribucion: "**EL HORARIO DE `KJ-1` SUPERA UNA PRUEBA FUERA DE MUESTRA, Y LA T
 | «54 sitios registrados, 6 activos» | **`CTI-2026-056` `KJ-4`, de esta cartera** | **SUPERADO.** Hoy son 70 y 10, y la cifra sin el reparto por tipo induce a error (`KJ-3`) |
 | «Sin relevancia regional medible, con la ausencia mal medida en origen» | **`CTI-2026-056` `KJ-5`, de esta cartera** | **CONFIRMADO Y REFORZADO.** La ausencia chilena se sostiene ahora sobre 137 dominios y no sobre un campo poblado al 8 % (`KJ-6`) |
 | «429 de 432 entradas son nombres de fichero» | **`CTI-2026-056` `KJ-1`, de esta cartera** | **NO REVERIFICADO, Y EXPLICADO.** La fuente no es accesible hoy (`G-5`), pero el reparto de sitios de `KJ-3` da la causa estructural |
-| «Deriva del constructor filtrado de LockBit Black» | Perfil de proveedor sin referencias | **NO CORROBORADO.** Ninguna fuente primaria consultada lo sostiene; no se publica como hecho |
+| «Deriva del constructor filtrado de LockBit Black» | Perfil de proveedor sin referencias | **PARCIALMENTE CORROBORADO.** Group-IB asocia la mayoría de sus notas a muestras detectadas como LockBit, y su descifrador de Linux a Babuk. No menciona el constructor filtrado |
 | «Explota la vulnerabilidad del controlador CLFS de Windows» | Perfil de proveedor sin referencias | **NO CORROBORADO.** Se traslada como hipótesis de verificación de parche (`T-2`) |
-| «Rescates de 150.000 a 1.000.000 de dólares en Monero» | Perfil de proveedor sin referencias | **NO CORROBORADO, y contradicho por el catálogo:** **0 de 138 entradas declaran rescate** |
-| «El origen operativo está en el sudeste asiático» | Perfil de proveedor sin referencias | **EN TENSIÓN CON LA MEDICIÓN.** La ventana horaria no es compatible con una jornada diurna en ese huso (`O-3`) |
+| «Rescates de 150.000 a 1.000.000 de dólares en Monero» | Perfil de proveedor sin referencias | **NO CORROBORADO, y contradicho por el catálogo:** **0 de 138 entradas declaran rescate**. Group-IB recoge además una exigencia de **8 millones** en 2024, muy por encima de esa horquilla |
+| «El origen operativo está en el sudeste asiático» | Perfil de proveedor sin referencias | **EN TENSIÓN CON LA MEDICIÓN.** La ventana horaria no es compatible con una jornada diurna en ese huso (`O-3`). Group-IB sitúa allí a varias de sus primeras víctimas —Indonesia, Filipinas, Tailandia— y **no atribuye origen** |
 
 ---
 
@@ -387,6 +395,41 @@ Los tres esquemas son incompatibles entre sí: una dirección de 2024 no es inte
 
 ---
 
+## O-7. Las otras marcas del operador, según Group-IB *(añadida en la versión 1.2)*
+
+| Marca | Primeros rastros | Vínculo descrito |
+|---|---|---|
+| EstateRansomware | Abril de 2024 | Comparte un correo de contacto con un grupo sin nombre |
+| Grupo sin nombre | — | Comparte otro correo con SenSayQ; su nota usa frases de la de Brain Cipher |
+| SenSayQ | Junio de 2024 | Nota de estilo similar, y sitios de soporte y de filtración con los mismos scripts que los de Brain Cipher |
+| **Brain Cipher** | **16-06-2024** | Correo de soporte en el mismo proveedor que SenSayQ, con otra dirección |
+| RebornRansomware | Julio de 2024 | Nota de formato similar; sustituye el sitio en Tor por una cuenta de Tox |
+
+**Dónde es fuerte y dónde no.** Los correos idénticos unen a las otras marcas entre sí. Con Brain Cipher el enlace es de redacción y de tecnología, y una nota o un sitio se pueden copiar. Group-IB cree que son las mismas personas, no lo prueba, y no explica los cambios de nombre.
+
+**Tres datos más sobre el actor:**
+
+- **Origen público de la marca.** Group-IB le atribuye el ataque del 20-06-2024 a un centro de datos del Estado indonesio, que afectó a unos 210 servicios. Pidió 8 millones de dólares y acabó entregando el descifrador gratis.
+- **El robo de datos no siempre fue real.** En la mayoría de los casos que siguió, los datos no llegaron a publicarse, y dedujo que el actor no siempre roba lo que dice. Es una observación de 2024, con siete reclamaciones en el sitio; **no describe necesariamente la operación actual**.
+- **El portal de las primeras notas empieza por `mybm`**, igual que uno de los del `Anexo A.1`. Group-IB oculta el resto, de modo que la coincidencia es de cuatro caracteres: indicio de que ese portal data de junio de 2024, no prueba.
+
+### O-7.1 Cómo entró EstateRansomware en abril de 2024
+
+Es un caso de respuesta a incidentes de Group-IB. **La víctima y el autor no son de Brain Cipher**; interesa porque el operador podría ser el mismo.
+
+| Paso | Qué hizo |
+|---|---|
+| 1 · Entrada | Fuerza bruta contra la VPN SSL de una pasarela FortiGate y acceso con una **cuenta en desuso** |
+| 2 · Salto | Escritorio remoto al servidor de respaldo, mediante un acceso directo ya guardado en la VPN que **no pedía más credenciales** |
+| 3 · Permanencia | Puerta trasera llamada `svchost.exe`, lanzada a diario por una tarea programada, con túnel HTTP al puerto 30001 |
+| 4 · Copias de seguridad | Intento de explotar `CVE-2023-27532` en un Veeam 9.5 sin actualizar; se activó `xp_cmdshell` y se creó la cuenta `VeeamBkp` |
+| 5 · Reconocimiento | NetScan, AdFind y utilidades de NirSoft para extraer contraseñas |
+| 6 · Cifrado | Desactivación de Windows Defender, despliegue de `LB3.exe` con PsExec y borrado de los registros de eventos |
+
+Group-IB considera que la explotación de Veeam **probablemente tuvo éxito**, pero los registros no permitían confirmarlo. El parche existía desde marzo de 2023.
+
+---
+
 # NIVEL TÁCTICO
 
 ### O-6.1 La calidad del campo de descripción, y lo que eso le hace a la tercera vía *(añadida en la versión 1.1)*
@@ -415,14 +458,22 @@ La segunda, sobre las dos reclamaciones regionales de la tanda: **las dos tienen
 
 Poco, y conviene decir por qué poco antes de decir qué.
 
-**Lo que se observa directamente** es la capa de publicación: un sitio, cuatro portales, sesenta y cinco almacenes, un ritmo de trabajo de oficina y una cadencia de publicación que en diciembre llega a diecinueve reclamaciones en seis horas. De la capa de intrusión **no se observa nada**, porque esta colección no alcanza ninguna muestra ni ningún informe de respuesta a incidentes sobre un caso atribuido.
+**Lo que se observa directamente** es la capa de publicación: un sitio, cuatro portales, sesenta y cinco almacenes, un ritmo de trabajo de oficina y una cadencia de publicación que en diciembre llega a diecinueve reclamaciones en seis horas. De la capa de intrusión **no se observa nada**: el único informe de respuesta a incidentes localizado trata de EstateRansomware (`O-7.1`).
 
-**Lo que el perfil comercial declara**, y que se traslada sin darlo por bueno: derivación del constructor filtrado de LockBit Black, variantes para Windows y Linux, autoborrado tras la ejecución, desactivación de la protección integrada de Windows, horquilla de rescate de 150.000 a un millón de dólares y pago en Monero. **Ninguna de esas afirmaciones lleva referencia**, y una de ellas la contradice el propio catálogo: **cero de 138 entradas declaran rescate**.
+**Lo que el perfil comercial declara**, y que se traslada sin darlo por bueno: derivación del constructor filtrado de LockBit Black, variantes para Windows y Linux, autoborrado tras la ejecución, desactivación de la protección integrada de Windows, horquilla de rescate de 150.000 a un millón de dólares y pago en Monero. **Ninguna de esas afirmaciones lleva referencia.** Group-IB respalda en parte la primera y las variantes para Windows y Linux (`O-7`); otra la contradice el propio catálogo: **cero de 138 entradas declaran rescate**.
 
 **Las dos cosas que sí se pueden usar tácticamente** son de higiene y no de detección:
 
 1. **El punto de publicación de 2026 lleva el dominio de la víctima en claro**, de modo que la comprobación de exposición propia es inmediata y no requiere entrar en el sitio (`Anexo F`).
 2. **La negociación tiene canal propio y separado**, con cuatro portales que hoy no responden. Una organización que reciba una nota de este actor debe esperar que el canal sea un servicio oculto distinto del sitio donde aparece su nombre.
+
+**Qué comprobar en la propia red**, a partir de `O-7.1`. Vale contra cualquier grupo que entre por acceso remoto:
+
+1. **Cuentas de VPN sin uso reciente:** deshabilitarlas, y exigir segundo factor en el resto.
+2. **Accesos directos a escritorio remoto guardados en la pasarela:** retirar los que no pidan credenciales propias.
+3. **Veeam Backup & Replication:** confirmar que `CVE-2023-27532` está corregida y aislar ese servidor.
+4. **Alertas:** activación de `xp_cmdshell`, creación de una cuenta `VeeamBkp`, un `svchost.exe` fuera de `System32` y ejecutables en `C:\PerfLogs`.
+5. **Notas de rescate que empiecen por «Dear managers»:** tratarlas como posible indicio de este operador, sea cual sea la marca que las firme.
 
 ## T-2. Mapa MITRE ATT&CK
 
@@ -436,15 +487,38 @@ El perfil de la fuente declara cinco técnicas. **Las cinco existen y están vig
 | Sigilo | T1070.004 | **File Deletion** | Declarada por `F-4` **(D4)**. Autoborrado tras la ejecución |
 | Descubrimiento | T1083 | **File and Directory Discovery** | Declarada por `F-4` **(D4)** |
 | Degradación de defensas | T1685 | **Disable or Modify Tools** | Declarada por `F-4` **(D4)**. Es la técnica que sustituye a la revocada `T1562.001` |
-| Impacto | T1486 | **Data Encrypted for Impact** | Declarada por `F-4` **(D4)** |
+| Impacto | T1486 | **Data Encrypted for Impact** | Declarada por `F-4` y **respaldada por Group-IB** (`F-8`), que asocia sus notas a cifradores detectados como LockBit |
 
-**Las cinco filas son de grado D4 y ninguna está corroborada por observación.** La tabla queda publicada porque el consumidor la va a encontrar igualmente en la fuente y conviene que la encuentre ya verificada; el actor **no** queda por ello acreditado como ejecutor de esas cinco técnicas.
+**Cuatro de las cinco filas son de grado D4 y sin corroborar; sólo el cifrado tiene una fuente primaria.** La tabla queda publicada porque el consumidor la va a encontrar igualmente en la fuente y conviene que la encuentre ya verificada; el actor **no** queda por ello acreditado como ejecutor de esas cuatro técnicas.
+
+### T-2.1 Técnicas de EstateRansomware, no de Brain Cipher *(añadida en la versión 1.2)*
+
+Proceden de `F-9`, un solo caso de abril de 2024. **No deben cargarse como técnicas de Brain Cipher.**
+
+<!-- cti:matrix -->
+
+| Táctica | ID | Técnica | Procedimiento observado |
+|---|---|---|---|
+| Acceso inicial | T1133 | External Remote Services | VPN SSL con una cuenta en desuso |
+| Acceso a credenciales | T1110 | Brute Force | Intentos previos contra esa cuenta. **Asignación propia**: Group-IB describe el hecho sin citar la técnica |
+| Persistencia | T1053.005 | Scheduled Task | Ejecución diaria de la puerta trasera |
+| Persistencia | T1136.001 | Local Account | Cuenta `VeeamBkp` |
+| Persistencia | T1505.001 | SQL Stored Procedures | Activación de `xp_cmdshell` |
+| Acceso a credenciales | T1555 | Credentials from Password Stores | Utilidades de NirSoft; intento con `veeam-creds` |
+| Descubrimiento | T1018 | Remote System Discovery | NetScan |
+| Descubrimiento | T1087.002 | Domain Account | AdFind |
+| Movimiento lateral | T1021.001 | Remote Desktop Protocol | De la pasarela al servidor de respaldo, al de ficheros y al directorio activo |
+| Ejecución | T1569.002 | Service Execution | PsExec |
+| Mando y control | T1071.001 | Web Protocols | Túnel inverso por HTTP |
+| Degradación de defensas | T1685 | Disable or Modify Tools | Defender Control. La fuente cita `T1562.001`, ya revocada |
+| Degradación de defensas | T1685.005 | Clear Windows Event Logs | Borrado en todos los equipos afectados. La fuente cita `T1070.001`, ya revocada |
+| Impacto | T1486 | Data Encrypted for Impact | `LB3.exe` |
 
 **La única desviación encontrada es de nombre**, en la primera fila, y no afecta a la extracción automática porque el identificador es correcto.
 
 **Y queda a la vista un asunto que no es de este actor:** la técnica revocada `T1562.001` sigue citada como vigente en **seis expedientes de esta cartera** —`CTI-2026-037`, `038`, `040`, `041`, `042` y `046`— sin mención de su sustituta. En los otros diez que la citan, la sustitución ya está escrita. Queda como `I-2`.
 
-**Lo que no se mapea, y es lo que importa:** no hay ninguna técnica de **acceso inicial** en la tabla. Ni la fuente la declara ni esta colección la observa. Es la brecha `G-2` y es la que impide convertir este expediente en detección.
+**Lo que no se mapea, y es lo que importa:** no hay ninguna técnica de **acceso inicial** en la tabla del actor. Ni la fuente la declara ni esta colección la observa; la de `T-2.1` es de otra marca. Es la brecha `G-2` y es la que impide convertir este expediente en detección.
 
 ---
 
@@ -454,13 +528,13 @@ El perfil de la fuente declara cinco técnicas. **Las cinco existen y están vig
 
 | # | Brecha | Por qué no se tapa hoy |
 |---|---|---|
-| **G-1** | **Cero indicadores de red y cero muestras.** No hay hash, dirección ni extensión de fichero atribuible | Ninguna fuente abierta consultada publica artefactos de este actor; el lote de 15.979 indicadores devuelve cero. **No se transcriben indicadores de segunda mano** |
-| **G-2** | **Vector de acceso inicial desconocido.** La tabla ATT&CK no tiene fila de acceso inicial | La única mención pública es una sospecha sin referencia. Una ficha comercial menciona una elusión de autenticación en pasarelas de red con confianza que ella misma califica de moderada; **no se reproduce como hecho** |
+| **G-1** **(PARCIAL en 1.2)** | **Ningún indicador de red ni hash atribuido a Brain Cipher.** Sí hay un correo y el texto de la nota, de 2024 | Group-IB dice haber visto muestras y no publica sus hashes; el lote de 15.979 indicadores devuelve cero. Los del `Anexo A.3` son de EstateRansomware |
+| **G-2** **(PARCIAL en 1.2)** | **Vector de acceso inicial del actor desconocido.** Hay un caso documentado de otra marca del mismo entorno (`O-7.1`) | Trasladarlo a Brain Cipher exige aceptar `KJ-14`, que es sólo *probable*. Haría falta un informe de respuesta a incidentes sobre el propio actor |
 | **G-3** | **Ninguna víctima confirmada.** Las 138 son reclamaciones | Cero entradas con rescate o volumen, cinco con prensa, y 133 con captura de pantalla, que es el nivel de prueba que más engaña |
 | **G-4** | **El horario acota el huso y no el país**, y no se puede separar el operador único del reparto entre afiliados | Haría falta correlacionar la franja activa con el idioma de las notas o con el ritmo de los portales de negociación, que no responden |
 | **G-5** | **El recuento de 432 entradas no se ha podido reverificar** | La fuente exige una credencial que hoy no está en el entorno. Mientras tanto, la reconciliación de `KJ-8` descansa en la clasificación de sitios y no en una relectura |
 | **G-6** | **El 64 % de las descripciones del catálogo viene vacío**, de modo que el sector lo asigna un enriquecimiento automático | Es un límite de la fuente. Por eso `KJ-7` es *probable* y con confianza moderada, y no *muy probable* |
-| **G-7** | **La derivación del constructor filtrado no tiene ninguna fuente primaria** | Se declara en una ficha sin referencias. No se publica como hecho ni se lleva al grafo como relación |
+| **G-7** **(PARCIAL en 1.2)** | **El constructor filtrado sigue sin fuente primaria**, aunque el parentesco con LockBit ya la tiene | Group-IB habla de muestras «detectadas como LockBit». El nombre `LB3.exe` del caso de EstateRansomware es el que genera ese constructor: indicio, no prueba |
 
 ### 14.2 Necesidades de información (I-*)
 
@@ -483,15 +557,14 @@ El perfil de la fuente declara cinco técnicas. **Las cinco existen y están vig
 
 <!-- cti:note type="warn" -->
 
-> **Este anexo no contiene ni una sola dirección IP, ni un hash, ni una extensión de
-> fichero, y la ausencia es un resultado medido, no un olvido.** La mayor fuente abierta de
+> **De Brain Cipher no hay ni una dirección IP ni un hash.** La mayor fuente abierta de
 > indicadores devuelve **cero** valores atribuidos a este actor, tanto en consulta por
-> término como en el lote de **15.979** entradas de siete días (`KJ-9`, `G-1`).
+> término como en el lote de **15.979** entradas de siete días (`KJ-9`, `G-1`). Lo que hay son
+> cuatro puntos de publicación, un correo y marcadores de vigilancia.
 >
-> **Lo que sí hay son cuatro puntos de publicación y tres marcadores de vigilancia.** Los
-> servicios ocultos se consignan con tipo `artefacto` y **no entran en ningún agregado de
-> bloqueo**: bloquear una dirección de servicio oculto no produce efecto, porque no se
-> resuelve por DNS, y su acción permitida lo dice expresamente.
+> **Los indicadores de `A.3` son de EstateRansomware y de abril de 2024.** Van aparte para que
+> nadie los atribuya a Brain Cipher. Sus direcciones IP llevan tipo `artefacto` y **no entran en
+> ninguna lista de bloqueo**: son de alojamiento alquilado y ya pueden tener otro dueño.
 
 ### A.1 Puntos de publicación
 
@@ -501,7 +574,7 @@ El perfil de la fuente declara cinco técnicas. **Las cinco existen y están vig
 |---|---|---|---|---|---|
 | `vkvsgl7lhipjirmz6j5ubp3w3bwvxgcdbpi3fsbqngfynetqtw4w5hyd[.]onion` | `artefacto` | 2024-07-01 | 2026-12-14 | **Vigilancia autorizada. NO bloquear:** es un servicio oculto y el bloqueo no tiene efecto. Único sitio de filtración del actor; destino de las 138 reclamaciones | Medición propia del 14-12-2026 sobre el histórico por grupo y el inventario de sitios |
 | `brain4zoadgr6clxecixffvxjsw43cflyprnpfeak72nfh664kqqriyd[.]onion` | `artefacto` | 2025 | 2026-12-14 | **Vigilancia autorizada. NO bloquear.** Portal de negociación con prefijo legible; **hoy no responde**. Su reaparición es señal de campaña activa (`I-7`) | Inventario de sitios, medición propia. Corrobora lo que `F-4` declaraba en prosa |
-| `mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad[.]onion` | `artefacto` | — | 2026-12-14 | **Vigilancia autorizada. NO bloquear.** Portal de negociación rotulado con la marca escrita en dos palabras; no responde | Ídem |
+| `mybmtbgd7aprdnw2ekxht5qap5daam2wch25coqerrq2zdioanob34ad[.]onion` | `artefacto` | Posible 2024-06 (`O-7`) | 2026-12-14 | **Vigilancia autorizada. NO bloquear.** Portal de negociación rotulado con la marca escrita en dos palabras; no responde | Ídem |
 | `cuuhrxbg52c5agytmtjpwfu7mrs4xtaitc4mukkiy2kqdxeqbcmuhaid[.]onion` | `artefacto` | — | 2026-12-14 | **Vigilancia autorizada. NO bloquear.** Almacén de ficheros rotulado con la marca; no responde. Representa la capa de entrega de `KJ-3` | Ídem |
 
 ### A.2 Marcadores de vigilancia, no indicadores de compromiso
@@ -515,11 +588,29 @@ El perfil de la fuente declara cinco técnicas. **Las cinco existen y están vig
 | **Diferencia menor de dos minutos** entre las dos fechas de una entrada de censo | `pattern` | 2024-07-01 | 2026-12-09 | **Control obligatorio antes de calcular cualquier retardo** entre ataque y publicación. 127 de 133 en este expediente; 41,3 % del censo de 2026 (`KJ-10`, `I-1`) | Medición propia con control sobre 10.165 entradas |
 | Marca nueva con solape alto contra los **136** dominios de este expediente | `pattern` | — | — | **Vigilancia.** Procedimiento de rebautizo de esta cartera | Procedimiento establecido |
 
-### A.3 Lo que NO se publica
+| `brain.support[@]cyberfear.com` | `email` | 2024-06-16 | 2024-08-14 | Búsqueda en notas de rescate y correo | Group-IB (`F-8`): correo de soporte de Brain Cipher |
+| `qn.support[@]cyberfear.com` | `email` | 2024-06 | 2024-08-14 | Búsqueda en notas de rescate y correo. Es de SenSayQ, no de Brain Cipher | Group-IB (`F-8`): correo de SenSayQ y del grupo sin nombre, **no de Brain Cipher** |
+| Nota de rescate que empieza por **«Dear managers»** | `pattern` | 2024-06-16 | 2024-08-14 | **Identificación en respuesta a incidentes** | Group-IB (`F-8`). Fórmula compartida por varias marcas del operador |
+
+### A.3 Intrusión de EstateRansomware, abril de 2024 *(añadida en la versión 1.2)*
+
+Publicados por Group-IB (`F-9`) y contrastados en VirusTotal el 27-12-2026.
+
+<!-- cti:ioc -->
+
+| Indicador | Tipo | Primera obs. | Última obs. | Acción permitida | Base |
+|---|---|---|---|---|---|
+| `107ec3a7ed7ad908774ad18e3e03d4b999d4690c` | `sha1` | 2024-04 | 2024-04 | Detección y bloqueo. Es de EstateRansomware, no de Brain Cipher | Cifrador de EstateRansomware, `LB3.exe`. **No consta en VirusTotal**: sólo lo respalda Group-IB |
+| `5e460a517f0579b831b09ec99ef158ac0dd3d4fa` | `sha1` | 2024-04 | 2024-04 | Detección y bloqueo. Es de EstateRansomware, no de Brain Cipher | Puerta trasera `svchost.exe`. 14 detecciones en VirusTotal |
+| `cb704d2e8df80fd3500a5b817966dc262d80ddb8` | `herramienta` | 2024-04 | 2024-04 | **Alerta y revisión.** Defender Control, utilidad pública; no atribuye | Defender Control, `DC.exe`: utilidad pública que usan muchos grupos. 52 detecciones |
+| `77.238.245[.]11` puerto 30001 | `artefacto` | 2024-04 | 2024-04 | **NO bloquear por esta fuente.** Búsqueda retrospectiva en registros de 2024. Es de EstateRansomware | Mando y control de la puerta trasera |
+| `149.28.106[.]252` · `149.28.99[.]61` · `45.76.232[.]205` | `artefacto` | 2024-04 | 2024-04 | **NO bloquear.** Búsqueda retrospectiva en registros de VPN de 2024. Es de EstateRansomware | Origen de los accesos con la cuenta en desuso |
+
+### A.4 Lo que NO se publica
 
 - **Los 136 dominios del catálogo.** Son víctimas, no infraestructura del adversario, y ninguna ha confirmado nada. El `Anexo F` da el procedimiento para que cada organización lo compruebe sobre el suyo.
 - **Los 66 servicios ocultos restantes.** Publicar sesenta y seis direcciones que no responden y sobre las que la acción permitida es idéntica no añade capacidad de defensa y sí ruido al índice. Los cuatro de `A.1` son los que tienen rótulo propio y función identificada.
-- **Ningún hash ni dirección de segunda mano.** `G-1`. Un carácter mal leído produce un indicador que no detecta nada.
+- **Ningún hash ni dirección de segunda mano atribuidos a Brain Cipher.** `G-1`. Los de `A.3` se copian del artículo original y con su atribución. Un carácter mal leído produce un indicador que no detecta nada.
 - **Ninguna de las cuatro coincidencias por subcadena** halladas en el repositorio de indicadores: pertenecen a familias distintas y publicarlas como de este actor sería inventar infraestructura.
 
 ## Anexo B — El expediente en bruto
@@ -618,12 +709,14 @@ Todas las mediciones de este informe se obtienen de dos recursos públicos sin c
 |---|---|
 | Consistencia, veracidad, atribución e higiene de indicadores | Se consigna en el control de cambios tras la ejecución de cierre |
 | Alineamiento ATT&CK | **Cinco de cinco técnicas vigentes** en v20.1, una con el nombre de su técnica padre (`T-2`) |
-| Higiene de agregados | **Cero valores de este informe en los agregados de bloqueo**, por diseño: los cuatro servicios ocultos van con tipo `artefacto` |
+| Técnicas de EstateRansomware (`T-2.1`) | **Las catorce, vigentes** en v20.2, comprobadas el 27-12-2026 |
+| Higiene de agregados | **Dos hashes de EstateRansomware entran en la lista de hashes**; ninguna dirección entra en la de bloqueo: servicios ocultos e IP van con tipo `artefacto` |
 
 ### G.2 Control de cambios
 
 | Versión | Fecha | Qué cambió | Qué juicio se movió |
 |---|---|---|---|
+| **1.2** | **2026-12-27** | **Se incorporan dos análisis de Group-IB de 2024 que ya estaban publicados al emitirse este informe y no se localizaron.** Secciones `O-7`, `O-7.1` y `T-2.1`, comprobaciones defensivas en `T-1` e indicadores en `A.2` y `A.3`. **La caducidad no se extiende**: añadir una fuente no revalida las mediciones | **Nuevos `KJ-14`** (operador común con otras tres marcas, *probable*) **y `KJ-15`** (la intrusión documentada de EstateRansomware). **`KJ-9` se modifica**: hay artefactos públicos, pocos y de 2024. `G-1`, `G-2` y `G-7` pasan a parciales. La derivación de LockBit pasa de no corroborada a parcial |
 | **1.1** | **2026-12-16** | **El horario supera una prueba fuera de muestra y la tercera vía del cero chileno resulta ser más débil de lo declarado.** `KJ-11`: las **22 reclamaciones del 15-12-2026** —posteriores a la emisión, y por tanto ajenas a la muestra que produjo `KJ-1`— entraron **todas entre las 18:21 y las 19:27 UTC**, en las dos horas de mayor densidad del catálogo, y **ninguna de madrugada**; sobre 160 reclamaciones la franja nocturna sigue en **una sola frente a 27,9 esperadas** (**p ≈ 1,8 × 10⁻¹²**), y el incremento vale solo (0 de 22 frente a 3,83; p = 0,015). **`I-4` queda cumplido a los dos días.** `KJ-12` **corrige una afirmación propia**: la tercera vía del cero chileno lee el campo de descripción, y **104 de las 160 entradas (65,0 %) no tienen texto utilizable** —97 son `[AI generated] N/A` y 7 están vacías, y sólo **12 traen texto que la fuente escribió**—, de modo que **el cero se apoya en DOS vías y no en tres**. La conclusión no cambia: **159 de 160 entradas traen dominio y ninguno es chileno**. `KJ-13`: las **dos reclamaciones regionales de la tanda** —Brasil y México— tienen **dominio genérico y descripción `[AI generated] N/A`**, de modo que su país no lo corrobora nada; **no se suman** a los 12 dominios latinoamericanos comprobados y se anotan aparte. **Y se desmonta la lectura fácil de dos «sitios de filtración nuevos» del parte** (`O-3.2`): los dos responden **no disponible y sin rótulo**, el censo de servicios ocultos pasa de 70 a 72 con **10 que responden y uno solo rotulado como sitio de filtración**, y **dos filas nuevas de catálogo no son dos puntos de publicación**. Brecha nueva de método en `I-8`: **medir el punto ciego del cruce país↔descripción antes de apoyarse en él** —8,5 % del censo de 2026 lleva descripción generada por máquina y 85 entradas publican el rechazo literal de un modelo como descripción de la víctima—, **con el resultado tranquilizador de que para Chile ese punto ciego es cero**. **Caducidad NO extendida**, sigue en 2027-02-12: se refuerza un juicio con datos fuera de muestra y se debilita la base de otro, **y no se revalida ningún juicio nuevo de capacidad** | `KJ-1` **reforzado**; `KJ-6` **conservado con una base menos**; `KJ-11`, `KJ-12` y `KJ-13` nuevos |
 | 1.0 | 2026-12-14 | Emisión inicial, sobre el **histórico completo por grupo** y no sobre una ventana semestral | **Refuta dos juicios de `CTI-2026-056`:** el prefijo legible existe (`KJ-5`) y el reparto de infraestructura por tipo invalida la lectura de «54 sitios, 6 activos» (`KJ-3`). **Confirma y refuerza uno:** la ausencia chilena, que pasa de confianza baja a alta (`KJ-6`). **Y retira del uso el campo de fecha de ataque** para este actor (`KJ-10`) |
 
@@ -633,7 +726,7 @@ La relación entre este actor y la vulnerabilidad del controlador de registro co
 
 ## Anexo H — Relación con el resto de la cartera
 
-**Con `CTI-2026-056`, que es el expediente anterior sobre el mismo actor.** Este informe **lo sustituye como referencia** y no lo anula: `056` midió sobre un rastreador distinto y una ventana semestral, y su hallazgo central —que el recuento que circulaba contaba ficheros— **sigue en pie y aquí recibe su explicación estructural** (`KJ-3`, `KJ-8`). Dos de sus juicios quedan refutados y uno reforzado, según la tabla de `G.2`. `056` conserva su caducidad original: **no se extiende**, porque este expediente no revalida sus juicios técnicos sino que los sustituye por mediciones de otra fuente.
+**Con `CTI-2026-056`, que es el expediente anterior sobre el mismo actor.** Este informe **lo sustituye como referencia** y no lo anula: `056` midió sobre un rastreador distinto y una ventana semestral, y su hallazgo central —que el recuento que circulaba contaba ficheros— **sigue en pie y aquí recibe su explicación estructural** (`KJ-3`, `KJ-8`). Dos de sus juicios quedan refutados y uno reforzado, según la tabla de `G.2`. `056` se revalidó en parte el 27-12-2026 con esta misma fuente y con el análisis de Group-IB; **los dos expedientes valoran igual el vínculo entre marcas** (`KJ-14` aquí, `KJ-6` allí).
 
 **Con la serie sobre fechas derivadas.** Aporta el quinto defecto de la familia y el primero que afecta al campo que parecía del adversario (`Anexo D`).
 
