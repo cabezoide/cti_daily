@@ -471,6 +471,26 @@
    "af": "KELA, 22-12-2026. El uso de ARTEX es declaración del propio grupo, no verificada"
   },
   {
+   "id": "fleetagent",
+   "l": "FleetAgent V8",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2026-019",
+   "d": "RAT en Go que se instala en servidores IIS tras desactivar Microsoft Defender",
+   "a": "proveedor",
+   "af": "Check Point lo vincula a operadores de ARTEX; Acronis no ve más vínculo que el nombre"
+  },
+  {
+   "id": "storm3429",
+   "l": "Storm-3429",
+   "t": "clúster",
+   "p": "-",
+   "r": "CTI-2026-019",
+   "d": "Abusa en Entra ID de las credenciales robadas a Ivanti en diciembre de 2026",
+   "a": "proveedor",
+   "af": "Microsoft, leído en prensa. Habla de un framework agéntico sin nombrarlo; quien nombra ARTEX es Ivanti"
+  },
+  {
    "id": "cyberstrikeai",
    "l": "CyberStrikeAI",
    "t": "marco",
@@ -478,7 +498,7 @@
    "r": "CTI-2026-019",
    "d": "Framework ofensivo agéntico. En él corrió el agente que recorrió una financiera sudamericana durante 54 horas",
    "a": "proveedor",
-   "af": "Group-IB, 10-12-2026, fuente única leída en parte"
+   "af": "Group-IB, 10-12-2026, fuente única"
   },
   {
    "id": "cybersuperman",
@@ -4836,6 +4856,18 @@
    "artex",
    "usa",
    "proveedor"
+  ],
+  [
+   "artex",
+   "fleetagent",
+   "vinculado",
+   "proveedor"
+  ],
+  [
+   "storm3429",
+   "artex",
+   "vinculado",
+   "inferido"
   ],
   [
    "thecabal",

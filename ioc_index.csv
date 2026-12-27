@@ -248,7 +248,13 @@ CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,appid,24205314-2b89-4e07-a2a4-579e89
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,appid,506e08f9-6e9a-4da4-942b-a099a03644ae,,Alta,,Revisión obligatoria en el tenant,,"Aplicación multiinquilino ConnectWise Cloud Backup — buscar por este identificador, no por nombre visible"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,190.47.106.10,,Baja,,Retrohunt y aviso al titular; NUNCA bloqueo,,"Direcciones de proveedores de acceso chilenos en la lista del aviso I-120526-PSA del FBI. Posibles equipos comprometidos: NUNCA bloqueo. Las otras 100 direcciones se consultan en el aviso, que pide verificarlas antes de actuar"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,45.71.45.246,,Baja,,Retrohunt y aviso al titular; NUNCA bloqueo,,"Direcciones de proveedores de acceso chilenos en la lista del aviso I-120526-PSA del FBI. Posibles equipos comprometidos: NUNCA bloqueo. Las otras 100 direcciones se consultan en el aviso, que pide verificarlas antes de actuar"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,ARTEX-P5-,,Moderada,,Detección y caza,,Prefijo que imprimen los guiones de esa cadena. Es una cadena elegida por el operador: no prueba por sí sola el uso del framework
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,ArtexProbe,,Alta,,Detección y caza,,Marcadores autoidentificativos creados por el framework por descuido
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,WinComponent,,Alta,,Detección y caza,,Persistencia de la cadena de FleetAgent V8
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,WinUpdate,,Alta,,Detección y caza,,Persistencia de la cadena de FleetAgent V8
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,WinWatchdog,,Alta,,Detección y caza,,Persistencia de la cadena de FleetAgent V8
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,ZV7HqjIjz5,,Alta,,Detección y caza,,Persistencia de la cadena de FleetAgent V8
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,ZV7HqjIjz5Svc,,Alta,,Detección y caza,,Persistencia de la cadena de FleetAgent V8
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,art18-,,Alta,,Detección y caza,,Marcadores autoidentificativos creados por el framework por descuido
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,artex-probe-*,,Alta,,Detección y caza,,Marcadores autoidentificativos creados por el framework por descuido
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,artefacto,artx-,,Alta,,Detección y caza,,Marcadores autoidentificativos creados por el framework por descuido
@@ -264,12 +270,17 @@ CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,filename,graphics-hook-filter64.dll,
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,filename,graphics-hook_config.bin,,Alta,,Bloqueo,,Carga cifrada de BLOODALCHEMY
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,filename,z1219.jsp,,Moderada,,Detección; nombres triviales de cambiar,,Webshells escritas vía envenenamiento de general_log de MySQL
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,filepath,C:\ProgramData\artx5v\,,Alta,,Detección y caza,,Directorio de trabajo del framework en host comprometido
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,filepath,C:\ProgramData\winsvc.exe,,Alta,,Detección y caza,,Ruta de FleetAgent V8
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,filepath,D:\ProjectX\Merman_New\,,Alta,,Caza por cadena en binarios,,"Ruta de proyecto interna del desarrollador de BLOODALCHEMY, embebida en el binario"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,herramienta,49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068,,Alta,,Bloqueo,,Binario legítimo GameHook renombrado a svchost.exe — portador de BLOODALCHEMY
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,herramienta,5ab36c116767eaae53a466fbc2dae7cfd608ed77721f65e83312037fbd57c946,,Moderada,,Impedir su carga en servidores; no va a listas de bloqueo por hash,,"BootRepair.sys de Lenovo, controlador legítimo del que se abusa"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,herramienta,70845295fef0c8939d1e3ee5700558f5a941b4fb680a1b899063cb0a26904f64,,Moderada,,Impedir su carga en servidores; no va a listas de bloqueo por hash,,"Controlador que suelta avkiller, candidato a vulnerable según Acronis. Fabricante sin precisar en su tabla"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,herramienta,9783cdd475c54ec21a035b5035c80329fa14be830c71c7c133de06ed98ad86d8,,Alta,,No bloquear — detectar por ruta,,"Ejecutable legítimo firmado por Zoom, usado para cargar la DLL. Sospechoso sólo fuera de su ruta de instalación"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,herramienta,CLIProxyAPI,,Alta,,Detección en egreso,,Pasarelas y revendedores de API de modelos autoalojados; el FBI los solicita explícitamente como indicador en sus peticiones de información
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,herramienta,Chisel · SoftEther,,Alta,,Detección por firma y por política,,Túneles usados para C2 y pivote
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,herramienta,New API,,Alta,,Detección en egreso,,Pasarelas y revendedores de API de modelos autoalojados; el FBI los solicita explícitamente como indicador en sus peticiones de información
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,herramienta,WISP · vshell · AdaptixC2,,Alta,,Detección por firma de EDR,,"RAT de código abierto desplegados para persistencia y movimiento lateral, descargados con curl y netcat"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,herramienta,f83560719a0054cb9911811372d0fcb2d8b3704d30c5503cd0aeeccda3dc6b4b,,Moderada,,Impedir su carga en servidores; no va a listas de bloqueo por hash,,"Controlador que suelta avkiller, candidato a vulnerable según Acronis. Fabricante sin precisar en su tabla"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,101.53.80.20,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,103.248.148.84,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,104.194.150.21,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Infraestructura de pulverización y abuso de identidad contra proveedores de TI y software
@@ -283,10 +294,15 @@ CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,148.66.59.46,,Moderada,,Bloqueo
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,154.201.79.246,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,154.36.161.241,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,"Consola «airsuperMAN» (19000), con una ruta /leak que recibe datos en base64"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,156.233.235.221,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Consola ARTEX en el puerto 8787 — servidor de CyberSuperMan
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,156.238.235.191,,Baja,,Solo retrohunt,ioc_ipv4.txt,"Servidor que alojó ARTEX y, entre el 13-oct y el 5-nov-2026, CyberStrikeAI. La fuente da poco detalle"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,156.240.9.93,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Servidor de CyberSuperMan con la consola CyberStrikeAI y directorios abiertos — intrusión en la financiera sudamericana. Observado entre el 31-oct y el 3-nov-2026
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,167.88.172.97,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Infraestructura de pulverización y abuso de identidad contra proveedores de TI y software
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,178.16.54.129,,Baja,,Solo retrohunt,ioc_ipv4.txt,"Servidor ARTEX — campaña Storm-3358, visto por primera vez el 19-oct-2026. Discrepancia en origen: la consulta de Sentinel del proveedor indica 178.15.54.129. Verificar antes de bloquear"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,179.43.140.215,,Alta,,Bloqueo,ioc_ipv4.txt,"Origen del exploit contra IIS, según Acronis y eSentire. eSentire vio en ella un panel de ARTEX. Observada el 9 y 10-dic-2026"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,179.43.175.22,,Alta,,Bloqueo,ioc_ipv4.txt,Descarga y C2 de FleetAgent V8 por el puerto 443 — cadena contra IIS (O-3.2). La publican Acronis y eSentire por separado. Observada el 9 y 10-dic-2026
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,182.16.82.194,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Consola ARTEX en el puerto 8787 — servidor vinculado por Group-IB a CyberSuperMan
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,186.241.121.142,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,"Consola «CyberSuperMan» (18080), con el mismo certificado que 23.132.132[.]30. Observada el 8-nov-2026"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,186.244.247.196,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Consola «airsuperMAN» (19000). Observada el 21-nov-2026
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,187.15.88.186,,Moderada,,Solo retrohunt,ioc_ipv4.txt,"Acceso a Microsoft Graph vía aplicaciones comprometidas — IP de VPN transitoria, relevante solo para el 15 y 16-oct-2026"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,187.15.89.186,,Moderada,,Solo retrohunt,ioc_ipv4.txt,"Acceso a Microsoft Graph vía aplicaciones comprometidas — IP de VPN transitoria, 15–16-oct-2026"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,187.15.90.217,,Moderada,,Solo retrohunt,ioc_ipv4.txt,"Acceso a Microsoft Graph vía aplicaciones comprometidas — IP de VPN transitoria, 15–16-oct-2026"
@@ -297,11 +313,17 @@ CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,199.19.95.68,,Alta,,Bloqueo,ioc
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,203.160.133.172,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,205.214.59.31,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,209.209.85.38,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.132.132.134,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Consola «CyberSuperMan» (18080) y directorio abierto (8888). Observada hasta el 26-nov-2026
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.132.132.30,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Consolas «airsuperMAN» (19000) y «CyberSuperMan» (18080)
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.132.132.45,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Consola «CyberSuperMan» (18080) y directorio abierto (8888). Observada hasta el 26-nov-2026
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.132.132.70,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Consola «airsuperMAN» (19000) de CyberSuperMan. Observada entre el 16 y el 24-nov-2026
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.153.36.167,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Consola «CyberSuperMan» (18080) y consola de pagos (16000). Observada hasta el 10-nov-2026
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.153.36.230,,Moderada,,Bloqueo tras verificación,ioc_ipv4.txt,Consola «CyberSuperMan» (18080). Sin fecha en la fuente
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.158.220.98,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,23.248.249.90,,Moderada,,Solo retrohunt,ioc_ipv4.txt,Proxy — campaña financiera surcoreana
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,31.77.229.35,,Alta,,Bloqueo,ioc_ipv4.txt,"Servidor ARTEX — campaña Storm-3358, visto por primera vez el 28-oct-2026"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,38.244.50.120,,Alta,,Bloqueo,ioc_ipv4.txt,Host ARTEX con directorio abierto — campaña financiera surcoreana
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,38.55.150.245,,Alta,,Bloqueo tras verificación,ioc_ipv4.txt,Consola «CyberSuperMan» (18080) y preparación de la consola de pagos. Observada entre el 16 y el 24-nov-2026
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,45.153.126.223,,Alta,,Bloqueo,ioc_ipv4.txt,Resuelve nginxmysql[.]com — infraestructura C2 de BLOODALCHEMY (VAPOR PANDA)
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,85.11.167.52,,Alta,,Bloqueo,ioc_ipv4.txt,"Servidor C2 — campaña Storm-3358, activo al 6-nov-2026"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,85.11.168.45,,Alta,,Bloqueo,ioc_ipv4.txt,"Servidor ARTEX — campaña Storm-3358, visto por primera vez el 4-nov-2026"
@@ -310,8 +332,21 @@ CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,ipv4,91.92.240.238,,Alta,,Bloqueo,io
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,puerto,8787,,Moderada,,Caza interna y descubrimiento externo,,Puertos por defecto del framework. Configurables con -addr y -proxy
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,puerto,8788,,Moderada,,Caza interna y descubrimiento externo,,Puertos por defecto del framework. Configurables con -addr y -proxy
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,servicio,webhook.site,,Alta,,Bloqueo desde segmentos de servidor únicamente,,Destino de devolución de resultados de comando — 491 URL rotatorias en una sola operación. Servicio legítimo de terceros
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,1a9434eeebd64305ec8deef321a63a3cfd10be292c6d4c0632b0a3b8b4d41255,,Alta,,Bloqueo,ioc_hash.txt,"collector.py, receptor de datos extraídos de CyberSuperMan"
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab,,Alta,,Bloqueo,ioc_hash.txt,graphics-hook_config.bin — carga cifrada de BLOODALCHEMY
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4,,Alta,,Bloqueo,ioc_hash.txt,graphics-hook-filter64.dll — cargador de BLOODALCHEMY
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,42f6ad2519861fa5a4b95ec8bebc6f37c600c6f68acccb1410e0becf990603c7,,Moderada,,Bloqueo,ioc_hash.txt,"memory_loader.dll, segunda fase descifrada. Fuente única: Acronis"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,63bd000c205dbdf891913ff25663efac5c4d49e1c25c1d4e3747e164429b75d7,,Alta,,Bloqueo,ioc_hash.txt,"ldr.ps1, guion de CyberSuperMan para AS-REP roasting"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb,,Alta,,Bloqueo,ioc_hash.txt,WINMM.dll maliciosa que carga el ejecutable de Zoom. Publicado por Acronis y eSentire
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e,,Alta,,Bloqueo,ioc_hash.txt,"FleetAgent V8: v8agent.exe, guardado como winsvc.exe. Publicado por Check Point, Acronis y eSentire"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28,,Alta,,Bloqueo,ioc_hash.txt,"gp.exe, GodPotato 1.20: exploit público de escalada, sin uso legítimo en producción"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,a976f0d51770b827dc18a34203d5553d09c95834183e8a614b648ce5f8963e01,,Moderada,,Bloqueo,ioc_hash.txt,"config_oegzvp.tmp, segunda fase cifrada. Fuente única: Acronis"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,c026f0e6d48cd8b3c31ece6739eee6b84a22300e825d1b5d81686356299adeba,,Alta,,Bloqueo,ioc_hash.txt,"zz27556p.php, webshell PHP de CyberSuperMan"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,cfc0aaf8f773b62b9cc849f7cf66b90cbaec3825d2be7a78635221c38060ba88,,Alta,,Bloqueo,ioc_hash.txt,"_t.cshtml, webshell Razor de CyberSuperMan. Hay 2.192 variantes: el hash sirve para retrohunt, no para impedir la intrusión"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,sha256,f7ad94dd80c54168eb486024dd143143543c0e930e4d6789d37b49c3d4088579,,Moderada,,Bloqueo,ioc_hash.txt,"avkiller_2d.zip, paquete completo. Fuente única: Acronis"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,url,https://179.43.175.22.nip.io/dl/avkiller_2d.zip,,Alta,,Bloqueo,ioc_url.txt,"Entrega de la herramienta que desactiva las defensas. nip[.]io es un servicio legítimo de DNS: bloquear la URL, no el dominio"
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,url,https://179.43.175.22.nip.io/dl/v8agent.exe,,Alta,,Bloqueo,ioc_url.txt,Entrega de FleetAgent V8. Misma cautela con nip[.]io
+CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,url,https://179.43.175.22/dl/credscan6.ps1,,Moderada,,Bloqueo,ioc_url.txt,Guion de búsqueda de credenciales de la misma cadena
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,useragent,Python-urllib/3.12,,Baja,,Solo retrohunt y correlación,,Agentes por defecto de las herramientas invocadas por los agentes. Genéricos: el proveedor advierte explícitamente que no son exclusivos de este actor
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,useragent,ReconProbe/1.0,,Moderada,,Detección,,Observado en reconocimiento del mismo clúster
 CTI-2026-019,2026-11-16,TLP:CLEAR,PAP:WHITE,useragent,artex-enrich/1.0,,Alta,,Detección y bloqueo,,Sonda de enriquecimiento del framework — el único agente de usuario atribuible con alta fidelidad

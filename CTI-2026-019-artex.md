@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-019"
-version: "1.5"
+version: "1.6"
 tipo: "Evaluación estratégica"
 foco_regional: "Global · Latinoamérica · Chile"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -10,7 +10,7 @@ actor: "ARTEX · framework ofensivo agéntico"
 fecha: "2026-11-16"
 caduca: "2027-02-16"
 autor: "Célula CTI"
-distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH FBI-20261113-001 (TLP:CLEAR) y los informes públicos de Microsoft, CrowdStrike, Google Threat Intelligence Group, Wiz, Zscaler, Censys, CERT-EU, Atos, Group-IB y Rapid7, el aviso FBI I-120526-PSA y las recomendaciones de la ANCI del 19-11-2026. El caso de Interbank se apoya en declaraciones públicas de los supervisores peruanos y del propio banco, leídas en prensa. Difusión libre conservando la atribución de las fuentes y las salvedades metodológicas de §3."
+distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH FBI-20261113-001 (TLP:CLEAR) y los informes públicos de Microsoft, CrowdStrike, Google Threat Intelligence Group, Wiz, Zscaler, Censys, CERT-EU, Atos, Group-IB, Rapid7, Check Point, Acronis y eSentire, el aviso FBI I-120526-PSA, las recomendaciones de la ANCI del 19-11-2026 y la alerta AVC26-00756 del CSIRT Nacional. Las intrusiones en Chile y los casos de Ivanti y Orlando Health se conocen por prensa. El caso de Interbank se apoya en declaraciones públicas de los supervisores peruanos y del propio banco, leídas en prensa. Difusión libre conservando la atribución de las fuentes y las salvedades metodológicas de §3."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-019
@@ -30,7 +30,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-019` |
-| Versión / fecha | `1.5` — 2026-12-26 |
+| Versión / fecha | `1.6` — 2026-12-26 |
 | Tipo de producto | Evaluación estratégica |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Global, con lectura específica para Latinoamérica y Chile |
@@ -78,7 +78,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 
 **KJ-3.** ARTEX cambia sigilo por velocidad, y por eso **es detectable**: genera cientos de eventos de registro por error y reintento, se autoidentifica en nombres de cuenta, ficheros, roles y agentes de usuario, y produce picos de volumen imposibles de confundir con actividad humana. La detección efectiva es **conductual y por velocidad**; el bloqueo por IOC fracasará. Valoramos **muy probable** *(80–95 %)*. **Confianza: alta.** *Base:* GTIG («intercambia sigilo por velocidad»), CrowdStrike (marcadores `artx`, `art18-`, `C:\ProgramData\artx5v\`), Microsoft (2.900 fallos de autenticación por minuto en el pico).
 
-**KJ-4.** Latinoamérica ya está dentro del alcance, no en el horizonte. CrowdStrike documenta que VAPOR PANDA dirigió ARTEX contra **cancillerías latinoamericanas**, con dos ministerios de exteriores de la región efectivamente atacados y un tercero **probablemente comprometido**, entre el 17 y el 28 de octubre de 2026. Desde entonces hay otras dos operaciones: una campaña contra organismos públicos y proveedores tecnológicos de **Paraguay, Brasil y Argentina**, y la intrusión en una financiera sudamericana de `KJ-10`. A ellas se suma el ataque a un banco peruano que su supervisor atribuye a ARTEX (`KJ-13`). Valoramos **muy probable** *(80–95 %)* que la región siga figurando en campañas de los próximos seis meses. **Confianza: moderada.** *Base:* tres proveedores de primera mano, cada uno con un caso distinto (CrowdStrike, Atos, Group-IB); ninguno corrobora el caso de los otros, y Atos no distingue en su página qué accesos se consumaron. *Consecuencia:* **no hay víctima chilena publicada**, pero la ANCI ya recomienda reducir superficie expuesta y detectar conducta, que es lo que piden `E-a` y `E-b` (`E-2.1`).
+**KJ-4.** Latinoamérica ya está dentro del alcance, no en el horizonte. CrowdStrike documenta que VAPOR PANDA dirigió ARTEX contra **cancillerías latinoamericanas**, con dos ministerios de exteriores de la región efectivamente atacados y un tercero **probablemente comprometido**, entre el 17 y el 28 de octubre de 2026. Desde entonces hay otras dos operaciones: una campaña contra organismos públicos y proveedores tecnológicos de **Paraguay, Brasil y Argentina**, y la intrusión en una financiera sudamericana de `KJ-10`. A ellas se suma el ataque a un banco peruano que su supervisor atribuye a ARTEX (`KJ-13`). Valoramos **muy probable** *(80–95 %)* que la región siga figurando en campañas de los próximos seis meses. **Confianza: moderada.** *Base:* tres proveedores de primera mano, cada uno con un caso distinto (CrowdStrike, Atos, Group-IB); ninguno corrobora el caso de los otros, y Atos no distingue en su página qué accesos se consumaron. *Consecuencia:* **no hay víctima chilena atribuida a ARTEX**, aunque sí intrusiones en Chile por una falla que sus operadores explotan (`KJ-14`), y la ANCI ya recomienda reducir superficie expuesta y detectar conducta, que es lo que piden `E-a` y `E-b` (`E-2.1`).
 
 **KJ-5.** La retirada del repositorio original el 8 de octubre de 2026 **no redujo la disponibilidad** de la capacidad. El framework persiste en forks comunitarios —uno de ellos con más de 3.000 bifurcaciones y consola traducida al español—, copias archivadas, variantes renombradas (ScopeWeaver) y una versión comercial (ARTEX PRO). Entre 1.300 y 2.557 consolas siguen expuestas a Internet según el medidor. Valoramos **casi con certeza** *(95–99 %)*. **Confianza: alta.** *Base:* FLASH FBI, Censys (5-nov), Check Point (5-nov), GTIG, repositorio público verificado por nosotros.
 
@@ -90,13 +90,19 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 
 **KJ-9.** **ARTEX ha dejado de ser un repositorio retirado para tener propietario declarado y oferta comercial.** La misma fuente consigna que en noviembre de 2026 una empresa china de seguridad **reclama la propiedad del framework** y comercializa su edición de pago junto a la de otro framework del mismo tipo. El proyecto original lo publicó en julio de 2026 un usuario de repositorio que lo retiró en octubre. Valoramos **probable** *(55–80 %)* que la reclamación de propiedad sea efectiva y no una apropiación de marca. **Confianza: baja**, porque es afirmación de un tercero sobre un hecho societario que no se ha verificado en registro alguno. *Base:* Microsoft Threat Intelligence, 25-11-2026, texto literal. *Consecuencia:* **refuerza `KJ-5`** —la retirada no redujo la disponibilidad— y añade un matiz que la cambia de signo: **la vía de distribución ya no es sólo la bifurcación, es la venta**, con soporte y continuidad de producto detrás (`E-3`, `Anexo D`).
 
-**KJ-10.** **Un operador con motivación financiera recorrió durante unas 54 horas una entidad financiera no bancaria sudamericana apoyándose en credenciales de máquina, no de personas.** Entró por un servicio interno de generación de PDF publicado sin autenticación y siguió con cadenas de conexión y tokens de servicio hallados en contenedores. Valoramos **probable** *(55–80 %)* que el patrón se repita contra entidades de crédito de la región. **Confianza: moderada.** *Base:* Group-IB, 10-12-2026, a partir de los registros del propio agente; fuente única y leída en parte. *Consecuencia:* el agente contó **15,6 millones de registros alcanzables, que no son registros robados**; la prioridad es autenticar los servicios internos de documentos y sacar los secretos de la configuración de contenedores (`E-2.1`).
+**KJ-10.** **Un operador con motivación financiera recorrió durante unas 54 horas una entidad financiera no bancaria sudamericana apoyándose en credenciales de máquina, no de personas.** Entró por un servicio interno de generación de PDF publicado sin autenticación y siguió con cadenas de conexión y tokens de servicio hallados en contenedores. Valoramos **probable** *(55–80 %)* que el patrón se repita contra entidades de crédito de la región. **Confianza: moderada.** *Base:* Group-IB, 10-12-2026, a partir de los registros del propio agente; fuente única. *Consecuencia:* el agente contó **15,6 millones de registros alcanzables, que no son registros robados**; la prioridad es autenticar los servicios internos de documentos y sacar los secretos de la configuración de contenedores (`E-2.1`).
 
 **KJ-11.** **Las plataformas de integración son un objetivo rentable porque guardan las llaves de todo lo demás.** Un operador de ARTEX reunió 174 registros de credenciales de n8n, con material de clave de cifrado, ligados a 14 identificadores de contenedor; de sus ficheros salen además 310 posibles secretos, que pueden solaparse con los anteriores. Valoramos **muy probable** *(80–95 %)* que n8n y plataformas equivalentes expuestas sigan en su lista de objetivos. **Confianza: moderada.** *Base:* Rapid7, 21-12-2026, sobre 645 ficheros del operador; no probó ningún secreto, no sabe cómo entró en n8n y no atribuye la actividad. *Consecuencia:* cambiar la contraseña de administrador de n8n no basta: hay que rotar cada credencial que la plataforma custodia (`O-3.1`).
 
 **KJ-12.** **ARTEX sí deja artefactos propios en la víctima: webshells PHP cifradas y distintas en cada instancia.** Atos las recuperó en intrusiones reales y ninguna era detectada en VirusTotal al analizarlas. Valoramos **casi con certeza** *(95–99 %)* que una lista de hashes no las detendrá. **Confianza: moderada.** *Base:* Atos, 15-12-2026, fuente única; el detalle técnico está en un PDF que no se pudo leer (`G-12`). *Consecuencia:* la detección es la escritura de PHP en rutas servidas, `H-7` y `D-8`, y no la firma del fichero (`X-1`).
 
 **KJ-13.** **Un supervisor financiero latinoamericano atribuye a ARTEX un ataque contra un banco con nombre: Interbank, en Perú, el 20-12-2026.** Según el superintendente de Banca, Seguros y AFP (SBS), el ataque buscaba las claves con las que el banco mueve sus transacciones agregadas, no las de sus clientes. El banco apagó sus canales para cambiarlas y la aplicación móvil y la banca por internet estuvieron unas 25 horas caídas. Valoramos **probable** *(55–80 %)* que se usara ARTEX. **Confianza: baja.** *Base:* declaración pública de la SBS, que no explica cómo identificó la herramienta; Interbank sólo reconoce una amenaza «potenciada por inteligencia artificial». No hay actor, vector ni indicadores publicados, y la auditoría forense está pedida, no terminada. *Consecuencia:* un banco debe poder **rotar sus claves de operación sin apagar todos sus canales**, y ensayarlo antes de necesitarlo (`E-2.1`).
+
+**KJ-14.** **Operadores de ARTEX explotan NemesIIS, la falla de IIS que ya causó intrusiones en al menos tres empresas chilenas de minería, agricultura y logística.** Nadie ha dicho qué herramienta se usó en los casos chilenos. La falla, `CVE-2026-142748`, da ejecución de código sin autenticación, y el PoC público salió un día después del parche del 8-12-2026. Valoramos **probable** *(55–80 %)* que haya más servidores chilenos comprometidos por esta vía. **Confianza: baja.** *Base:* Microsoft observó directamente ARTEX en muchos de los ataques a esta falla; las intrusiones chilenas las comunica CronUp, fuente única leída en prensa y sin víctimas nombradas. *Consecuencia:* parchear no basta: hay que buscar compromiso desde el 9-12 y **reemplazar las machine keys de ASP.NET**, que siguen sirviendo al atacante después del parche (`E-2.1`, `H-17`).
+
+**KJ-15.** **Quien usa ARTEX también apaga las defensas del servidor, no sólo busca equipos sin sensor.** En servidores IIS, una cadena que se rotula a sí misma con el nombre del framework desactiva Microsoft Defender en 26 segundos con controladores vulnerables e instala después el RAT FleetAgent V8. Con la identidad por defecto del grupo de aplicaciones, la fase que apaga las defensas no llega a ejecutarse. Valoramos **probable** *(55–80 %)* que detrás haya operadores de ARTEX. **Confianza: moderada.** *Base:* Check Point lo sostiene con confianza media a alta y eSentire vio un panel de ARTEX en la dirección de origen; Acronis no halló más vínculo que el nombre. *Consecuencia:* la manipulación del sensor en un servidor web pasa a ser señal de este adversario, y ningún grupo de aplicaciones debe correr como administrador (`O-3.2`, `T-2`).
+
+**KJ-16.** **El robo de las llaves que un proveedor guarda de sus clientes se ha repetido: en octubre fue ConnectWise y en diciembre, Ivanti.** Ivanti, que nombra ARTEX, suspendió su ITSM en la nube y pidió a todos sus clientes comerciales dar por comprometidas las credenciales que le habían confiado; cientos informaron de intentos de uso. Valoramos **muy probable** *(80–95 %)* que las plataformas que custodian credenciales ajenas sigan siendo objetivo. **Confianza: moderada.** *Base:* Ivanti, leída a través de CSO Online, sin pruebas publicadas del uso de ARTEX; Microsoft atribuye el abuso a Storm-3429 con un framework agéntico que no nombra. *Consecuencia:* refuerza `KJ-7`; si usamos Ivanti ITSM en la nube, hay que rotar cada credencial entregada y buscar secretos que el atacante haya añadido a nuestras aplicaciones de Entra ID (`O-3.3`).
 
 **Qué cambiaría estos juicios:** la publicación de un caso de intrusión con ARTEX operado a cadencia humana, con pausas de horas entre fases y volumen de registro indistinguible del tráfico normal, rompería KJ-3 y con él toda la estrategia de detección de §T-4 y §X-3. El análisis de laboratorio de Simbian —2 hallazgos en modo autónomo frente a 17 guiado por un plan experto— apunta en la dirección contraria y conviene vigilarlo: un operador competente que use ARTEX con disciplina de sigilo sería un adversario distinto y peor del que describe este informe.
 
@@ -107,6 +113,8 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 ARTEX no es un grupo criminal ni un programa malicioso. Es una plataforma de pruebas de penetración autónoma, publicada en GitHub en julio de 2026 como software libre, que traduce objetivos escritos en lenguaje natural a comandos ejecutados por agentes de inteligencia artificial. Su autor la retiró el 8 de octubre tras los primeros informes de abuso; a esas alturas ya era irrelevante. Desde finales de agosto, al menos cuatro agrupaciones distintas —dos vinculadas al Estado chino, una banda financiera con base en Camboya y un actor individual de habla china— la han usado contra organizaciones de servicios financieros, gobierno, tecnología, defensa, semiconductores, energía, salud, manufactura, telecomunicaciones y servicios jurídicos.
 
 Lo que nos importa no es la herramienta: es su efecto en el reloj. Un operador que trabajaba a mano sostenía unos 40 comandos por hora; con ARTEX se han observado más de 1.500. El FBI documenta intrusiones que llegaron a acceso privilegiado en menos de tres horas desde el primer contacto. En Chile, tres horas es exactamente el plazo que la Ley 21.663 concede para enviar la alerta temprana a la ANCI: el adversario puede haber terminado su trabajo antes de que venza nuestro primer deber legal de informar. Ninguna cadena de escalamiento que dependa de un analista localizando a un jefe, que localiza a un gerente, que autoriza una contención, cabe dentro de esa ventana.
+
+En diciembre el riesgo se acercó a Chile. Operadores de ARTEX explotan una falla de los servidores web de Microsoft, y por esa misma falla ya hubo intrusiones en al menos tres empresas chilenas de minería, agricultura y logística. No se ha publicado con qué herramienta. Lo urgente es revisar los servidores IIS expuestos: el parche cierra la entrada, pero no expulsa a quien ya entró (`KJ-14`).
 
 La buena noticia es que esta velocidad es ruidosa. ARTEX se equivoca, reintenta, duplica peticiones entre subagentes y deja su propio nombre en cuentas, ficheros, roles de nube y cabeceras HTTP. Es detectable —pero por conducta y por tasa, no por indicadores. La decisión que este informe pide a Dirección no es comprar nada: es autorizar por anticipado la contención automática para un conjunto acotado de detecciones de alta fidelidad, y financiar el inventario completo de lo que tenemos expuesto a Internet, incluido lo que las unidades de negocio publicaron sin pasar por TI.
 
@@ -255,8 +263,18 @@ El cambio tiene tres consecuencias estructurales, y ninguna se resuelve comprand
 | Caso | Qué se sabe | Qué no se sabe |
 |---|---|---|
 | **Paraguay, Brasil y Argentina** (Atos, 07-12-2026) | Instituciones de gobierno y proveedores tecnológicos y de servicios. Un mismo servidor atacaba a varias víctimas a la vez, desde `AS154177` (Light Node). Inyección SQL, webshells, escalada por `SeImpersonate`, envenenamiento LLMNR/NBNS y SSRF. Buscaban claves de AWS con acceso a Amazon Bedrock y **no las consiguieron** en los entornos examinados | Fechas de la actividad y qué accesos se consumaron en cada víctima. Atos lo valora como una sola campaña, sin poder afirmar que haya un solo operador |
-| **Financiera no bancaria sudamericana** (Group-IB, 10-12-2026) | Unas 54 horas desde el 31-10-2026. Entrada por una plantilla Razor sin autenticación en un pod que generaba PDF. De ahí a tokens de Kubernetes y de Azure, y a cadenas de conexión SQL con rol `db_owner`. El agente corría sobre **CyberStrikeAI**; las consolas de ARTEX aparecen en los servidores del operador | El país, y cuánto se extrajo. **Los 15,6 millones son el recuento del agente sobre lo que podía leer.** El operador sí sacó muestras y listados de pagos |
-| **Chile** | **La ANCI publicó el 19-11-2026 «Recomendaciones ANCI ante el uso de herramientas de IA en ciberataques», que nombra ARTEX.** Pide reducir la superficie expuesta y detectar comportamientos, porque su uso «no siempre deja indicadores técnicos específicos» | Si hay organizaciones chilenas afectadas. Ninguna fuente consultada nombra una |
+| **Financiera no bancaria sudamericana** (Group-IB, 10-12-2026) | Unas 54 horas desde el 31-10-2026. Entrada por una plantilla Razor sin autenticación en un pod que generaba PDF. De ahí a tokens de Kubernetes y de Azure, y a cadenas de conexión SQL con rol `db_owner`. El agente corría sobre **CyberStrikeAI**; las consolas de ARTEX aparecen en los servidores del operador | El país, y cuánto se extrajo. **Los 15,6 millones son el recuento del agente sobre lo que podía leer.** El operador sí sacó muestras, listados de pagos, 120 hashes de cuentas SQL (descifró 11) y cuatro pagarés. Group-IB no vio que se moviera dinero, pero el operador mantiene una consola de pagos dirigida a sistemas del sur de Asia |
+| **Chile** | **La ANCI publicó el 19-11-2026 «Recomendaciones ANCI ante el uso de herramientas de IA en ciberataques», que nombra ARTEX.** Pide reducir la superficie expuesta y detectar comportamientos, porque su uso «no siempre deja indicadores técnicos específicos» | Si hay organizaciones chilenas afectadas por ARTEX. Ninguna fuente consultada lo afirma |
+| **Chile, falla NemesIIS** (CronUp, 15-12-2026) | Al menos tres empresas de minería, agricultura y logística sufrieron intrusiones por `CVE-2026-142748`. Los atacantes instalaron herramientas de acceso remoto. El CSIRT Nacional publicó la alerta `AVC26-00756` el 11-12 y la amplió el 14-12 con `CVE-2026-105519` | Quién fue, qué herramientas de acceso remoto eran y si se usó ARTEX. CronUp no nombra a las víctimas |
+
+**No confundir las dos partes de la nota chilena.** La misma información de prensa relaciona ARTEX, de forma preliminar, con un actor vinculado a China, pero lo hace al hablar del **banco central de otro país**, no de las tres empresas chilenas. Varios resúmenes automáticos funden ambos casos.
+
+**Qué hacer con los servidores IIS propios**, en este orden:
+
+1. Instalar la actualización de .NET Framework del 8-12 y la de IIS del 10-12, y **reiniciar el servidor completo**. Microsoft advierte que reiniciar IIS no basta.
+2. Si el servidor estuvo expuesto sin parche desde el 9-12, tratarlo como comprometido hasta demostrar lo contrario y buscar con `H-17`.
+3. Ante indicios de explotación, reemplazar las machine keys, con el mismo par nuevo en todos los nodos de una granja, y los secretos de `web.config`.
+4. Aislar o retirar Windows Server 2012 y 2012 R2: no tienen parche.
 
 **El caso de Interbank, según quién habla.**
 
@@ -352,6 +370,8 @@ Esta sección existe para prevenir el error analítico más probable con este ma
 | `VAPOR PANDA` | CrowdStrike | Clúster de nexo chino. **Declarado explícitamente separado** de Storm-0940 por CrowdStrike |
 | `Storm-3358` | Microsoft | Clúster con base en Camboya, con motivación financiera, contra el sector financiero del sudeste asiático |
 | Actor sin nombre (campaña surcoreana) | Zscaler / CrowdStrike | Actor de habla china con motivación financiera, valorado por Zscaler con **confianza moderada**. CrowdStrike lo considera «probablemente un individuo con base en China» más que un grupo estatal confirmado |
+| `Storm-3429` | Microsoft, leído en prensa | Abusa en Entra ID de las credenciales robadas a Ivanti. Microsoft dice que usó un framework ofensivo agéntico **sin nombrarlo**; quien nombra ARTEX es Ivanti. **Ninguna fuente une las dos afirmaciones**, ni lo relaciona con Storm-0940 |
+| `WinWatchdog` | Acronis | Nombre del clúster que instala FleetAgent V8 en servidores IIS. Check Point lo vincula a operadores de ARTEX; Acronis no (`O-3.2`) |
 | `The Cabal` | Autodeclarado; recogido por KELA | Grupo de extorsión con sitio de filtración. **Dice** haber usado ARTEX y tokens de IA robados contra DoorDash. Lo contó a un tercero y KELA no lo verifica; DoorDash reconoce atacantes con herramientas de IA, sin nombrar ARTEX. Sin víctimas latinoamericanas entre las que cita KELA |
 
 <!-- cti:note type="warn" -->
@@ -401,6 +421,36 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 | Reutilizar | Consulta almacenes de secretos con lo obtenido | Lectura en bloque de secretos desde una carga de trabajo nueva |
 
 **El modelo configurado era Gemma, de Google, servido por la API de Gemini.** El egreso a `generativelanguage.googleapis.com` faltaba en `H-4` y en `D-5`, y se ha añadido. La lista de proxies del operador excluía direcciones asignadas a China; Rapid7 lo presenta como hipótesis y advierte de que no basta para atribuir.
+
+### O-3.2 · La cadena contra servidores IIS
+
+| Paso | Qué ocurre | Dónde se corta |
+|---|---|---|
+| Entrada | Una sola petición GET a una aplicación ASP.NET ejecuta código dentro de `w3wp.exe` | Parche del 8-12 |
+| Matar defensas | `avkiller_2d.zip` trae un ejecutable legítimo de Zoom que carga una `WINMM.dll` maliciosa. Elude UAC, suelta tres controladores vulnerables y desactiva Microsoft Defender y los filtros de otro fabricante | **Sólo funciona si la cuenta ya es administradora:** con `ApplicationPoolIdentity` la segunda fase se escribe y no se ejecuta |
+| Instalar | `v8agent.exe` se guarda como `C:\ProgramData\winsvc.exe`. Es FleetAgent V8, un RAT en Go con ejecución de comandos, captura de pantalla y control de ratón y teclado | Denegar la salida a Internet de los servidores web |
+| Persistir | Claves Run y acceso directo `WinComponent`; tareas `WinComponent`, `WinUpdate` y `WinWatchdog`, que vuelve a descargar el RAT cada cinco minutos | Borrar **todas** las tareas antes que el fichero |
+
+**¿Es ARTEX? Las fuentes discrepan.**
+
+| Fuente | Qué sostiene |
+|---|---|
+| Check Point | Confianza media a alta: los guiones imprimen `ARTEX-P5-` y tres servidores de entrega figuraban en sus listas de mando y control de ARTEX |
+| eSentire | Vio un panel de ARTEX en `179.43.140[.]215`, la dirección desde la que se lanzó el exploit |
+| Acronis | No halló vínculo más allá del nombre, y nada que demuestre un agente de IA |
+
+El panel que vio eSentire es independiente del rótulo y pesa más que él. `NEMESIIS-END`, en cambio, aparece en casi todos los ataques: identifica el exploit público, no al actor.
+
+Aparte de esta cadena, Microsoft vio a ARTEX en cuatro servidores buscar `machineKey`, hashes de contraseñas, referencias a HashiCorp Vault y cadenas de conexión, e intentar escribir una webshell `sh.aspx` y escalar con PrintSpoofer y GodPotato.
+
+### O-3.3 · Dos víctimas que nombran la herramienta
+
+| Víctima | Qué reconoce | Qué no ha dicho |
+|---|---|---|
+| **Ivanti**, ITSM en la nube | Actividad sospechosa desde el 17-12 y suspensión del servicio entre el 20 y el 21-12. Pide rotar todas las credenciales que los clientes le confiaron, de 30 tipos posibles. Nombra ARTEX | Cómo entraron, en cuántos clientes funcionaron las credenciales y en qué se basa para nombrar ARTEX |
+| **Orlando Health**, red hospitalaria de EE. UU. | Desconectó sistemas entre el 20 y el 21-12, según la fuente, y dice defenderse «contra Artex». El 26-12 cree contenido el incidente, **sin haber restaurado** los sistemas | Vector, robo de datos, rescate y cómo identificó la herramienta |
+
+**Rotar no expulsa al atacante.** Según Microsoft, quien abusó de las credenciales de Ivanti estableció acceso persistente en los tenants de los clientes. Hay que revisar las aplicaciones de Entra ID en busca de secretos y permisos que nadie de la organización añadió, desde el 17-12-2026 (`H-5`, `H-6`, `D-3`). No se ha encontrado ningún cliente chileno afectado declarado.
 
 ## O-4. Nuestra exposición
 
@@ -454,12 +504,18 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 | `2026-11-19` | **La ANCI publica recomendaciones que nombran ARTEX**, sin indicadores | Chile |
 | `2026-12-05` | El FBI publica el aviso I-120526-PSA, con 102 direcciones; dos están asignadas a proveedores chilenos | Global |
 | `2026-12-07` | **Atos publica una campaña contra organizaciones de Paraguay, Brasil y Argentina** | LATAM |
+| `2026-12-08` | Microsoft corrige `CVE-2026-142748` (NemesIIS). El PoC público y la explotación llegan al día siguiente | Global |
 | `2026-12-10` | **Group-IB publica la intrusión de 54 horas en una financiera sudamericana**, iniciada el 31-10-2026 | LATAM |
+| `2026-12-11` | **El CSIRT Nacional publica la alerta AVC26-00756 sobre NemesIIS.** Microsoft informa de que ha visto ARTEX en muchos de esos ataques | Chile |
 | `2026-12-15` | Atos publica las webshells PHP cifradas que genera el framework | Global |
+| `2026-12-15` | **CronUp comunica intrusiones por NemesIIS en al menos tres empresas chilenas**, sin nombrar herramienta para esos casos | Chile |
+| `2026-12-16` | Check Point vincula a operadores de ARTEX la cadena que instala FleetAgent V8 | Global |
 | `2026-12-20` | **Interbank apaga sus canales en Perú ante un ataque.** Recupera la banca por internet el 21-12 y las transferencias el 22-12 | LATAM |
 | `2026-12-21` | Rapid7 publica el análisis de 645 ficheros de un operador | Global |
+| `2026-12-22` | Ivanti, con su ITSM en la nube suspendido, pide dar por comprometidas las credenciales de sus clientes y nombra ARTEX | Global |
 | `2026-12-22` | KELA publica que el grupo de extorsión The Cabal dice haber usado ARTEX contra DoorDash | Global |
 | `2026-12-23` | **La SBS de Perú atribuye a ARTEX el ataque a Interbank** ante la comisión de Economía del Congreso | LATAM |
+| `2026-12-24` | Orlando Health confirma un ciberataque y nombra ARTEX; el 26-12 lo cree contenido, sin sistemas restaurados | Global |
 
 ## O-6. Hipótesis alternativas consideradas
 
@@ -482,14 +538,14 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 
 | # | Indicador observable | Qué señalaría | Disciplina | Responsable |
 |---|---|---|---|---|
-| I-1 | Aparición de un caso público con víctima nombrada en Chile o con sector chileno identificable | El paso de riesgo regional a riesgo propio; activa revisión de este informe antes de su caducidad | OSINT | Célula CTI |
+| I-1 | Aparición de un caso público con víctima nombrada en Chile o con sector chileno identificable. **No cumplido, pero cerca:** hay tres sectores chilenos con intrusiones por NemesIIS (`KJ-14`) y ninguna fuente dice que se usara ARTEX en ellas | El paso de riesgo regional a riesgo propio; activa revisión de este informe antes de su caducidad | OSINT | Célula CTI |
 | I-2 | Publicación de alerta de la ANCI o del CSIRT Nacional sobre frameworks agénticos. **CUMPLIDO el 19-11-2026** (`E-2.1`): son recomendaciones, sin instrucción obligatoria. Se vigila ahora una instrucción sectorial | Cambio del marco de notificación y posible instrucción técnica sectorial aplicable | OSINT gubernamental | Célula CTI / Cumplimiento |
 | I-3 | Informe que documente ARTEX operado con cadencia humana y baja huella de registro | Rompe KJ-3; obliga a rediseñar §T-4 y §X-3 | OSINT comercial | Célula CTI / Ingeniería de Detección |
 | I-4 | Integración de un framework agéntico en un programa de ransomware como servicio. **No cumplido, con un primer indicio el 22-12-2026:** un grupo de extorsión dice usar ARTEX (`O-1`), pero no es un programa de afiliados ni está verificado | Materializa el tercer escenario de §E-3; cambia el perfil de impacto de recopilación a extorsión | OSINT + foros criminales | Célula CTI |
 | I-5 | Sucesor que desplace a ARTEX en los informes de respuesta a incidentes (AntiFox, HexStrike, PentAGI u otro) | Confirma KJ-6 y valida la decisión de detectar conducta en lugar de herramienta | OSINT comercial | Célula CTI |
 | I-6 | Aparición de credenciales o secretos propios en volcados públicos, repositorios o exportaciones de directorio antiguas | Precondición directa del vector de token forjado documentado por CrowdStrike | OSINT / vigilancia de filtraciones | Célula CTI / Identidad |
 | I-7 | Consola ARTEX expuesta en nuestros rangos o en los de un proveedor conocido | Instalación propia no gobernada, o proveedor comprometido u operando contra nosotros | Descubrimiento externo | SOC |
-| I-8 | Aviso de un proveedor de software multiinquilino sobre compromiso de sus credenciales de aplicación | Replica el patrón ConnectWise; activa la revisión de E-d en modo urgente | Gestión de terceros | Riesgo de Terceros / Identidad |
+| I-8 | Aviso de un proveedor de software multiinquilino sobre compromiso de sus credenciales de aplicación. **CUMPLIDO el 22-12-2026 con Ivanti** (`O-3.3`); se vigila el siguiente proveedor | Replica el patrón ConnectWise; activa la revisión de E-d en modo urgente | Gestión de terceros | Riesgo de Terceros / Identidad |
 
 ---
 
@@ -531,7 +587,7 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 | Descubrimiento | T1526 | Cloud Service Discovery | Enumeración de servicios de nube accesibles con la credencial obtenida; inventario de recursos previo a la lectura de secretos |
 | Descubrimiento | T1087.004 | Account Discovery: Cloud Account | Enumeración de usuarios, buzones y aplicaciones vía Microsoft Graph con autenticación solo de aplicación; validación de nombres de usuario sin preautenticación |
 | Descubrimiento | T1069.003 | Permission Groups Discovery: Cloud Groups | Descubrimiento de grupos y roles de nube asociados a la identidad comprometida |
-| Acceso inicial | T1190 | Exploit Public-Facing Application | Inyección SQL y de comandos, XXE, SSRF, IDOR, bypass de autenticación y subida anónima de ficheros contra aplicaciones periféricas; más de 60 variaciones de rutas SSO probadas en dos minutos. En la financiera sudamericana, plantilla Razor sin autenticación en un generador de PDF, con ejecución de código |
+| Acceso inicial | T1190 | Exploit Public-Facing Application | Inyección SQL y de comandos, XXE, SSRF, IDOR, bypass de autenticación y subida anónima de ficheros contra aplicaciones periféricas; más de 60 variaciones de rutas SSO probadas en dos minutos. En la financiera sudamericana, plantilla Razor sin autenticación en un generador de PDF, con ejecución de código. En diciembre, `CVE-2026-142748` contra IIS y ASP.NET |
 | Acceso inicial | T1078 | Valid Accounts | Pulverización de contraseñas contra Okta y Entra ID; 327 cuentas en 8 organizaciones con más de 151.000 fallos y pico de 2.900 por minuto |
 | Acceso inicial | T1133 | External Remote Services | Uso de configuraciones VPN robadas y de claves de cliente VPN recuperadas de correo filtrado para alcanzar la red interna |
 | Acceso inicial | T1195 | Supply Chain Compromise | Compromiso de ConnectWise Cloud Backup y uso de sus credenciales de aplicación contra más de 2.250 tenants aguas abajo; modificación de infraestructura de distribución de aplicaciones iOS vía credenciales de nube expuestas |
@@ -542,6 +598,8 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 | Acceso a credenciales | T1552.005 | Unsecured Credentials: Cloud Instance Metadata API | Consulta al servicio de metadatos de instancia vía XXE para obtener un rol con permiso de ejecución de comandos sobre miles de instancias |
 | Acceso a credenciales | T1552.006 | Unsecured Credentials: Group Policy Preferences | Búsqueda de credenciales en preferencias de directiva de grupo durante el reconocimiento interno |
 | Acceso a credenciales | T1558.003 | Steal or Forge Kerberos Tickets: Kerberoasting | Ejecución de scripts de Kerberoasting para cosechar tiques de servicio |
+| Acceso a credenciales | T1558.004 | Steal or Forge Kerberos Tickets: AS-REP Roasting | `ldr.ps1` contra cuatro cuentas de servicio de la financiera sudamericana |
+| Acceso a credenciales | T1649 | Steal or Forge Authentication Certificates | Certificado de un servidor interno obtenido de AD CS en la misma intrusión; los intentos de autenticarse con él fallaron |
 | Acceso a credenciales | T1555 | Credentials from Password Stores | Acceso a bóveda de credenciales interna (PasswordState) y lectura de contraseñas LAPS |
 | Acceso a credenciales | T1555.006 | Credentials from Password Stores: Cloud Secrets Management Stores | Lectura de secretos a escala en múltiples Azure Key Vault, con operación de desenvoltura de clave observada |
 | Acceso a credenciales | T1110.003 | Brute Force: Password Spraying | Pulverización con cadencia mediana de ~1 segundo en ráfagas de 20 a 60 minutos, con agente de usuario distinto por ráfaga |
@@ -550,14 +608,18 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 | Persistencia | T1098.001 | Account Manipulation: Additional Cloud Credentials | Adición de secretos a principales de servicio y a aplicaciones OAuth existentes para asegurar reingreso |
 | Persistencia | T1098.003 | Account Manipulation: Additional Cloud Roles | Autoasignación del rol de Administrador Global por parte de una aplicación; asignación de rol Owner |
 | Persistencia | T1136 | Create Account | Creación de cuentas con el indicador `is_admin=true` en minutos tras descubrir una bandera administrativa escribible; nombres que contienen `ArtexProbe` |
+| Persistencia | T1053.005 | Scheduled Task/Job: Scheduled Task | Tareas `WinComponent`, `WinUpdate` (como SYSTEM) y `WinWatchdog`, que descarga de nuevo FleetAgent V8 cada cinco minutos |
+| Persistencia | T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Valores Run `WinComponent` en HKCU y HKLM, y `WinComponent.lnk` en la carpeta de inicio |
 | Ejecución | T1059 | Command and Scripting Interpreter | Ejecución de comandos arbitrarios vía API administrativas de Kudu; `curl` y `netcat` para descargar RAT |
 | Ejecución | T1059.001 | Command and Scripting Interpreter: PowerShell | Scripts de enumeración iterativa de PowerShell contra controladores de dominio; scripts generados dinámicamente y descargados con `curl` nativo |
 | Ejecución | T1651 | Cloud Administration Command | Uso de un rol de nube con permiso para emitir comandos administrativos sobre miles de instancias |
 | Escalamiento de privilegios | T1134.001 | Access Token Manipulation: Token Impersonation/Theft | Suplantación de token administrativo para leer buzones en el entorno objetivo |
 | Escalamiento de privilegios | T1484.002 | Domain or Tenant Policy Modification: Trust Modification | Abuso de delegación restringida basada en recursos (RBCD) para alcanzar privilegio de dominio |
-| Sigilo | T1574.001 | Hijack Execution Flow: DLL | BLOODALCHEMY: binario legítimo GameHook renombrado a `svchost.exe` carga lateralmente `graphics-hook-filter64.dll`, que descifra `graphics-hook_config.bin` |
+| Escalada de privilegios | T1548.002 | Abuse Elevation Control Mechanism: Bypass User Account Control | La cadena `avkiller` elude UAC; sólo le sirve si la cuenta ya está en el grupo de administradores |
+| Escalada de privilegios | T1068 | Exploitation for Privilege Escalation | Carga de controladores vulnerables de terceros para actuar desde el núcleo |
+| Sigilo | T1574.001 | Hijack Execution Flow: DLL | En IIS, ejecutable legítimo de Zoom que carga `WINMM.dll` desde su propia carpeta. BLOODALCHEMY: binario legítimo GameHook renombrado a `svchost.exe` carga lateralmente `graphics-hook-filter64.dll`, que descifra `graphics-hook_config.bin` |
 | Sigilo | T1036.005 | Masquerading: Match Legitimate Resource Name or Location | Renombrado del binario portador como `svchost.exe`; nombres de fichero y rutas que imitan recursos legítimos de captura de vídeo |
-| Degradación de defensas | T1685 | Disable or Modify Tools | No se observó desactivación de EDR; en su lugar, **selección de hosts sin sensor** tras inventariar la cobertura (véase T1518.001) |
+| Degradación de defensas | T1685 | Disable or Modify Tools | **Observado desde diciembre de 2026 en servidores IIS:** `avkiller_2d.zip` desactiva Microsoft Defender y descarga los filtros de otro fabricante (`O-3.2`). En las campañas anteriores no se vio: allí **se elegían hosts sin sensor** (véase T1518.001) |
 | Descubrimiento | T1518.001 | Software Discovery: Security Software Discovery | Instrucción explícita del operador: localizar máquinas Windows del dominio sin el sensor de EDR, juzgando por `tasklist` y listados de carpetas |
 | Descubrimiento | T1087.002 | Account Discovery: Domain Account | Enumeración de más de 110.000 objetos de Active Directory desde un controlador de dominio, con recuperación del grupo Domain Admins; listado de cuentas de servicio administradas por grupo |
 | Movimiento lateral | T1550.003 | Use Alternate Authentication Material: Pass the Ticket | Intentos de Pass-the-Ticket contra controladores de dominio |
@@ -579,10 +641,11 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 
 > ⚠ **Dos notas de precisión sobre esta tabla.** La primera: el FLASH del FBI publica
 > `T11558.003`, que no existe; es evidentemente `T1558.003` (Kerberoasting) y así se
-> consigna. La segunda: las técnicas marcadas como «no observado» (`T1562.001`, `T1485`)
-> se incluyen deliberadamente porque **su ausencia es un hallazgo**. Este adversario no
-> apaga el EDR: busca dónde no está. Una detección construida sobre la expectativa de
-> manipulación del sensor no se disparará nunca.
+> consigna. La segunda: `T1485` figura como «no observado» deliberadamente, porque **su
+> ausencia es un hallazgo**. **Corregido en v1.6:** hasta la versión 1.5 esta nota decía que
+> este adversario no apaga el EDR y que una detección de manipulación del sensor no se
+> dispararía nunca. Ya no es cierto: hay que vigilar **las dos conductas**, la búsqueda de
+> equipos sin sensor (`H-16`) y la desactivación de las defensas (`H-17`).
 
 ## T-3. Dónde atacamos en la Pirámide del Dolor
 
@@ -590,8 +653,8 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 
 | Nivel | Qué contiene en este informe y qué vale | Valor |
 |---|---|---|
-| Hashes | Tres hashes de BLOODALCHEMY en el Anexo A. Son el único artefacto binario estable del informe, y solo cubren a un clúster. Sirven para retrohunt y para bloqueo; no sirven para detectar el uso de ARTEX, que no deja binario propio en el objetivo | Base · valor trivial |
-| IP · Dominios | 37 direcciones y 4 dominios en el Anexo A. El propio FBI advierte que son «infraestructura observada históricamente» y que las IP de nube se reasignan. Una de ellas (`144.172.64[.]99`) apareció primero en pulverización y luego en uso de credenciales robadas: valiosa como pivote de investigación, pobre como regla de bloqueo | Valor bajo |
+| Hashes | En el Anexo A, los de BLOODALCHEMY, los de CyberSuperMan y los de la cadena de FleetAgent V8. Cada grupo cubre a un solo clúster. Sirven para retrohunt y para bloqueo; no sirven para detectar el uso de ARTEX, que no deja binario propio en el objetivo | Base · valor trivial |
+| IP · Dominios | 48 direcciones y 4 dominios en el Anexo A. El propio FBI advierte que son «infraestructura observada históricamente» y que las IP de nube se reasignan. Una de ellas (`144.172.64[.]99`) apareció primero en pulverización y luego en uso de credenciales robadas: valiosa como pivote de investigación, pobre como regla de bloqueo | Valor bajo |
 | Artefactos | **Aquí hay más de lo habitual, y es el regalo de este adversario.** Nombres de cuenta con `ArtexProbe`, ficheros `artex-probe-*`, roles de nube con prefijo `artx-`, comentarios administrativos `art18-`, directorio `C:\ProgramData\artx5v\`, agentes de usuario `artex-enrich/1.0`, `norma/0.4` y `artex-selfupdate`, puertos `8787`/`8788`, fichero `traffic/_ca/mitmproxy-ca-cert.pem`, tablas `exploration_nodes` y `agent_prompts`. Duraderos entre versiones **mientras el operador no se moleste en cambiarlos**, y hasta ahora no se ha molestado | Valor medio |
 | Herramientas | Nmap, curl, wget, netcat, sqlmap, nuclei, httpx, subfinder, katana, ffuf, dalfox, bbot, Impacket, jadx, Chromium headless vía Playwright. Todas legítimas y todas presentes en cualquier red con un equipo de pruebas. Detectar por contexto —qué host, qué hora, qué secuencia, qué volumen—, nunca por presencia | Valor alto |
 | TTP | **El comportamiento agéntico es el único nivel que no se puede eludir sin perder la ventaja:** ráfagas comprimidas, cientos de fallos con variaciones incrementales, peticiones duplicadas por subagentes que se pisan, pruebas de permisos subsegundo, y egreso hacia una API de modelos desde un servidor. Aquí debe concentrarse todo el esfuerzo de ingeniería de detección | Cima · valor máximo |
@@ -631,6 +694,8 @@ Rapid7 analizó 645 ficheros de un operador de ARTEX. Dos exportaciones suman 3.
 **H-15 — Salida hacia servicios de recolección fuera de banda.** Tráfico desde servidores hacia `webhook.site` y servicios equivalentes de OAST, túneles y compartición de ficheros. Observado: 491 URL rotatorias del mismo servicio en una sola operación. Fuente: proxy, DNS, firewall de salida. Fidelidad muy alta desde segmentos de servidor; un servidor de producción no tiene ninguna razón legítima para hablar con un capturador de peticiones.
 
 **H-16 — Reconocimiento de cobertura de EDR.** Secuencias de `tasklist`, enumeración de servicios y listados de directorios de instalación de productos de seguridad, ejecutadas iterativamente a través de varios hosts por la misma cuenta. Fuente: telemetría de endpoint. Fidelidad media-alta; es la precondición directa del movimiento lateral hacia los hosts sin sensor, de modo que **detectarla aquí es la última oportunidad antes de perder visibilidad**.
+
+**H-17 — Servidor IIS comprometido por NemesIIS.** Desde el 9-12-2026, `w3wp.exe` lanzando `cmd.exe`, `powershell.exe`, `certutil.exe`, `sqlps.exe` o `csc.exe`; ficheros `%TEMP%\o` y `%TEMP%\e`; la cadena `NEMESIIS`; ficheros `.aspx` o `.php` nuevos en rutas servidas. Para la cadena de `O-3.2`, además: marcadores `ARTEX-P5-` o `echo artex-` en línea de comandos, tareas `WinComponent`, `WinUpdate` o `WinWatchdog`, `C:\ProgramData\winsvc.exe`, y controladores `.sys` escritos en una carpeta temporal por `rundll32.exe`. Fuente: telemetría de endpoint, registros de IIS y del programador de tareas. Falso positivo conocido: `csc.exe` es la compilación normal de ASP.NET, así que por sí solo no prueba nada; cuenta si coincide con otro indicio.
 
 ## T-5. Brechas de visibilidad que hay que cerrar primero
 
@@ -1028,6 +1093,8 @@ level: critical
 
 | Control | Corta |
 |---|---|
+| Parches de .NET Framework (8-12) e IIS (10-12) con reinicio completo, y reemplazo de machine keys si hubo exposición | La entrada por NemesIIS (T1190) y el acceso que sobrevive al parche con claves robadas |
+| Grupos de aplicaciones de IIS con `ApplicationPoolIdentity`, nunca con cuentas administradoras | La cadena que desactiva Defender (T1685, T1548.002), que sin privilegio de administrador no se ejecuta |
 | Validación obligatoria de firma en todas las aserciones SAML | La forja de credenciales web (T1606.002), que es el acceso inicial de mayor impacto observado |
 | IMDSv2 exigido en todas las instancias | El robo de credenciales por consulta al servicio de metadatos vía XXE (T1552.005) |
 | Rotación de claves de firma de tokens y de preautenticación, incluidas las de respaldos y exportaciones de directorio históricas | La forja de token de administrador a partir de material de 2022 y 2024, documentada por CrowdStrike |
@@ -1050,7 +1117,7 @@ level: critical
 | # | Brecha | Impacto en el juicio | Requisito propuesto | Prioridad |
 |---|---|---|---|---|
 | G-1 | Sin telemetría propia de ningún tipo incorporada a este informe | §O-4 vacía; KJ-2 queda en confianza moderada por inferencia; las detecciones de §X-3 son plantillas sin calibrar | Ejecutar el cuestionario X-1 a X-10 de §O-4 con los responsables asignados y emitir la versión 1.1 con los resultados | Crítica |
-| G-2 | Sin visibilidad sobre si Chile o entidades chilenas figuran en las campañas observadas | KJ-4 se sostiene solo a nivel regional; no podemos afirmar ni descartar exposición nacional | Consulta formal al CSIRT Nacional/ANCI sobre actividad compatible con frameworks agénticos; participación en el canal sectorial de intercambio | Crítica |
+| G-2 | Sin visibilidad sobre si Chile o entidades chilenas figuran en las campañas observadas | KJ-4 se sostiene solo a nivel regional. Desde el 15-12-2026 hay tres intrusiones chilenas por una falla que los operadores de ARTEX explotan (`KJ-14`), sin herramienta ni actor publicados | Consulta a CronUp y consulta formal al CSIRT Nacional/ANCI sobre actividad compatible con frameworks agénticos; participación en el canal sectorial de intercambio | Crítica |
 | G-3 | Registro del plano de datos de almacenamiento y de la actividad de Microsoft Graph no confirmado en nuestro entorno | D-2, D-6, H-2 y H-5 no son implementables; la etapa 02 de la cadena es invisible | Verificar y habilitar el registro, con retención mínima de 90 días, e ingerirlo en el SIEM | Crítica |
 | G-4 | Registros de aplicación sin identificador de sesión ni recuento de registros devueltos | H-13, la hipótesis con mayor probabilidad de aplicarnos, no es implementable | Requisito de registro para portales de socios y empleados: sesión, endpoint, registros devueltos por respuesta | Alta |
 | G-5 | Sin inventario de aplicaciones multiinquilino de terceros con consentimiento en nuestro tenant | La decisión E-d no se puede ejecutar; el vector de KJ-7 queda sin evaluar | Extracción por identificador de aplicación desde Entra, con Object ID local del principal de servicio por tenant | Alta |
@@ -1061,10 +1128,12 @@ level: critical
 | G-10 | Sin seguimiento sistemático de los frameworks sucesores (AntiFox, HexStrike, PentAGI, CAIRN, AgentZero) | KJ-6 no es accionable: sabemos que vendrán pero no vigilamos cuáles | Añadir los cinco nombres y la categoría «framework ofensivo agéntico» al plan de colección permanente | Media |
 | G-11 | **Alerta oficial de finales de noviembre de 2026 no verificada en su fuente primaria.** Varias fuentes secundarias la fechan el 30-11-2026 y dicen que nombra ARTEX, Cairn, PentAGI, HexStrike y CyberStrikeAI | `KJ-6` y el `Anexo D` se apoyan en esa alerta por vía secundaria; si existe, es el primer respaldo oficial a la tesis de que el patrón trasciende a ARTEX | Localizar el documento por su identificador y leerlo en original; no citarlo como oficial mientras tanto | Alta |
 | G-12 | **Los dos PDF técnicos de Atos no se pudieron leer.** Sólo se leyeron sus páginas de resumen | `E-2.1` y `KJ-12` quedan sin fechas de actividad, sin indicadores y sin saber qué víctimas del Cono Sur fueron penetradas | Extraer el texto de ambos PDF y añadir sus indicadores al `Anexo A` | Alta |
-| G-13 | **Del análisis de Group-IB se leyó literalmente la primera mitad.** Los hashes y varias direcciones sólo se vieron en un resumen automático | Esos valores **no se publican** en el `Anexo A` | Leer el original completo y copiar los indicadores de él | Alta |
+| G-13 | **CERRADA el 26-12-2026.** El análisis de Group-IB se leyó completo y en literal | El `Anexo A` suma nueve direcciones y cinco hashes. Los otros cien hashes largos son guiones de un solo uso, ligados a esa víctima, y se consultan en el original | Ninguno | Cerrada |
 | G-14 | **Dos investigaciones de Security Joes rechazan la lectura automática (403).** Una trata un operador expuesto que robaba credenciales de n8n; la otra, un operador que el título califica de habla rusa, contra infraestructura crítica suiza | Podrían aportar indicadores y un operador ajeno al ámbito chino, que ampliaría `O-1` | Leerlas en navegador | Media |
 | G-15 | **No se sabe cómo identificó la SBS a ARTEX en el ataque a Interbank**, ni el vector, ni si las claves llegaron a obtenerse | `KJ-13` queda en confianza baja y no aporta ningún indicador | Seguir la auditoría forense externa que exige la SBS y buscar una nota técnica del regulador o del banco | Alta |
 | G-16 | **Un paquete de más de 60 reglas de Wazuh para ARTEX, publicado el 25-12-2026 en Segu-Info, rechaza la lectura automática (403)** | No se ha evaluado ni se recomienda | Leerlo en navegador y revisar las reglas antes de citarlas | Media |
+| G-17 | **El aviso original de Ivanti no carga en lectura automática.** Publica 25 direcciones IP y la lista de 30 tipos de credenciales | `KJ-16` se apoya en prensa, y esas direcciones **no se publican** en el `Anexo A` | Leer el aviso en navegador y copiar sus indicadores | Alta |
+| G-18 | **No hay acuerdo sobre si la cadena de FleetAgent V8 es de operadores de ARTEX.** Un análisis de InTheCyber que descifra la herramienta contra el EDR rechaza la lectura automática (403) | `KJ-15` no pasa de confianza moderada | Leer ese análisis y buscar qué servidores de entrega figuraban en las listas de Check Point | Media |
 
 ---
 
@@ -1177,6 +1246,20 @@ level: critical
 | ipv4 | `148.66.13[.]70` | Scope Sentry en el puerto 8082 y pasarela Sub2API en el 18080 — servidor vinculado por Group-IB a CyberSuperMan | Moderada | Bloqueo tras verificación |
 | ipv4 | `23.132.132[.]30` | Consolas «airsuperMAN» (19000) y «CyberSuperMan» (18080) | Alta | Bloqueo tras verificación |
 | ipv4 | `154.36.161[.]241` | Consola «airsuperMAN» (19000), con una ruta `/leak` que recibe datos en base64 | Alta | Bloqueo tras verificación |
+| ipv4 | `23.132.132[.]70` | Consola «airsuperMAN» (19000) de CyberSuperMan. Observada entre el 16 y el 24-nov-2026 | Moderada | Bloqueo tras verificación |
+| ipv4 | `186.244.247[.]196` | Consola «airsuperMAN» (19000). Observada el 21-nov-2026 | Moderada | Bloqueo tras verificación |
+| ipv4 | `23.153.36[.]167` | Consola «CyberSuperMan» (18080) y consola de pagos (16000). Observada hasta el 10-nov-2026 | Alta | Bloqueo tras verificación |
+| ipv4 | `23.153.36[.]230` | Consola «CyberSuperMan» (18080). Sin fecha en la fuente | Moderada | Bloqueo tras verificación |
+| ipv4 | `186.241.121[.]142` | Consola «CyberSuperMan» (18080), con el mismo certificado que `23.132.132[.]30`. Observada el 8-nov-2026 | Alta | Bloqueo tras verificación |
+| ipv4 | `23.132.132[.]45` | Consola «CyberSuperMan» (18080) y directorio abierto (8888). Observada hasta el 26-nov-2026 | Alta | Bloqueo tras verificación |
+| ipv4 | `23.132.132[.]134` | Consola «CyberSuperMan» (18080) y directorio abierto (8888). Observada hasta el 26-nov-2026 | Alta | Bloqueo tras verificación |
+| ipv4 | `38.55.150[.]245` | Consola «CyberSuperMan» (18080) y preparación de la consola de pagos. Observada entre el 16 y el 24-nov-2026 | Alta | Bloqueo tras verificación |
+| ipv4 | `156.238.235[.]191` | Servidor que alojó ARTEX y, entre el 13-oct y el 5-nov-2026, CyberStrikeAI. La fuente da poco detalle | Baja | Solo retrohunt |
+| ipv4 | `179.43.175[.]22` | Descarga y C2 de FleetAgent V8 por el puerto 443 — cadena contra IIS (`O-3.2`). La publican Acronis y eSentire por separado. Observada el 9 y 10-dic-2026 | Alta | Bloqueo |
+| ipv4 | `179.43.140[.]215` | Origen del exploit contra IIS, según Acronis y eSentire. eSentire vio en ella un panel de ARTEX. Observada el 9 y 10-dic-2026 | Alta | Bloqueo |
+| url | `hxxps://179.43.175[.]22.nip[.]io/dl/avkiller_2d.zip` | Entrega de la herramienta que desactiva las defensas. **`nip[.]io` es un servicio legítimo de DNS: bloquear la URL, no el dominio** | Alta | Bloqueo |
+| url | `hxxps://179.43.175[.]22.nip[.]io/dl/v8agent.exe` | Entrega de FleetAgent V8. Misma cautela con `nip[.]io` | Alta | Bloqueo |
+| url | `hxxps://179.43.175[.]22/dl/credscan6.ps1` | Guion de búsqueda de credenciales de la misma cadena | Moderada | Bloqueo |
 | artefacto | `45.71.45[.]246` · `190.47.106[.]10` | Direcciones de proveedores de acceso chilenos en la lista del aviso I-120526-PSA del FBI. **Posibles equipos comprometidos: `NUNCA bloqueo`.** Las otras 100 direcciones se consultan en el aviso, que pide verificarlas antes de actuar | Baja | Retrohunt y aviso al titular; NUNCA bloqueo |
 | artefacto | `pentest_20261031_` | Prefijo de los ficheros que el operador dejó en la financiera sudamericana. La fecha cambiará en otra intrusión: buscar el patrón `pentest_AAAAMMDD_` | Moderada | Caza |
 | domain | `xcai[.]pro` | Revendedor de API de modelos de lenguaje — campaña financiera surcoreana. Útil también como indicador de intención en egreso | Alta | Bloqueo |
@@ -1187,6 +1270,23 @@ level: critical
 | herramienta | `49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068` | Binario legítimo GameHook renombrado a `svchost.exe` — portador de BLOODALCHEMY | Alta | Bloqueo |
 | sha256 | `3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4` | `graphics-hook-filter64.dll` — cargador de BLOODALCHEMY | Alta | Bloqueo |
 | sha256 | `364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab` | `graphics-hook_config.bin` — carga cifrada de BLOODALCHEMY | Alta | Bloqueo |
+| sha256 | `958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e` | FleetAgent V8: `v8agent.exe`, guardado como `winsvc.exe`. Publicado por Check Point, Acronis y eSentire | Alta | Bloqueo |
+| sha256 | `64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb` | `WINMM.dll` maliciosa que carga el ejecutable de Zoom. Publicado por Acronis y eSentire | Alta | Bloqueo |
+| sha256 | `f7ad94dd80c54168eb486024dd143143543c0e930e4d6789d37b49c3d4088579` | `avkiller_2d.zip`, paquete completo. Fuente única: Acronis | Moderada | Bloqueo |
+| sha256 | `a976f0d51770b827dc18a34203d5553d09c95834183e8a614b648ce5f8963e01` | `config_oegzvp.tmp`, segunda fase cifrada. Fuente única: Acronis | Moderada | Bloqueo |
+| sha256 | `42f6ad2519861fa5a4b95ec8bebc6f37c600c6f68acccb1410e0becf990603c7` | `memory_loader.dll`, segunda fase descifrada. Fuente única: Acronis | Moderada | Bloqueo |
+| sha256 | `cfc0aaf8f773b62b9cc849f7cf66b90cbaec3825d2be7a78635221c38060ba88` | `_t.cshtml`, webshell Razor de CyberSuperMan. **Hay 2.192 variantes:** el hash sirve para retrohunt, no para impedir la intrusión | Alta | Bloqueo |
+| sha256 | `c026f0e6d48cd8b3c31ece6739eee6b84a22300e825d1b5d81686356299adeba` | `zz27556p.php`, webshell PHP de CyberSuperMan | Alta | Bloqueo |
+| sha256 | `63bd000c205dbdf891913ff25663efac5c4d49e1c25c1d4e3747e164429b75d7` | `ldr.ps1`, guion de CyberSuperMan para AS-REP roasting | Alta | Bloqueo |
+| sha256 | `1a9434eeebd64305ec8deef321a63a3cfd10be292c6d4c0632b0a3b8b4d41255` | `collector.py`, receptor de datos extraídos de CyberSuperMan | Alta | Bloqueo |
+| sha256 | `9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28` | `gp.exe`, GodPotato 1.20: exploit público de escalada, sin uso legítimo en producción | Alta | Bloqueo |
+| herramienta | `9783cdd475c54ec21a035b5035c80329fa14be830c71c7c133de06ed98ad86d8` | Ejecutable legítimo firmado por Zoom, usado para cargar la DLL. Sospechoso sólo fuera de su ruta de instalación | Alta | No bloquear — detectar por ruta |
+| herramienta | `5ab36c116767eaae53a466fbc2dae7cfd608ed77721f65e83312037fbd57c946` | `BootRepair.sys` de Lenovo, controlador legítimo del que se abusa | Moderada | Impedir su carga en servidores; no va a listas de bloqueo por hash |
+| herramienta | `70845295fef0c8939d1e3ee5700558f5a941b4fb680a1b899063cb0a26904f64` | Controlador que suelta `avkiller`, candidato a vulnerable según Acronis. Fabricante sin precisar en su tabla | Moderada | Impedir su carga en servidores; no va a listas de bloqueo por hash |
+| herramienta | `f83560719a0054cb9911811372d0fcb2d8b3704d30c5503cd0aeeccda3dc6b4b` | Controlador que suelta `avkiller`, candidato a vulnerable según Acronis. Fabricante sin precisar en su tabla | Moderada | Impedir su carga en servidores; no va a listas de bloqueo por hash |
+| filepath | `C:\ProgramData\winsvc.exe` | Ruta de FleetAgent V8 | Alta | Detección y caza |
+| artefacto | Tareas `WinComponent` · `WinUpdate` · `WinWatchdog` · `ZV7HqjIjz5` · `ZV7HqjIjz5Svc` | Persistencia de la cadena de FleetAgent V8 | Alta | Detección y caza |
+| artefacto | `ARTEX-P5-` | Prefijo que imprimen los guiones de esa cadena. Es una cadena elegida por el operador: no prueba por sí sola el uso del framework | Moderada | Detección y caza |
 | appid | `506e08f9-6e9a-4da4-942b-a099a03644ae` | Aplicación multiinquilino ConnectWise Cloud Backup — **buscar por este identificador, no por nombre visible** | Alta | Revisión obligatoria en el tenant |
 | appid | `24205314-2b89-4e07-a2a4-579e898a5640` | Aplicación multiinquilino ConnectWise - MS Teams | Alta | Revisión obligatoria en el tenant |
 | appid | `0de14c77-b9b0-4137-9360-34878a929827` | Aplicación multiinquilino ConnectWise - MS Graph | Alta | Revisión obligatoria en el tenant |
@@ -1235,12 +1335,20 @@ level: critical
 | ANCI, «Recomendaciones ANCI ante el uso de herramientas de IA en ciberataques», 19-nov-2026 | OSINT gubernamental | A | 2 | Leído en original. Nombra ARTEX; no da indicadores, casos ni plazos legales |
 | FBI, aviso I-120526-PSA, 5-dic-2026 | OSINT gubernamental | A | 2 | Leído completo. No dice qué función cumplía cada una de las 102 direcciones y pide verificarlas antes de bloquear |
 | Atos Threat Research Center, campaña en Latinoamérica (7-dic-2026) y webshells PHP (15-dic-2026) | OSINT comercial / TECHINT | B | 3 | Fuente única de ambos hallazgos. **Se leyeron las páginas de resumen, no los PDF** (`G-12`) |
-| Group-IB, «CyberSuperMan's Intrusion», 10-dic-2026 | OSINT comercial / TECHINT | B | 2 | Trabaja sobre los registros del propio agente, cuyos recuentos no están auditados. Lectura literal de la primera mitad (`G-13`) |
+| Group-IB, «CyberSuperMan's Intrusion», 10-dic-2026 | OSINT comercial / TECHINT | B | 2 | Trabaja sobre los registros del propio agente, cuyos recuentos no están auditados. Leído completo el 26-12-2026 |
 | Rapid7, «Inside an ARTEX Operator Workflow», 21-dic-2026, actualizado el 23 | OSINT comercial / TECHINT | B | 2 | Etiqueta cada afirmación como observada, interpretada o hipótesis. No probó credenciales ni contactó sistemas. Leídos dos tercios en literal |
 | SBS y BCRP de Perú, declaraciones ante la comisión de Economía del Congreso, 23-dic-2026 | OSINT gubernamental, vía prensa (RPP, Infobae, La República, Infomercado) | B | 3 | Autoridades con competencia directa, pero **leídas en prensa y sin explicar el método**. Las dos discrepan sobre lo que les comunicó el banco |
 | Interbank, correo a clientes, 23-dic-2026 | Declaración de la víctima, vía Infobae | B | 3 | Parte interesada. Reconoce la amenaza y no nombra la herramienta |
 | KELA, «Unmasking The Cabal», 22-dic-2026 | OSINT comercial | B | 4 | El uso de ARTEX es palabra del propio grupo y KELA no lo verifica. El informe completo exige registro y no se leyó |
 | ThreatDefence, `agentic-attack-detections`, y `wazuh-ai-detector`, consultados el 26-dic-2026 | OSINT técnico | C | 3 | Se leyó la documentación, no las reglas. Ninguno acredita pruebas contra una intrusión real |
+| Microsoft, «Critical ASP.NET and IIS vulnerabilities», 11-dic-2026, actualizado el 15 | OSINT comercial / TECHINT | B | 1 | Leído completo. Observación directa de ARTEX, sin cifra. **No vincula a ARTEX ninguno de sus indicadores**, y por eso no se transcriben |
+| Check Point Research, «One Exploit, Many Actors», 16-dic-2026 | OSINT comercial / TECHINT | B | 2 | Leído completo. Su lista de red no separa actores: sólo se toma el hash que rotula como ARTEX |
+| Acronis TRU, «NemesIIS, 48 hours in», 10-dic-2026 | OSINT comercial / TECHINT | B | 2 | Mejor detalle de la cadena, y **única fuente que rechaza el vínculo con ARTEX** |
+| eSentire TRU, explotación de NemesIIS, 10-dic-2026 | OSINT comercial / TECHINT | B | 2 | Vio el panel de ARTEX en la dirección de origen. Avisa de que los comandos no llevaban rótulos del framework |
+| CSIRT Nacional, alerta AVC26-00756, 11-dic-2026, actualizada el 14 | OSINT gubernamental | A | 1 | Leída completa. No menciona ARTEX ni víctimas chilenas |
+| CronUp, comunicado sobre intrusiones en Chile, vía BioBioChile, 15-dic-2026 | OSINT comercial, vía prensa | C | 3 | Fuente única con interés comercial. No nombra víctimas, método ni herramienta. No se localizó el comunicado original |
+| Ivanti y Microsoft sobre el ITSM en la nube, vía CSO Online, 22-dic-2026, y Magno Security | Declaración de la víctima, vía prensa | B | 3 | Ivanti no publica pruebas de que fuera ARTEX. Originales no leídos (`G-17`) |
+| Orlando Health, comunicados del 24 al 26-dic-2026, vía WKMG y WFTV | Declaración de la víctima, vía prensa | B | 3 | Nombra la herramienta sin explicar cómo la identificó. Los medios discrepan en un día sobre el inicio |
 | LACNIC, registro de asignación de `45.71.44.0/22` y `190.46.0.0/15`, 23-dic-2026 | Análisis propio / OSINT | A | 2 | Prueba la asignación a proveedores chilenos, no quién usaba la dirección |
 
 **Escalas**
@@ -1306,6 +1414,7 @@ clave, pre-mortem` · `TLP 2.0` · `PAP` · `STIX 2.1 / TAXII 2.1` · `Admiralty
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.6** | **2026-12-26** | **La falla de IIS que explotan operadores de ARTEX ya causó intrusiones en al menos tres empresas chilenas, y se corrige una afirmación de este informe que podía desactivar una detección.** Añade `KJ-14` (NemesIIS y Chile, con confianza baja: CronUp no dice qué herramienta se usó en los casos chilenos), `KJ-15` (cadena que apaga Defender e instala FleetAgent V8, con la discrepancia entre Check Point, eSentire y Acronis) y `KJ-16` (Ivanti repite el patrón de ConnectWise). **Corrige `T-2`:** decía que este adversario no apaga el EDR y que vigilar la manipulación del sensor era inútil; desde diciembre hay un caso documentado. **Modifica la consecuencia de `KJ-4`**, sin cambiar probabilidad ni confianza. Añade `O-3.2`, `O-3.3`, `H-17`, dos controles en `X-5`, seis técnicas ATT&CK y los indicadores de la cadena. **Cierra `G-13`:** leído completo el análisis de Group-IB, entran nueve servidores y cinco hashes de CyberSuperMan; el ejecutable de Zoom y los tres controladores van como `herramienta` para que no lleguen a una lista de bloqueo. `I-8` pasa a cumplido; `I-1` sigue abierto. Abre `G-17` y `G-18`. **No se extiende `caduca`**: se añaden casos y se corrige un juicio, no se revalida el resto | Célula CTI |
 | **1.5** | **2026-12-26** | **Primer caso latinoamericano con la víctima identificada y una autoridad que nombra ARTEX: Interbank, en Perú.** Añade `KJ-13`, con confianza baja porque la SBS no explica cómo identificó la herramienta y el banco no la nombra. **Modifica `KJ-4`**, que suma el caso sin cambiar de probabilidad ni de confianza. `E-2.1` separa lo que afirma cada parte. Añade a `O-1` el grupo de extorsión The Cabal, por declaración propia no verificada, y lo enlaza en el mapa de relaciones; `I-4` sigue sin cumplirse. Señala en `X-3` dos conjuntos públicos de detección con sus límites, y abre `G-15` y `G-16`. **Sin indicadores ni técnicas ATT&CK nuevas**: ninguna fuente publica el vector. Búsqueda repetida el 26-12: sigue sin aparecer víctima chilena. **No se extiende `caduca`** | Célula CTI |
 | **1.4** | **2026-12-23** | **La región deja de depender de una sola fuente, y se corrige un dato chileno que este informe mantenía caducado.** **Modifica `KJ-4`**, que sube de «probable» a «muy probable» con la misma confianza: Atos documenta una campaña en Paraguay, Brasil y Argentina, y Group-IB una intrusión de 54 horas en una financiera sudamericana. **Corrige la ausencia de alerta chilena:** la ANCI publicó recomendaciones que nombran ARTEX el 19-11-2026, y la versión 1.3, del 14-12-2026, no lo recogió; `I-2` pasa a cumplido. Añade `KJ-10` (credenciales de máquina en la financiera), `KJ-11` (174 registros de credenciales de n8n en manos de un operador, según Rapid7) y `KJ-12` (webshells PHP cifradas que genera el framework), que **corrige la afirmación de `X-1` de que ARTEX apenas deja artefactos propios**. Añade `E-2.1`, `O-3.1`, ocho direcciones del operador CyberSuperMan y la técnica `T1528`. `H-4` y `D-5` incorporan la API de Gemini, que faltaba. Las dos direcciones chilenas del aviso del FBI entran como posible víctima y no se bloquean. Quedan abiertas `G-12`, `G-13` y `G-14`: hay indicadores publicados que no se pudieron leer en original y **no se transcriben**. **No se extiende `caduca`: se añaden casos, no se revalida la capacidad del framework** | Célula CTI |
 | **1.3** | **2026-12-14** | **Cuatro actores estatales más y un propietario comercial, y una comprobación de vigencia que no corrobora la lista de direcciones.** Añade `KJ-8` —`Onyx Sleet`, `Pearl Sleet`, `Crystal Typhoon` y **`Salt Typhoon`**, este último con expediente propio en `CTI-2026-030`, enlazados en el mapa de relaciones— y `KJ-9` —una empresa china de seguridad reclama la propiedad del framework y vende su edición de pago, lo que **refuerza `KJ-5` y le cambia el signo**: la distribución ya no es sólo bifurcación, es venta—. Añade al `Anexo A` la **comprobación de vigencia de las dieciséis direcciones de bloqueo contra tres fuentes**, cuyo resultado es que **cero se corroboran como activas y cero son falsos positivos de servicio legítimo**, con el cambio de inquilino de `199.19.95.66` y `.67` fechado y descartado como conflicto, y el control que **evita atribuir a este expediente once direcciones vecinas que son de dos familias de red de bots**. Remide los tres dominios de BLOODALCHEMY: **siguen sin reconfirmar veintisiete días después**. Añade `CyberStrikeAI` al `Anexo D` y la brecha `G-11`. **No se extiende `caduca`: se añaden actores, indicadores de vigencia y una brecha; no se ha revalidado ningún juicio sobre la capacidad del framework.** La lectura de la fuente de `KJ-8` fue **parcial** y la sección de técnicas quedó fuera del texto literal, de modo que **no se ha incorporado ninguna técnica ATT&CK nueva**. **Sí se corrigen tres tácticas desviadas** de la tabla de `T-2`: `T1574.001` y `T1036.005` pasan de «Evasión de defensas» a **«Sigilo»** —el renombrado de la v20, que el resto de la cartera ya aplica en 74 filas— y `T1557.001` pasa de «Movimiento lateral» a **«Acceso a credenciales»**, que no es un renombrado sino una táctica mal asignada | Célula CTI |
