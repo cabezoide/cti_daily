@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-027"
-version: "1.1"
+version: "1.2"
 tipo: "Perfil de actor estatal"
 foco_regional: "Global · Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -10,7 +10,7 @@ actor: "Mustang Panda · Earth Preta · RedDelta · Twill Typhoon · G0129"
 fecha: "2026-11-17"
 caduca: "2027-02-17"
 autor: "Célula CTI"
-distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR: el análisis de Kaspersky GReAT de agosto de 2026 sobre el rootkit de kernel firmado, la investigación de Google GTIG sobre UNC6384, los documentos judiciales del desmantelamiento del Departamento de Justicia de EE. UU. de enero de 2025, el informe de telemetría de Trellix de noviembre de 2026 y cinco informes de proveedor adicionales. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas de §3."
+distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR: el análisis de Kaspersky GReAT de agosto de 2026 sobre el rootkit de kernel firmado, la investigación de Google GTIG sobre UNC6384, los documentos judiciales del desmantelamiento del Departamento de Justicia de EE. UU. de enero de 2025, el informe de telemetría de Trellix de noviembre de 2026, los informes de Secureworks (2022), Recorded Future (enero de 2025) y Acronis (enero de 2026), y cinco informes de proveedor adicionales. La sospecha sobre la Cancillería chilena se conoce sólo por prensa. Difusión libre, conservando la atribución de las fuentes y las salvedades metodológicas de §3."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-027
@@ -32,15 +32,15 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR: el análi
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-027` |
-| Versión / fecha | `1.1` — 2026-11-21 |
+| Versión / fecha | `1.2` — 2026-12-27 |
 | Tipo de producto | Perfil de actor estatal |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
-| Foco regional | **Sin víctimas latinoamericanas documentadas, pero con victimología global real**: Europa, Estados Unidos, Indo-Pacífico, y sectores que sí tenemos (marítimo-portuario, hidroeléctrico, diplomático). **Es el primer actor de este lote cuya exposición indirecta no es hipotética** |
+| Foco regional | **Con objetivos sudamericanos documentados por dos proveedores (2022 y 2024), sin compromiso confirmado, y una sospecha de prensa sobre la Cancillería chilena** (`KJ-8`, `KJ-10`). Victimología global: Europa, Estados Unidos, Indo-Pacífico, y sectores que sí tenemos (marítimo-portuario, hidroeléctrico, diplomático). **Es el primer actor de este lote cuya exposición indirecta no es hipotética** |
 | Marcado de difusión | `TLP:CLEAR` · `PAP:AMBER` |
 | Clasificación interna | Público — apto para difusión abierta |
 | Requisitos atendidos | `PIR-01`, `PIR-04`, `PIR-07`, `PIR-10`, `PIR-11`, `PIR-14` |
 | Solicitante / consumidor primario | Célula CTI (producción propia) · CISO · Jefatura de SOC · Ingeniería de Detección · Arquitectura de plataforma Windows |
-| Ventana de observación | 2024-08-01 → 2026-09-30 |
+| Ventana de observación | 2024-08-01 → 2026-09-30; la victimología regional, 2022-06 → 2026-12-27 |
 | Base de colección | 8 fuentes de primera mano, **incluida una judicial** · 1 informe de telemetría agregada · **sin telemetría propia** |
 | Autor (analista) | Célula CTI |
 | Revisión por pares | Pendiente |
@@ -77,11 +77,13 @@ distribucion: "Elaborado íntegramente con fuentes abiertas TLP:CLEAR: el análi
 
 **KJ-7.** Los documentos judiciales aportan además el elemento de atribución más fuerte de todo este lote: afirman que **el gobierno de la República Popular China pagó a Mustang Panda por servicios de intrusión informática**, incluido el uso de `PlugX`. Es una afirmación hecha ante un tribunal, no una valoración de proveedor. **Pero no hay personas acusadas ni servicio concreto designado públicamente**, y la acción de enero de 2025 fue una disrupción técnica y no una imputación. Valoramos **muy probable** *(80–95 %)* la relación contractual con el Estado chino. **Confianza: moderada.** *Base:* fuente judicial de alto valor, pero sin imputación nominal que permita verificar el fundamento; y las fuentes secundarias discrepan sobre el alcance de lo que el tribunal estableció.
 
-**KJ-8.** La victimología **no nos incluye, pero por primera vez en este lote tampoco nos excluye limpiamente.** No hay una sola víctima latinoamericana documentada en ocho fuentes. Pero el conjunto de objetivos de este actor es global y contiene sectores que sí tenemos: los documentos judiciales nombran **empresas navieras europeas** y varios gobiernos europeos; el expediente de 2026 documenta el **sector hidroeléctrico** indio, el **sector bancario** indio, y círculos de política exterior en Estados Unidos y Corea; y hay una línea sostenida contra **personal diplomático** y contra grupos de disidentes chinos. Valoramos **posibilidad real** *(45–55 %)* de que exista exposición indirecta material en nuestra cartera por la vía marítimo-portuaria o diplomática. **Confianza: baja.** *Base:* inferencia nuestra desde el perfil sectorial; no hay ningún caso regional documentado.
+**KJ-8.** **Este actor ya ha dirigido operaciones contra Sudamérica.** En junio y julio de 2022 lanzó una campaña de `PlugX` contra ordenadores de funcionarios de varios países, entre ellos sudamericanos, y entre septiembre y diciembre de 2024 atacó probablemente a víctimas en Brasil. Ninguna fuente documenta que consiguiera entrar. Sus objetivos incluyen además sectores que tenemos: diplomacia, transporte marítimo, energía hidroeléctrica y banca. Valoramos **muy probable** *(80–95 %)* que haya tenido organismos de la región entre sus objetivos. **Confianza: moderada.** *Base:* Secureworks, que no nombra los países sudamericanos, y Recorded Future, que nombra Brasil con un «probablemente» y sin detallar la evidencia; son dos proveedores independientes. *Consecuencia:* la exposición de los organismos públicos y diplomáticos de la región deja de ser una inferencia sectorial (`E-2.1`).
 
 **KJ-9.** Y hay un rasgo de la atribución de 2026 que conviene registrar por lo que dice del método, no del actor: la vinculación de las tres familias nuevas de junio de 2026 —`SHARDLOADER`, `MINIRECON` y `ZOHOMURK`— al actor se sostiene en solapamiento de código con `TONESHELL` **y en una falta de ortografía compartida entre los implantes**. Valoramos **probable** *(55–80 %)* que la atribución sea correcta. **Confianza: moderada.** *Base:* es un indicio de autoría legítimo y bien establecido en la disciplina; pero es el tipo de artefacto que un actor puede plantar deliberadamente, y la fuente no discute esa posibilidad.
 
-**Qué cambiaría estos juicios:** la publicación de un informe de primera mano que documente a este actor contra un objetivo latinoamericano, que convertiría `KJ-8` de inferencia en hecho y cambiaría la clase de este informe de «método» a «amenaza». Y, en el eje de capacidad, la aparición del mismo mecanismo de controlador firmado caducado en un actor distinto, que convertiría `KJ-5` en un problema de plataforma y no de actor. Son los indicadores `I-1` e `I-3` de §O-7.
+**KJ-10.** **La prensa chilena señala a Mustang Panda por los accesos no autorizados a la Cancillería, y nadie ha publicado una prueba.** El ministerio registró el 14-12-2026 «acciones exploratorias» en sus sistemas, sin evidencia de que el atacante tomara el control de los servidores. Valoramos **poco probable** *(20–45 %)*, con lo publicado hasta hoy, que el responsable sea este actor. **Confianza: baja.** *Base:* El Mostrador, 27-12-2026, que cita un informe interno para el incidente y a «una empresa estadounidense» sin nombrar para la sospecha. VECERT, que analizó herramientas asociadas a una IP de Malasia, dice que sus datos no bastan para confirmar espionaje de Estado. *Consecuencia:* no se debe bloquear ni notificar nada en nombre de este actor por este caso; sí conviene **verificar por otro canal los correos y documentos que lleguen de Cancillería** mientras el incidente siga abierto (`E-2.1`).
+
+**Qué cambiaría estos juicios:** la publicación de un informe de primera mano que documente un **compromiso** de este actor en Latinoamérica, o los indicadores del caso chileno, que permitirían confirmar o descartar `KJ-10`. Y, en el eje de capacidad, la aparición del mismo mecanismo de controlador firmado caducado en un actor distinto, que convertiría `KJ-5` en un problema de plataforma y no de actor. Son los indicadores `I-1` e `I-3` de §O-7.
 
 ---
 
@@ -102,7 +104,7 @@ Hay un segundo mecanismo de abuso de confianza en el expediente, y es de 2025: l
 
 Entonces, ¿por qué este actor aparece en el ranking de prevalencia junto a los dos ruidosos? Porque hace las dos cosas a la vez. Tiene al menos tres gusanos que se propagan por memorias USB, y un gusano genera detecciones en cada unidad que toca. **El ranking está contando el gusano. La operación de verdad está en el kernel, y ahí no hay nada que contar porque el rootkit se encarga de que no lo haya.**
 
-Para nosotros no hay una sola víctima latinoamericana documentada en ocho fuentes. Pero a diferencia de los dos informes anteriores, aquí la exclusión no es limpia: este actor opera globalmente y ataca sectores que tenemos —naviero y portuario, hidroeléctrico, bancario, diplomático—. Lo que pedimos no es que se trate como amenaza probable; es que se cierren dos puertas de confianza que están abiertas y que cuestan poco cerrar.
+Para nosotros, la región ya figura entre sus objetivos: funcionarios sudamericanos en 2022 y, probablemente, Brasil en 2024. No hay ningún compromiso confirmado. En diciembre de 2026 la prensa chilena lo señaló por los accesos no autorizados a la Cancillería, sin pruebas publicadas y sin que el Gobierno ni la Agencia Nacional de Ciberseguridad (ANCI) lo nombren. Lo que pedimos sigue siendo lo mismo: cerrar dos puertas de confianza que están abiertas y que cuestan poco cerrar.
 
 <!-- cti:cards -->
 
@@ -131,7 +133,7 @@ Para nosotros no hay una sola víctima latinoamericana documentada en ocho fuent
 | `12` | Designaciones comerciales y estatales distintas del mismo actor | Más una vinculada por Google. Véase §O-1 |
 | `~24` | Víctimas de la campaña de secuestro de portales cautivos | Personal diplomático del Sudeste Asiático y de otros lugares |
 | `3` | Familias de implante nuevas documentadas sólo en junio de 2026 | `SHARDLOADER`, `MINIRECON`, `ZOHOMURK` |
-| `0` | Víctimas latinoamericanas documentadas en ocho fuentes de primera mano | **Pero el perfil sectorial sí nos alcanza.** Véase `KJ-8` |
+| `0` | Compromisos confirmados en Latinoamérica | **Objetivos sí hay:** Sudamérica en 2022 y Brasil, probablemente, en 2024. Véase `KJ-8` |
 | `2012` | Año de inicio de actividad según la ficha de MITRE | Las fuentes discrepan: 2011, 2012 y 2014 según cuál se lea |
 
 <!-- cti:note type="good" -->
@@ -146,8 +148,8 @@ Para nosotros no hay una sola víctima latinoamericana documentada en ocho fuent
 
 | Req. | Enunciado | ¿Respondido? | Dónde |
 |---|---|---|---|
-| PIR-01 | ¿Qué actores tienen intención y capacidad contra nuestro sector y geografía? | **Parcialmente**: capacidad sí, intención sobre nuestra geografía no documentada | `KJ-8`, §E-2 |
-| PIR-04 | ¿Qué amenazas operan contra la región hispanohablante? | **Ninguna documentada de este actor** | §E-2 |
+| PIR-01 | ¿Qué actores tienen intención y capacidad contra nuestro sector y geografía? | **Sí**: capacidad demostrada y selección de objetivos sudamericanos en 2022 y 2024 | `KJ-8`, §E-2.1 |
+| PIR-04 | ¿Qué amenazas operan contra la región hispanohablante? | **Parcialmente**: hay objetivos sudamericanos sin país nombrado, y una sospecha sin pruebas en Chile | `KJ-8`, `KJ-10`, §E-2.1 |
 | PIR-07 | ¿Qué técnicas invalidan nuestros controles actuales? | **Sí, y es la aportación central**: un rootkit de kernel firmado invalida el EDR en el mismo plano | `KJ-4`, `KJ-5`, §O-3 |
 | PIR-10 | ¿Está vigente y es fiable la inteligencia de la que dependemos? | **Sí, y aquí la respuesta es positiva**: el expediente mejor sostenido del lote | §O-6, Anexo B |
 | PIR-11 | ¿Qué abusos de la cadena de confianza (firma de código, certificados) nos afectan? | **Sí — dos mecanismos distintos documentados** | `KJ-5`, §T-1, §X-5 |
@@ -157,7 +159,7 @@ Para nosotros no hay una sola víctima latinoamericana documentada en ocho fuent
 
 **3.2 Fuera de alcance.** No se evalúa: la actividad del actor anterior a agosto de 2024, salvo lo que los documentos judiciales aportan como contexto; el análisis de ingeniería inversa de cada familia del arsenal, para el que las fuentes citadas son la referencia; la relación con los clústeres `CL-STA-1048` y `CL-STA-1049`, que una fuente documenta operando en paralelo contra los mismos objetivos del Sudeste Asiático y que exigirían producto propio; la actividad del grupo contra la comunidad tibetana y contra grupos de disidentes, que está documentada y cuyo tratamiento requiere consideraciones de derechos humanos fuera del alcance de este producto; y la evaluación del marco jurídico de las operaciones de borrado remoto autorizadas judicialmente, que es materia legal y no de inteligencia.
 
-**3.3 Limitaciones de la colección.** (i) **El informe primario de Kaspersky sobre el rootkit no se leyó íntegro.** `KJ-4` y `KJ-5` se sostienen en coberturas múltiples y coincidentes que citan el análisis, no en el análisis mismo. Las coberturas concuerdan en el nombre del controlador, en su mecanismo, en el rango de validez del certificado y en los cuatro países víctima, lo que eleva la confianza; pero **ninguna de ellas nombra al titular del certificado**, que es el dato que permitiría comprobar si está en alguna lista de revocación. Brecha `G-2`. (ii) **La página del informe de Trellix no pudo leerse** (HTTP 403): misma limitación que los dos informes anteriores del lote. (iii) **Los documentos judiciales no se leyeron en original.** La afirmación de `KJ-7` —que el Estado chino pagó al grupo— proviene de coberturas que citan los documentos del caso. **Y las fuentes secundarias discrepan sobre su alcance**: una presenta la afirmación como establecida por el tribunal, otra subraya que no hay personas acusadas ni servicio designado y que la acción fue una disrupción técnica. Se recoge la versión conservadora. Brecha `G-3`. (iv) **Sin telemetría propia.** (v) **Las fuentes discrepan sobre el año de inicio del actor**: 2011, 2012 y 2014 según cuál se lea. Se toma 2012 por ser el de MITRE y se anota. (vi) **El expediente de alias tiene una ambigüedad declarada**: una fuente de referencia cruzada entre proveedores advierte que `Camaro Dragon` es sólo una **coincidencia parcial**, por corresponder a un clúster solapado de implantes en enrutadores. Se recoge en §O-1 con ese matiz. (vii) **La vinculación de `UNC6384` a este actor es de la propia fuente que lo designó**, con el grado de certeza que ella declara; y hubo al menos una confusión pública relevante, con un medio especializado atribuyendo inicialmente la campaña a otro actor chino y emitiendo después una corrección. Se consigna porque ilustra el riesgo de propagación de error en esta clase de expediente. (viii) **La campaña de junio de 2026 contra India y sus tres familias nuevas** proviene de un perfil agregador que cita a los investigadores originales, no del informe original. Las cifras y los nombres se recogen con esa salvedad. (ix) **Una fuente sobre el rootkit no es verificable**: la referencia a cuatro gobiernos víctima aparece en una sola cobertura de baja fiabilidad y coincide con la lista de la cobertura principal, por lo que se recoge; cualquier dato que apareciera **sólo** en ella se ha descartado. (x) **No se ha podido determinar si existe lista de revocación aplicable al certificado del controlador**, lo que es precisamente la información que haría operable la decisión `E-a` de forma dirigida. Brecha `G-2`.
+**3.3 Limitaciones de la colección.** (i) **El informe primario de Kaspersky sobre el rootkit se leyó en original el 27-12-2026** y confirma lo que `KJ-4` y `KJ-5` sostenían por coberturas. Nombra al titular del certificado y da su número de serie; no se ha comprobado si está revocado. Brecha `G-2`. (ii) **La página del informe de Trellix no pudo leerse** (HTTP 403): misma limitación que los dos informes anteriores del lote. (iii) **Los documentos judiciales no se leyeron en original.** La afirmación de `KJ-7` —que el Estado chino pagó al grupo— proviene de coberturas que citan los documentos del caso. **Y las fuentes secundarias discrepan sobre su alcance**: una presenta la afirmación como establecida por el tribunal, otra subraya que no hay personas acusadas ni servicio designado y que la acción fue una disrupción técnica. Se recoge la versión conservadora. Brecha `G-3`. (iv) **Sin telemetría propia.** (v) **Las fuentes discrepan sobre el año de inicio del actor**: 2011, 2012 y 2014 según cuál se lea. Se toma 2012 por ser el de MITRE y se anota. (vi) **El expediente de alias tiene una ambigüedad declarada**: una fuente de referencia cruzada entre proveedores advierte que `Camaro Dragon` es sólo una **coincidencia parcial**, por corresponder a un clúster solapado de implantes en enrutadores. Se recoge en §O-1 con ese matiz. (vii) **La vinculación de `UNC6384` a este actor es de la propia fuente que lo designó**, con el grado de certeza que ella declara; y hubo al menos una confusión pública relevante, con un medio especializado atribuyendo inicialmente la campaña a otro actor chino y emitiendo después una corrección. Se consigna porque ilustra el riesgo de propagación de error en esta clase de expediente. (viii) **La campaña de junio de 2026 contra India y sus tres familias nuevas** proviene de un perfil agregador que cita a los investigadores originales, no del informe original. Las cifras y los nombres se recogen con esa salvedad. (ix) **Una fuente sobre el rootkit no es verificable**: la referencia a cuatro gobiernos víctima aparece en una sola cobertura de baja fiabilidad y coincide con la lista de la cobertura principal, por lo que se recoge; cualquier dato que apareciera **sólo** en ella se ha descartado. (x) **No se ha podido determinar si existe lista de revocación aplicable al certificado del controlador**, lo que es precisamente la información que haría operable la decisión `E-a` de forma dirigida. Brecha `G-2`. (xi) **El caso de la Cancillería chilena se conoce sólo por prensa.** Ni el informe interno, ni la publicación de VECERT en X, ni el de la empresa estadounidense se pudieron leer en original. Brecha `G-11`.
 
 **3.4 Metodología.** Disciplinas: OSINT comercial de primera mano (análisis de ingeniería inversa de laboratorio con telemetría global; investigación de inteligencia de amenazas de un gran proveedor de nube), **OSINT judicial** (documentos de un procedimiento federal estadounidense, por vía secundaria), OSINT de marco (MITRE `G0129`), OSINT comercial de telemetría agregada, y **análisis comparativo entre productos propios**: la corrección de `KJ-2` se obtiene contrastando este expediente con los de `CTI-2026-025` y `CTI-2026-026`, que es una técnica que esta cartera puede aplicar precisamente porque los tres se escribieron con el mismo método. Técnicas analíticas estructuradas: análisis de hipótesis competidoras sobre el origen del volumen de telemetría y sobre el efecto del desmantelamiento (§O-6), comprobación de supuestos clave, pre-mortem. Marcos: MITRE ATT&CK v19, Pirámide del Dolor, Cadena de Intrusión, ICD 203, código Admiralty.
 
@@ -218,7 +220,8 @@ Y hay un segundo hallazgo estructural, más duradero. **Este actor atacó dos ve
 | Grupos de disidentes chinos | `1` |
 | Comunidad tibetana | `1` |
 | Corea del Sur (círculos de política) | `1` |
-| **Latinoamérica** | `0` |
+| **Sudamérica, sin país nombrado (2022)** | `1` |
+| **Brasil, probable (2024)** | `1` |
 
 <!-- cti:bars title="Sectores objetivo documentados" -->
 
@@ -239,16 +242,36 @@ Y hay un segundo hallazgo estructural, más duradero. **Este actor atacó dos ve
 > círculos de política estadounidenses, y los documentos judiciales nombran
 > **empresas navieras europeas**. Un actor de recolección estratégica china con
 > interés documentado en logística marítima, hidroelectricidad y banca **no
-> tiene ninguna razón estructural para excluir el Pacífico sur**, y la ausencia
-> de víctimas regionales documentadas puede reflejar falta de telemetría
-> publicada antes que falta de actividad. Es la misma lectura de ausencia que
-> `CTI-2026-023` aplicó a Machete, y conduce a la misma recomendación: no tratar
-> el cero como un hecho, sino como una pregunta de colección (brecha `G-5`).
+> tiene ninguna razón estructural para excluir el Pacífico sur**, y de hecho no
+> ha excluido la región: hay objetivos sudamericanos en 2022 y 2024 (`E-2.1`).
+> Falta saber si alguno llegó a ser comprometido (brecha `G-5`).
 >
 > El contraste útil está dentro de esta misma cartera: `CTI-2026-017` documenta
 > un actor alineado con los intereses de China con **el 90 % de sus objetivos en
-> Sudamérica**. La región no está fuera del interés de recolección chino; está
-> fuera del expediente público **de este actor concreto**.
+> Sudamérica**. La región está dentro del interés de recolección chino.
+
+### E-2.1 · Latinoamérica: lo documentado y lo que sólo se sospecha
+
+| Caso | Qué se sabe | Qué no se sabe |
+|---|---|---|
+| **Sudamérica, junio y julio de 2022** (Secureworks) | Campaña de `PlugX` contra ordenadores de funcionarios de varios países de Europa, Oriente Medio y Sudamérica. Un señuelo imitaba una nota de la embajada de Surinam | Qué países sudamericanos, y si alguno fue comprometido. **Surinam es el tema del señuelo, no una víctima acreditada** |
+| **Brasil, septiembre a diciembre de 2024** (Recorded Future) | Figura entre los siete países con víctimas «probablemente» atacadas por RedDelta, nombre que ese proveedor da a este actor | Qué organizaciones, con qué evidencia y si hubo acceso |
+| **Señuelo sobre Venezuela, enero de 2026** (Acronis) | `LOTUSLITE` llegó en un ZIP sobre la situación venezolana. Atribución con confianza moderada | Nada apunta a víctimas latinoamericanas: **los objetivos observados eran estadounidenses** |
+| **Cancillería de Chile, diciembre de 2026** (El Mostrador) | Acceso no autorizado el 14-12, con «acciones exploratorias» según un informe interno, que presume el mismo atacante del incidente anterior. Aquél afectó a fines de octubre al sistema de atención consular, y el ministerio lo dio por «detectado y neutralizado» | Quién fue. La sospecha sobre Mustang Panda no trae pruebas (`KJ-10`) |
+
+**Quién dice qué en el caso chileno.**
+
+| Fuente | Qué afirma | Qué no afirma |
+|---|---|---|
+| **Informe interno de Cancillería**, citado por El Mostrador | Hubo exploración, no hay evidencia de control de los servidores y algunas plataformas pueden quedar fuera de línea | No se conoce ninguna atribución en él |
+| **ANCI** | Hay investigaciones en curso. En Presidencia no ha encontrado antecedentes de un incidente de efectos significativos | No nombra a ningún actor |
+| **VECERT**, 19-12-2026 | Encontró guiones de automatización y registros de reconocimiento contra Presidencia y Cancillería, asociados a una IP de Malasia | Que sea espionaje de Estado: dice que sus datos no bastan |
+| **Fuentes anónimas de Cancillería** | El intruso habría llegado a servidores de Presidencia y seguiría activo | Sin confirmación oficial |
+| **El Mostrador** | Las sospechas apuntan a Mustang Panda por el tipo de ataque y las herramientas | Qué herramientas, ni qué empresa lo sostiene |
+
+**Una IP en Malasia no identifica a nadie**: sólo dice dónde está alojado el servidor. Y hay otro candidato que comprobar. `CTI-2026-019` recoge que VAPOR PANDA atacó cancillerías latinoamericanas entre el 17 y el 28 de octubre de 2026, fechas próximas a las del primer incidente chileno. CrowdStrike no nombra los países, y **ninguna fuente une ambos casos**: es una coincidencia de fechas y de sector, útil para preguntar y no para atribuir.
+
+**Qué hacer si se intercambian documentos con Cancillería:** confirmar por otro canal los adjuntos y enlaces inesperados, aunque vengan de una cuenta auténtica, y buscar en el correo desde fines de octubre los formatos del vector C (`H-7`).
 
 ## E-3. Tendencia y pronóstico
 
@@ -272,7 +295,7 @@ La serie de dos años tiene una forma clara: desmantelamiento, rearme, y escalad
 | Difusión del abuso de controlador firmado caducado | Otros actores adoptan el mismo mecanismo, que no requiere capacidad especial: sólo un controlador antiguo firmado y vulnerable. **El escenario de mayor impacto para nosotros, porque no depende de este actor** | `Probable · 55–80 %` |
 | Continuidad de la propagación por USB | Mantiene sus gusanos y por tanto su puesto en los rankings, independientemente de su actividad real | `Probable · 55–80 %` |
 | Segunda acción policial internacional | Dado el precedente de 2025 y la atribución judicial existente, es plausible. **El pronóstico asociado es que tampoco degradará la capacidad de forma duradera**, por `KJ-6` | `Posibilidad real · 45–55 %` |
-| Ampliación documentada a Latinoamérica | No por cambio de intención del actor, sino porque **aparezca telemetría regional publicada**. Es `KJ-8` y la brecha `G-5` | `Posibilidad real · 45–55 %` |
+| Primer compromiso latinoamericano documentado | No por cambio de intención del actor, que ya ha elegido objetivos en la región, sino porque **se publique telemetría regional**. Es `KJ-8` y la brecha `G-5` | `Posibilidad real · 45–55 %` |
 | Abuso de certificados de firma vigentes, no caducados | Escalada natural del mecanismo: comprometer o comprar una entidad firmante activa. El expediente de 2025 ya muestra el uso de certificados emitidos a una empresa concreta | `Poco probable · 20–45 %` |
 | Capacidad destructiva | Ninguna documentada en doce años. Es un actor de recolección | `Remoto · 5–10 %` |
 
@@ -394,7 +417,7 @@ Y no es la primera vez: en diciembre de 2025 el mismo laboratorio había documen
 > ⬛ **Sección sin evaluar — requiere inventario y telemetría internos.** A
 > diferencia de los dos informes anteriores del lote, aquí **algunas preguntas sí
 > buscan compromiso**, porque el actor tiene victimología global y nuestra
-> ausencia del expediente puede ser falta de observación (brecha `G-5`).
+> región ya ha figurado entre sus objetivos (`E-2.1`, brecha `G-5`).
 
 | # | Pregunta | Fuente | Responsable |
 |---|---|---|---|
@@ -419,7 +442,9 @@ Y no es la primera vez: en diciembre de 2025 el mismo laboratorio había documen
 |---|---|---|
 | `2012` | Año de inicio de actividad según MITRE. *Otras fuentes dicen 2011 o 2014* | Global |
 | `2022-fin` | Primer uso registrado de `Claimloader` contra organismos del gobierno filipino | Filipinas |
+| `2022-06` → `2022-07` | Campaña de `PlugX` contra funcionarios de varios países de Europa, Oriente Medio y **Sudamérica** | Sudamérica |
 | `2024-08` | **Comienza la operación de borrado remoto de `PlugX`** autorizada judicialmente, con técnica desarrollada por la policía francesa | EE. UU. |
+| `2024-09` → `2024-12` | Víctimas probablemente atacadas en siete países, entre ellos **Brasil** | Brasil |
 | `2024-fin` → `2025-05` | Campaña contra Filipinas, Estados Unidos, Pakistán y Taiwán | Multirregional |
 | `2025-01-15` | **Se revela públicamente el desmantelamiento: `PlugX` borrado de 4 258 ordenadores**, con órdenes del Distrito Este de Pensilvania. Los documentos afirman que el gobierno chino pagó al grupo por servicios de intrusión | EE. UU. |
 | `2025-06` | Campaña específica contra la comunidad tibetana, con `PUBLOAD` y `Pubshell` | Tibet / diáspora |
@@ -434,6 +459,7 @@ Y no es la primera vez: en diciembre de 2025 el mismo laboratorio había documen
 | `2026-08-14` | **Publicación del hallazgo central: rootkit de kernel firmado `msagent.sys` acompañando a `CoolClient`.** Certificado válido de agosto de 2013 a septiembre de 2014. Víctimas gubernamentales en Myanmar, Mongolia, Pakistán y Rusia | Multirregional |
 | `2026-10-28` | El informe trimestral de ESET sobre abril–septiembre de 2026 **no nombra a este actor** entre los clústeres china-nexus que destaca, y sí a otros dos. Dato de contraste de visibilidad entre proveedores | — |
 | `2026-11-04` | **Trellix lo publica en tercer puesto del ranking global (7,52 %; 8,78 % en Q3), primero entre los china-nexus, en un semestre con caída del 41,4 % del bloque chino** | Global |
+| `2026-12-14` | Acceso no autorizado a sistemas de la Cancillería chilena. La prensa sospecha de este actor el 27-12, **sin pruebas publicadas** (`KJ-10`) | Chile |
 
 ## O-6. Hipótesis alternativas consideradas
 
@@ -459,15 +485,15 @@ Tres cuestiones requieren análisis en este expediente.
 | **H5 — El desmantelamiento forzó la escalada al kernel** | Que la pérdida de infraestructura y el escrutinio internacional empujaran al actor a buscar sigilo de otro orden. **Cronológicamente encaja** —el primer rootkit es de diciembre de 2025, once meses después— pero la correlación temporal no es evidencia, y el desarrollo en el espacio de núcleo no se improvisa en once meses | `Posibilidad real · 45–55 %` |
 | **H6 — Sin relación entre ambos hechos** | La escalada al kernel responde a la mejora general de los productos de seguridad en el espacio de usuario, no a la acción policial. **Es la explicación más económica** y no se puede distinguir de H5 con las fuentes disponibles | `Retenida como alternativa · posibilidad real 45–55 %` |
 
-**Cuestión 3 — ¿Qué significa la ausencia de víctimas latinoamericanas?**
+**Cuestión 3 — ¿Qué significa la ausencia de compromisos confirmados en Latinoamérica?**
 
 <!-- cti:cards -->
 
 | Hipótesis | Argumento y estado | Etiqueta |
 |---|---|---|
-| **H7 — Falta de telemetría publicada, no de actividad** | El actor opera en cuatro continentes y ataca sectores presentes en la región. Ningún proveedor con telemetría regional publica sobre él. **Y el contraste interno de la cartera lo apoya**: `CTI-2026-017` documenta un actor alineado con China con el 90 % de sus objetivos en Sudamérica, es decir, la región **sí** está en el interés de recolección chino. Se retiene | `Retenida · posibilidad real 45–55 %` |
-| **H8 — Decisión real del actor sobre su conjunto de objetivos** | Que la recolección estratégica china sobre el Pacífico sur esté asignada a otros clústeres, y que este grupo tenga un mandato geográfico distinto. **Es plausible y consistente con la especialización documentada de los clústeres china-nexus**, y con que `CTI-2026-017` exista como actor separado | `Retenida · posibilidad real 45–55 %` |
-| **H9 — Ausencia real de actividad** | Que el actor no haya operado nunca en la región. **No se puede distinguir de H7 y H8**, y doce años sin una sola mención en ocho fuentes le da algún peso | `Poco probable · 20–45 %` |
+| **H7 — Falta de telemetría publicada, no de actividad** | El actor opera en cuatro continentes y ataca sectores presentes en la región. Ningún proveedor con telemetría regional publica sobre él. **Y el contraste interno de la cartera lo apoya**: `CTI-2026-017` documenta un actor alineado con China con el 90 % de sus objetivos en Sudamérica, es decir, la región **sí** está en el interés de recolección chino. Los objetivos de 2022 y 2024 la refuerzan. **Es la que se retiene** | `Retenida · probable 55–80 %` |
+| **H8 — Decisión real del actor sobre su conjunto de objetivos** | Que la recolección estratégica china sobre el Pacífico sur esté asignada a otros clústeres, y que este grupo tenga un mandato geográfico distinto. **Es plausible y consistente con la especialización documentada de los clústeres china-nexus**, y con que `CTI-2026-017` exista como actor separado. Explicaría que la región sea un objetivo ocasional y no una prioridad | `Posibilidad real · 45–55 %` |
+| **H9 — Ausencia real de actividad** | Que el actor no haya operado nunca en la región. **La contradicen Secureworks y Recorded Future** (`E-2.1`) | `Muy poco probable · 5–20 %` |
 
 **Supuesto clave.** El informe asume que **el filtrado de red del rootkit afecta a los productos de seguridad**, es decir, que un EDR que obtenga su visibilidad de red a través del sistema operativo recibirá información manipulada. La fuente describe el mecanismo —retirada de las direcciones de C2 de la información devuelta al espacio de usuario— pero **no afirma que un EDR concreto se vea afectado**, y los productos modernos suelen tener su propio sensor de red. Si el supuesto es falso, la gravedad de `KJ-4` baja, pero las decisiones `E-a` y `E-b` siguen siendo correctas porque el resto de las capacidades del rootkit —ocultación de procesos y protección de artefactos— no dependen de él. **Es la pregunta `X-5` y debería hacerse al proveedor por escrito.**
 
@@ -477,8 +503,8 @@ Tres cuestiones requieren análisis en este expediente.
 
 | # | Indicador observable | Qué señalaría | Disciplina | Responsable |
 |---|---|---|---|---|
-| I-1 | **Informe de primera mano que documente este actor contra un objetivo latinoamericano** | Convierte `KJ-8` de inferencia en hecho y cambia la clase del informe de método a amenaza. Resuelve la cuestión 3 de §O-6 | OSINT | Célula CTI |
-| I-2 | Publicación del titular del certificado del controlador `msagent.sys`, o de una lista de revocación aplicable | Cierra la brecha `G-2` y permite dirigir la decisión `E-a` en vez de aplicarla a ciegas | OSINT | Célula CTI / Arquitectura |
+| I-1 | **Informe de primera mano que documente un compromiso de este actor en Latinoamérica.** En su forma original pedía sólo un objetivo, y **ya estaba cumplido al emitir la versión 1.0, que no lo detectó** (`KJ-8`) | Acreditaría acceso y no sólo selección de objetivos. Resuelve la cuestión 3 de §O-6 | OSINT | Célula CTI |
+| I-2 | Publicación del titular del certificado del controlador `msagent.sys` —**cumplido**, `A.1`—, o de una lista de revocación aplicable —pendiente— | Cierra la brecha `G-2` y permite dirigir la decisión `E-a` en vez de aplicarla a ciegas | OSINT | Célula CTI / Arquitectura |
 | I-3 | **Uso del mecanismo de controlador firmado con certificado caducado por cualquier otro actor** | Convierte `KJ-5` en un problema de plataforma, no de actor, y eleva `E-a` a prioridad inmediata. **Es el indicador de mayor valor práctico del informe** | OSINT / telemetría | Célula CTI / SOC |
 | I-4 | Tercera incursión documentada en el núcleo de Windows por este actor | Confirma el escenario de consolidación de §E-3: el componente de kernel pasa a ser estándar y no excepcional | OSINT | Célula CTI |
 | I-5 | Abuso de un certificado de firma de código **vigente** por este actor | Escalada del mecanismo. Las listas de bloqueo por fecha de firma dejarían de cubrir | OSINT | Célula CTI / Arquitectura |
@@ -486,6 +512,7 @@ Tres cuestiones requieren análisis en este expediente.
 | I-7 | Aparición de este actor en informes de proveedores con telemetría regional | Primer paso de `I-1`. Vigilar específicamente a los proveedores que publican sobre la región | OSINT | Célula CTI |
 | I-8 | Imputación nominal o designación de servicio concreto | Elevaría §O-2 a confianza alta y tendría efectos de cumplimiento y de cadena de suministro | OSINT | Legal / Cumplimiento |
 | I-9 | Uso del vector de ficheros `.msc` por otros actores | El vector de consola de administración de Microsoft es nuevo y transferible. Obligaría a una decisión de bloqueo equivalente a la de `.desktop` en `CTI-2026-026` | OSINT | Célula CTI / SOC |
+| I-10 | **Publicación de la IP de Malasia, de las herramientas o de una atribución oficial en el caso de la Cancillería chilena** | Permite confirmar o descartar `KJ-10` contrastando con el `Anexo A` | OSINT | Célula CTI |
 
 ---
 
@@ -564,6 +591,7 @@ Tres cuestiones requieren análisis en este expediente.
 | Ejecución | T1218.014 | System Binary Proxy Execution: MMC | **Ficheros `.msc` de consola de administración de Microsoft** |
 | Ejecución | T1569.002 | System Services: Service Execution | Carga del rootkit como servicio |
 | Persistencia | T1543.003 | Create or Modify System Process: Windows Service | **Instalación de `msagent.sys` como servicio de Windows** |
+| Persistencia | T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | Valor `Lite360` en `LOTUSLITE` y valor `goopdate` en `CoolClient`, ambos en la clave Run del usuario |
 | Escalada de privilegios | T1068 | Exploitation for Privilege Escalation | Acceso al espacio de núcleo por controlador firmado (inf.) |
 | Sigilo | T1574.001 | Hijack Execution Flow: DLL | `Claimloader`, `CANONSTAGER`, y el método dominante del arsenal |
 | Sigilo | T1014 | **Rootkit** | **`msagent.sys`: ocultación de procesos, protección de ficheros y claves, filtrado de red.** Es la técnica central del expediente |
@@ -1053,15 +1081,16 @@ level: high
 | # | Brecha | Impacto en el juicio | Requisito propuesto | Prioridad |
 |---|---|---|---|---|
 | G-1 | **Sin inventario de controladores de terceros con fecha de certificado** | Deja sin dimensionar la decisión `E-a`, que es la principal del informe. **No es una brecha de inteligencia: es una tarea de inventario pendiente** | Ejecutar `H-1` y producir la lista de exposición | **Crítica** |
-| G-2 | **El informe primario sobre el rootkit no se leyó íntegro, y ninguna cobertura nombra al titular del certificado** | `KJ-4` y `KJ-5` se sostienen en coberturas coincidentes. **Y sin el titular del certificado no se puede comprobar si existe lista de revocación aplicable**, que es lo que haría dirigida la decisión `E-a` | Obtener el análisis original del laboratorio. Indicador `I-2` | **Crítica** |
+| G-2 | **Cerrada en parte el 27-12-2026:** leído el original de Kaspersky, se conocen el titular y el número de serie del certificado. **Falta saber si está revocado** | Con la serie, la decisión `E-a` ya se puede dirigir a este certificado; la clase entera sigue exigiendo la política general | Consultar el estado de revocación con el número de serie. Indicador `I-2` | Media |
 | G-3 | **Los documentos judiciales no se leyeron en original, y las fuentes secundarias discrepan sobre su alcance** | `KJ-7` —la atribución más fuerte del lote— se recoge en versión conservadora. Afecta a cumplimiento y a cadena de suministro, no a detección | Obtener los escritos del procedimiento del Distrito Este de Pensilvania, que son de acceso público | Alta |
 | G-4 | **Sin respuesta del proveedor de EDR sobre su fuente de visibilidad de red** | Es el supuesto clave de §O-6. Si el EDR tiene sensor propio, la gravedad de `KJ-4` baja; si no, es máxima | Pregunta formal por escrito. Es `X-5` y cuesta un correo | Alta |
-| G-5 | **Ausencia de telemetría regional publicada sobre este actor** | Es `KJ-8` y la cuestión 3 de §O-6: no se puede distinguir entre falta de actividad y falta de observación. **Es la brecha que determina si este informe describe un método o una amenaza** | **Requisito de colección permanente**: vigilar informes de proveedores con telemetría latinoamericana. Indicadores `I-1` e `I-7` | **Crítica** |
+| G-5 | **No se sabe si algún objetivo latinoamericano fue comprometido.** Secureworks no nombra los países sudamericanos y Recorded Future no detalla la evidencia sobre Brasil | `KJ-8` acredita selección de objetivos y no acceso | Consultar a ambos proveedores. **Requisito de colección permanente**: vigilar informes de proveedores con telemetría latinoamericana. Indicadores `I-1` e `I-7` | **Crítica** |
 | G-6 | Informe original de la campaña de junio de 2026 contra India y sus tres familias nuevas | Los nombres y la victimología provienen de un agregador que cita a los investigadores originales. `KJ-9` queda en confianza moderada | Localizar el informe original de los investigadores citados | Media |
 | G-7 | No se pudo leer la metodología del ranking de telemetría (HTTP 403) | Tercera vez en este lote. Afecta a la comparabilidad de las cifras de `KJ-1` entre los tres informes | Obtener el informe completo por vía comercial o institucional | Alta |
 | G-8 | **Relación entre el desmantelamiento de 2025 y la escalada al kernel de finales de 2025** | Las hipótesis H5 y H6 de §O-6 no se pueden distinguir. Afecta al pronóstico sobre el efecto de una futura acción policial | Buscar análisis que daten el inicio del desarrollo del componente de núcleo | Media |
 | G-9 | Alcance real del clúster `Camaro Dragon` y de los implantes en enrutadores | La salvedad de equivalencia parcial de §O-1 queda sin resolver. **Riesgo de contaminar el expediente con actividad de otro operador** | Localizar el informe original que acuñó la designación y determinar su solapamiento | Media |
 | G-10 | Relación con `CL-STA-1048` y `CL-STA-1049`, que operan en paralelo contra los mismos objetivos | Fuera de alcance de este producto, pero es el tipo de información que explicaría la distribución geográfica de la recolección china y, con ella, `KJ-8` | Producto separado, o requisito para el próximo informe china-nexus de la cartera | Media |
+| G-11 | **No se conocen los indicadores ni la base de la atribución en el caso de la Cancillería chilena.** La publicación de VECERT en X no se pudo leer | `KJ-10` queda en confianza baja y no aporta ningún indicador | Leer la publicación de VECERT en navegador y pedir a la ANCI o al CSIRT Nacional los indicadores del caso | **Crítica** |
 
 ---
 
@@ -1072,7 +1101,7 @@ level: high
 > ⚠ **Leer antes de usar.** La documentación de este actor es la inversa de la de
 > `CTI-2026-026`: **rico en análisis y pobre en indicadores publicados.** Las fuentes de
 > mayor valor —el análisis del rootkit y la investigación del portal cautivo— describen
-> mecanismos con detalle y publican pocos valores concretos.
+> mecanismos con detalle y publican pocos valores concretos; los disponibles están en `A.4`.
 >
 > **Por eso el Anexo A de este informe es corto y el §X-3 es largo**, y eso es lo correcto:
 > contra un actor con un componente de núcleo que filtra lo que el sistema informa, una lista
@@ -1091,7 +1120,7 @@ level: high
 | Tipo | Valor | Contexto | Confianza | Caducidad | Acción permitida |
 |---|---|---|---|---|---|
 | filename | `msagent.sys` | **Controlador del rootkit de `CoolClient`**, instalado como servicio de Windows de tipo controlador de núcleo. **Imita el nombre de un componente legítimo de Windows: el criterio de detección es la discordancia de ruta, firmante o fecha, no el nombre** | Alta | Sin caducidad | Caza con contraste (`D-3`, `H-3`) — **no bloquear por nombre** |
-| pattern | `certificado de firma de controlador con validez 2013-08 → 2014-09` | **El artefacto de mayor valor del informe.** Rango de validez del certificado que firma el rootkit: caducado hace doce años y aceptado por la aplicación de firma de controladores de Windows. **El titular del certificado no está publicado en ninguna fuente leída (brecha `G-2`)** | Alta | Sin caducidad | **Detección de clase** (`D-1`) — generalizar a cualquier certificado caducado |
+| pattern | `certificado de firma de controlador con validez 2013-08 → 2014-09` | **El artefacto de mayor valor del informe.** Rango de validez del certificado que firma el rootkit: caducado hace doce años y aceptado por la aplicación de firma de controladores de Windows. Titular: `Nanjing Ranyi Technology Co., Ltd.`; número de serie `3E62DC5D8D612A2633E76BDFD60719DD` | Alta | Sin caducidad | **Detección de clase** (`D-1`) — generalizar a cualquier certificado caducado |
 | pattern | `servicio de Windows con Type=1 (controlador de núcleo) creado fuera de ventana de cambio` | Mecanismo de instalación del rootkit. **Patrón conductual, no indicador de actor** | Alta | Sin caducidad | Detección (`D-2`, `H-2`) |
 | artefacto | `IOCTL` entre puerta trasera en espacio de usuario y controlador de núcleo | Mecanismo de control de `CoolClient` sobre su rootkit | Alta | Sin caducidad | Caza |
 | artefacto | `filtrado de direcciones de C2 de la información de red devuelta al espacio de usuario` | **Capacidad del rootkit con mayor consecuencia defensiva**: lo que el equipo informa sobre sus propias conexiones no es fiable. Obliga a `D-4` | Alta | Sin caducidad | Contraste independiente (`D-4`, `H-4`) |
@@ -1134,11 +1163,45 @@ level: high
 | herramienta | `carga lateral de DLL` | No es una herramienta sino una técnica sobre software legítimo y firmado. **El indicador es la discordancia de firmante, nunca el ejecutable** | Alta | Sin caducidad | **No bloquear.** Detección por discordancia (`D-5`) |
 | servicio | `componente legítimo de Windows de nombre similar a msagent.sys` | Existe, y es la razón por la que `D-3` y `H-3` se construyen sobre la discordancia y no sobre el nombre | Alta | Sin caducidad | **No bloquear por nombre** |
 
+### A.4 — Indicadores de `CoolClient` y de `LOTUSLITE`
+
+> Ninguno procede del caso chileno. Los de `CoolClient` son de Kaspersky (14-08-2026), de
+> intrusiones de fines de 2025 y de 2026; **la fuente lista los dominios sin decir qué función
+> cumplía cada uno**. Cinco son subdominios de servicios legítimos de DNS dinámico: se actúa
+> sobre el nombre completo, **nunca sobre el dominio superior**. Los de `LOTUSLITE` son de
+> Acronis (15-01-2026).
+
+<!-- cti:ioc -->
+
+| Tipo | Valor | Contexto | Confianza | Caducidad | Acción permitida |
+|---|---|---|---|---|---|
+| md5 | `2d7c8780e97409770a9d4f31c66c9d63` | `msagent.sys`, controlador del rootkit | Alta | Sin caducidad | Bloqueo |
+| md5 | `9460e150e1981d5c165043520c5c12fe` | `msagent.sys`, controlador del rootkit | Alta | Sin caducidad | Bloqueo |
+| md5 | `9717f005c5fb98e08d2ad983d88f94ee` | `libngs.dll`, publicada con `CoolClient` | Alta | Sin caducidad | Bloqueo |
+| md5 | `f518d8e5fe70d9090f6280c68a95998f` | `libngs.dll`, publicada con `CoolClient` | Alta | Sin caducidad | Bloqueo |
+| md5 | `eb79558b037669792652a816e2c669de` | `ctxmui.dll`, publicada con `CoolClient` | Alta | Sin caducidad | Bloqueo |
+| domain | `cloudtroe.giize[.]com` | Publicado con `CoolClient`. DNS dinámico: sólo el nombre completo | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| domain | `employers.theworkpc[.]com` | Publicado con `CoolClient`. DNS dinámico: sólo el nombre completo | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| domain | `freeread.casacam[.]net` | Publicado con `CoolClient`. DNS dinámico: sólo el nombre completo | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| domain | `sundanish.freeddns[.]org` | Publicado con `CoolClient`. DNS dinámico: sólo el nombre completo | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| domain | `torinarlabs.webredirect[.]org` | Publicado con `CoolClient`. DNS dinámico: sólo el nombre completo | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| domain | `us.lenovoappstore[.]com` | Publicado con `CoolClient`. Imita a un fabricante | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| domain | `news.dursamjbataar[.]org` | Publicado con `CoolClient` | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| domain | `video.dursamjbataar[.]org` | Publicado con `CoolClient` | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| domain | `black-popular[.]com` | Publicado con `CoolClient` | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| domain | `whatismybestthing[.]com` | Publicado con `CoolClient` | Moderada | 2027-02-14 | Bloqueo tras verificación |
+| artefacto | Servicio `media_updaten` · dispositivo `\\.\msagent` · `HKLM\SYSTEM\RNG` con el valor `Wid_H1deF5Dirs` | Instalación y configuración del rootkit | Alta | Sin caducidad | Detección y caza |
+| artefacto | Valor `goopdate` en `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | Persistencia de `CoolClient` | Alta | Sin caducidad | Detección y caza |
+| sha256 | `2c34b47ee7d271326cfff9701377277b05ec4654753b31c89be622e80d225250` | `kugou.dll`, puerta trasera `LOTUSLITE` | Alta | Sin caducidad | Bloqueo |
+| herramienta | `819f586ca65395bdd191a21e9b4f3281159f9826e4de0e908277518dba809e5b` | Lanzador legítimo del reproductor KuGou, renombrado para cargar `kugou.dll` | Alta | Sin caducidad | No bloquear por hash — detectar por nombre y ruta |
+| ipv4 | `172.81.60[.]97` | Mando y control de `LOTUSLITE` por el puerto 443, enero de 2026 | Alta | 2026-07-15, vencida | Solo retrohunt |
+| artefacto | Mutex `Global\Technology360-A@P@T-Team` · ruta `C:\ProgramData\Technology360NB` · valor Run `Lite360` | Presencia de `LOTUSLITE` en el equipo | Alta | Sin caducidad | Detección y caza |
+
 ## Anexo B — Fuentes y valoración
 
 | # | Fuente | Disciplina | Fiab. | Cred. | Notas de sesgo |
 |---|---|---|---|---|---|
-| 1 | Kaspersky GReAT, análisis del rootkit de núcleo de `CoolClient`, 2026-08-14 — **leída por coberturas múltiples, no en original** | OSINT comercial de primera mano, vía secundaria | **B** | **2** | **Fuente de `KJ-4` y `KJ-5`, los hallazgos centrales.** Credibilidad 2 y no 3 porque **cuatro coberturas independientes concuerdan** en el nombre del controlador, su mecanismo, el rango de validez del certificado y los cuatro países víctima. **Ninguna nombra al titular del certificado**: brecha `G-2`. Publica bajo la designación propia del laboratorio (`HoneyMyte`) |
+| 1 | Kaspersky GReAT, análisis del rootkit de núcleo de `CoolClient`, 2026-08-14 — **leída en original el 27-12-2026** | OSINT comercial de primera mano | **B** | **2** | **Fuente de `KJ-4` y `KJ-5`, los hallazgos centrales**, y de los indicadores de `CoolClient` del `Anexo A.4`. Nombra al titular del certificado y da su serie. No etiqueta la función de los dominios que publica. Publica bajo la designación propia del laboratorio (`HoneyMyte`) |
 | 2 | Kaspersky, rootkit de núcleo que carga `TONESHELL`, diciembre de 2025 — citada por la fuente 1 | OSINT comercial de primera mano, vía terciaria | **B** | **3** | Establece que la incursión de agosto de 2026 **no es la primera**, que es lo que convierte un hallazgo puntual en una capacidad consolidada |
 | 3 | Google GTIG, investigación de `UNC6384` y el secuestro de portales cautivos, agosto de 2025 — leída por coberturas | OSINT comercial de primera mano, vía secundaria | **B** | **2** | Fuente del vector B, de la cadena `STATICPLUGIN` → `CANONSTAGER` → `SOGU.SEC` y del aviso público sobre los certificados de Chengdu. **Vincula el clúster a este actor con el grado de certeza que declara, sin fundirlo.** Nota de interés: hubo una atribución pública errónea a otro actor chino, con corrección posterior (§O-1) |
 | 4 | Documentos judiciales del procedimiento del Distrito Este de Pensilvania y comunicación del Departamento de Justicia de EE. UU., enero de 2025 — **leídos por coberturas, no en original** | **OSINT judicial**, vía secundaria | **B** | **3** | **La fuente de mayor peso del lote por su clase**, y la de `KJ-6` y `KJ-7`. Credibilidad 3 porque **las coberturas discrepan sobre su alcance**: una presenta el pago estatal como establecido, otra subraya que no hay imputación nominal y que la acción fue técnica. Se recoge la versión conservadora. Brecha `G-3` |
@@ -1151,6 +1214,11 @@ level: high
 | 11 | Referencia cruzada de nombres entre proveedores (*crosswalk*) | OSINT de referencia | **C** | **3** | **Aporta la salvedad más valiosa del expediente de alias**: que `Camaro Dragon` es coincidencia **parcial** por corresponder a un clúster solapado de implantes en enrutadores. Es el tipo de matiz que ningún perfil de actor recoge y que evita contaminar el expediente (brecha `G-9`) |
 | 12 | ESET, «ESET APT Activity Report Q2 2026–Q3 2026», 2026-10-28 | OSINT comercial de primera mano | **B** | **2** | Se consigna **por lo que no dice**: cubriendo exactamente la misma ventana que el ranking de Trellix, no nombra a este actor entre los clústeres china-nexus que destaca, y sí a otros dos. Es un dato de contraste de visibilidad entre proveedores, no una contradicción |
 | 13 | Coberturas sobre `CoolClient` de baja fiabilidad (agregadores y sitios de noticias automatizados) | Prensa automatizada | **D** | **4** | **Usadas sólo como corroboración de datos que ya aparecían en la fuente 1.** Ningún dato que apareciera únicamente en ellas se ha recogido en este informe |
+| 14 | Secureworks CTU, «BRONZE PRESIDENT Targets Government Officials», campaña de junio y julio de 2022 | OSINT comercial de primera mano | **B** | **3** | Leída en la copia de Sophos. Nombra Sudamérica como región y ningún país |
+| 15 | Recorded Future, Insikt Group, informe sobre RedDelta `CTA-CN-2025-0109`, enero de 2025 | OSINT comercial de primera mano | **B** | **3** | Leída la página, no el PDF. Brasil aparece una sola vez, con «probablemente» y sin evidencia detallada |
+| 16 | Acronis TRU, `LOTUSLITE`, 2026-01-15 | OSINT comercial de primera mano | **B** | **2** | Leída completa. Atribuye con confianza moderada y sólo observa objetivos estadounidenses |
+| 17 | El Mostrador, 11-11, 22-11 y 27-12-2026, sobre la Cancillería chilena | Prensa de investigación | **C** | **4** | **Única fuente de la sospecha sobre este actor en Chile.** Cita un informe interno y fuentes anónimas. En noviembre apuntaba al crimen organizado y no nombraba a este actor. Redimin y Enfoque Digital no aportan confirmación independiente |
+| 18 | Ministerio de Relaciones Exteriores de Chile, confirmación del primer incidente, noviembre de 2026, vía Aurora Noticias | Declaración de la víctima, vía prensa | **B** | **3** | Confirma el ataque y no da origen, técnica ni alcance |
 
 **Escalas**
 - **A** completamente fiable · **B** normalmente fiable · **C** bastante fiable · **D** normalmente no fiable · **E** no fiable · **F** no evaluable.
@@ -1166,11 +1234,9 @@ level: high
 > calidad de un expediente no se mide en número de fuentes, sino en grado de
 > corroboración entre ellas.**
 >
-> La debilidad estructural, en cambio, es de **vía de acceso**: las dos fuentes
-> más importantes del informe —el análisis del rootkit y los documentos
-> judiciales— se leyeron por coberturas y no en original. Es lo que impide que
-> `KJ-4`, `KJ-5` y `KJ-7` tengan confianza alta sin matices, y está recogido en
-> `G-2` y `G-3`.
+> La debilidad estructural, en cambio, es de **vía de acceso**: los documentos
+> judiciales se leyeron por coberturas y no en original. Es lo que impide que
+> `KJ-7` tenga confianza alta, y está recogido en `G-3`.
 
 ## Anexo C — Léxico de probabilidad y confianza
 
@@ -1230,6 +1296,7 @@ Este anexo es el entregable transversal del informe, y existe porque los desmant
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.2** | **2026-12-27** | **Se corrige una afirmación equivocada desde la emisión: sí había objetivos sudamericanos documentados, y la versión 1.0 decía que ninguno.** **Modifica `KJ-8`**, que pasa de «posibilidad real» con confianza baja a «muy probable» con confianza moderada, por Secureworks (Sudamérica, 2022) y Recorded Future (Brasil, 2024); ninguno acredita un compromiso. `I-1` ya estaba cumplido y se reformula. Añade `KJ-10`: la prensa chilena sospecha de este actor por los accesos a la Cancillería, sin pruebas publicadas, y se valora como poco probable. Añade `E-2.1`, que separa lo que afirma cada fuente. **Leído en original el análisis de Kaspersky:** `G-2` se cierra en parte y se resuelve una contradicción interna, porque `X-1` nombraba al titular del certificado y el `Anexo A` decía que no estaba publicado. Añade `A.4`, con los indicadores de `CoolClient` y `LOTUSLITE`, y la técnica `T1547.001`. Abre `G-11`. **No se extiende `caduca`**: se corrige la victimología y no se revalida el resto | Célula CTI |
 | **1.1** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1562.001`, `T1574.002` → `T1574.001`, `T1685`. Son referencias que un `Tnnnn` bien formado no delata y que se copian de informes viejos. **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` contra el catálogo oficial | Célula CTI |
 | 1.0 | 2026-11-17 | Emisión inicial. Perfil de capacidad construido sobre ocho fuentes, una de ellas judicial. **Corrige parcialmente la conclusión de `CTI-2026-025` y `CTI-2026-026` sobre la lectura de los rankings de prevalencia** | Célula CTI |
 
