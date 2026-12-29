@@ -2218,9 +2218,9 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-048",
-   "d": "PRIMER puesto del ranking de siete días y el actor con la evidencia MÁS DÉBIL de los ocho. De sus 259 entradas, 59 llevan nombre anónimo tipo «Company #241» y sólo 22 traen dominio: el 8,5 % permite saber de quién habla.",
+   "d": "Anuncia víctimas sin nombre y las identifica alrededor de una semana después. Entra con credenciales robadas, tiene cifrador propio y destruye copias",
    "a": "proveedor",
-   "af": "CORROBORACIÓN INDEPENDIENTE de nuestra medición: Bitdefender contó 106 organizaciones donde el rastreador contaba 150 el mismo día, valoró «poco más de veinte» atacadas, y registró que el grupo RETIRÓ 126 de sus propias entradas."
+   "af": "SOCRadar, sobre 1.719 archivos del operador, y medición propia de 427 entradas"
   },
   {
    "id": "settraactor",

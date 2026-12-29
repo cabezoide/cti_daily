@@ -2,15 +2,15 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-077"
-version: "1.0"
+version: "1.1"
 tipo: "Perfil de operación de extorsión"
-foco_regional: "Colombia y Brasil, con sanidad en ambos · ninguna reclamación chilena en 39 entradas"
+foco_regional: "Colombia y Brasil, con sanidad en ambos · ninguna reclamación chilena en 42 entradas"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 autor: "Célula CTI"
 actor: "WhiteArmor · `whitearmor`"
 fecha: "2026-12-23"
 caduca: "2027-02-21"
-distribucion: "Dos análisis primarios leídos en original: ZenoX, sobre el servidor de la operación colombiana, y CloudSEK, sobre el panel de afiliados y el cifrador. Se cruzan con las 39 entradas del censo público, medición propia del 23-12-2026. ATENCIÓN: hay datos clínicos de pacientes expuestos en infraestructura del operador. Este informe no reproduce su ruta, ni el sitio de filtración, ni el nombre de instituciones que no han confirmado el incidente. Quien investigue NO debe acceder a ese material."
+distribucion: "Dos análisis primarios leídos en original: ZenoX, sobre el servidor de la operación colombiana, y CloudSEK, sobre el panel de afiliados y el cifrador. Se cruzan con las 39 entradas del censo público, medición propia del 23-12-2026, y con las tres publicadas hasta el 28-12-2026. ATENCIÓN: hay datos clínicos de pacientes expuestos en infraestructura del operador. Este informe no reproduce su ruta, ni el sitio de filtración, ni el nombre de instituciones que no han confirmado el incidente. Quien investigue NO debe acceder a ese material."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-077
@@ -26,13 +26,13 @@ distribucion: "Dos análisis primarios leídos en original: ZenoX, sobre el serv
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-077` |
-| Versión | **1.0 — 2026-12-23** |
+| Versión | **1.1 — 2026-12-28** (emisión inicial, 2026-12-23) |
 | Clasificación | `TLP:CLEAR` · `PAP:WHITE` |
 | Tipo | Perfil de operación de extorsión |
 | Actor | **WhiteArmor**, marca de extorsión visible desde finales de octubre de 2026, con panel de afiliados y compra de accesos |
 | Lo que la distingue | **Amenaza con publicar, pero además destruye.** Borra bases de datos sin cifrarlas y dispone de un cifrador que inutiliza los archivos de forma irreversible en dos de sus tres modos |
 | Foco regional | **Colombia 4 entradas, todas de sanidad; Brasil 4, dos de sanidad.** Chile: ninguna |
-| Horizonte | **Activa.** Última entrada, 22-12-2026 |
+| Horizonte | **Activa.** Última entrada en el censo, 27-12-2026 |
 | Caducidad | **2027-02-21 (60 días).** Es una marca de dos meses y cambia cada semana |
 | Origen de los datos | ZenoX (16-12-2026) y CloudSEK (17-12-2026), leídos en original; medición propia del censo público; notas de tres organizaciones afectadas, por vía de prensa |
 | Relación con otros informes | `CTI-2026-071`: otro actor que golpeó una institución pública de la región sin publicarla. `CTI-2026-046`: otra marca que carga controladores vulnerables para cegar la defensa |
@@ -58,7 +58,9 @@ distribucion: "Dos análisis primarios leídos en original: ZenoX, sobre el serv
 
 **KJ-7.** **Chile no aparece en ninguna de sus 39 entradas, y eso informa poco.** Doce no declaran país y veintiocho no llevan dominio, de modo que una víctima chilena podría pasar inadvertida; se revisó el texto de las 39 y ninguna menciona Chile. Valoramos **posible** *(40–60 %)* que aparezca una reclamación chilena en los próximos seis meses. **Confianza: baja.** *Base:* §O-5, medición propia. *Consecuencia:* la prioridad se justifica por sector y por método, no por victimología nacional.
 
-**KJ-8.** **El número de víctimas que circula está inflado por el propio actor.** Las 39 entradas incluyen el anuncio de su dominio, el de compra de accesos, contraseñas de archivos y hasta cuatro publicaciones sobre el mismo ataque colombiano. Descontadas, quedan **unas 27 organizaciones distintas**. Valoramos **muy probable** *(80–95 %)* que la cifra real de organizaciones reclamadas esté entre 25 y 29. **Confianza: alta** para el recuento; una reclamación no es una brecha. *Base:* §O-1, medición propia. *Consecuencia:* no citar 39, ni 41, como número de víctimas.
+**KJ-8.** **El número de víctimas que circula está inflado por el propio actor.** Las 39 entradas incluyen el anuncio de su dominio, el de compra de accesos, contraseñas de archivos y hasta cuatro publicaciones sobre el mismo ataque colombiano. Descontadas, quedan **unas 27 organizaciones distintas**. Valoramos **muy probable** *(80–95 %)* que la cifra real de organizaciones reclamadas esté entre 25 y 29. **Confianza: alta** para el recuento; una reclamación no es una brecha. *Base:* §O-1, medición propia. *Consecuencia:* no citar 39, ni 41, como número de víctimas. Cifras del 23-12-2026; §O-6 recoge las tres organizaciones añadidas después.
+
+**KJ-9.** **La marca sigue activa y vuelve a pedir millones por datos robados de la nube, sin mencionar cifrado.** El 27-12-2026 el censo registró su reclamación contra un fabricante químico mundial: 150 GB de documentos de recursos humanos, cinco millones de dólares y plazo hasta el 09-01-2027. Usa el mismo contacto que en Colombia. Valoramos **probable** *(55–80 %)* que hubiera acceso a algún almacén de datos de la empresa, por el historial de §O-5. **Confianza: baja**: sólo consta la palabra del actor y la empresa no se ha pronunciado. *Base:* §O-6, censo propio. *Consecuencia:* **revisar qué almacenes de archivos en la nube son accesibles con una sola clave**, sobre todo los de recursos humanos.
 
 > **Qué cambiaría estos juicios.** Cuatro hechos: **(1)** una víctima cifrada con el programa de la marca, que movería `KJ-3` de diseño a daño; **(2)** una segunda operación con las mismas claves de acceso y otro afiliado, que decidiría `KJ-5`; **(3)** una reclamación chilena; **(4)** la incautación de sus servidores, que además cortaría la exposición de los datos clínicos.
 
@@ -136,7 +138,7 @@ ZenoX sitúa la reclamación de una de las cinco instituciones «más tarde», d
 | **Destrucción de datos** | **SOSTENIDA** por análisis primario en tres instituciones | `KJ-1` |
 | **Uso del cifrador** | **NO DEMOSTRADO** | `KJ-3`, `G-2` |
 | **Recuperación pagando** | **NO FIABLE** | `KJ-3` |
-| **Actividad** | **EN CURSO** | Última entrada, 22-12-2026 |
+| **Actividad** | **EN CURSO** | Última entrada en el censo, 27-12-2026 (`KJ-9`) |
 
 ---
 
@@ -262,6 +264,22 @@ Su conducta es errática. Exige desde 140.000 hasta 20 millones de dólares, ins
 | **Cinco instituciones colombianas** | **Nada público** al 23-12-2026 | — |
 
 **El patrón es consistente: el acceso resulta cierto y el volumen resulta discutido.** Ante una reclamación de esta marca, lo prudente es dar por probable el acceso e investigar, sin aceptar sus cifras.
+
+## O-6. Lo publicado entre el 23 y el 28 de diciembre
+
+**Ninguna de estas organizaciones ha confirmado nada en lo que se ha podido leer**, y por eso se describen sin nombre.
+
+| Fecha en el censo | Organización | Qué reclama el actor |
+|---|---|---|
+| 24-12-2026 | Comercio en línea, Noruega | Acceso al panel de alojamiento y a la base de datos. Firma una **colaboración con «SystemInvaders»**, nombre sin otra referencia pública conocida |
+| 25-12-2026 | Ferrocarril de mercancías, Estados Unidos | Unas 180.000 filas de empleados, visitas, proveedores, flota y nóminas |
+| 27-12-2026 | **Fabricante químico mundial**, con sede operativa en Estados Unidos | 259.591 archivos, 150 GB, de un almacén en la nube de recursos humanos. **5 millones de dólares, plazo 09-01-2027** |
+| 28-12-2026 | **Clínica de fertilidad, Noruega**. Sólo la recoge DeXpose; aún no está en el censo | 38.000 filas de datos sensibles; 500.000 dólares |
+
+- **Ninguna entrada es latinoamericana.** El censo suma 42 y la cuenta regional no cambia: ocho.
+- **Vuelve a sanidad**, esta vez en Europa. Refuerza `KJ-6` en cuanto al sector, no en cuanto a la región.
+- **Ningún texto leído menciona cifrado.** Bitdefender decía el 08-12-2026 que no había informes de uso de cifradores por esta marca. `G-2` sigue abierta.
+- **La «fecha de ataque» del 25-12-2026** que dan los rastreadores para el fabricante químico es una estimación suya. No debe usarse para acotar una búsqueda.
 
 ---
 
@@ -437,6 +455,9 @@ OR file.path == "/etc/default/grub" AND file.content CONTAINS "init=/bin/false"
 | artefacto | `154.47.16[.]35` · `154.47.16[.]37` · `154.47.16[.]43` · `154.47.16[.]53` · `154.47.16[.]56` · `146.70.187[.]41` | Salidas de VPN comercial compartidas con usuarios ajenos | Alta | 30 días | Correlación con otros indicios. NUNCA bloqueo |
 | artefacto | `138.117.109[.]101` | Dirección de un operador colombiano de internet, autorizada en una clave del atacante. **Puede ser de un tercero** | Media | 30 días | Correlación. NUNCA bloqueo |
 | sha256 | `b854c4c2c860b8cf00808ba07b9ebbfff66d483b8a2aa15a94211e57b84ee1f2` | Controlador vulnerable `pxscan.sys` 3.0.5.220 | Alta | — | Bloqueo por política de controladores |
+| artefacto | Authentihash SHA-256 `6fac3bc346399255c63792f19a2c9b4983b5d4fa3f4da64764870f0f2489d920` | El mismo controlador `pxscan.sys`. **No es el hash del fichero**: sirve en políticas que comparan la firma Authenticode | Alta | — | Bloqueo por política de controladores |
+| artefacto | Certificado TLS `612ad1042fc6f2589ea24cb3c8f4f4e9e386614b` | Huella del certificado de `whitearmor[.]cc`, servido desde `94.183.156[.]10` | Alta | 90 días | Búsqueda de otros servidores con el mismo certificado |
+| filename | `whitearmour-edrkiller.exe` | Nombre del programa auxiliar que ciega la defensa | Media | 180 días | Detección por contexto |
 | sha256 | `b47411036ca3832f70c70755420dbcbe565b4fc4cd8490e08c2226beab119bcf` | Script de borrado | Alta | — | Bloqueo y retrohunt |
 | sha256 | `bfde3dc366b8bcd653fad880e8e3c00340f0d98d5f65b0d2b78c1ed21fcb5c35` | Script de borrado | Alta | — | Bloqueo y retrohunt |
 | sha256 | `43f85ab2a147c46a1959f4e5757c338826c9df34f41e0bd4ae0a049cc0d6dc24` | Script de borrado | Alta | — | Bloqueo y retrohunt |
@@ -466,6 +487,10 @@ OR file.path == "/etc/default/grub" AND file.content CONTAINS "init=/bin/false"
 | **The Record**, sobre Maersk, https://therecord.media/shipping-giant-maersk-says-recent-incident-affected-legacy-system | OSINT | **B** | **2** | Cita la declaración de la empresa |
 | **Diário do Transporte**, 22-12-2026, sobre ClickBus | OSINT | **B** | **2** | Confirmación dada al propio medio |
 | Prensa tecnológica brasileña, sobre el hospital de São Paulo | OSINT | **C** | **2** | Reproduce la nota del 09-12-2026. **La nota no se leyó en original** |
+| **Medición propia** — censo público, 42 entradas, 28-12-2026, y ficha de https://www.ransomware.live/group/Whitearmor | Propia · OSINT | **B** | **3** | Base de `KJ-9` y §O-6. Texto del actor. La ficha pública cuenta 43 |
+| **Wasteland**, nota sobre el fabricante químico, wasteland.me | OSINT | **C** | **3** | Se omite la dirección completa porque lleva el nombre. Señala que no hay comunicado de la empresa ni aviso al regulador, y que el actor sólo describe robo de archivos |
+| **Bitdefender**, «Threat Debrief», 08-12-2026, https://www.bitdefender.com/en-us/blog/businessinsights/bitdefender-threat-debrief-december-2026 | OSINT comercial | **B** | **2** | Leída en original. Sin informes de uso de cifradores. **Anterior a CloudSEK** |
+| **DeXpose**, 28-12-2026, dexpose.io | OSINT comercial | **C** | **3** | Fuente única de la clínica noruega. Se omite la dirección por el mismo motivo |
 
 ## Anexo C — Lo que no se publica, y por qué
 
@@ -489,6 +514,7 @@ Y un control que evita el error contrario: **comprobar si las fuentes pudieron b
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.1** | **2026-12-28** | **Cuatro reclamaciones nuevas en cinco días, ninguna latinoamericana.** Se **añade** `KJ-9`, sobre el fabricante químico al que exige cinco millones de dólares antes del 09-01-2027, y §O-6, con una clínica noruega y la primera mención de una colaboración con «SystemInvaders». Entran tres indicadores que CloudSEK ya publicaba y la versión 1.0 no recogió: el authentihash del controlador, la huella del certificado y un nombre de programa. Ningún juicio anterior cambia. **`caduca` no se extiende**: añadir víctimas no es revalidar | Célula CTI |
 | **1.0** | **2026-12-23** | Primera emisión. Ocho juicios. Reúne dos análisis publicados con un día de diferencia que describen mitades distintas de la marca, y separa lo que une a Colombia con la marca —el canal de contacto— de lo que sólo lo parece —los servidores—. Incorpora actividad del mismo servidor los días 17 y 18 de diciembre. Corrige el orden de las reclamaciones colombianas, depura el catálogo de 39 entradas a unas 27 organizaciones y registra que la sanidad brasileña ya está entre las víctimas | Célula CTI |
 
-*Fin de `CTI-2026-077` v1.0. `TLP:CLEAR` · `PAP:WHITE`.*
+*Fin de `CTI-2026-077` v1.1. `TLP:CLEAR` · `PAP:WHITE`.*
