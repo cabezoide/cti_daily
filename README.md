@@ -264,6 +264,7 @@ plantilla-informe-cti-v2.md   plantilla vigente
 plantilla-informe-cti.md      plantilla v1, conservada por referencia
 render/cti_render.py       Markdown → HTML, sólo biblioteca estándar
 render/cti_theme.css       sistema de diseño
+render/titulares.woff2     Barlow Condensed (OFL), la fuente de los titulares de la portada
 render/LEEME.md            referencia de directivas
 tools/cti_build.py         construcción, índice, agregados y vigencia
 .githooks/pre-commit       mantiene los artefactos derivados al día en cada commit

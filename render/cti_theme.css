@@ -261,6 +261,7 @@ pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
   .level{padding:22px 18px}
   .topbar-in{padding:9px 14px;gap:9px}
   .brand small{display:none}
+  .pill{white-space:normal;overflow-wrap:anywhere}
 }
 
 /* ---------- Impresión ---------- */
@@ -288,7 +289,7 @@ pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
 .hero .sub{font-size:clamp(16px,2.1vw,20.5px);color:var(--ink-2);max-width:62ch;margin:16px 0 0;line-height:1.55}
 .hero .sub2{font-size:15px;color:var(--ink-3);max-width:58ch;margin:10px 0 0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:26px}}
 
 /* Escena 3D de portada: red que se auto-propaga */
 .hero-3d{position:relative;height:clamp(290px,38vw,392px);perspective:1100px;user-select:none}
