@@ -2786,9 +2786,19 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-044",
-   "d": "Familia de proxy residencial con 34 direcciones de mando y control repartidas en siete sistemas autónomos. El 16-12-2026 entra en el proveedor singapurense de SZJL con tres direcciones, una de ellas recién soltada por esa familia.",
+   "d": "Familia de proxy residencial con 36 direcciones de mando y control el 29-12-2026. Comparte tres de ellas con SZJL en el mismo proveedor singapurense: las dos familias se siguen confirmando en las mismas máquinas.",
    "a": "-",
-   "af": "Medición propia del 16-12-2026. Comparte seis bloques /24 con LinkFog, que es el vínculo más fuerte entre dos familias del expediente, y es la primera familia en recibir una dirección que otra acababa de dejar de reconfirmar."
+   "af": "Medición propia del 29-12-2026, que corrige la del 16-12, donde una sola dirección compartida se leyó como traspaso. Comparte además seis bloques /24 con LinkFog, medidos el 16-12-2026."
+  },
+  {
+   "id": "friendlyguy",
+   "l": "Friendlyguy",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-044",
+   "d": "Familia para Android con doce métodos de denegación de servicio, proxy TCP y consola remota. Tenía cinco controladores el 29-12-2026, dos de ellos en bloques donde ya se había medido a Potassium.",
+   "a": "-",
+   "af": "Capacidades declaradas por la fuente, que confirma cada controlador por su firma. Direcciones y bloques, por medición propia del 29-12-2026. No se ha encontrado ninguna publicación externa con este nombre."
   },
   {
    "id": "silentpayout",
@@ -4918,6 +4928,12 @@
    "hotota",
    "solapa",
    "propio"
+  ],
+  [
+   "friendlyguy",
+   "potassium",
+   "solapa",
+   "inferido"
   ],
   [
    "silentpayout",
