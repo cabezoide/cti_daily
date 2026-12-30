@@ -12,8 +12,10 @@
 :root{
   --amber:#f7a400;
   --mint:#4db99c;
-  --deep:#375d9d;
-  --sky:#5a7ebe;
+  /* Aclarados respecto a la paleta (#375d9d, #5a7ebe): se usan como color de
+     texto y no llegaban a 4,5:1 sobre estos fondos (WCAG 1.4.3). */
+  --deep:#6c8cd0;
+  --sky:#8fb0ea;
 
   --amber-soft:rgba(247,164,0,.14);
   --mint-soft:rgba(77,185,156,.14);
@@ -67,7 +69,11 @@ body::after{
 }
 img{max-width:100%}
 [hidden]{display:none!important}
-a{color:var(--sky);text-decoration:none;border-bottom:1px solid rgba(90,126,190,.35);transition:color .18s,border-color .18s}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid currentColor;transition:color .18s,border-color .18s}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.saltar{position:absolute;left:12px;top:-90px;z-index:90;background:var(--amber);color:#1a1200;
+  font-weight:650;padding:12px 18px;border:0;border-radius:0 0 8px 8px}
+.saltar:focus{top:0;color:#1a1200}
 a:hover{color:var(--mint);border-color:var(--mint)}
 
 /* ---------- Barra superior ---------- */
@@ -120,6 +126,7 @@ nav.toc .g-o h6{color:var(--sky)}  nav.toc .g-o a.on{border-left-color:var(--sky
 nav.toc .g-t h6{color:var(--mint)} nav.toc .g-t a.on{border-left-color:var(--mint)}
 nav.toc .g-x h6{color:var(--amber)}nav.toc .g-x a.on{border-left-color:var(--amber)}
 
+main:focus{outline:none}
 main{padding:0 clamp(16px,3.2vw,52px) 120px;min-width:0}
 section{scroll-margin-top:92px}
 .wrap{max-width:1020px;margin:0 auto}
@@ -236,10 +243,10 @@ pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
 }
 .codewrap .codehead+pre{border-radius:0 0 var(--r) var(--r)}
 .copy{background:rgba(90,126,190,.16);border:1px solid var(--line-strong);color:var(--ink-2);border-radius:6px;
-  padding:3px 9px;font-size:11px;font-family:var(--mono);cursor:pointer;transition:.16s;letter-spacing:.04em}
+  min-height:24px;padding:3px 9px;font-size:11px;font-family:var(--mono);cursor:pointer;transition:.16s;letter-spacing:.04em}
 .copy:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
 .copy.ok{background:var(--mint);color:#04140f;border-color:var(--mint)}
-.tok-k{color:var(--amber)} .tok-s{color:var(--mint)} .tok-c{color:#5f7296;font-style:italic} .tok-n{color:#d8a6ff}
+.tok-k{color:var(--amber)} .tok-s{color:var(--mint)} .tok-c{color:#8294b8;font-style:italic} .tok-n{color:#d8a6ff}
 
 /* ---------- Animación de entrada ---------- */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
@@ -256,9 +263,10 @@ pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
   nav.toc{
     position:fixed;top:0;left:0;bottom:0;width:284px;z-index:70;background:var(--bg-2);
     height:100dvh;padding-top:calc(24px + env(safe-area-inset-top,0px));
-    transform:translateX(-102%);transition:transform .3s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow)
+    transform:translateX(-102%);visibility:hidden;box-shadow:var(--shadow);
+    transition:transform .3s cubic-bezier(.16,1,.3,1),visibility .3s
   }
-  nav.toc.open{transform:none}
+  nav.toc.open{transform:none;visibility:visible}
   .navtoggle{display:block}
   .scrim{position:fixed;inset:0;background:rgba(4,7,14,.66);z-index:69;backdrop-filter:blur(2px)}
 }
@@ -273,6 +281,7 @@ pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
 
 /* ---------- Impresión ---------- */
 @media print{
+  :root{--sky:#375d9d;--deep:#375d9d}
   body{background:#fff;color:#111}
   body::before,body::after,nav.toc,.topbar,.scrim,.hero-3d,.fab{display:none!important}
   .shell{display:block}
@@ -329,7 +338,7 @@ pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
   font-family:var(--mono);letter-spacing:.03em
 }
 .hero-3d .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
-.hero-3d .hint{position:absolute;right:0;top:0;font-size:11px;color:var(--ink-3);font-family:var(--mono);opacity:.75}
+.hero-3d .hint{position:absolute;right:0;top:0;font-size:11px;color:var(--ink-3);font-family:var(--mono)}
 
 /* Metadatos de portada */
 .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;background:var(--line);
@@ -444,7 +453,7 @@ pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
 }
 .slab span{
   font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-  color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none
+  color:#fff;background:rgba(8,12,24,.78);border-radius:4px;padding:1px 6px;pointer-events:none
 }
 .slab.act{box-shadow:0 0 0 2px #fff, 0 16px 40px -12px rgba(0,0,0,.8);filter:brightness(1.18)}
 .pyr-info{min-height:132px}
@@ -457,8 +466,9 @@ pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
 .attck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
 .search{
   flex:1;min-width:190px;display:flex;align-items:center;gap:9px;background:var(--surface);
-  border:1px solid var(--line-strong);border-radius:10px;padding:9px 13px
+  border:1px solid var(--sky);border-radius:10px;padding:9px 13px
 }
+.search:focus-within{outline:3px solid var(--amber);outline-offset:2px}
 .search input{
   flex:1;background:none;border:0;outline:none;color:var(--ink);font-family:var(--sans);font-size:14px;min-width:0
 }
@@ -493,8 +503,9 @@ pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
 .acc .ht{flex:1;min-width:0}
 .acc .ar{flex:none;transition:transform .25s;color:var(--ink-3);margin-top:3px}
 .acc.open .ar{transform:rotate(180deg)}
-.acc .body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.16,1,.3,1),padding .34s}
-.acc.open .body{padding:0 16px 16px;max-height:1400px}
+.acc .body{padding:0 16px;max-height:0;overflow:hidden;visibility:hidden;
+  transition:max-height .34s cubic-bezier(.16,1,.3,1),padding .34s,visibility .34s}
+.acc.open .body{padding:0 16px 16px;max-height:1400px;visibility:visible}
 .acc .body p,.acc .body ul{font-size:14.1px;margin-bottom:10px}
 .acc .body p:last-child,.acc .body ul:last-child{margin-bottom:0}
 .h-crit{--hc:var(--amber);--hc-soft:var(--amber-soft)}
@@ -552,10 +563,11 @@ footer .fg{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;al
 </style>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="topbar"><div class="topbar-in"><button class="navtoggle" id="navToggle" aria-label="Abrir índice">&#9776; Índice</button><div class="brand"><span class="dot"></span><span>CTI-2026-067<small>BLACKSHRANTAC · BLACK SHRANTAC · `blackshrantac`</small></span></div><div class="spacer"></div><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div><div class="progress"><i id="prog"></i></div></header>
 <div class="shell">
 <nav class="toc" id="toc"><div class="g-top"><h6>Apertura</h6><a href="#portada">Portada y control</a><a href="#0-cabecera-de-control">0. Cabecera de control</a><a href="#1-juicios-clave">1. Juicios clave</a><a href="#2-resumen-ejecutivo">2. Resumen ejecutivo</a><a href="#3-alcance-fuentes-y-veredicto">3. Alcance, fuentes y veredicto</a></div><div class="g-e"><h6>Estratégico</h6><a href="#e-1-la-forma-de-una-vida-de-cuatro-meses">E-1. La forma de una vida de cuatro meses</a><a href="#e-2-peru-y-por-que-es-el-unico-foco-regional-que-admite-lectura">E-2. Perú, y por qué es el único foco regional que admite lectura</a><a href="#e-3-chile-el-cero-y-que-licencia">E-3. Chile: el cero, y qué licencia</a><a href="#e-4-una-marca-viva-en-un-mapa-y-muerta-en-los-datos">E-4. Una marca viva en un mapa y muerta en los datos</a><a href="#e-5-el-estado-de-la-literatura-publica-que-es-casi-su-ausencia">E-5. El estado de la literatura pública, que es casi su ausencia</a></div><div class="g-o"><h6>Operacional</h6><a href="#o-1-dos-sitios-a-la-vez-y-las-tres-pruebas-de-que-no-son-espejos">O-1. Dos sitios a la vez, y las tres pruebas de que no son espejos</a><a href="#o-2-el-contador-del-adversario-como-regla-de-medir">O-2. El contador del adversario como regla de medir</a><a href="#o-3-la-escalera-de-destape">O-3. La escalera de destape</a><a href="#o-4-las-fechas-una-es-medida-y-la-otra-es-nuestra">O-4. Las fechas: una es medida y la otra es nuestra</a><a href="#o-5-se-fue-la-marca-a-algun-sitio">O-5. ¿Se fue la marca a algún sitio?</a></div><div class="g-t"><h6>Táctico</h6><a href="#t-1-victimologia-que-eligio-en-la-medida-en-que-se-puede-decir">T-1. Victimología: qué eligió, en la medida en que se puede decir</a><a href="#t-2-mapa-mitre-att-ck">T-2. Mapa MITRE ATT&amp;CK</a><a href="#t-3-lo-que-no-se-puede-decir-de-la-capa-tecnica-y-por-que-se-dice-asi">T-3. Lo que no se puede decir de la capa técnica, y por qué se dice así</a></div><div class="g-x"><h6>Técnico</h6><a href="#x-1-el-instrumento-reproducible-paso-a-paso">X-1. El instrumento, reproducible paso a paso</a><a href="#x-2-la-trampa-de-agrupar-dos-contadores">X-2. La trampa de agrupar dos contadores</a><a href="#x-3-que-hacer-con-las-dos-direcciones-de-servicio-oculto">X-3. Qué hacer con las dos direcciones de servicio oculto</a><a href="#x-4-lo-poco-que-hay-para-deteccion-dicho-sin-inflar">X-4. Lo poco que hay para detección, dicho sin inflar</a><a href="#14-brechas-de-inteligencia-y-requisitos-de-coleccion">14. Brechas de inteligencia y requisitos de colección</a></div><div class="g-an"><h6>Anexos</h6><a href="#anexo-a-indicadores">Anexo A. Indicadores</a><a href="#anexo-b-la-cobertura-de-las-ocho-marcas-que-publican-contador">Anexo B. La cobertura de las ocho marcas que publican contador</a><a href="#anexo-c-las-cuarenta-y-tres-entradas-con-sitio-y-ordinal">Anexo C. Las cuarenta y tres entradas, con sitio y ordinal</a><a href="#anexo-d-el-metodo-cuando-el-recuento-de-un-tercero-es-la-unica-cifra-que-hay">Anexo D. El método: cuando el recuento de un tercero es la única cifra que hay</a><a href="#anexo-e-lexico-de-probabilidad-y-grados-de-fuente">Anexo E. Léxico de probabilidad y grados de fuente</a><a href="#anexo-f-que-cambiaria-este-informe">Anexo F. Qué cambiaría este informe</a><a href="#anexo-g-relacion-con-el-resto-de-la-cartera">Anexo G. Relación con el resto de la cartera</a><a href="#anexo-g-2-control-de-cambios">Anexo G.2 Control de cambios</a><a href="#anexo-h-hipotesis-de-caza">Anexo H. Hipótesis de caza</a></div></nav>
-<main>
+<main id="contenido" tabindex="-1">
 <section id="portada" class="hero">
 <div class="wrap"><div class="hero-grid"><div><div class="eyebrow"><span class="pill p-amber">Perfil de operación de extorsión</span><span class="pill p-mint">Perú · Latinoamérica · Chile (por ausencia medida)</span><span class="pill p-sky">v1.0 · 2026-12-02</span></div><h1>BLACKSHRANTAC · BLACK SHRANTAC · <code>blackshrantac</code></h1><p class="sub">BLACKSHRANTAC: el contador del propio actor dice que el recuento público sobra en siete y falta en cuarenta y tres</p><p class="sub2">Dos sitios de filtración simultáneos sin una víctima en común, cuarenta y tres entradas que son treinta y seis víctimas, setenta y nueve objetivos numerados por el adversario, y cero chilenas sobre cuarenta de cuarenta y tres</p></div><div class="hero-3d" id="hero3d">
   <div class="scene" id="scene">
@@ -1100,10 +1112,11 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
   Object.keys(map).forEach(function(k){ spy.observe(document.getElementById(k)); });
 
   var toc = $("#toc"), toggle = $("#navToggle"), scrim = null;
-  function closeNav(){ if(toc) toc.classList.remove("open"); if(scrim){scrim.remove(); scrim=null;} }
+  function closeNav(){ if(toc && toggle && toc.classList.contains("open") && toc.contains(document.activeElement)) toggle.focus(); if(toc) toc.classList.remove("open"); if(toggle) toggle.setAttribute("aria-expanded","false"); if(scrim){scrim.remove(); scrim=null;} }
+  if(toggle) toggle.setAttribute("aria-expanded","false");
   if(toggle) toggle.addEventListener("click", function(){
     if(toc.classList.contains("open")) return closeNav();
-    toc.classList.add("open");
+    toc.classList.add("open"); toggle.setAttribute("aria-expanded","true");
     scrim = document.createElement("div"); scrim.className="scrim";
     scrim.addEventListener("click", closeNav); document.body.appendChild(scrim);
   });
@@ -1131,7 +1144,9 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
         return false;
       });
     }
-    var queue=[];
+    /* Se detiene sola a los cinco segundos: lo que se mueve más tiempo exige un
+       control para pararlo (WCAG 2.2.2) y aquí es sólo adorno. */
+    var queue=[], fin=performance.now()+4800;
     function seed(){
       nodes.forEach(function(n){n.on=false;n.el.className="node host";});
       queue=[];
@@ -1140,7 +1155,7 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
       s.on=true; s.el.className="node seed"; queue.push(s); step();
     }
     function step(){
-      if(reduce) return;
+      if(reduce || performance.now()>fin) return;
       setTimeout(function(){
         if(!queue.length){ setTimeout(seed,1600); return; }
         var batch=queue.splice(0,2), next=[];
@@ -1176,7 +1191,7 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
       s.style.boxShadow=sh.join(",");
     });
     function select(i){
-      slabs.forEach(function(s){ s.classList.toggle("act", +s.getAttribute("data-i")===i); });
+      slabs.forEach(function(s){ var a=+s.getAttribute("data-i")===i; s.classList.toggle("act", a); s.setAttribute("aria-pressed", a); });
       var s=slabs.filter(function(x){return +x.getAttribute("data-i")===i;})[0]; if(!s) return;
       infoEl.style.setProperty("--pc", s.style.getPropertyValue("--col").trim());
       $("#pyrLv").textContent = s.getAttribute("data-lv")||"";
@@ -1185,11 +1200,34 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
       var src=$("#pyrSrc"); if(src) src.innerHTML = s.getAttribute("data-s")||"";
     }
     slabs.forEach(function(s){
-      s.addEventListener("click", function(){ select(+s.getAttribute("data-i")); });
+      pulsable(s, function(){ select(+s.getAttribute("data-i")); });
     });
     if(slabs.length) select(slabs.length-1);
     drag(pyr, inner, 64, 0, 20, 84);
   })();
+
+  /* lo que responde al ratón sin ser un botón, que responda al teclado */
+  function pulsable(el, f){
+    el.setAttribute("role","button"); el.tabIndex=0;
+    el.addEventListener("click", f);
+    el.addEventListener("keydown", function(e){
+      if(e.target===el && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); f(); }
+    });
+  }
+
+  /* tablas y código que se desplazan: alcanzables con el teclado, y sólo
+     mientras de verdad se desplazan */
+  function desplazables(){
+    $$(".tw, pre").forEach(function(el){
+      if(el.scrollWidth>el.clientWidth || el.scrollHeight>el.clientHeight+1){
+        el.tabIndex=0; el.setAttribute("role","group");
+        el.setAttribute("aria-label", el.tagName==="PRE"?"Código desplazable":"Tabla desplazable");
+      } else if(el.hasAttribute("tabindex")){
+        el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-label");
+      }
+    });
+  }
+  window.addEventListener("resize", desplazables); desplazables();
 
   /* rotación por arrastre, compartida */
   function drag(host, target, rx0, rz0, minX, maxX){
@@ -1218,10 +1256,11 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
     var tl = document.getElementById(bar.getAttribute("data-for")); if(!tl) return;
     var evs = $$(".ev", tl);
     $$("[data-tl]", bar).forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.classList.contains("on"));
       btn.addEventListener("click", function(){
         var k = btn.getAttribute("data-tl");
-        $$("[data-tl]", bar).forEach(function(b){ b.classList.remove("on","a"); });
-        btn.classList.add("on");
+        $$("[data-tl]", bar).forEach(function(b){ b.classList.remove("on","a"); b.setAttribute("aria-pressed","false"); });
+        btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
         if(k!=="all" && k!=="gl") btn.classList.add("a");
         evs.forEach(function(ev){
           var keys=(ev.getAttribute("data-k")||"").split(" ");
@@ -1235,6 +1274,7 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
   function wire(inputId, counterId, itemSel, groupSel, noun){
     var input=$("#"+inputId); if(!input) return;
     var items=$$(itemSel), groups=groupSel?$$(groupSel):[], counter=$("#"+counterId);
+    if(counter) counter.setAttribute("role","status");
     function run(){
       var q=input.value.trim().toLowerCase(), shown=0;
       items.forEach(function(t){
@@ -1251,7 +1291,7 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
 
   $$(".ioc-row .vv").forEach(function(v){
     v.style.cursor="copy"; v.title="Pulsa para copiar";
-    v.addEventListener("click", function(){
+    pulsable(v, function(){
       var txt = v.childNodes[0] ? v.childNodes[0].textContent.trim() : v.textContent.trim();
       copy(txt, function(ok){
         var old=v.style.color; v.style.color= ok?"#4db99c":"#f7a400";
@@ -1261,7 +1301,8 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
   });
 
   $$(".acc > button").forEach(function(b){
-    b.addEventListener("click", function(){ b.parentElement.classList.toggle("open"); });
+    b.setAttribute("aria-expanded", b.parentElement.classList.contains("open"));
+    b.addEventListener("click", function(){ b.setAttribute("aria-expanded", b.parentElement.classList.toggle("open")); });
   });
 
   $$(".stage").forEach(function(s){
@@ -1293,7 +1334,8 @@ cobertura            = objetivos_vistos / objetivos_declarados</code></pre></div
   });
 
   document.addEventListener("keydown", function(e){
-    if(e.key==="/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+    /* con modificador: una tecla suelta choca con el dictado por voz (WCAG 2.1.4) */
+    if((e.ctrlKey||e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase()==="k"){
       var vis=$$(".search input").filter(function(i){
         var r=i.getBoundingClientRect(); return r.top>0 && r.top<window.innerHeight;
       });

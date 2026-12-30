@@ -1426,10 +1426,11 @@ APP_JS = r"""
   Object.keys(map).forEach(function(k){ spy.observe(document.getElementById(k)); });
 
   var toc = $("#toc"), toggle = $("#navToggle"), scrim = null;
-  function closeNav(){ if(toc) toc.classList.remove("open"); if(scrim){scrim.remove(); scrim=null;} }
+  function closeNav(){ if(toc && toggle && toc.classList.contains("open") && toc.contains(document.activeElement)) toggle.focus(); if(toc) toc.classList.remove("open"); if(toggle) toggle.setAttribute("aria-expanded","false"); if(scrim){scrim.remove(); scrim=null;} }
+  if(toggle) toggle.setAttribute("aria-expanded","false");
   if(toggle) toggle.addEventListener("click", function(){
     if(toc.classList.contains("open")) return closeNav();
-    toc.classList.add("open");
+    toc.classList.add("open"); toggle.setAttribute("aria-expanded","true");
     scrim = document.createElement("div"); scrim.className="scrim";
     scrim.addEventListener("click", closeNav); document.body.appendChild(scrim);
   });
@@ -1457,7 +1458,9 @@ APP_JS = r"""
         return false;
       });
     }
-    var queue=[];
+    /* Se detiene sola a los cinco segundos: lo que se mueve más tiempo exige un
+       control para pararlo (WCAG 2.2.2) y aquí es sólo adorno. */
+    var queue=[], fin=performance.now()+4800;
     function seed(){
       nodes.forEach(function(n){n.on=false;n.el.className="node host";});
       queue=[];
@@ -1466,7 +1469,7 @@ APP_JS = r"""
       s.on=true; s.el.className="node seed"; queue.push(s); step();
     }
     function step(){
-      if(reduce) return;
+      if(reduce || performance.now()>fin) return;
       setTimeout(function(){
         if(!queue.length){ setTimeout(seed,1600); return; }
         var batch=queue.splice(0,2), next=[];
@@ -1502,7 +1505,7 @@ APP_JS = r"""
       s.style.boxShadow=sh.join(",");
     });
     function select(i){
-      slabs.forEach(function(s){ s.classList.toggle("act", +s.getAttribute("data-i")===i); });
+      slabs.forEach(function(s){ var a=+s.getAttribute("data-i")===i; s.classList.toggle("act", a); s.setAttribute("aria-pressed", a); });
       var s=slabs.filter(function(x){return +x.getAttribute("data-i")===i;})[0]; if(!s) return;
       infoEl.style.setProperty("--pc", s.style.getPropertyValue("--col").trim());
       $("#pyrLv").textContent = s.getAttribute("data-lv")||"";
@@ -1511,11 +1514,34 @@ APP_JS = r"""
       var src=$("#pyrSrc"); if(src) src.innerHTML = s.getAttribute("data-s")||"";
     }
     slabs.forEach(function(s){
-      s.addEventListener("click", function(){ select(+s.getAttribute("data-i")); });
+      pulsable(s, function(){ select(+s.getAttribute("data-i")); });
     });
     if(slabs.length) select(slabs.length-1);
     drag(pyr, inner, 64, 0, 20, 84);
   })();
+
+  /* lo que responde al ratón sin ser un botón, que responda al teclado */
+  function pulsable(el, f){
+    el.setAttribute("role","button"); el.tabIndex=0;
+    el.addEventListener("click", f);
+    el.addEventListener("keydown", function(e){
+      if(e.target===el && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); f(); }
+    });
+  }
+
+  /* tablas y código que se desplazan: alcanzables con el teclado, y sólo
+     mientras de verdad se desplazan */
+  function desplazables(){
+    $$(".tw, pre").forEach(function(el){
+      if(el.scrollWidth>el.clientWidth || el.scrollHeight>el.clientHeight+1){
+        el.tabIndex=0; el.setAttribute("role","group");
+        el.setAttribute("aria-label", el.tagName==="PRE"?"Código desplazable":"Tabla desplazable");
+      } else if(el.hasAttribute("tabindex")){
+        el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-label");
+      }
+    });
+  }
+  window.addEventListener("resize", desplazables); desplazables();
 
   /* rotación por arrastre, compartida */
   function drag(host, target, rx0, rz0, minX, maxX){
@@ -1544,10 +1570,11 @@ APP_JS = r"""
     var tl = document.getElementById(bar.getAttribute("data-for")); if(!tl) return;
     var evs = $$(".ev", tl);
     $$("[data-tl]", bar).forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.classList.contains("on"));
       btn.addEventListener("click", function(){
         var k = btn.getAttribute("data-tl");
-        $$("[data-tl]", bar).forEach(function(b){ b.classList.remove("on","a"); });
-        btn.classList.add("on");
+        $$("[data-tl]", bar).forEach(function(b){ b.classList.remove("on","a"); b.setAttribute("aria-pressed","false"); });
+        btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
         if(k!=="all" && k!=="gl") btn.classList.add("a");
         evs.forEach(function(ev){
           var keys=(ev.getAttribute("data-k")||"").split(" ");
@@ -1561,6 +1588,7 @@ APP_JS = r"""
   function wire(inputId, counterId, itemSel, groupSel, noun){
     var input=$("#"+inputId); if(!input) return;
     var items=$$(itemSel), groups=groupSel?$$(groupSel):[], counter=$("#"+counterId);
+    if(counter) counter.setAttribute("role","status");
     function run(){
       var q=input.value.trim().toLowerCase(), shown=0;
       items.forEach(function(t){
@@ -1577,7 +1605,7 @@ APP_JS = r"""
 
   $$(".ioc-row .vv").forEach(function(v){
     v.style.cursor="copy"; v.title="Pulsa para copiar";
-    v.addEventListener("click", function(){
+    pulsable(v, function(){
       var txt = v.childNodes[0] ? v.childNodes[0].textContent.trim() : v.textContent.trim();
       copy(txt, function(ok){
         var old=v.style.color; v.style.color= ok?"#4db99c":"#f7a400";
@@ -1587,7 +1615,8 @@ APP_JS = r"""
   });
 
   $$(".acc > button").forEach(function(b){
-    b.addEventListener("click", function(){ b.parentElement.classList.toggle("open"); });
+    b.setAttribute("aria-expanded", b.parentElement.classList.contains("open"));
+    b.addEventListener("click", function(){ b.setAttribute("aria-expanded", b.parentElement.classList.toggle("open")); });
   });
 
   $$(".stage").forEach(function(s){
@@ -1619,7 +1648,8 @@ APP_JS = r"""
   });
 
   document.addEventListener("keydown", function(e){
-    if(e.key==="/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+    /* con modificador: una tecla suelta choca con el dictado por voz (WCAG 2.1.4) */
+    if((e.ctrlKey||e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase()==="k"){
       var vis=$$(".search input").filter(function(i){
         var r=i.getBoundingClientRect(); return r.top>0 && r.top<window.innerHeight;
       });
@@ -1658,7 +1688,8 @@ def render(md_text, css, opts):
         "<!doctype html>\n<html lang=\"%s\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
         "<title>%s</title>\n<style>\n%s\n</style>\n</head>\n<body>\n"
-        "%s\n<div class=\"shell\">\n<nav class=\"toc\" id=\"toc\">%s</nav>\n<main>\n%s\n%s\n%s\n</main>\n</div>\n"
+        "<a class=\"saltar\" href=\"#contenido\">Saltar al contenido</a>\n"
+        "%s\n<div class=\"shell\">\n<nav class=\"toc\" id=\"toc\">%s</nav>\n<main id=\"contenido\" tabindex=\"-1\">\n%s\n%s\n%s\n</main>\n</div>\n"
         "<script>%s</script>\n</body>\n</html>\n"
         % (_html.escape(lang), _html.escape(title), css,
            build_header(meta), build_toc(r.toc), main, build_footer(meta), FAB, APP_JS)

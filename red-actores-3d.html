@@ -15,17 +15,18 @@
   --kp:#9b6dd6; --ir:#3fb8d4; --ps:#87c5e8; --latam:#6ee7a5;
   --lb:#c98bb9;
   --crimen:#ef5f8c; --neutro:#8294b8;
+  --amber-t:#f7a400;   /* el ámbar cuando es TEXTO: en claro no contrasta */
 }
 :root:not([data-theme="dark"]){}
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
     --bg:#f4f6fc; --surface:#ffffff; --surface2:#eef1f9;
-    --ink:#101934; --nc:#5b6b8e; --line:#d6ddee; --hc:#375d9d;
+    --ink:#101934; --nc:#5b6b8e; --line:#d6ddee; --hc:#375d9d; --amber-t:#8a5600;
   }
 }
 :root[data-theme="light"]{
   --bg:#f4f6fc; --surface:#ffffff; --surface2:#eef1f9;
-  --ink:#101934; --nc:#5b6b8e; --line:#d6ddee; --hc:#375d9d;
+  --ink:#101934; --nc:#5b6b8e; --line:#d6ddee; --hc:#375d9d; --amber-t:#8a5600;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%}
@@ -35,6 +36,7 @@ body{
   overflow:hidden; -webkit-font-smoothing:antialiased;
 }
 canvas{display:block; width:100%; height:100%; cursor:grab; touch-action:none}
+:focus-visible{outline:3px solid var(--amber-t); outline-offset:2px}
 canvas.arrastrando{cursor:grabbing}
 #lienzo{position:fixed; inset:0}
 
@@ -49,21 +51,22 @@ header h1{
   margin:0; font-size:17px; font-weight:650; letter-spacing:-.01em;
   pointer-events:auto; display:inline-block;
 }
-header h1 span{color:var(--amber)}
+header h1 span{color:var(--amber-t)}
 header p{margin:3px 0 0; font-size:12.5px; color:var(--nc); max-width:62ch; pointer-events:auto}
 header a{color:var(--hc); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--hc) 35%,transparent)}
-header a:hover{color:var(--amber); border-bottom-color:var(--amber)}
+header a:hover{color:var(--amber-t); border-bottom-color:var(--amber-t)}
 
 /* ───────── panel lateral ───────── */
 #panel{
   position:fixed; top:0; right:0; bottom:0; width:356px; max-width:88vw; z-index:30;
   background:color-mix(in srgb,var(--surface) 96%,transparent);
   border-left:1px solid var(--line);
-  transform:translateX(100%); transition:transform .22s cubic-bezier(.4,0,.2,1);
+  transform:translateX(100%); visibility:hidden;
+  transition:transform .22s cubic-bezier(.4,0,.2,1), visibility .22s;
   display:flex; flex-direction:column;
   backdrop-filter:blur(10px);
 }
-#panel.abierto{transform:translateX(0)}
+#panel.abierto{transform:translateX(0); visibility:visible; transition:transform .22s cubic-bezier(.4,0,.2,1), visibility 0s}
 #panel .cab{padding:16px 18px 12px; border-bottom:1px solid var(--line); flex:0 0 auto}
 #panel .cuerpo{padding:14px 18px 22px; overflow-y:auto; flex:1 1 auto}
 #pTipo{font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--nc); margin:0 0 5px}
@@ -71,16 +74,16 @@ header a:hover{color:var(--amber); border-bottom-color:var(--amber)}
 #pDesc{margin:0 0 16px; font-size:13.5px; color:color-mix(in srgb,var(--ink) 88%,var(--nc))}
 #pInforme{display:inline-block; margin:0 0 18px; font-size:12px; padding:4px 9px; border-radius:5px;
   background:var(--surface2); border:1px solid var(--line); color:var(--hc); text-decoration:none}
-#pInforme:hover{border-color:var(--amber); color:var(--amber)}
+#pInforme:hover{border-color:var(--amber-t); color:var(--amber-t)}
 #panel h3{font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--nc);
   margin:18px 0 8px; font-weight:600}
 #panel ul{list-style:none; margin:0; padding:0}
 #panel li{padding:5px 0; border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent); font-size:13px}
 #panel li:last-child{border-bottom:0}
 #panel li button{background:none; border:0; color:var(--ink); font:inherit; cursor:pointer;
-  text-align:left; padding:0; text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--hc) 45%,transparent);
+  text-align:left; padding:0; min-height:24px; text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--hc) 45%,transparent);
   text-underline-offset:3px}
-#panel li button:hover{color:var(--amber)}
+#panel li button:hover{color:var(--amber-t)}
 #panel li .rel{color:var(--nc); font-size:11.5px; display:block; margin-top:1px}
 #cerrar{position:absolute; top:12px; right:12px; width:28px; height:28px; border-radius:6px;
   background:var(--surface2); border:1px solid var(--line); color:var(--nc); cursor:pointer;
@@ -97,15 +100,16 @@ header a:hover{color:var(--amber); border-bottom-color:var(--amber)}
   border-radius:8px; padding:8px 10px; backdrop-filter:blur(8px)}
 #busca{width:200px}
 #busca input{width:100%; background:var(--surface2); border:1px solid var(--line); border-radius:6px;
-  color:var(--ink); font:inherit; font-size:13px; padding:6px 9px; outline:none}
-#busca input:focus{border-color:var(--hc)}
+  color:var(--ink); font:inherit; font-size:13px; padding:6px 9px}
+#busca input{border-color:var(--hc)}
 #busca input::placeholder{color:var(--nc)}
 .leyenda{display:flex; gap:12px; flex-wrap:wrap; align-items:center; font-size:11.5px; color:var(--nc)}
 .leyenda b{color:var(--ink); font-weight:600; margin-right:2px}
 .lg{display:inline-flex; gap:5px; align-items:center; cursor:pointer; user-select:none;
-  padding:2px 5px; border-radius:4px}
+  padding:2px 5px; border-radius:4px; min-height:24px}
 .lg:hover{background:var(--surface2)}
-.lg.off{opacity:.35}
+.lg.off{text-decoration:line-through}
+.lg.off .pt{opacity:.3}
 .pt{width:9px; height:9px; border-radius:50%; flex:0 0 auto}
 .pt.vacia{background:transparent; border:1.5px solid currentColor}
 #pOrigen{margin:0 0 13px; padding:9px 11px; border-radius:7px; background:var(--surface2);
@@ -118,16 +122,16 @@ header a:hover{color:var(--amber); border-bottom-color:var(--amber)}
 .grp.clave .lg{cursor:default}
 .grp.clave .lg:hover{background:transparent}
 .ch{font:650 9px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.3px;
-    padding:1px 3px; border-radius:2.5px; border:1px solid var(--cn); color:var(--cn);
+    padding:1px 3px; border-radius:2.5px; border:1px solid var(--cn); color:var(--ink);
     flex:0 0 auto; line-height:1.25}
-.ch.llena{background:var(--cn); color:var(--bg); border-color:var(--cn)}
+.ch.llena{background:var(--cn); color:#080c18; border-color:var(--cn)}
 .tz{display:inline-block; width:17px; background:var(--hc); border-radius:2px; margin-right:4px;
   vertical-align:middle; opacity:.85}
-.botones{display:flex; gap:6px}
+.botones{display:flex; gap:6px; flex-wrap:wrap}
 .botones button{background:var(--surface2); border:1px solid var(--line); border-radius:6px;
   color:var(--nc); font:inherit; font-size:12px; padding:6px 10px; cursor:pointer; white-space:nowrap}
 .botones button:hover{color:var(--ink); border-color:var(--hc)}
-.botones button.on{color:var(--amber); border-color:var(--amber)}
+.botones button.on{color:var(--amber-t); border-color:var(--amber-t)}
 #ayuda{font-size:11.5px; color:var(--nc)}
 #ayuda kbd{background:var(--surface2); border:1px solid var(--line); border-radius:4px;
   padding:1px 5px; font:inherit; font-size:11px; color:var(--ink)}
@@ -184,7 +188,7 @@ body.mini #abrirCompleto:hover{ border-color: var(--sky); color: var(--sky); }
 </style>
 </head>
 <body>
-<canvas id="lienzo"></canvas>
+<canvas id="lienzo" role="img" aria-label="Grafo tridimensional de actores y herramientas. Cada nodo se abre también desde el buscador."></canvas>
 
 <header>
   <h1>Red de actores y <span>herramientas</span></h1>
@@ -213,7 +217,8 @@ body.mini #abrirCompleto:hover{ border-color: var(--sky); color: var(--sky); }
 
 <div id="ctrl">
   <div class="caja" id="busca">
-    <input id="q" type="search" placeholder="Buscar actor o herramienta…" autocomplete="off" spellcheck="false">
+    <input id="q" type="search" list="nodos" aria-label="Buscar actor o herramienta; Intro abre su ficha" placeholder="Buscar actor o herramienta…" autocomplete="off" spellcheck="false">
+    <datalist id="nodos"></datalist>
   </div>
   <div class="caja">
     <div class="leyenda" id="leyenda"></div>
@@ -225,6 +230,15 @@ body.mini #abrirCompleto:hover{ border-color: var(--sky); color: var(--sky); }
     <button id="bPlan" class="on" title="Un planeta por grupo: el centro que agrupa a sus nodos">Planetas</button>
     <button id="bEje" title="Cambia POR QUÉ se agrupa: por país de origen, o por lo que el nodo hace —extorsión, denegación de servicio, espionaje, instrumental—. La red de relaciones es la misma; cambia la lectura">Agrupar: país</button>
     <button id="bReset" title="Volver a la vista inicial">Reencuadrar</button>
+  </div>
+  <!-- Lo mismo que arrastrar, rueda y pinza, con un clic o el teclado (WCAG 2.5.1 y 2.5.7) -->
+  <div class="caja botones" id="mover" role="group" aria-label="Mover la vista">
+    <button data-m="izq" aria-label="Girar a la izquierda">←</button>
+    <button data-m="der" aria-label="Girar a la derecha">→</button>
+    <button data-m="arr" aria-label="Inclinar hacia arriba">↑</button>
+    <button data-m="aba" aria-label="Inclinar hacia abajo">↓</button>
+    <button data-m="mas" aria-label="Acercar">+</button>
+    <button data-m="men" aria-label="Alejar">−</button>
   </div>
   <div class="caja" id="ayuda">
     <kbd>arrastrar</kbd> girar · <kbd>rueda</kbd> zoom · <kbd>clic</kbd> ficha · <kbd>Esc</kbd> cerrar
@@ -974,7 +988,8 @@ N.forEach(n => {
   n.x = r*Math.sin(ph)*Math.cos(th); n.y = r*Math.sin(ph)*Math.sin(th); n.z = r*Math.cos(ph);
 });
 
-const vista = {rotX:-0.32, rotY:0.55, zoom:1, dist:900, girar:true, etiquetas:true,
+const GIRA = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vista = {rotX:-0.32, rotY:0.55, zoom:1, dist:900, girar:GIRA, etiquetas:true,
                offX:0, offY:0, offXd:0, offYd:0, zoomd:1};
 
 /* Área de lienzo que no tapan la cabecera, la barra inferior ni el panel. */
@@ -1541,7 +1556,7 @@ function abrir(i){
     const of = n.a === 'oficial';
     pOr.innerHTML =
       `<i class="ch${of?' llena':''}" style="border-color:var(${pa.c});`
-      + `${of ? `background:var(${pa.c}); color:var(--bg)` : `color:var(${pa.c})`}">`
+      + `${of ? `background:var(${pa.c}); color:#080c18` : `color:var(--ink)`}">`
       + `${esc(pa.s)}</i> <b>${esc(pa.n)}</b> <span class="gr">${esc(ATRIB[n.a] || '')}</span>`
       + (n.af ? `<div class="base">${esc(n.af)}</div>` : '');
   }
@@ -1578,6 +1593,7 @@ function abrir(i){
     bloque('Este nodo…', salida, false) + bloque('…y es objeto de', entrada, true);
   document.getElementById('pRel').querySelectorAll('[data-ir]').forEach(b =>
     b.addEventListener('click', () => abrir(+b.dataset.ir)));
+  document.getElementById('cerrar').focus({preventScroll:true, focusVisible:false});
 }
 function invertir(t){
   const m = {
@@ -1592,6 +1608,7 @@ function invertir(t){
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function cerrarPanel(){
+  if (panel.contains(document.activeElement)) document.getElementById('q').focus();
   sel=null; panel.classList.remove('abierto'); document.body.classList.remove('conPanel');
   encuadrar();
 }
@@ -1611,7 +1628,7 @@ if (MINI){
      Incrustado manda la página que lo incrusta, no el sistema. */
   document.documentElement.setAttribute('data-theme', 'dark');
   vista.etiquetas = false;
-  vista.girar = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vista.girar = GIRA;
   vista.zoom = vista.zoomd = 0.64;   // sin `zoomd`, el zoom volvía solo a 1
   const a = document.createElement('a');
   a.id = 'abrirCompleto';
@@ -1713,9 +1730,20 @@ document.getElementById('q').addEventListener('input', ev => {
 });
 document.getElementById('q').addEventListener('keydown', ev => {
   if (ev.key !== 'Enter' || !consulta) return;
-  const h = N.findIndex(n => coincide(n));
+  ev.preventDefault();               // el foco pasa a «Cerrar» y este mismo Intro lo pulsaría
+  let h = N.findIndex(n => n.l.toLowerCase() === consulta);
+  if (h < 0) h = N.findIndex(n => coincide(n));
   if (h >= 0) abrir(h);
 });
+
+document.getElementById('nodos').innerHTML = N.map(n => `<option value="${esc(n.l)}">`).join('');
+document.querySelectorAll('#mover button').forEach(b => b.addEventListener('click', () => {
+  const m = b.dataset.m, z = f => { vista.zoomd = Math.max(0.34, Math.min(5.2, vista.zoomd * f)); };
+  const x = d => { vista.rotX = Math.max(-1.45, Math.min(1.45, vista.rotX + d)); };
+  if (m==='mas') z(1.25); else if (m==='men') z(0.8);
+  else if (m==='arr') x(0.2); else if (m==='aba') x(-0.2);
+  else { vista.rotY += m==='der' ? 0.3 : -0.3; vista.girar = false; sincronizar(); }
+}));
 
 const bG = document.getElementById('bGirar');
 bG.addEventListener('click', () => { vista.girar = !vista.girar; sincronizar(); });
@@ -1738,7 +1766,7 @@ bX.addEventListener('click', () => {
   sincronizar();
 });
 document.getElementById('bReset').addEventListener('click', () => {
-  vista.rotX=-0.32; vista.rotY=0.55; vista.girar=true; vista.offXd=0; vista.offYd=0;
+  vista.rotX=-0.32; vista.rotY=0.55; vista.girar=GIRA; vista.offXd=0; vista.offYd=0;
   consulta=''; document.getElementById('q').value='';
   filtro.clear(); filtroP.clear(); verConac = true; verPlanetas = true;
   document.querySelectorAll('.lg.off').forEach(e=>{e.classList.remove('off'); e.setAttribute('aria-checked','true');});
@@ -1754,6 +1782,7 @@ function sincronizar(){
   bC.classList.toggle('on', verConac);
   bP.classList.toggle('on', verPlanetas);
   bE.classList.toggle('on', vista.etiquetas);
+  [bG, bC, bP, bE].forEach(b => b.setAttribute('aria-pressed', b.classList.contains('on')));
 }
 
 /* tema */

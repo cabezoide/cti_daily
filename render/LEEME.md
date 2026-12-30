@@ -43,7 +43,7 @@ guardar en un repositorio con marcado TLP sin llamar a ningún servidor externo.
 | `> **Título.** cuerpo` | Nota con su título en versalitas |
 | Tabla con columna *Confianza*, *Prioridad*, *Plazo*, *Fiabilidad*, *Severidad*… | Esos valores salen como píldoras de color |
 | ```` ```kql ````, ```` ```powershell ````, ```` ```yaml ```` | Bloque con resaltado y botón *copiar* |
-| Todo el documento | Índice lateral con scrollspy, barra de progreso, atajo `/` para buscar, estilos de impresión |
+| Todo el documento | Índice lateral con scrollspy, barra de progreso, atajo `Ctrl+K` para buscar, estilos de impresión |
 
 ## Directivas
 
