@@ -2,15 +2,15 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-074"
-version: "1.0"
+version: "1.1"
 tipo: "Perfil de operación de extorsión"
-foco_regional: "Chile CERO comprobado por tres vías · Latinoamérica 14 de 70 (20,0 %), con Brasil 8"
+foco_regional: "Chile CERO en 85 entradas · Latinoamérica 14 de 85 como suelo, con Brasil 8 y dos organismos públicos brasileños con acceso probado"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
 autor: "Célula CTI"
 actor: "Emperador · Imperialis · `emperador`"
 fecha: "2026-12-09"
 caduca: "2027-02-08"
-distribucion: "Elaborado el 09-12-2026, el mismo día en que el proveedor publicó su investigación, con OCHO MEDICIONES PROPIAS: el histórico completo por grupo (70 entradas frente a las 63 que informa la prensa); la telemetría viva de los dos espejos con su título; la cronología mensual; el cruce de los 28 hashes publicados contra VirusTotal y contra el catálogo de controladores vulnerables; la extracción de indicadores de extorsión de las 70 descripciones; el recuento de cadenas hexadecimales del HTML de la fuente; la comprobación del cero chileno por tres vías; y una tabla FNV-1a de 106 nombres de proceso de seguridad construida para esta cartera. **DOS de los 28 hashes que la lista de indicadores publica no son artefactos del adversario: uno es un componente de Microsoft Defender con firma válida y el otro es el binario público de una herramienta de tunelización.** **Y la inversión que lo acompaña: 26 de los 28 no tienen expediente en VirusTotal, y los dos únicos que lo tienen son precisamente esos dos.** El informe contiene la tabla que permite a un defensor comprobar si su propio producto figura entre los 1.210 objetivos del matador de defensas sin esperar a que nadie se lo diga. **No se reproduce ninguna dirección de correo ni ningún nombre de persona física procedente de las descripciones del sitio de filtración**, conforme a la regla de `CTI-2026-059`: una extracción automática de esas descripciones devuelve 16 direcciones y SIETE son del propio damnificado, tres de ellas nominales. Difusión libre, conservando la atribución y las salvedades de §3."
+distribucion: "Elaborado el 09-12-2026, el mismo día en que el proveedor publicó su investigación, con OCHO MEDICIONES PROPIAS: el histórico completo por grupo (70 entradas frente a las 63 que informa la prensa); la telemetría viva de los dos espejos con su título; la cronología mensual; el cruce de los 28 hashes publicados contra VirusTotal y contra el catálogo de controladores vulnerables; la extracción de indicadores de extorsión de las 70 descripciones; el recuento de cadenas hexadecimales del HTML de la fuente; la comprobación del cero chileno por tres vías; y una tabla FNV-1a de 106 nombres de proceso de seguridad construida para esta cartera. **DOS de los 28 hashes que la lista de indicadores publica no son artefactos del adversario: uno es un componente de Microsoft Defender con firma válida y el otro es el binario público de una herramienta de tunelización.** **Y la inversión que lo acompaña: 26 de los 28 no tienen expediente en VirusTotal, y los dos únicos que lo tienen son precisamente esos dos.** El informe contiene la tabla que permite a un defensor comprobar si su propio producto figura entre los 1.210 objetivos del matador de defensas sin esperar a que nadie se lo diga. **No se reproduce ninguna dirección de correo ni ningún nombre de persona física procedente de las descripciones del sitio de filtración**, conforme a la regla de `CTI-2026-059`: una extracción automática de esas descripciones devuelve 16 direcciones y SIETE son del propio damnificado, tres de ellas nominales. **La versión 1.1, del 29-12-2026, retira de la lista de bloqueo el dominio de correo que la 1.0 atribuía al actor: es de un proveedor compartido.** Añade indicadores publicados por Ransom-ISAC. Difusión libre, conservando la atribución y las salvedades de §3."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-074
@@ -26,12 +26,12 @@ distribucion: "Elaborado el 09-12-2026, el mismo día en que el proveedor public
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-074` |
-| Versión | **1.0 — 2026-12-09** |
+| Versión | **1.1 — 2026-12-29** (emisión inicial, 2026-12-09). Las cifras sobre 70 entradas son del 09-12; las de 85, del 29-12 |
 | Clasificación | `TLP:CLEAR` · `PAP:WHITE` |
 | Tipo | Perfil de operación de extorsión |
 | Actor | **`Emperador`**, operado por el grupo que el proveedor que lo investigó rastrea como **`Imperialis`**. Se presenta en su propio manifiesto como plataforma de afiliados apolítica y multinacional |
 | Lo que lo distingue | **Su matador de defensas no trae un controlador vulnerable de tercero: trae un componente de Microsoft Defender con firma válida de Microsoft, y lo usa para matar a Microsoft Defender.** La técnica estaba publicada veinte meses antes, receta incluida |
-| Foco regional | **Chile: CERO, comprobado por tres vías.** Latinoamérica **14 de 70 (20,0 %)**, con Brasil 8. **Los ataques investigados por el proveedor se concentran en Asia**, en husos UTC+8 |
+| Foco regional | **Chile: CERO, comprobado por tres vías el 09-12 y por país y descripción visible el 29-12.** Latinoamérica **14 de 85 (16,5 %)** como suelo, con Brasil 8; Ransom-ISAC cuenta 17 de 60. **Los ataques investigados por el proveedor se concentran en Asia**, en husos UTC+8 |
 | Horizonte | **Activo y acelerando.** Ocho entradas en los seis días previos a este informe, **cuatro de ellas transportistas de carga estadounidenses** |
 | Caducidad | **2027-02-08 (61 días).** Lo que caduca antes es la lista de 28 hashes: 26 no tienen expediente en VirusTotal y el adversario compila con clave distinta en cada versión |
 | Origen de los datos | **Ocho mediciones propias del 09-12-2026**, enumeradas en §3.3 y reproducibles con el `Anexo E` |
@@ -57,7 +57,7 @@ distribucion: "Elaborado el 09-12-2026, el mismo día en que el proveedor public
 
 **KJ-6.** **Chile no aparece en su catálogo, y eso está comprobado por tres vías y no sólo por el campo de país.** Sobre las **70** entradas de su histórico: el campo de país no registra ninguna `CL`; **ningún dominio termina en `.cl`**; y ninguna descripción contiene cadena alguna que remita al país. Valoramos **muy probable** *(80–95 %)* que no haya reclamación chilena a esta fecha. **Confianza: moderada**, y no alta, porque **17 de las 70 entradas tienen el campo de país vacío**, el 24,3 %. *Base:* §O-4, medición propia. *Consecuencia:* la relevancia nacional directa es **BAJA** en §3.5; la indirecta no, y el motivo está en `KJ-7`.
 
-**KJ-7.** **Pero su presencia latinoamericana es real y se concentra en Brasil, y su reparto sectorial del último mes apunta a transporte de carga.** Latinoamérica suma **14 de 70 (20,0 %)**, con **Brasil 8**, México 2, Argentina 2, Uruguay 1 y Colombia 1. Y de las **ocho** entradas publicadas entre el 03-12 y el 08-12-2026, **cuatro** están clasificadas en transporte, las cuatro estadounidenses, y dos más son logística aunque el censo las clasifique en comercio y en tecnología. Valoramos **casi con certeza** *(≥99 %)* el reparto, y **posible** *(40–60 %)* que el racimo de diciembre responda a una campaña sectorial y no a una coincidencia de calendario. **Confianza: alta** para las cifras, **baja** para la explicación, y por eso es `G-3`. *Base:* §O-5. *Consecuencia:* **el dato aprovechable para Chile es sectorial, no nacional** —la lección que el lote de `CTI-2026-070` a `073` dejó escrita—, y el destinatario natural de §E-4 es el transporte de carga y la logística portuaria.
+**KJ-7.** **Pero su presencia latinoamericana es real y se concentra en Brasil, y su reparto sectorial del último mes apunta a transporte de carga.** Latinoamérica suma **14 de 70 (20,0 %)**, con **Brasil 8**, México 2, Argentina 2, Uruguay 1 y Colombia 1. Y de las **ocho** entradas publicadas entre el 03-12 y el 08-12-2026, **cuatro** están clasificadas en transporte, las cuatro estadounidenses, y dos más son logística aunque el censo las clasifique en comercio y en tecnología. Valoramos **casi con certeza** *(≥99 %)* el reparto, y **poco probable** *(20–45 %)* que el racimo de diciembre fuera una campaña sectorial: **de las quince entradas posteriores al 08-12-2026 sólo dos son de transporte**, frente a cuatro financieras y seis de comercio. **Confianza: alta** para las cifras, **moderada** para la explicación. **Modifica el juicio de la versión 1.0**, que daba la campaña por posible. *Base:* §O-5 y §O-6. *Consecuencia:* **el dato aprovechable para Chile es sectorial, no nacional** —la lección que el lote de `CTI-2026-070` a `073` dejó escrita—, y el destinatario natural de §E-4 es el transporte de carga y la logística portuaria.
 
 **KJ-8.** **En el catálogo de esta marca, la fecha de ataque no mide el ataque: colapsa sobre el sello del recolector.** Medido: las **70** entradas la tienen **anterior** a su fecha de descubrimiento, con mediana de **57,7 minutos**, **85,7 % dentro de las dos horas** y **ninguna más allá de un día**. El control positivo es ALPHV, donde el mismo campo da mediana de **70,3 días** sobre 731 entradas. Valoramos **casi con certeza** *(≥99 %)* que en esta marca el campo sea un segundo sello del recolector, y **casi con certeza** *(≥99 %)* que en aquélla sí lleve información. **Confianza: alta.** *Base:* §X-4, medición propia sobre los dos históricos completos. *Consecuencia:* **es el sexto instrumento de fechado de esta cartera y el primero que está degenerado en unas marcas y sano en otras**, de modo que no se arregla con una regla global sino con un umbral por marca; y la prueba que `CTI-2026-062` publicó **tiene un punto ciego** que este expediente exhibe al 100 %, porque busca fechas posteriores y aquí todas son anteriores.
 
@@ -65,9 +65,13 @@ distribucion: "Elaborado el 09-12-2026, el mismo día en que el proveedor public
 
 **KJ-10.** **Un reclamo de este actor está doblemente reivindicado, y la dirección es medible.** Una multinacional alimentaria europea figura en su catálogo el **06-12-2026** y en el de otra marca el **07-12-2026**: **publicó primero este actor, por un día**. Valoramos **casi con certeza** *(≥99 %)* las dos fechas y **no evaluada** la veracidad de ninguno de los dos reclamos. **Confianza: alta** para el registro, **ninguna** para el hecho. *Base:* §O-3, cruce propio contra las 10.246 entradas del censo anual. *Consecuencia:* es el tercer eje de `CTI-2026-055` —la dirección, el que casi nadie mide— resuelto con una consulta, y la descripción de la entrada **corrobora de forma independiente** la exigencia de 80 millones de dólares que la prensa atribuye a una declaración del proveedor.
 
-**KJ-11.** **La recolección propia aporta indicadores de extorsión que la fuente primaria no publica, y uno de ellos añade una segunda cuerda a la hipótesis de origen.** De las 70 descripciones salen **un segundo servicio oculto** que la lista de indicadores omite, **tres direcciones de contacto del adversario**, **cuatro identificadores de mensajería anónima** y **dos de una segunda plataforma**. La dirección más empleada —en **8** de las 9 entradas con contacto— está alojada en un dominio **`.ru` propio, con registro del 17-08-2025**, un año antes de su primera víctima, y **58 motores lo dan por inocuo**. Valoramos **casi con certeza** *(≥99 %)* la medición y **posible** *(40–60 %)* que refuerce el origen en la Comunidad de Estados Independientes. **Confianza: alta** para el dato, **baja** para la inferencia. *Base:* §X-3. *Consecuencia:* el proveedor sostiene ese origen **sólo** sobre la lista de doce países que su cifrador excluye, y lo declara de baja confianza; ahora hay **una segunda señal independiente** que apunta igual, y sigue siendo baja confianza, porque un buzón `.ru` cuesta poco.
+**KJ-11.** **El dominio de correo que más usa este actor no es suyo: es de un proveedor compartido, y no se debe bloquear como indicador de Emperador.** De las 70 descripciones salen **un segundo servicio oculto**, **tres direcciones de contacto**, **cuatro identificadores de mensajería anónima** y **dos de una segunda plataforma**. La dirección más empleada, en **8** de las 9 entradas con contacto, está en un dominio `.ru` que la versión 1.0 llamó propio. Ransom-ISAC lo identifica como proveedor de correo, y **otro ransomware, Witch, ya usaba un buzón del mismo dominio en marzo de 2026**, cinco meses antes de la primera reclamación de Emperador. Valoramos **muy probable** *(80–95 %)* que sea un servicio de terceros. **Confianza: moderada**, porque su sitio no responde y no se ha podido leer qué ofrece. *Base:* §X-3. *Consecuencia:* el dominio sale de la lista de bloqueo y la dirección completa queda para detección; **y deja de contar como segunda señal de origen ruso**, que vuelve a descansar sólo en los doce países que su cifrador excluye.
 
 **KJ-12.** **Y la extracción automática de esos indicadores es, sin un filtro, una fuga de datos personales.** Una expresión regular de direcciones de correo sobre las 70 descripciones devuelve **16**, de las cuales **siete pertenecen al propio damnificado** y **tres nombran a personas físicas** identificables por su dirección nominal. Valoramos **casi con certeza** *(≥99 %)* el recuento. **Confianza: alta.** *Base:* §X-3. *Consecuencia:* **la prosa de extorsión del adversario contiene datos personales de la víctima**, de modo que un extractor de indicadores sobre descripciones de sitios de filtración publica esos datos con pasos intermedios. Ninguna de las siete se reproduce en este informe, y el `Anexo A.5` dice qué no se publica y por qué.
+
+**KJ-13.** **Emperador sí tiene portal de víctimas, y cifra también Linux.** Su segundo servicio oculto pide el código de veinte caracteres de la nota de rescate. Ransom-ISAC recuperó además un cifrador de Linux de un directorio abierto en octubre y lo une a tres de Windows que salen del mismo constructor. El de Linux no usa la red ni trae lógica propia de ESXi, pero **cifra los recursos de red que estén montados**. Valoramos **casi con certeza** *(≥99 %)* ambas cosas. **Confianza: alta.** *Base:* §X-7, fuente de grado `B2` que leyó el portal y analizó la muestra. *Consecuencia:* **un servidor Linux con recursos compartidos montados está en alcance**, y las reglas de Windows no lo cubren. **Corrige la versión 1.0**, que negaba el portal.
+
+**KJ-14.** **En Brasil hay prueba visual de acceso a dos organismos públicos, uno de ellos sanitario, pese a que el grupo dice prohibir hospitales.** En un gobierno municipal, la captura muestra una consola de administración remota con **246 agentes**; en un organismo de salud pública, una sesión de administrador en un servidor de historia clínica con su base de datos abierta. Valoramos **muy probable** *(80–95 %)* que el acceso fuera real en los dos casos. **Confianza: moderada**: las capturas las publica el actor y las interpreta un solo proveedor. *Base:* §O-6. *Consecuencia:* **la regla de afiliación no protege a la sanidad ni a la administración**, y la consola de administración remota merece segundo factor e inventario antes que cualquier otra herramienta.
 
 > **Qué cambiaría estos juicios.** Cinco falsadores: **(1)** que Microsoft incorpore el controlador a su lista de bloqueo, lo que convertiría `KJ-1` en un problema resuelto y haría del hash una contramedida legítima; **(2)** que alguien publique los 1.072 objetivos sin resolver, lo que haría innecesario el `Anexo D` y refutaría la utilidad de `KJ-5`; **(3)** que aparezca una reclamación chilena, lo que movería `KJ-6` y §3.5 a la vez; **(4)** que el censo empiece a poblar la fecha de ataque de esta marca con adelantos de orden de semanas, lo que cerraría `KJ-8`; **(5)** que una marca nueva publique catálogo con solape alto contra estas 70 víctimas, que sería la firma positiva de rebautizo de `CTI-2026-055`.
 
@@ -80,7 +84,8 @@ distribucion: "Elaborado el 09-12-2026, el mismo día en que el proveedor public
 **Emperador es una operación de extorsión por cifrado que apareció en agosto de 2026 y que
 en cuatro meses ha publicado 70 reclamaciones en su sitio de filtración.** Se presenta como
 plataforma de afiliados, cifra con un desarrollo propio en Rust, exfiltra antes de cifrar y
-exige el pago en Bitcoin o Monero por correo y por mensajería anónima, no por un portal. Su
+exige el pago en Bitcoin o Monero por correo y por mensajería anónima, con un portal al que la
+víctima entra con el código de su nota. Al 29 de diciembre las reclamaciones son 85. Su
 cifrador excluye doce países de la Comunidad de Estados Independientes, y el proveedor que lo
 investigó deduce de ahí un origen ruso que declara expresamente de baja confianza.
 
@@ -163,6 +168,9 @@ bloqueo.
 | Extracción de indicadores de las 70 descripciones | **propia** `A1` | Segundo espejo, tres contactos del adversario, seis identificadores de mensajería | **Siete de las 16 direcciones son del damnificado**; no se reproducen |
 | Recuento de cadenas hexadecimales del HTML de la fuente primaria | **propia** `A1` | **30 cadenas, de las que 28 son la lista y 2 son de otros informes** | Trampa de raspado, descrita en §X-1.3 |
 | Tabla FNV-1a de 106 nombres de proceso de seguridad | **propia** `A1` | El `Anexo D` completo | Son **nuestros** cálculos, no objetivos confirmados del adversario |
+| Ransom-ISAC, 15-12-2026, https://ransom-isac.org/blog/emperador-ransomware/ | `B2` | Portal de víctimas, cifrador de Linux, tres de Windows, servidor de Cobalt Strike con el kit, reglas de afiliación, casos brasileños | Declara sin conocer el acceso inicial. Reserva a sus miembros las reglas de detección y el análisis completo |
+| Ransomware.live, listado completo leído el 29-12-2026 | `B3` | 85 entradas, 15 de ellas posteriores al 08-12 | Descripciones cortadas a unos cien caracteres |
+| PCrisk, ficha de Witch, 02-03-2026, https://www.pcrisk.com/removal-guides/35007-witch-ransomware | `C2` | Otro ransomware con un buzón en el mismo dominio de correo | No menciona a Emperador |
 | Prensa especializada, 09-12-2026, dos cabeceras | `C3` | Cifra de 63 reclamaciones; exigencia de 80 millones; cita nominal de un analista del proveedor | **La cifra estaba caducada el día de publicarse** (`KJ-9`). Las dos enlazan la fuente primaria con una dirección errónea |
 | Pulso de catálogo abierto del 07-12-2026 | `D4` | Afirma 104 reclamaciones y 35 países | **Contradicho por el censo propio y por el proveedor.** Veredicto en §3.5 |
 | Catálogo de etiquetas de indicadores de mando y control | **propia** `A1` | Los dos servicios ocultos, con primera observación del 19-11-2026 | **Su primera observación va 99 días por detrás del alta de la marca** (§X-4) |
@@ -193,7 +201,7 @@ seguridad que un defensor hispanohablante tiene probabilidad de encontrar en su 
 | El actor reclama 63 víctimas | Prensa especializada | 62 entradas anteriores al 01-12 y **70** al 08-12 | **Corroborado y caducado a la vez** |
 | El actor reclama más de 104 víctimas en el último año, en 35 países | Pulso de catálogo abierto | 70 entradas en total y **23 países distintos**, con techo aritmético de 40 | **NO corroborado**, y contradicho por el proveedor primario |
 | Se centró inicialmente en entes municipales de Asia-Pacífico | Pulso de catálogo abierto | De las diez primeras entradas, **2** en gobierno y **3** en Asia-Pacífico; **sólo una es ambas** | **NO corroborado.** Sobreafirmación |
-| Hay origen ruso o de la Comunidad de Estados Independientes | Proveedor primario, **declarado de baja confianza** | La lista de doce países excluidos, **más** un dominio de contacto `.ru` propio registrado el 17-08-2025 | **Dos señales concordantes, ninguna concluyente.** Se mantiene baja confianza |
+| Hay origen ruso o de la Comunidad de Estados Independientes | Proveedor primario, **declarado de baja confianza** | La lista de doce países excluidos. El dominio de contacto `.ru` que la versión 1.0 sumaba es de un proveedor compartido (`KJ-11`) | **Una sola señal, no concluyente.** Se mantiene baja confianza |
 | Hay desarrollo asistido por inteligencia artificial | Proveedor primario | Afirmación de compatibilidad, sin indicios filtrados ni agente autónomo | **No evaluable con las fuentes disponibles.** `G-4` |
 | Hay vínculo con otro grupo o rebautizo | Nadie | Ninguna fuente lo plantea. El nombre `Imperialis` es el designador interno del proveedor para el operador, **no un grupo anterior** | **Sin base.** Advertencia explícita contra leerlo como antecesor |
 | Existe un vector de acceso inicial conocido | Perfiles automatizados de terceros | Asocian cinco vulnerabilidades del catálogo de explotación conocida **a nivel de grupo, sin ligarlas a ningún incidente** | **NO corroborado.** No usar como vector |
@@ -210,7 +218,7 @@ seguridad que un defensor hispanohablante tiene probabilidad de encontrar en su 
 | Fecha | Hito | Grado |
 |---|---|---|
 | 2025-04-20 | Se publica la investigación original que identifica el controlador de apoyo de Microsoft Defender como aprovechable para lectura de memoria de núcleo | `C3`, página hoy no disponible |
-| 2025-08-17 | Se registra el dominio `.ru` que después será su dirección de contacto más usada | **propia** `A1` |
+| 2025-08-17 | Se registra el dominio `.ru` del proveedor de correo donde después abrirá su buzón más usado | **propia** `A1` |
 | 2026-03-26 | El catálogo público de controladores vulnerables incorpora la entrada, verificada, con su código de control y su clave de registro | **propia** `A1` |
 | 2026-06-29 | Se crea el repositorio público que convierte el vector en herramienta, con el controlador incluido en el árbol de ficheros | `B2` |
 | 2026-08-12 | **Alta de la marca en el censo, y su primera reclamación el mismo día** | **propia** `A1` |
@@ -526,6 +534,27 @@ genérica y sin dominio **no**. Hay **13** entradas en esa situación. El cero e
 > **Y es `G-3`, no un juicio firme:** cuatro entradas del mismo subsector en cuatro días pueden
 > ser una campaña o pueden ser un afiliado vaciando una cola. Con 70 entradas no se distingue, y
 > el transporte ya era su segundo sector **antes** de diciembre, con 8 de las 62 anteriores.
+> **Resuelto el 29-12-2026: el racimo no continuó** (§O-6).
+
+## O-6. Lo ocurrido entre el 9 y el 29 de diciembre
+
+**El catálogo pasó de 70 a 85 entradas y ninguna de las quince nuevas es latinoamericana.** Se contaron una a una en el listado del rastreador el 29-12-2026.
+
+| Sector de las quince entradas | Entradas | Países |
+|---|---|---|
+| Comercio | 6 | Italia 4, el mismo día · Estados Unidos 2 |
+| Servicios financieros | 4 | Estados Unidos 3 · Chipre 1 |
+| Transporte | 2 | Estados Unidos 1 · **Trinidad y Tobago 1** |
+| Tecnología | 2 | Estados Unidos 1 · Singapur 1 |
+| Energía | 1 | Nigeria 1 |
+
+**La más reciente es una transportista de Trinidad y Tobago**, vista el 29-12-2026 a las 08:21 UTC. El grupo declara 406 MB y anuncia la publicación para el 12-01-2027. No hay confirmación de la empresa. Es la segunda reclamación del grupo en ese país.
+
+**Chile sigue en cero**: ninguna de las 85 entradas lleva ese país ni lo nombra en la parte visible de su descripción.
+
+**Los dos casos públicos brasileños de `KJ-14` ya estaban en el catálogo de 70.** Lo nuevo es la lectura de sus capturas por Ransom-ISAC. En el municipal, la consola agrupa equipos de administración, educación, salud y asistencia social; **no se sabe si la consola era de la víctima o la instaló el actor**. En el sanitario, se ven tablas de vacunación y de atención a pacientes.
+
+**Cómo reparte el negocio, según su propia página:** el afiliado se queda con el 90 %, la entrada cuesta 500 dólares y es gratis para antiguos miembros de otro grupo. Prohíbe hospitales, infraestructura crítica y doce países. Sólo la última prohibición se cumple: hay víctimas sanitarias y eléctricas.
 
 ---
 
@@ -649,11 +678,18 @@ operación, los reintentos y la opción que deshabilita los servicios.
 | Impacto | T1490 | Inhibit System Recovery | Borrado de copias de sombra, catálogo de respaldo y puntos de restauración. **Asignación nuestra** sobre `B2` |
 | Impacto | T1486 | Data Encrypted for Impact | Cifrador en Rust con ChaCha20 y tres modos de cobertura. **Asignación nuestra** sobre `B2` |
 | Impacto | T1491.001 | Internal Defacement | Cambio del fondo de escritorio al terminar. **Asignación nuestra** sobre `B2` |
+| Desarrollo de recursos | T1583.003 | Virtual Private Server | Servidor alquilado con Cobalt Strike y el kit de Linux, octubre de 2026. Ransom-ISAC |
+| Desarrollo de recursos | T1587.001 | Malware | Un solo constructor genera los cifradores de Windows y de Linux. Ransom-ISAC |
+| Sigilo | T1070.004 | File Deletion | El cifrador de Linux borra su propio ejecutable. Ransom-ISAC |
+| Degradación de defensas | T1685.006 | Clear Linux or Mac System Logs | Vacía el registro del sistema con `journalctl --vacuum-time=1s`. Ransom-ISAC, que cita el identificador anterior, ya revocado |
+| Sigilo, Descubrimiento | T1497.001 | System Checks | Comprueba si corre en una máquina virtual antes de cifrar. Ransom-ISAC |
+| Descubrimiento | T1135 | Network Share Discovery | Lee los recursos montados y los cifra. Ransom-ISAC |
+| Impacto | T1657 | Financial Theft | Extorsión por publicación, con pago en bitcoin o monero. Ransom-ISAC |
 
 <!-- cti:note type="warn" -->
 
-> **Las 31 filas son asignación nuestra, y eso hay que decirlo porque la fuente primaria no mapea
-> ninguna técnica.** Su sección de protección contiene **una sola frase** y **ningún nombre de
+> **Las 31 primeras filas son asignación nuestra, y eso hay que decirlo porque la fuente primaria
+> no mapea ninguna técnica.** Las siete últimas, de la versión 1.1, las asigna Ransom-ISAC. Su sección de protección contiene **una sola frase** y **ningún nombre de
 > firma**, lo que se aparta del molde habitual de ese proveedor.
 >
 > **Las 31 están verificadas vigentes contra la versión 20.1 del catálogo**, y **cuatro lo están
@@ -849,7 +885,14 @@ en ningún caso.
 - **7 entradas (10,0 %)** contienen una exigencia monetaria explícita, entre **100.000 y
   80.000.000 de dólares**, pagadera en bitcoin o monero.
 
-**Sobre el dominio de contacto principal, medido por nosotros el 09-12-2026:** registro del
+**Corrección del 29-12-2026: el dominio de contacto principal no es del actor.** La versión 1.0
+lo llamó propio porque era `.ru`, tenía correo propio y nadie lo señalaba. Esos tres rasgos
+describen igual de bien a un proveedor pequeño, y eso es lo que Ransom-ISAC concluye: su política
+de envío incluye un segundo dominio con el mismo nombre bajo `.org`. **La prueba que lo decide es
+otra:** la nota del ransomware Witch, publicada el 02-03-2026, ya daba un buzón en ese dominio. Lo
+que sigue es la medición original, que vale para el proveedor y no para Emperador.
+
+**Sobre ese dominio, medido por nosotros el 09-12-2026:** registro del
 **17-08-2025** —un año antes de su primera víctima—, vigencia pagada hasta 2027, servidores de
 nombres delegados en un proveedor de red de distribución, **registro de intercambio de correo
 propio** que resuelve a la misma dirección que el registro de anfitrión, y **0 de 58 motores lo
@@ -967,10 +1010,23 @@ conecta con §X-6.
 **Y la exclusión geográfica es de doce países** de la Comunidad de Estados Independientes y su
 entorno: Armenia, Azerbaiyán, Bielorrusia, Georgia, Kazajistán, Kirguistán, Moldavia, Rusia,
 Tayikistán, Turkmenistán, Ucrania y Uzbekistán. La fuente primaria deduce de ahí un origen y
-**lo declara expresamente de baja confianza**; nosotros añadimos la señal del dominio de contacto
-de §X-3 y **mantenemos la baja confianza**, porque dos indicios baratos no suman uno caro.
+**lo declara expresamente de baja confianza**. La versión 1.0 añadía la señal del dominio de
+contacto; **esa señal se retira** (§X-3) y la confianza sigue siendo baja.
 
 ## X-6. Cómo contacta la víctima, y la grieta que abre en nuestro propio criterio de triaje
+
+<!-- cti:note type="warn" -->
+
+> **Corregido el 29-12-2026: el portal existe.** El segundo servicio oculto, que la versión 1.0
+> tomó por un espejo de ficheros, es una página de acceso que pide el código de veinte caracteres
+> de la nota. Ransom-ISAC la visitó y tiene capturas desde finales de octubre. No se describe como
+> chat: la negociación sigue por mensajería anónima, aunque el grupo ofrece a sus afiliados un
+> panel con conversaciones de negociación.
+>
+> **Emperador deja de ser contraejemplo del criterio de `CTI-2026-042`**: tiene portal y es una
+> operación, que es lo que el criterio predice. Lo que sigue se conserva como registro del
+> razonamiento de la versión 1.0. La predicción sobre el portal queda sin valor de prueba, porque
+> ya existía cuando se escribió (`I-5`).
 
 <!-- cti:detalle -->
 
@@ -1003,6 +1059,21 @@ demás es una operación.**
 > sigue negociando sólo por correo, el enunciado corregido es tan flojo como el original y hay
 > que buscar otro. `I-5` lo anota con fecha.
 
+## X-7. El kit de Linux y el servidor donde apareció
+
+**Un servidor alquilado en Rusia reunió en octubre de 2026 un Cobalt Strike pirateado y el kit de cifrado de Linux.** Lo describe Ransom-ISAC a partir de datos de escaneo, sin contactar con él.
+
+| Hecho | Fechas | Grado que da la fuente |
+|---|---|---|
+| Servidor de control de Cobalt Strike, con certificado de una copia pirateada pública | 1 a 12 de octubre de 2026 | Confirmado |
+| Directorio abierto con cifrador, descifrador y sus contraseñas | 16, 19 y 23 de octubre | Confirmado |
+| Mismo operador que una dirección anterior, por claves SSH y certificados idénticos | 30 de agosto a 16 de septiembre | Confirmado; el traslado, probable |
+| Vínculo con **las demás** direcciones de Cobalt Strike que el artículo enumera | — | **Ninguno demostrado, y la fuente lo dice** |
+
+**Cómo se comporta el cifrador de Linux.** Se ejecuta en segundo plano, comprueba si está en una máquina virtual, detiene seis servicios y 32 procesos, vacía el registro del sistema, cifra con ChaCha20 y se borra. La extensión y la nota comparten un identificador de quince caracteres. No tiene capacidad de red: **no exfiltra ni recibe órdenes**, de modo que los datos salen por otra vía.
+
+**Dónde deja lo robado.** Usa servicios públicos de intercambio de archivos y, en dos casos, dominios dedicados. Dos servidores tenían directorios abiertos con material de víctimas; que los controle el operador es probable, no seguro. En uno de ellos había además una consola de ARTEX (`CTI-2026-019`), y **la fuente advierte de que su uso por Emperador no está probado**.
+
 ---
 
 ## 14. Brechas y necesidades de información
@@ -1011,9 +1082,9 @@ demás es una operación.**
 
 | Id | Brecha | Por qué importa | Cómo se cerraría |
 |---|---|---|---|
-| `G-1` | **No se conoce el vector de acceso inicial.** La fuente primaria arranca con el adversario dentro | Sin vector no hay prevención, sólo detección. Y los perfiles automatizados que circulan rellenan el hueco con cinco vulnerabilidades **no ligadas a ningún incidente** | Informe de respuesta a incidentes de cualquier víctima, o una ampliación del proveedor |
-| `G-2` | **No se conoce la herramienta ni el destino de exfiltración** | Determina si hay detección posible en salida de datos, que es la última oportunidad antes del cifrado | Ídem |
-| `G-3` | **No se sabe si el racimo de transporte de diciembre es campaña o cola** | Decide si el aviso sectorial de §E-4 es urgente o es contexto | Dos semanas más de catálogo; si el sector sigue concentrado, es campaña |
+| `G-1` | **No se conoce el vector de acceso inicial.** La fuente primaria arranca con el adversario dentro, y Ransom-ISAC declara lo mismo el 15-12-2026 | Sin vector no hay prevención, sólo detección. Y los perfiles automatizados que circulan rellenan el hueco con cinco vulnerabilidades **no ligadas a ningún incidente** | Informe de respuesta a incidentes de cualquier víctima, o una ampliación del proveedor |
+| `G-2` | **No se conoce la herramienta de exfiltración.** El destino queda resuelto en parte: servicios públicos de archivos y dos dominios dedicados (§X-7) | Determina si hay detección posible en salida de datos, que es la última oportunidad antes del cifrado | Ídem |
+| `G-3` | **CERRADA el 29-12-2026: el racimo de transporte de diciembre no continuó** (`KJ-7`, §O-6) | Decide si el aviso sectorial de §E-4 es urgente o es contexto | Dos semanas más de catálogo; si el sector sigue concentrado, es campaña |
 | `G-4` | **La afirmación de desarrollo asistido por inteligencia artificial no es evaluable** con las fuentes disponibles | La cartera no puede ni confirmarla ni refutarla, y es el tipo de afirmación que se propaga sin medirse | Publicación de los guiones, o del razonamiento que sostiene la inferencia |
 | `G-5` | **No se sabe por qué un reclamo está doblemente reivindicado** | Distingue dos accesos independientes, un afiliado que trabaja para dos marcas, y una reventa de acceso | Comparación de los dos inventarios de datos reclamados |
 | `G-6` | **Se desconocen los 1.072 objetivos sin resolver** de la tabla del matador de defensas | Un fabricante no puede saber si es objetivo. El `Anexo D` da el método para resolver algunos; no los resuelve | Publicación de la tabla, o aplicación del `Anexo D` sobre un ejemplar |
@@ -1027,9 +1098,10 @@ demás es una operación.**
 | `I-2` | **Incorporar a la vigilancia diaria la alerta por ausencia de latido**: tres o más agentes que dejan de reportar en diez minutos y en el mismo segmento | Inmediato. Es la única señal que sobrevive a esta clase de herramienta | Equipo de operaciones de seguridad |
 | `I-3` | **Comprobar cada quince días el estado y el título de los dos espejos** | Vigilancia ordinaria. Un título de incautación sobre un espejo disponible es el caso de `CTI-2026-073` | Esta cartera |
 | `I-4` | **Calcular la distribución del intervalo entre publicación de un vector y su uso observado**, sobre los informes de la cartera que tienen las dos fechas | Este informe mide 20 meses en un caso y 14 días en su último tramo. Un caso no es una distribución | Esta cartera |
-| `I-5` | **Comprobar en agosto de 2027 si este actor ha estrenado portal de víctima** | Es la predicción falsable del criterio corregido de §X-6. Si sigue negociando sólo por correo, el criterio corregido tampoco sirve | Esta cartera |
+| `I-5` | **RETIRADO el 29-12-2026: el portal ya existía** | La comprobación de agosto de 2027 no probaría nada (§X-6) | Esta cartera |
 | `I-6` | **Vigilar la aparición de marca nueva con solape alto contra estas 70 víctimas** | Firma positiva de rebautizo de `CTI-2026-055` | Esta cartera |
 | `I-7` | **Confirmación o desmentido de cualquiera de las organizaciones reclamadas** | En cuanto exista. Hoy ninguna ha confirmado nada a esta cartera | Las organizaciones |
+| `I-8` | **Observar de nuevo cualquiera de los cuatro servidores de `A.7`** | Convertiría una pista de búsqueda histórica en indicador de bloqueo | Esta cartera |
 
 ---
 
@@ -1091,7 +1163,7 @@ demás es una operación.**
 | Indicador | Tipo | Primera obs. | Última obs. | Acción permitida | Base |
 |---|---|---|---|---|---|
 | `emprdr4p7iwlhpky33tswt3k2qdeljyjcdpoysabudmmrz4z32laexad[.]onion` | `domain` | 2026-08-12 | 2026-12-09 | **Vigilancia autorizada.** Sitio de filtración, marcado **disponible** y con título propio del actor. Bloqueo sin efecto práctico: servicio oculto | Telemetría propia del catálogo, 09-12-2026. **Coincide carácter por carácter con el único indicador de red de la fuente primaria** |
-| `emprdrcfhpvym7uwqvxky6ympquibzxfxuor6qeexk7lz3sxz5t2ubqd[.]onion` | `domain` | 2026-08-12 | 2026-12-09 | **Vigilancia autorizada.** Espejo de ficheros, marcado **no disponible** y con título vacío. **La fuente primaria NO lo publica** | Telemetría propia. Recolección propia: aparece además en la descripción de una entrada, la del 23-10-2026 |
+| `emprdrcfhpvym7uwqvxky6ympquibzxfxuor6qeexk7lz3sxz5t2ubqd[.]onion` | `domain` | 2026-08-12 | 2026-12-09 | **Vigilancia autorizada.** **Portal de víctimas**, con acceso por el código de la nota; también sirve ficheros. El 09-12 constaba como no disponible y el 29-12 RansomLook lo da por activo. **La fuente primaria NO lo publica** | Ransom-ISAC y telemetría propia. Recolección propia: aparece además en la descripción de una entrada, la del 23-10-2026 |
 
 ### A.3 Lo que abusa y NO es suyo — fuera de todo agregado de bloqueo
 
@@ -1131,7 +1203,7 @@ demás es una operación.**
 | Indicador | Tipo | Primera obs. | Última obs. | Acción permitida | Base |
 |---|---|---|---|---|---|
 | `xdlmfao@morke[.]ru` | `email` | 2026-09-19 | 2026-10-21 | **Sólo detección en pasarela de correo.** Una coincidencia **en cualquier dirección** significa que alguien de la organización está en contacto con el operador, es decir, que el incidente ya ocurrió. **No es un indicador de prevención** | **Recolección propia** sobre 70 descripciones del catálogo: aparece en 8 de las 9 entradas con contacto |
-| `morke[.]ru` | `domain` | 2025-08-17 | 2026-12-09 | **Bloqueo defendible.** Dominio propio del adversario, con intercambiador de correo propio. Registro del 17-08-2025, **un año antes de su primera víctima**; **0 de 58 motores lo señalan** | **Medición propia**: consulta de registro, de DNS y de reputación, 09-12-2026 |
+| `morke[.]ru` | `servicio` | 2025-08-17 | 2026-12-29 | **NUNCA bloqueo como indicador de este actor.** Proveedor de correo compartido, usado también por otro ransomware. Alerta con revisión si aparece en la pasarela. **La versión 1.0 lo daba por bloqueable y se corrige** | Ransom-ISAC, PCrisk y medición propia (`KJ-11`) |
 | `188.127.247.117` | `artefacto` | 2026-12-09 | 2026-12-09 | **Detección, NO bloqueo.** Resuelve el anfitrión y el intercambiador de correo del dominio anterior. **El rango es asignación agregada de proveedor**, de modo que el bloqueo alcanzaría a terceros, y bloquear el buzón de negociación no protege nada | **Medición propia** del objeto de rango, no del nombre del sistema autónomo (`CTI-2026-044`) |
 | `emperadorlol@proton[.]me` | `email` | 2026-10-11 | 2026-12-06 | **Sólo detección.** **JAMÁS bloquear el dominio del proveedor**: es un servicio de correo legítimo de uso masivo. El indicador es la dirección completa | **Recolección propia**: 3 de 70 entradas |
 | `kajsdsalkufsaoiuairw7@outlook[.]com` | `email` | 2026-09-23 | 2026-09-23 | **Sólo detección.** Misma salvedad: el dominio es un servicio legítimo | **Recolección propia**: 1 de 70 entradas |
@@ -1143,7 +1215,34 @@ demás es una operación.**
 | `852E34CBEBA2D40FD21BAC9F9E588B5194DBA9F31CACF9ECE316403120BE18765D22A8A453C4` | `artefacto` | 2026-08-22 | 2026-08-22 | **Caza y correlación.** Segundo identificador de esa plataforma | Ídem |
 | Exigencia de pago en bitcoin o monero **sin dirección de monedero en la configuración del cifrador** | `artefacto` | 2026-12-09 | 2026-12-09 | **Análisis.** Explica que la lista de indicadores no tenga ni una dirección IP ni un dominio claro: **no hay infraestructura de mando que publicar** (§X-5) | Fuente primaria `B2` más recolección propia |
 
+### A.7 Publicados por Ransom-ISAC el 15-12-2026 *(añadidos en la versión 1.1)*
+
+<!-- cti:ioc -->
+
+| Indicador | Tipo | Primera obs. | Última obs. | Acción permitida | Base |
+|---|---|---|---|---|---|
+| `910d1bd6d70afa32917a6253559d03c33704dbdb184f5a3f8787ed99fe1a27b0` | `sha256` | 2026-10-16 | 2026-12-15 | **Bloqueo.** Cifrador de Linux | Ransom-ISAC `B2` |
+| `7925b7dda0298a92c3d20d727b8e6467aa0d2243709e865fd5d2d91eb1770d0c` | `sha256` | 2026-08-19 | 2026-12-15 | **Bloqueo.** Cifrador de Windows compilado el 19-08-2026 | Ídem |
+| `137544471f653ac4914330b6b8a6b95961fd49174bae80df08fa64c08b65d8a9` | `sha256` | 2026-09-20 | 2026-12-15 | **Bloqueo.** Cifrador de Windows compilado el 20-09-2026 | Ídem |
+| `dafdf6f52fc9c256298d770b535aed6a8cc444cb61dd04ce4f301af48587b946` | `sha256` | 2026-10-13 | 2026-12-15 | **Bloqueo.** Cifrador de Windows compilado el 13-10-2026 | Ídem |
+| `89.19.223[.]126` | `artefacto` | 2026-10-01 | 2026-10-23 | **Búsqueda histórica del 01-10 al 23-10-2026. NUNCA bloqueo automático**: sin observación posterior. Servidor de Cobalt Strike y directorio con el kit de Linux | Ransom-ISAC, confirmado |
+| `89.19.223[.]121` | `artefacto` | 2026-08-30 | 2026-09-16 | **Búsqueda histórica. NUNCA bloqueo automático.** Dirección anterior del mismo servidor | Ransom-ISAC, traslado probable |
+| `31.59.220[.]14` | `artefacto` | — | — | **Búsqueda histórica de descargas. NUNCA bloqueo automático**: la fuente no fecha la observación. Directorio abierto con archivos de una víctima | Ransom-ISAC, control por el operador probable |
+| `172.81.133[.]169` | `artefacto` | 2026-12-09 | 2026-12-09 | **Búsqueda histórica de descargas. NUNCA bloqueo automático**: una sola observación. Directorio abierto con quince archivos de una víctima | Ídem |
+| `lumitakes5gcreatinedaily[.]xyz` | `domain` | 2026-10-30 | 2026-12-15 | **Bloqueo.** Dominio registrado para publicar los datos de una víctima | Ransom-ISAC `B2` |
+| `itsfileditchfiles[.]st` | `artefacto` | 2026-10-23 | 2026-12-15 | **Alerta con revisión. NUNCA bloqueo automático**: el nombre coincide con el de un servicio público de archivos y no se ha descartado que lo sea | Ransom-ISAC lo da por dedicado; la reserva es nuestra |
+| `asojfdhaslkfjsasafyw@onionmail[.]org` | `email` | 2026-12-15 | 2026-12-15 | **Sólo detección.** Contacto en una reclamación argentina. El dominio es un servicio de terceros | Ídem |
+| `051930416cfbbe12bb36b9c89665cbfef4169870a6649eff92687f2575b8c0f839` | `artefacto` | 2026-12-15 | 2026-12-15 | **Caza y correlación.** Mensajería anónima del administrador | Ídem |
+| `BB715B242A77C6A91155133D77407216E7D1A7FE57A3A39ABF33990FC4942279EBEC5731C3AF` | `artefacto` | 2026-12-15 | 2026-12-15 | **Caza y correlación.** Identificador del administrador en una segunda plataforma, presente en la nota | Ídem |
+| `/tmp/enc_state` | `pattern` | 2026-10-16 | 2026-12-15 | **Alerta inmediata en servidores Linux.** Fichero de estado del cifrador | Ídem |
+| `_ENC_BG=1` | `pattern` | 2026-10-16 | 2026-12-15 | **Alerta inmediata en servidores Linux.** Variable con que se relanza en segundo plano | Ídem |
+| `CN=Pwn3rs Striked` | `pattern` | 2026-10-03 | 2026-12-15 | **Caza en certificados TLS.** Copia pirateada de Cobalt Strike que usan muchos actores: **no atribuye a Emperador** | Ídem |
+
 ### A.6 Lo que NO se publica, y por qué
+
+- **Las demás direcciones y dominios de Cobalt Strike del artículo de Ransom-ISAC.** La propia
+  fuente declara que no hay vínculo demostrado con Emperador.
+- **Los nombres internos de las compilaciones**, porque algunos podrían corresponder a víctimas.
 
 - **Ninguna de las siete direcciones de correo del damnificado** que la extracción automática
   devolvió, **tres de ellas nominales**. Son datos personales de terceros que no decidieron
@@ -1505,6 +1604,7 @@ nombre de víctima:**
 
 | Versión | Fecha | Qué cambió | Qué juicio se movió |
 |---|---|---|---|
+| **1.1** | **2026-12-29** | **Dos correcciones y una fuente nueva, Ransom-ISAC, del 15-12-2026.** Primera corrección: el dominio de correo que la versión 1.0 atribuía al actor es de un proveedor compartido; sale de la lista de bloqueo y deja de contar como señal de origen. Segunda: el actor sí tiene portal de víctimas, de modo que no contradice el criterio de `CTI-2026-042`. Se añaden el cifrador de Linux, el servidor donde apareció (§X-7), quince reclamaciones nuevas —ninguna latinoamericana ni chilena, una de Trinidad y Tobago— (§O-6), siete técnicas y el `Anexo A.7`. **`caduca` no se extiende**: no se ha revalidado el análisis del matador de defensas | `KJ-7` y `KJ-11` modificados; `KJ-13` y `KJ-14` nuevos. `G-3` cerrada, `G-2` resuelta en parte, `I-5` retirado |
 | 1.0 | 2026-12-09 | Emisión inicial, el mismo día de la publicación de la fuente primaria. **Cuatro hallazgos propios que ninguna fuente publica:** la identificación medida de los **dos de 28 hashes que no son artefactos del adversario**, con firma verificada de Microsoft en uno de ellos (`KJ-1`, `KJ-2`); la **inversión** de que los 26 artefactos propios no tienen expediente en VirusTotal y los 2 que lo tienen no son suyos (`KJ-3`); el **sexto instrumento de fechado**, degenerado en esta marca y sano en ALPHV, con umbral y control positivo (`KJ-8`, §X-4); y el **canal de extorsión completo** de recolección propia, con el dominio `.ru` registrado un año antes de la primera víctima (`KJ-11`). Incluye el `Anexo D` con la **tabla FNV-1a de 106 nombres de proceso**, que convierte la brecha `G-6` en un procedimiento ejecutable (`KJ-4`, `KJ-5`); el **cero chileno comprobado por tres vías** con su silencio acotado a 13 entradas (`KJ-6`); el **racimo de transporte de diciembre** que la cobertura no menciona (`KJ-7`); la **caducidad de la cifra de víctimas de la prensa**, medida en seis días y un 13 % (`KJ-9`); la **reclamación doblemente reivindicada con su dirección resuelta** (`KJ-10`); el **filtro de datos personales** que la extracción de descripciones exige (`KJ-12`); y la **corrección del criterio de triaje de `CTI-2026-042`** con predicción falsable fechada en agosto de 2027 (§X-6) | — |
 
 ### G.3 Lo que este informe corrige de la propia cartera
@@ -1520,7 +1620,9 @@ Aplicada a estas 70 entradas da cero incoherencias y las declara limpias. **Ning
 `CTI-2026-062` se mueve**, y se comprobó midiendo las 731 entradas de nuevo: allí la mediana del
 adelanto es de 70,3 días y el campo sí lleva información. Lo que se añade es el umbral de §X-4.
 
-**Segunda: el criterio de triaje de `CTI-2026-042` estaba mal acotado.** «Correo ⇒ herramienta»
+**Segunda, retirada en la versión 1.1: este actor tiene portal, de modo que no prueba nada contra
+el criterio de `CTI-2026-042`.** Lo que sigue es el texto original. **El criterio de triaje de
+`CTI-2026-042` estaba mal acotado.** «Correo ⇒ herramienta»
 no se sostiene frente a un actor que contacta por correo y tiene sitio de filtración, catálogo
 de setenta reclamaciones, cifrador propio versionado y matador de defensas propio. El enunciado
 corregido —indicador de **fase** del aparato de negociación, no de **naturaleza** del actor— está
@@ -1535,7 +1637,8 @@ clasificado un actor como herramienta apoyándose sólo en ese criterio debería
 | `CTI-2026-073` | **Contraejemplo técnico exacto.** Allí el nivel técnico se omitió porque la marca no suministra cifrador; aquí hay cadena completa, 31 técnicas y aun así la lista de indicadores exige corrección. Y de allí viene la regla de **leer el título junto con el estado** del espejo, aplicada en `A.2` |
 | `CTI-2026-068` | **Cuarta medición de la serie de higiene de indicadores, y la primera sobre un fichero con firma digital válida.** Las tres anteriores eran direcciones de nube y hashes sin firma; ésta es un componente de Microsoft que 67 de 69 motores dan por inocuo |
 | `CTI-2026-062` | **Corregido en su punto ciego**, no en su juicio. Ver `G.3` y §X-4. Y es el control positivo que convierte el hallazgo en instrumento con umbral |
-| `CTI-2026-042` | **Su criterio de triaje queda reenunciado** en §X-6, con predicción falsable |
+| `CTI-2026-042` | Su criterio de triaje **se mantiene**: la objeción de la versión 1.0 se retira en §X-6 |
+| `CTI-2026-019` | Una consola de ARTEX en un servidor con datos de una víctima. **Uso por este actor posible, no probado** (§X-7) |
 | `CTI-2026-055` | Su tercer eje —la **dirección** de una reclamación cruzada— resuelto con una consulta en §O-3 |
 | `CTI-2026-059` | Su regla de datos personales **convertida en filtro mecánico** en §X-3, a raíz de las siete direcciones del damnificado |
 | `CTI-2026-044` | Su discriminante de red de distribución frente a alojamiento, aplicado en `A.5`: se midió el **objeto de rango**, no el nombre del sistema autónomo |

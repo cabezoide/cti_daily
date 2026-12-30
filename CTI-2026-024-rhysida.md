@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:AMBER"
 id: "CTI-2026-024"
-version: "1.3"
+version: "1.4"
 tipo: "Perfil de operación de extorsión"
 foco_regional: "Chile · Latinoamérica"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -32,7 +32,7 @@ distribucion: "**CORRECCIÓN DE UNA CIFRA QUE ESTE INFORME CITABA DE SU FUENTE, 
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-024` |
-| Versión / fecha | `1.1` — 2026-11-21 |
+| Versión / fecha | `1.4` — 2026-12-29 |
 | Tipo de producto | Perfil de operación de extorsión |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | **Chile como víctima documentada** (Ejército de Chile, mayo-junio de 2023), con el conjunto de 317 víctimas publicadas como contexto |
@@ -102,6 +102,8 @@ distribucion: "**CORRECCIÓN DE UNA CIFRA QUE ESTE INFORME CITABA DE SU FUENTE, 
 
 **KJ-10 (nuevo en v1.3).** **El grupo ha publicado dos reclamaciones brasileñas el mismo día, y su ritmo de publicación de 2026 se ha multiplicado por diez desde el verano.** El 16-12-2026 aparecen **dos entradas brasileñas** —transporte, con dominio `.com.br` verificable, y tecnología, sin dominio—, que elevan a **ocho** el total brasileño del catálogo y a **veinte** el regional. El contexto importa más que las dos: las publicaciones por mes de 2026 van de **1 a 7 entre enero y junio** a **12 en septiembre, 19 en octubre, 34 en noviembre y 16 en la primera mitad de diciembre**. Valoramos **casi con certeza** *(≥99 %)* los recuentos, y **probable** *(55–80 %)* que la aceleración sea actividad real y no una puesta al día del catálogo, con la salvedad de que `KJ-8` impide fechar los ataques y por tanto **distinguir una cosa de la otra con este campo es imposible**. **Confianza: moderada.** *Base:* §E-2.1. *Consecuencia:* la descripción que el atacante publica de la reclamación con dominio enumera **documentos de identidad, licencias de conducir, datos bancarios y datos familiares de empleados**; **no se transcriben** por la regla de la casa, y se consignan porque definen la clase de daño —exposición de identidad de personas físicas, no interrupción de servicio— que una organización de la región debe esperar de este grupo.
 
+**KJ-11 (nuevo en v1.4).** **Rhysida reclama desde el 29-12-2026 a una empresa colombiana de comercio con datos de financiación de vehículos, y anuncia la publicación para el 5 de enero de 2027.** Es la primera entrada del catálogo con Colombia en el campo de país. El grupo declara 393,48 GB y 692.276 archivos: clientes con datos de contacto y de crédito, cartera por matrícula, nómina y documentos de cuatro bancos. Valoramos **probable** *(55–80 %)* que tenga datos de la empresa, por el detalle del inventario, y **no evaluamos** el volumen. **Confianza: baja**: no hay confirmación ni dominio declarado. *Base:* §E-2.2, ficha del rastreador. *Consecuencia:* **bancos, aseguradoras y talleres que intercambien datos con concesionarios colombianos deben prepararse para fraude dirigido con datos reales de crédito**. Para Chile no cambia nada: la única víctima documentada sigue siendo la de 2023.
+
 
 ## 2. Resumen ejecutivo
 
@@ -137,7 +139,7 @@ Lo que pedimos a Dirección son tres cosas concretas: autenticación multifactor
 | `317` | Víctimas publicadas en el sitio de filtración, al 16-nov-2026 | En 42 países. Primera: 5-jun-2023. Última: 9-nov-2026 |
 | `13` | Días entre la detección del incidente chileno (27-may-2023) y la subasta de los datos (9-jun-2023) | La confirmación pública llegó el día 2 |
 | `80` | Víctimas reclamadas durante 2025, según IBM X-Force | La mayoría en Estados Unidos. Cifra equivalente a la de Interlock el mismo año |
-| `37,6` | Días de media entre el ataque y la reclamación pública, según el agregador | Es la ventana en la que una víctima puede actuar antes de la exposición |
+| `37,6` | Días de media entre el ataque y la reclamación pública, según el agregador | **No usar: `KJ-8` demuestra que el campo del que sale mide al rastreador en el 85,6 % de las entradas** |
 | `5,79` | Terabytes reclamados en el caso del gobierno de Berlín, agosto de 2026 | 1,44 millones de ficheros. Las autoridades confirmaron el robo, no las cifras |
 | `30` | Bitcoines exigidos a Berlín, unos dos millones de euros | Negativa pública a pagar; publicación íntegra al vencer el plazo |
 | `1` | Descifradores gratuitos publicados para este ransomware | Febrero de 2024, Universidad Kookmin y KISA. **Solo para el cifrador de Windows** |
@@ -265,6 +267,22 @@ La **mediana del catálogo entero es de 2,46 segundos** y su media de 4,8 días.
 
 **Tercero, las dos reclamaciones brasileñas del 16-12-2026.** Transporte, con dominio `.com.br`, y tecnología, sin dominio. Elevan el total brasileño del catálogo a **ocho** y el regional a **veinte**. La primera **sí es verificable por un tercero** —tiene dominio—; la segunda **no**, y así se consigna. La descripción que el atacante publica de la primera enumera documentos de identidad, licencias de conducir, datos bancarios y datos familiares de empleados: **no se transcribe ningún dato personal ni el nombre de la organización**, y se consigna el patrón porque define la clase de daño.
 > Las ausencias en los agregadores no son ausencias de hechos.
+
+### E-2.2 La reclamación colombiana del 29 de diciembre de 2026 *(añadida en la versión 1.4)*
+
+| Campo | Lo que dice la ficha |
+|---|---|
+| País y sector | Colombia · comercio |
+| Vista por primera vez | 2026-12-29, 11:35 UTC |
+| Publicación anunciada | 2027-01-05, 10:27 UTC |
+| Volumen declarado | 692.276 archivos, 393,48 GB |
+| Qué dice tener | Clientes con identificación, contacto y financiación; ventas y cartera por vehículo; estados financieros de 2019 a 2023; documentos de cuatro bancos; nómina de 151 empleados |
+| Rescate | No consta |
+| Confirmación | Ninguna encontrada |
+
+**Es la segunda pista colombiana, no la primera.** La entrada del 23-09-2026 que §E-2.1 anotaba sin país enumera expedientes de tutela, una acción judicial característica de Colombia, y clientes colombianos. Es un indicio, no una identificación del país de la víctima. El rastreador sigue sin asignarle país. Con las dos, las reclamaciones regionales del catálogo son **al menos veintiuna**.
+
+**No se reproduce el nombre de la empresa ni dato personal alguno.** El inventario es palabra del atacante. Ficha: https://www.ransomware.live/group/rhysida, consultada el 29-12-2026.
 
 **Lo regional, con lo que hay.** En los 42 países del agregador, Brasil aparece con 6 víctimas y México con 3, lo que sitúa a Latinoamérica en el margen de la operación. En la parte del listado que pudimos leer directamente figuran tres víctimas regionales recientes: una manufacturera mexicana (30-oct-2026), **el Tribunal de Justicia del Estado de Minas Gerais, en Brasil (7-nov-2026)** y una editorial jurídica latinoamericana (23-sep-2026). Y el caso chileno, que no está en la tabla de países pero es el de mayor relevancia para nosotros, es de 2023.
 
@@ -1193,6 +1211,7 @@ tags:
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.4** | **2026-12-29** | **Primera reclamación con Colombia en el campo de país**, publicada el 29-12-2026 con plazo al 05-01-2027: `KJ-11` y §E-2.2. Se relee además la entrada sin país del 23-09-2026, cuyo vocabulario jurídico es colombiano. Se corrige la tarjeta de cifras, que seguía mostrando los 37,6 días que la versión 1.3 había invalidado, y la versión de la cabecera, detenida en la 1.1. Se repitió la búsqueda de víctimas chilenas de 2026: ninguna. Salta el disparador `I-5`. Sin indicadores ni técnicas nuevos. **`caduca` no se extiende**: no se ha revalidado ningún juicio técnico | Célula CTI |
 | **1.3** | **2026-12-16** | **Una cifra que este informe citaba de su fuente no se sostiene, y el campo de país de su catálogo tiene un agujero del 21,3 %.** `KJ-8`: medido el catálogo entero del grupo —**361 reclamaciones**—, el intervalo entre la fecha de ataque declarada y la de ingesta tiene **mediana de 2,46 segundos**; **203 entradas (56,2 %) por debajo de diez segundos**, 293 (81,1 %) por debajo de un minuto, y **sólo 52 (14,4 %) con un hueco de siete días o más**. Los **«37,6 días de media»** que §E-2 atribuía al agregador **sólo se reproducen sobre ese 14,4 %** —media de 49,3 días—, de modo que la cifra está calculada sobre un campo que en el 85,6 % de los casos es el sello de ingesta de la propia fuente. **Y el defecto se agrava:** 23 % de entradas utilizables en 2023, 22 % en 2024, **7 % en 2025 y 8 % en 2026**. `KJ-9`: **77 de 361 entradas (21,3 %) no llevan país**, y tres lo delatan por el dominio o por la descripción del atacante —una de ellas **declara operación en seis países con Chile entre ellos**—, de modo que el recuento regional de §E-2 es **un suelo**. **Se corrige la advertencia de §E-2:** «Chile no figura» valía para la tabla de diez países y no para el catálogo, que contiene la reclamación chilena de 2023 con dominio `.cl` **y con un hueco de 14,0 días**, es decir, entre las pocas bien fechadas. `KJ-10`: **dos reclamaciones brasileñas el 16-12-2026** —una con dominio `.com.br` verificable, otra sin dominio y por tanto no verificable por terceros—, que elevan el total brasileño a ocho y el regional a veinte, en un año cuyo ritmo de publicación pasa de 1–7 mensuales entre enero y junio a **34 en noviembre**; **`KJ-8` impide decidir si la aceleración es actividad o puesta al día del catálogo**, y así se dice. Se añade **§E-2.1** con las tres mediciones. **Se migran tres tácticas del mapa ATT&CK** que la v20 movió o que estaban mal asignadas: `T1070.004` y `T1564.003` de «Evasión» a **Stealth**, y `T1112` de «Acceso a credenciales» —que ATT&CK no le asigna— a **Defense Impairment**; los procedimientos no cambian. **Queda señalada y sin tocar una deuda anterior:** `T1219` figura dos veces en la tabla, bajo «Colección» y bajo «Mando y control», y ATT&CK sólo lo sitúa en la segunda. **Ningún nombre de víctima no confirmada ni dato personal se reproduce**, pese a que las descripciones del atacante enumeran documentos de identidad de empleados. **Caducidad NO extendida**, sigue en 2027-02-16: se corrige una cifra citada y se mide la victimología, **y no se revalida ningún juicio técnico** | Célula CTI |
 | **1.2** | **2026-11-22** | **Sitio de filtración nuevo**, detectado por la vigilancia diaria: `rhysidavdzxlt4czlpsfotgsgplq5vddhnbuai7bisdtrstwhvyprrqd.onion`, que el agregador dio de alta el 22-11-2026. Se añade al `Anexo A` con tipo **`artefacto`**, **confianza moderada** y acción permitida de **vigilancia y no bloqueo**, y se matiza la advertencia del anexo: la afirmación de que no hay direcciones de Tor sigue siendo cierta **de la fuente gubernamental**, que es como estaba formulada, pero el anexo ya contiene una de otro origen. **Verificación propia realizada, y es la única posible sin acceso a Tor: el formato.** La dirección es una v3 con **suma de control válida**, lo que descarta error de transcripción y confirma que corresponde a una clave real; **no se ha comprobado que el sitio esté servido**, y se dice así. **Ningún juicio clave cambia**: un sitio nuevo de un actor que ya se sabe activo no altera ninguna valoración de este informe, y se consigna por completitud del inventario de infraestructura. **Y una decisión de higiene que la compuerta impuso, con razón.** La fila se escribió primero con tipo `domain`, que es la convención que esta cartera usa para los sitios `.onion`; `R7` la rechazó porque **`domain` envía el valor a `ioc_url.txt`, que es una lista de bloqueo**, y la fila declaraba «no bloquear». Es **el mismo razonamiento que `CTI-2026-044` §A.9** tuvo que hacer el mismo día con tres direcciones: **una salvedad que no viaja con el indicador no existe para quien lo consume**. De ahí el tipo `artefacto`. **Queda anotado como observación de cartera, no resuelta aquí:** hay **33 direcciones `.onion` tipadas `domain`** en otros informes que por tanto están en `ioc_url.txt`; revisar si alguna de ellas declara una acción incompatible con ese agregado es trabajo de una pasada propia y no de esta versión. **No se extiende `caduca`**, que sigue en 2027-02-16: se ha añadido un indicador, no revalidado ningún juicio | Célula CTI |
 | **1.1** | **2026-11-21** | **Alineamiento con MITRE ATT&CK v20.1.** ATT&CK reorganizó la matriz y este informe citaba identificadores que la fuente ha **revocado**: `T1070.001` → `T1685.005`. Son referencias que un `Tnnnn` bien formado no delata y que se copian de informes viejos. **No se extiende `caduca`: se ha puesto al día la nomenclatura de los TTP, no revalidado ningún juicio.** Lo comprueba en adelante la familia `G7` de `tools/cti_gate.py` contra el catálogo oficial | Célula CTI |

@@ -2220,7 +2220,7 @@
    "r": "CTI-2026-048",
    "d": "Anuncia víctimas sin nombre y las identifica alrededor de una semana después. Entra con credenciales robadas, tiene cifrador propio y destruye copias",
    "a": "proveedor",
-   "af": "SOCRadar, sobre 1.719 archivos del operador, y medición propia de 427 entradas"
+   "af": "SOCRadar, sobre 1.719 archivos del operador, y medición propia de 440 entradas. Primera reclamación chilena el 29-12-2026"
   },
   {
    "id": "settraactor",
@@ -2719,9 +2719,9 @@
    "t": "crimen",
    "p": "ru",
    "r": "CTI-2026-074",
-   "d": "Extorsion por cifrado aparecida en agosto de 2026. 70 reclamaciones en cuatro meses, cero chilenas y 20 % latinoamericanas con Brasil 8. Cifrador en Rust con ChaCha20 y clave fija por compilacion. Contacta por correo y mensajeria anonima, sin portal de victima.",
+   "d": "Extorsión por cifrado aparecida en agosto de 2026. 85 reclamaciones, ninguna chilena; Brasil 8. Cifra Windows y Linux. Tiene portal de víctimas",
    "a": "proveedor",
-   "af": "Origen CEI de BAJA confianza: su cifrador excluye doce paises de la region, y su dominio de contacto mas usado es un .ru propio registrado el 17-08-2025, un año antes de su primera victima. Dos indicios baratos no suman uno caro."
+   "af": "Origen en la CEI de baja confianza: su cifrador excluye doce países de la región"
   },
   {
    "id": "systemkiller",
@@ -4844,6 +4844,12 @@
   [
    "emperador",
    "netbird",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "emperador",
+   "cobaltstrike",
    "usa",
    "proveedor"
   ],
