@@ -25,6 +25,7 @@ Sin dependencias: sólo la biblioteca estándar de Python 3.8+.
 """
 
 import argparse
+import base64
 import csv
 import datetime as _dt
 import filecmp
@@ -264,6 +265,21 @@ def _marcado_ligero(s, e):
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     return s
+
+
+def _grupo_y_alias(actor):
+    """Separa «WhiteArmor · alias · alias» en el nombre y el resto.
+
+    «No aplica» no nombra a nadie: si encabeza el campo, manda lo que sigue.
+    """
+    partes = actor.split(" · ")
+    if partes[0] == "No aplica" and len(partes) > 1:
+        partes = partes[1:]
+    return partes[0], " · ".join(partes[1:])
+
+
+def _parrafo_alias(alias, e):
+    return '<p class="alias">%s</p>' % _marcado_ligero(alias, e) if alias else ""
 
 
 def informes():
@@ -626,68 +642,95 @@ def tabla_ioc(ioc, procedencia, indice):
 
 
 PORTADA = "index.html"
+# Barlow Condensed 600 (licencia OFL, junto al fichero). Se incrusta en la
+# portada para que siga sin hacer una sola petición a terceros.
+FUENTE_TITULARES = os.path.join("render", "titulares.woff2")
 
 CSS_PORTADA = """
+@font-face{font-family:"Titulares";font-weight:600;font-display:swap;
+  src:url(data:font/woff2;base64,__TITULARES__) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --amber:#f7a400;--mint:#4db99c;--deep:#375d9d;--sky:#5a7ebe;
-  --amber-soft:rgba(247,164,0,.14);--mint-soft:rgba(77,185,156,.14);
+  color-scheme:dark;
+  --amber:#f7a400;--mint:#4db99c;--sky:#8fb0ea;
+  --amber-soft:rgba(247,164,0,.14);
   --bg:#080c18;--surface:#0f1830;--surface-2:#131e3a;
-  --line:rgba(90,126,190,.22);--line-strong:rgba(90,126,190,.42);
-  --ink:#e9eefb;--ink-2:#b9c6e2;--ink-3:#8294b8;
+  --line:rgba(90,126,190,.28);--line-strong:#5a7ebe;
+  --ink:#e9eefb;--ink-2:#b9c6e2;--ink-3:#8fa1c6;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  --r:14px;--r-s:9px;
+  --tit:"Titulares","Arial Narrow",var(--sans);
+  --lado:clamp(18px,4vw,64px);
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);
-  line-height:1.62;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(1200px 600px at 20% -10%,rgba(55,93,157,.20),transparent 60%),
-                   radial-gradient(900px 500px at 95% 5%,rgba(247,164,0,.07),transparent 55%);
-  background-repeat:no-repeat}
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:3px}
 .tlp-bar{background:#fff;color:#000;font-family:var(--mono);font-size:11.5px;
-  letter-spacing:.14em;text-align:center;padding:5px 10px;font-weight:700}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
-header.hero{padding:62px 0 34px;border-bottom:1px solid var(--line)}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--amber);margin-bottom:16px}
-h1{font-size:clamp(30px,5.2vw,50px);line-height:1.08;letter-spacing:-.022em;font-weight:680}
-.lede{color:var(--ink-2);font-size:17.5px;max-width:68ch;margin-top:18px}
-h2{font-size:21px;letter-spacing:-.01em;margin:52px 0 6px;font-weight:620}
-h2 .num{font-family:var(--mono);font-size:12px;color:var(--sky);
-  letter-spacing:.14em;display:block;margin-bottom:7px;font-weight:500}
-.sub{color:var(--ink-3);font-size:14.5px;margin-bottom:22px;max-width:70ch}
+  letter-spacing:.1em;text-align:center;padding:5px 10px;font-weight:700}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--lado) 72px}
+h1,h2,.card h3,.stat .n{font-family:var(--tit);font-weight:600;text-wrap:balance}
+
+header.hero{padding:30px 0 24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--amber);margin-bottom:4px}
+h1{font-size:clamp(30px,3vw,42px);line-height:1.02}
+
+/* La pieza protagonista: el grupo del informe actualizado más recientemente,
+   al tamaño de una primera plana, con su afirmación debajo. No va sobre un
+   bloque ámbar a propósito: aquí el ámbar a toda página se lee como TLP:AMBER. */
+.ultimo{padding:clamp(30px,4vw,56px) 0 clamp(36px,4.6vw,62px)}
+.ultimo-id{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.ultimo-id strong{color:var(--amber);font-weight:600}
+.ultimo h2{font-size:clamp(40px,13.5vw,184px);line-height:.92;letter-spacing:-.015em;
+  margin:14px 0 0;overflow-wrap:break-word}
+.ultimo h2.largo{font-size:clamp(38px,7.3vw,104px);line-height:.96}
+.ultimo h2 a{color:var(--ink);text-decoration:none}
+.ultimo h2 a:hover{color:var(--amber)}
+.alias{color:var(--sky);font-weight:600;overflow-wrap:anywhere}
+.ultimo .alias{font-size:clamp(16px,1.5vw,21px);margin-top:12px}
+.ultimo-pie{display:grid;grid-template-columns:minmax(0,68ch) auto;gap:20px 48px;
+  justify-content:space-between;align-items:end;margin-top:24px}
+.ultimo-pie p{color:var(--ink-2);font-size:16.5px;line-height:1.5}
+.ultimo-pie .afirma{color:var(--ink);font-size:clamp(19px,1.75vw,25px);line-height:1.35;margin-bottom:12px}
+.boton{display:inline-block;background:var(--amber);color:#1a1200;font-weight:650;
+  font-size:16px;text-decoration:none;padding:13px 22px;border-radius:6px;white-space:nowrap;
+  transition:transform .16s ease}
+.boton:hover{transform:translateY(-2px)}
+
+h2.sec{font-size:clamp(36px,4.6vw,64px);line-height:1;margin:clamp(64px,8vw,112px) 0 12px;
+  scroll-margin-top:20px}
+.sub{color:var(--ink-2);font-size:15.5px;margin-bottom:26px;max-width:72ch}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.search{margin:0 0 20px}
+
+.search{margin:0 0 30px}
 .search-field{position:relative;display:flex;align-items:center}
-.search-field .ic{position:absolute;left:14px;width:16px;height:16px;fill:none;
-  stroke:var(--ink-3);stroke-width:2;stroke-linecap:round;pointer-events:none}
-.search input{width:100%;font-family:var(--sans);font-size:15px;color:var(--ink);
-  background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-s);
-  padding:12px 40px 12px 40px;transition:border-color .16s ease,background .16s ease}
-.search input::placeholder{color:var(--ink-3)}
-.search input:focus{outline:none;border-color:var(--amber);background:var(--surface-2)}
-.search input:focus+.clr,.search input:not(:placeholder-shown)+.clr{color:var(--ink-2)}
+.search-field .ic{position:absolute;left:16px;width:19px;height:19px;fill:none;
+  stroke:var(--ink-2);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.search input{width:100%;font-family:var(--sans);font-size:17px;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;
+  padding:15px 46px 15px 48px;transition:background .16s ease}
+.search input::placeholder{color:var(--ink-3);opacity:1}
+.search input:focus{background:var(--surface-2)}
 .search input::-webkit-search-cancel-button{display:none}
-.clr{position:absolute;right:8px;width:26px;height:26px;line-height:1;font-size:19px;
-  background:none;border:0;border-radius:6px;color:var(--ink-3);cursor:pointer}
-.clr:hover{color:var(--amber);background:rgba(90,126,190,.16)}
-.search-meta{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
-  align-items:baseline;margin-top:9px;font-family:var(--mono);font-size:11.5px;
-  letter-spacing:.06em;color:var(--ink-3)}
-.search-meta .tips{color:rgba(130,148,184,.72)}
-kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line-strong);
+.clr{position:absolute;right:10px;width:32px;height:32px;line-height:1;font-size:22px;
+  background:none;border:0;border-radius:6px;color:var(--ink-2);cursor:pointer}
+.clr:hover{color:var(--amber)}
+.search-meta{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;
+  align-items:baseline;margin-top:10px;font-size:13.5px;color:var(--ink-3)}
+#cuenta{color:var(--ink);font-weight:600}
+kbd{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line-strong);
   border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--ink-2)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;padding:4px 10px;
-  border-radius:99px;background:none;border:1px solid var(--line);color:var(--ink-3);
-  cursor:pointer;transition:.16s}
-.chip:hover{border-color:var(--line-strong);color:var(--ink-2)}
-.chip.on{background:var(--amber-soft);border-color:rgba(247,164,0,.55);color:#ffd27a}
-.empty{color:var(--ink-3);font-size:14px;max-width:70ch;margin-top:4px}
-.empty strong{color:var(--amber);font-family:var(--mono);font-size:13px}
-.pill.cat{background:rgba(55,93,157,.22);border-color:rgba(90,126,190,.5);color:#c3d2ee}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(318px,1fr))}
+@media (hover:none){.search-meta .tips{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--sans);font-size:13.5px;padding:6px 13px;
+  border-radius:6px;background:none;border:1px solid var(--line-strong);color:var(--ink-2);
+  cursor:pointer;transition:background .16s ease,color .16s ease}
+.chip:hover{background:var(--surface-2);color:var(--ink)}
+.chip.on{background:var(--amber);border-color:var(--amber);color:#1a1200;font-weight:600}
+.empty{color:var(--ink-2);font-size:16px;max-width:70ch;margin-top:4px}
+.empty strong{color:var(--amber)}
+
 /* El atributo `hidden` lo oculta todo salvo lo que declare su propio `display`:
    la hoja del navegador trae `[hidden]{display:none}`, pero cualquier regla de
    autor —aquí `.card{display:flex}`— la gana por precedencia. El resultado era
@@ -698,72 +741,99 @@ kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line-strong)
    `hidden` es semántica del documento y debe ganar a la presentación. */
 [hidden]{display:none !important}
 
-.card{background:linear-gradient(180deg,var(--surface),var(--surface-2));
-  border:1px solid var(--line);border-radius:var(--r);padding:20px 21px;
-  display:flex;flex-direction:column;gap:11px;
-  transition:border-color .18s ease,transform .18s ease}
-.card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-.card .id{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--sky)}
-.card .id .rev{color:var(--amber);font-weight:600}
-.card h3{font-size:17px;line-height:1.3;letter-spacing:-.008em;font-weight:600}
+/* El catálogo es una lista de grupos, no una rejilla de cajas: el nombre manda,
+   la afirmación lo acompaña y la fila entera es pulsable. */
+.card{position:relative;display:grid;
+  grid-template-columns:126px minmax(0,1fr) minmax(0,1.2fr) 200px;gap:8px 32px;
+  padding:16px 0 18px;border-top:1px solid var(--line)}
+.grid .card:last-child{border-bottom:1px solid var(--line)}
+.card::before{content:"";position:absolute;inset:-1px auto auto 0;width:100%;height:3px;
+  background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.16,1,.3,1)}
+.card:hover::before,.card:focus-within::before{transform:scaleX(1)}
+.card .id{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+.card .id b{display:block;color:var(--ink-2);font-weight:600}
+.card .id .rev{color:var(--amber)}
+.card h3{font-size:clamp(33px,2.9vw,42px);line-height:1;overflow-wrap:break-word}
 .card h3 a{color:var(--ink);text-decoration:none}
-.card h3 a:hover{color:var(--amber)}
-.card .meta{color:var(--ink-3);font-size:13px;flex:1}
-.pills{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-/* `white-space:nowrap` evita que «TLP:CLEAR» o «vigente · 30 d» se partan, pero
-   hacía que una píldora más ancha que la tarjeta NO pudiera romperse y se
-   saliera por la derecha, montándose sobre la tarjeta vecina. Lo vimos con el
-   tipo de `CTI-2026-062`, «Perfil de cierre de una operación de extorsión
-   extinta», que invadía la tarjeta de DragonForce. `max-width` y `min-width:0`
-   son la red de seguridad: ninguna píldora puede exceder a su contenedor. */
-.pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;padding:3px 8px;
-  border-radius:99px;border:1px solid var(--line-strong);color:var(--ink-2);
-  white-space:nowrap;max-width:100%;min-width:0;box-sizing:border-box}
-/* La de categoría es la única con texto libre de longitud imprevisible, así que
-   es la única a la que se le permite ajustarse en varias líneas. */
-.pill.cat{white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.45}
-.pill.ok{background:var(--mint-soft);border-color:rgba(77,185,156,.5);color:#9fe0cb}
-.pill.warn{background:var(--amber-soft);border-color:rgba(247,164,0,.5);color:#ffd27a}
-.pill.bad{background:rgba(214,77,77,.16);border-color:rgba(214,77,77,.5);color:#ffb3b3}
-.links{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:12px}
-.links a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink-2);
-  border:1px solid var(--line-strong);border-radius:var(--r-s);padding:5px 11px;transition:.16s}
-.links a.primary{background:var(--amber);border-color:var(--amber);color:#1a1200;font-weight:600}
-.links a:hover{border-color:var(--amber);color:var(--amber)}
-.links a.primary:hover{color:#1a1200;filter:brightness(1.08)}
-table{width:100%;border-collapse:collapse;font-size:14px;
-  border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:rgba(55,93,157,.16);font-size:11.5px;font-family:var(--mono);
-  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
-tr:last-child td{border-bottom:none}
-td code,.mono{font-family:var(--mono);font-size:12.5px;color:var(--amber)}
-td a{color:var(--sky)}
-.note{border-left:3px solid var(--amber);background:var(--amber-soft);
-  border-radius:0 var(--r-s) var(--r-s) 0;padding:16px 19px;margin:22px 0;
-  font-size:14.5px;color:var(--ink-2)}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.card:hover h3 a{color:var(--amber)}
+.card .alias{font-size:14px;line-height:1.45;margin-top:6px}
+.card code{font-family:inherit;font-size:inherit}
+.card .meta{color:var(--ink-2);font-size:16px;line-height:1.5;max-width:70ch}
+.lado{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.pills{display:flex;flex-wrap:wrap;gap:2px 12px;min-width:0}
+/* Ninguna píldora puede exceder a su contenedor: con `nowrap` y sin tope, el
+   tipo de `CTI-2026-062` llegó a montarse sobre la tarjeta vecina. La de
+   categoría es la única con texto libre, y la única que se parte en líneas. */
+.pill{font-size:13px;color:var(--ink-3);white-space:nowrap;max-width:100%;min-width:0}
+.pill.cat{white-space:normal;overflow-wrap:anywhere;flex-basis:100%;color:var(--ink)}
+.pill.ok{color:#7fd6bd}
+.pill.warn{color:#ffd27a}
+.pill.bad{color:#ffb3b3}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;position:relative;z-index:1}
+.links a{display:inline-block;min-height:24px;line-height:24px;font-size:13px;color:var(--sky)}
+.links a:hover{color:var(--amber)}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:15px 18px 15px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--ink-3);font-weight:600;border-bottom-color:var(--line-strong)}
+td code{font-family:var(--mono);font-size:14px}
+td.mono{font-family:var(--tit);font-weight:600;font-size:28px;line-height:1;color:var(--amber)}
+td a{display:inline-block;min-height:24px}
+.note{background:var(--amber-soft);border-radius:6px;padding:20px 24px;margin:28px 0;
+  font-size:15.5px;color:var(--ink-2);max-width:88ch}
 .note strong{color:var(--ink)}
-.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
-.stat{background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-s);padding:16px 17px}
-.stat .n{font-family:var(--mono);font-size:27px;color:var(--amber);letter-spacing:-.02em}
-.stat .l{color:var(--ink-3);font-size:12.5px;margin-top:3px;line-height:1.45}
+.stats{display:grid;gap:28px 40px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.stat{border-top:3px solid var(--amber);padding-top:14px}
+.stat .n{font-size:clamp(46px,4vw,58px);line-height:1;white-space:nowrap}
+.stat .l{color:var(--ink-2);font-size:15px;margin-top:6px}
+
 /* La mirilla del mapa: el mismo fichero del grafo en modo reducido, no una
    copia. `loading=lazy` para que la portada no pague el coste si nadie baja
    hasta aquí, y una altura fija para que no salte el diseño al cargar. */
-.mirilla{margin:26px 0 34px;border:1px solid var(--line);border-radius:14px;
-  overflow:hidden;background:var(--bg2,transparent);position:relative}
-.mirilla iframe{display:block;width:100%;height:340px;border:0}
-.mirilla .pie{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;
-  justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);
-  font-size:13px;color:var(--dim)}
-.mirilla .pie a{font-weight:500}
-@media (max-width:640px){.mirilla iframe{height:260px}}
-footer{margin-top:58px;padding-top:22px;border-top:1px solid var(--line);
-  color:var(--ink-3);font-size:13px}
-footer a{color:var(--sky)}
-@media(max-width:620px){header.hero{padding:38px 0 26px}.wrap{padding:0 16px 52px}
-  table{font-size:13px}th,td{padding:9px 10px}}
+.mirilla{margin:0 calc(50% - 50vw);border-block:1px solid var(--line)}
+.mirilla iframe{display:block;width:100%;height:min(560px,72vh);border:0}
+.mirilla .pie a{min-height:24px}
+.mirilla .pie{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;
+  justify-content:space-between;padding:14px var(--lado);border-top:1px solid var(--line);
+  max-width:1360px;margin:0 auto;font-size:14.5px;color:var(--ink-2)}
+
+footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--line);
+  color:var(--ink-2);font-size:14px;max-width:92ch}
+
+.saltar{position:absolute;left:12px;top:-80px;z-index:9;background:var(--amber);color:#1a1200;
+  font-weight:650;padding:12px 18px;border-radius:0 0 6px 6px}
+.saltar:focus{top:0}
+
+@media (max-width:1100px) and (min-width:901px){
+  .card{grid-template-columns:126px minmax(0,1fr) 200px}
+  .card .meta{grid-column:2;grid-row:2}
+  .card .lado{grid-column:3;grid-row:1 / span 2}
+}
+@media (max-width:900px){
+  .ultimo-pie{grid-template-columns:minmax(0,1fr)}
+  .ultimo-pie{justify-items:start}
+  .card{grid-template-columns:minmax(0,1fr);padding:18px 0 20px}
+  .card .id b{display:inline;margin-right:8px}
+  .pill.cat{flex-basis:auto}
+}
+@media (max-width:620px){
+  .mirilla iframe{height:340px}
+  .tlp-bar{font-size:10.5px;letter-spacing:.04em}
+  table,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  td{padding:3px 0;border:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ultimo h2,.ultimo-pie{animation:entra .7s cubic-bezier(.16,1,.3,1) both}
+  .ultimo-pie{animation-delay:.12s}
+  @keyframes entra{from{opacity:0;transform:translateY(26px)}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before{transition:none !important}
+}
 """
 
 
@@ -817,26 +887,48 @@ def pagina_portada(lista, ioc, indice, hoy, red_n=None):
             inf["tlp"], "v" + str(fm.get("version", "")),
             estado, inf["actualizado"], inf["md"],
         ])))
+        grupo, alias = _grupo_y_alias(fm.get("actor", inf["id"]))
         tarjetas.append(
             '<article class="card" data-b="%s">\n'
-            '  <div class="id">%s · %s</div>\n'
-            '  <h3><a href="%s">%s</a></h3>\n'
-            '  <div class="meta">%s</div>\n'
-            '  <div class="pills"><span class="pill cat">%s</span>'
+            '  <div class="id"><b>%s</b> %s</div>\n'
+            '  <div><h3><a href="%s">%s</a></h3>%s</div>\n'
+            '  <p class="meta">%s</p>\n'
+            '  <div class="lado"><div class="pills"><span class="pill cat">%s</span>'
             '<span class="pill">v%s</span>'
             '<span class="pill">%s</span>'
             '<span class="pill %s">%s</span></div>\n'
-            '  <div class="links"><a class="primary" href="%s">Leer el informe</a>'
-            '<a href="%s">fuente .md</a></div>\n'
+            '  <div class="links"><a href="%s" aria-label="fuente .md de %s">fuente .md</a></div></div>\n'
             '</article>' % (
                 e(blob),
                 e(inf["id"]), fecha_tarjeta,
-                e(inf["html"]), e(fm.get("actor", inf["id"])),
+                e(inf["html"]), _marcado_ligero(grupo, e), _parrafo_alias(alias, e),
                 _marcado_ligero(inf["afirmacion"] or fm.get("tipo", ""), e),
                 e(fm.get("tipo", "")),
                 e(fm.get("version", "?")), e(inf["tlp"] or "—"),
                 clase, e(txt_vig),
-                e(inf["html"]), e(inf["md"]),
+                e(inf["md"]), e(inf["id"]),
+            )
+        )
+
+    # La primera plana: el informe actualizado más recientemente; a igual fecha,
+    # el de identificador más alto. Se deriva, como todo lo demás.
+    ultimo = ""
+    if publicables:
+        u = max(publicables, key=lambda x: (x["actualizado"], x["id"]))
+        grupo, alias = _grupo_y_alias(u["fm"].get("actor", u["id"]))
+        ultimo = (
+            '<section class="ultimo" aria-labelledby="ultimo">\n'
+            '  <p class="ultimo-id"><strong>Última actualización</strong> · %s · %s</p>\n'
+            '  <h2 id="ultimo"%s><a href="%s">%s</a></h2>%s\n'
+            '  <div class="ultimo-pie"><div><p class="afirma">%s</p><p>%s</p></div>'
+            '<a class="boton" href="%s">Leer el informe</a></div>\n'
+            '</section>\n' % (
+                e(u["actualizado"]), e(u["id"]),
+                # un nombre largo a tamaño de primera plana no deja ver nada más
+                ' class="largo"' if len(grupo) > 16 else "",
+                e(u["html"]), _marcado_ligero(grupo, e), _parrafo_alias(alias, e),
+                _marcado_ligero(u["afirmacion"], e),
+                _marcado_ligero(u["bajada"], e), e(u["html"]),
             )
         )
 
@@ -881,7 +973,7 @@ def pagina_portada(lista, ioc, indice, hoy, red_n=None):
     bloque_red = ""
     if red_n:
         bloque_red = (
-            '<h2 id="relaciones"><span class="num">02 · relaciones</span>'
+            '<h2 class="sec" id="relaciones">'
             'Mapa de actores y herramientas</h2>\n'
             '<p class="sub">Las relaciones entre los actores y las herramientas de esta cartera, '
             'en un grafo tridimensional navegable. Se gira con el ratón, se filtra por tipo y cada '
@@ -890,16 +982,16 @@ def pagina_portada(lista, ioc, indice, hoy, red_n=None):
             '<div class="grid">\n'
             '<article class="card">\n'
             '  <div class="id">%d nodos · %d relaciones</div>\n'
-            '  <h3><a href="%s">Red de actores y herramientas</a></h3>\n'
-            '  <div class="meta">Actores estatales, clústeres, suministradores, herramientas propias '
+            '  <div><h3><a href="%s">Red de actores y herramientas</a></h3></div>\n'
+            '  <p class="meta">Actores estatales, clústeres, suministradores, herramientas propias '
             'y públicas, servicios legítimos abusados y vulnerabilidades. Cada nodo va pintado por su '
             'posible país de origen, y la chapa de dos letras dice si esa atribución es oficial o '
-            'una valoración de proveedor.</div>\n'
-            '  <div class="pills"><span class="pill">HTML autocontenido</span>'
+            'una valoración de proveedor.</p>\n'
+            '  <div class="lado"><div class="pills"><span class="pill">HTML autocontenido</span>'
             '<span class="pill">sin dependencias</span>'
             '<span class="pill ok">siempre al día</span></div>\n'
-            '  <div class="links"><a class="primary" href="%s">Abrir el mapa</a>'
-            '<a href="%s">datos .json</a></div>\n'
+            '  <div class="links"><a href="%s">Abrir el mapa</a>'
+            '<a href="%s">datos .json</a></div></div>\n'
             '</article>\n'
             '</div>\n\n'
         ) % (e(RED_DATOS), red_n[0], red_n[1], e(RED_SALIDA), e(RED_SALIDA), e(RED_DATOS))
@@ -908,6 +1000,9 @@ def pagina_portada(lista, ioc, indice, hoy, red_n=None):
                 if f["agregado"] and "retrohunt" in f["accion_permitida"].lower()
                 and "bloqueo" not in f["accion_permitida"].lower())
     caducados = sum(1 for i in publicables if vigencia(i["fm"], hoy)[0] == "caducado")
+
+    with open(os.path.join(RAIZ, FUENTE_TITULARES), "rb") as f:
+        fuente = base64.b64encode(f.read()).decode("ascii")
 
     return """<!doctype html>
 <html lang="es">
@@ -919,21 +1014,18 @@ def pagina_portada(lista, ioc, indice, hoy, red_n=None):
 <style>%(css)s</style>
 </head>
 <body>
+<a class="saltar" href="#catalogo">Saltar al catálogo</a>
 <div class="tlp-bar">TLP:CLEAR &nbsp;·&nbsp; DIFUSIÓN SIN RESTRICCIÓN, CONSERVANDO LA ATRIBUCIÓN DE LAS FUENTES</div>
-<div class="wrap">
+<main class="wrap">
 
 <header class="hero">
   <div class="eyebrow">Célula CTI · ciclo diario</div>
   <h1>Informes de ciberinteligencia</h1>
-  <p class="lede">Producción propia, escrita en Markdown y publicada como HTML autocontenido.
-  Cada informe está escrito para que alguien decida algo: si un párrafo no cambia lo que
-  alguien va a hacer, va al anexo o se borra. El repositorio se revisa a diario y los
-  agregados de indicadores se reconstruyen desde los informes en cada construcción.</p>
 </header>
-%(mirilla)s
-<h2><span class="num">01 · catálogo</span>Informes publicados</h2>
+%(ultimo)s%(mirilla)s
+<h2 class="sec" id="catalogo" tabindex="-1">Informes publicados</h2>
 <p class="sub">%(n)d informes. El buscador filtra sobre el identificador, el actor y sus
-alias, la categoría y la afirmación central de cada informe; el botón abre el informe
+alias, la categoría y la afirmación central de cada informe; el nombre del grupo abre el informe
 renderizado, y la fuente en Markdown es el documento canónico y se versiona.</p>
 
 <div class="search" id="bus" hidden>
@@ -945,8 +1037,8 @@ renderizado, y la fuente en Markdown es el documento canónico y se versiona.</p
     <button type="button" id="x" class="clr" hidden aria-label="Limpiar la búsqueda">×</button>
   </div>
   <div class="search-meta">
-    <span id="cuenta"></span>
-    <span class="tips">Atajos: <kbd>/</kbd> para buscar · <kbd>Esc</kbd> para limpiar</span>
+    <span id="cuenta" role="status"></span>
+    <span class="tips">Atajos: <kbd>Ctrl</kbd> <kbd>K</kbd> para buscar · <kbd>Esc</kbd> para limpiar</span>
   </div>
   <div class="chips" id="chips"></div>
 </div>
@@ -958,7 +1050,7 @@ renderizado, y la fuente en Markdown es el documento canónico y se versiona.</p
 Se busca sobre el identificador, el actor y sus alias, la categoría y la afirmación central
 de cada informe — no sobre el cuerpo del documento.</p>
 
-%(bloque_red)s<h2><span class="num">%(num_ioc)s · indicadores</span>Agregados de IOC</h2>
+%(bloque_red)s<h2 class="sec">Agregados de IOC</h2>
 <p class="sub">Reconstruidos en cada construcción desde las tablas del Anexo A de cada
 informe. Enlaces directos, utilizables con <code>curl</code> desde cualquier proceso de ingesta.</p>
 <table>
@@ -977,7 +1069,7 @@ servicio propios. Para eso está <code>ioc_index.csv</code> y su columna
 <code>accion_permitida</code>, escrita por quien analizó cada indicador.
 </div>
 
-<h2><span class="num">%(num_estado)s · estado</span>Estado del ciclo</h2>
+<h2 class="sec">Estado del ciclo</h2>
 <div class="stats">
   <div class="stat"><div class="n">%(n)d</div><div class="l">informes publicados</div></div>
   <div class="stat"><div class="n">%(n_ioc)d</div><div class="l">indicadores con contexto</div></div>
@@ -1004,7 +1096,7 @@ servicio propios. Para eso está <code>ioc_index.csv</code> y su columna
   en todos los informes.
 </footer>
 
-</div>
+</main>
 
 <script>
 /* Buscador del catálogo. Filtra tarjetas ya presentes en el documento: no
@@ -1036,11 +1128,12 @@ servicio propios. Para eso está <code>ioc_index.csv</code> y su columna
   if(chips){
     cats.forEach(function(v){
       var b=document.createElement('button');
-      b.type='button'; b.className='chip'; b.textContent=v;
+      b.type='button'; b.className='chip'; b.textContent=v; b.setAttribute('aria-pressed','false');
       b.addEventListener('click',function(){
         activa = (activa===v) ? '' : v;
         [].slice.call(chips.children).forEach(function(o){
           o.classList.toggle('on', o.textContent===activa);
+          o.setAttribute('aria-pressed', o.textContent===activa);
         });
         filtrar();
       });
@@ -1073,8 +1166,9 @@ servicio propios. Para eso está <code>ioc_index.csv</code> y su columna
     if(ev.key==='Escape'){ q.value=''; filtrar(); }
   });
   document.addEventListener('keydown', function(ev){
-    if(ev.key==='/' && document.activeElement!==q
-       && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){
+    /* Con modificador: un atajo de una sola tecla que no se puede desactivar
+       incumple WCAG 2.1.4 (choca con el dictado por voz). */
+    if((ev.ctrlKey||ev.metaKey) && !ev.altKey && !ev.shiftKey && ev.key.toLowerCase()==='k'){
       ev.preventDefault(); q.focus(); q.select();
     }
   });
@@ -1088,15 +1182,14 @@ servicio propios. Para eso está <code>ioc_index.csv</code> y su columna
 </body>
 </html>
 """ % {
-        "css": CSS_PORTADA.strip(),
+        "css": CSS_PORTADA.strip().replace("__TITULARES__", fuente),
+        "ultimo": ultimo,
         "n": len(publicables),
         "n_ioc": len(indice),
         "tarjetas": "\n".join(tarjetas),
         "filas_ioc": "\n".join(filas_ioc_tabla),
         "bloque_red": bloque_red,
         "mirilla": mirilla,
-        "num_ioc": "03" if red_n else "02",
-        "num_estado": "04" if red_n else "03",
         "retro": retro,
         "caducados": caducados,
         "reciente": e(reciente or "—"),
