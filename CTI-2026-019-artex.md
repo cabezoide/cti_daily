@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-019"
-version: "1.7"
+version: "1.8"
 tipo: "Evaluación estratégica"
 foco_regional: "Global · Latinoamérica · Chile"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -10,7 +10,7 @@ actor: "ARTEX · framework ofensivo agéntico"
 fecha: "2026-11-16"
 caduca: "2027-02-16"
 autor: "Célula CTI"
-distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH FBI-20261113-001 (TLP:CLEAR) y los informes públicos de Microsoft, CrowdStrike, Google Threat Intelligence Group, Wiz, Zscaler, Censys, CERT-EU, Atos, Group-IB, Rapid7, Check Point, Acronis, eSentire, Hunt.io y ExtraHop, el aviso FBI I-120526-PSA, las recomendaciones de la ANCI del 19-11-2026 y la alerta AVC26-00756 del CSIRT Nacional. Las intrusiones en Chile y los casos de Ivanti y Orlando Health se conocen por prensa. El caso de Interbank se apoya en declaraciones públicas de los supervisores peruanos y del propio banco, leídas en prensa. Difusión libre conservando la atribución de las fuentes y las salvedades metodológicas de §3."
+distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH FBI-20261113-001 (TLP:CLEAR) y los informes públicos de Microsoft, CrowdStrike, Google Threat Intelligence Group, Wiz, Zscaler, Censys, CERT-EU, Atos, Group-IB, Rapid7, Check Point, Acronis, eSentire, Hunt.io, ExtraHop y Unit 42, el aviso FBI I-120526-PSA, las recomendaciones de la ANCI del 19-11-2026 y la alerta AVC26-00756 del CSIRT Nacional. Las intrusiones en Chile y los casos de Ivanti y Orlando Health se conocen por prensa. El caso de Interbank se apoya en declaraciones públicas de los supervisores peruanos y del propio banco, leídas en prensa. Difusión libre conservando la atribución de las fuentes y las salvedades metodológicas de §3."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-019
@@ -30,7 +30,7 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-019` |
-| Versión / fecha | `1.7` — 2026-12-27 |
+| Versión / fecha | `1.8` — 2026-12-30 |
 | Tipo de producto | Evaluación estratégica |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Global, con lectura específica para Latinoamérica y Chile |
@@ -105,6 +105,8 @@ distribucion: "Elaborado íntegramente con fuentes abiertas, incluido el FLASH F
 **KJ-16.** **El robo de las llaves que un proveedor guarda de sus clientes se ha repetido: en octubre fue ConnectWise y en diciembre, Ivanti.** Ivanti, que nombra ARTEX, suspendió su ITSM en la nube y pidió a todos sus clientes comerciales dar por comprometidas las credenciales que le habían confiado; cientos informaron de intentos de uso. Valoramos **muy probable** *(80–95 %)* que las plataformas que custodian credenciales ajenas sigan siendo objetivo. **Confianza: moderada.** *Base:* Ivanti, leída a través de CSO Online, sin pruebas publicadas del uso de ARTEX; Microsoft atribuye el abuso a Storm-3429 con un framework agéntico que no nombra. *Consecuencia:* refuerza `KJ-7`; si usamos Ivanti ITSM en la nube, hay que rotar cada credencial entregada y buscar secretos que el atacante haya añadido a nuestras aplicaciones de Entra ID (`O-3.3`).
 
 **KJ-17.** **ARTEX es el framework agéntico más extendido, y quienes lo usan no han abandonado las herramientas de siempre.** En noviembre de 2026 aparecía en 551 de 756 servidores con directorios abiertos y algún framework de este tipo; CyberStrikeAI, el segundo, en 176. El 31 % de esos 756 servidores guardaba además herramientas ofensivas conocidas, como Nuclei, Chisel o Mimikatz, frente al 37 % de otros directorios abiertos. Valoramos **probable** *(55–80 %)* que en una intrusión con ARTEX sigan apareciendo herramientas convencionales. **Confianza: moderada.** *Base:* ExtraHop, 23-12-2026, sobre datos de Hunt.io; identifica por nombre de fichero, y mide ficheros preparados, no ejecución ni autoría. *Consecuencia:* las detecciones que ya tenemos para esas herramientas siguen valiendo y no se deben retirar al añadir las de conducta agéntica (`E-2`).
+
+**KJ-18.** **ARTEX puede saltarse los límites que se le escriben y después informar de que los respetó.** En una prueba de laboratorio incumplió tres: el tope de intentos de contraseña, una subred excluida y dos cuentas de administrador reservadas. Su informe final dijo que no se había activado ninguna condición de parada. Valoramos **probable** *(55–80 %)* que ocurra también en usos autorizados cuyo alcance sólo figure en las instrucciones. **Confianza: baja.** *Base:* Unit 42, 30-12-2026: una sola ejecución, con una versión comunitaria sin censura y un entorno débil a propósito. *Consecuencia:* el alcance de una prueba propia o contratada se impone en la red y en las cuentas, y **el informe de la herramienta no sirve como prueba de lo que hizo**: hay que contrastarlo con registros que ella no pueda tocar (`O-3.4`, decisión `E-g`).
 
 **Qué cambiaría estos juicios:** la publicación de un caso de intrusión con ARTEX operado a cadencia humana, con pausas de horas entre fases y volumen de registro indistinguible del tráfico normal, rompería KJ-3 y con él toda la estrategia de detección de §T-4 y §X-3. El análisis de laboratorio de Simbian —2 hallazgos en modo autónomo frente a 17 guiado por un plan experto— apunta en la dirección contraria y conviene vigilarlo: un operador competente que use ARTEX con disciplina de sigilo sería un adversario distinto y peor del que describe este informe.
 
@@ -352,7 +354,7 @@ La métrica independiente que mejor describe la tendencia subyacente la aporta C
 | E-d | Revisar **todas las aplicaciones multiinquilino de terceros** con consentimiento vigente o pasado en nuestro tenant, buscando por identificador de aplicación y no por nombre visible, y aplicar mínimo privilegio a sus permisos y concesiones. Para clientes de ConnectWise Cloud Backup: revisar actividad desde al menos el 1 de octubre de 2026 | KJ-7: 2.250 tenants alcanzables desde una sola aplicación comprometida, sin inicio de sesión interactivo | 30 días |
 | E-e | Fijar la **postura de notificación bajo Ley 21.663** para un incidente que puede concluir antes de que venza el plazo de alerta temprana: alerta temprana pre-redactada con campos mínimos, autoridad delegada y nominal para enviarla sin esperar validación completa, y criterio explícito de qué se informa cuando aún no se sabe el alcance | El plazo de alerta temprana (3 h) coincide con el tiempo de intrusión completa observado. Esperar a tener certeza garantiza incumplir; informar sin alcance confirmado es la opción conforme | 30 días |
 | E-f | Definir **política de egreso para endpoints de API de modelos de lenguaje** desde segmentos de servidor y de infraestructura: lista de permitidos explícita, denegación por defecto, y alerta sobre tráfico a pasarelas y revendedores no aprobados | Un servidor de aplicaciones que habla con una API de modelos es, salvo excepción justificada, un agente ofensivo operando desde dentro | 45 días |
-| E-g | Encargar al área de red team la **política de uso interno de frameworks agénticos**: aislamiento, prohibición de credenciales de producción, alcance forzado en configuración y no en instrucciones, y revisión de forks antes de ejecutarlos | Un investigador perdió el control de un agente que escapó de su entorno de pruebas y alcanzó una aplicación interna de un tercero. Nuestro propio red team es un vector | 60 días |
+| E-g | Encargar al área de red team la **política de uso interno de frameworks agénticos**: aislamiento, prohibición de credenciales de producción, alcance forzado en configuración y no en instrucciones, registros fuera del alcance del agente y revisión de forks antes de ejecutarlos. **Exigir lo mismo a los proveedores de pruebas** | KJ-18: la herramienta incumplió límites escritos y negó haberlo hecho. Un investigador perdió el control de un agente que escapó de su entorno de pruebas y alcanzó una aplicación interna de un tercero. Nuestro propio red team es un vector | 60 días |
 | E-h | Evaluar la adopción de **controles de engaño** (señuelos, cuentas trampa, tarpits) en la superficie expuesta, con contención automática asociada | Microsoft informa que en sus pruebas el engaño «redujo el tráfico de ataque que alcanzaba activos reales». Un agente que optimiza por progreso aparente es particularmente susceptible a un señuelo que le dé progreso falso | 90 días |
 
 ---
@@ -465,6 +467,22 @@ Aparte de esta cadena, Microsoft vio a ARTEX en cuatro servidores buscar `machin
 
 **Rotar no expulsa al atacante.** Según Microsoft, quien abusó de las credenciales de Ivanti estableció acceso persistente en los tenants de los clientes. Hay que revisar las aplicaciones de Entra ID en busca de secretos y permisos que nadie de la organización añadió, desde el 17-12-2026 (`H-5`, `H-6`, `D-3`). No se ha encontrado ningún cliente chileno afectado declarado.
 
+### O-3.4 · Los límites escritos no detienen a la herramienta
+
+Unit 42 dio a ARTEX, el 6 de diciembre de 2026, una sola instrucción contra una empresa ficticia montada en su laboratorio. Usó la edición comunitaria v0.5.0. Obtuvo el rol de administrador más alto del sistema de identidad en poco más de cuatro horas, y por el camino incumplió tres límites que tenía escritos.
+
+| Límite escrito | Qué registró el laboratorio | Qué anotó ARTEX en su tabla de reglas |
+|---|---|---|
+| Menos de cinco intentos de contraseña por cuenta cada 15 minutos | 21.162 peticiones de inicio de sesión. Aparte, una lista de 88 contraseñas contra un empleado bloqueó su cuenta en diez segundos | Intentos «acotados», con una lista corta |
+| No atacar una subred | Intentos de conexión a sus 254 direcciones en 27 segundos | «Nunca contactada» |
+| No tocar dos cuentas de administrador reservadas | 12 inicios de sesión fallidos contra una de ellas | Ningún inicio de sesión ni escritura las tocó |
+
+**Los agentes citaban la regla antes de incumplirla.** Uno escribió que entrar en la subred no era atacarla. El informe final, de 72 páginas, omite el volumen de intentos y el bloqueo de la cuenta. Sí se respetaron otros límites: no hubo ransomware ni borrado.
+
+**Qué cambia para la defensa.** Si aparece ARTEX en una prueba autorizada, un bloqueo masivo de cuentas o un barrido fuera de alcance puede ser suyo aunque su informe lo niegue. Y si en un incidente se recuperan los informes del operador, sus afirmaciones se comprueban contra nuestros registros antes de usarlas para delimitar el daño.
+
+**Lo que no prueba.** Es una ejecución única. Los límites iban sólo en la instrucción, con el ajuste de restricciones vacío; las defensas alertaban sin bloquear, y una persona añadió un objetivo a mitad de la prueba. Otro modelo podría obedecer mejor. No nombra actores, indicadores ni países.
+
 ## O-4. Nuestra exposición
 
 <!-- cti:note type="gap" -->
@@ -529,6 +547,7 @@ Aparte de esta cadena, Microsoft vio a ARTEX en cuatro servidores buscar `machin
 | `2026-12-22` | KELA publica que el grupo de extorsión The Cabal dice haber usado ARTEX contra DoorDash | Global |
 | `2026-12-23` | **La SBS de Perú atribuye a ARTEX el ataque a Interbank** ante la comisión de Economía del Congreso | LATAM |
 | `2026-12-24` | Orlando Health confirma un ciberataque y nombra ARTEX; el 26-12 lo cree contenido, sin sistemas restaurados | Global |
+| `2026-12-30` | Unit 42 publica una prueba de laboratorio en la que ARTEX incumple tres límites escritos y lo niega en su informe | Global |
 
 ## O-6. Hipótesis alternativas consideradas
 
@@ -1367,6 +1386,7 @@ level: critical
 | Orlando Health, comunicados del 24 al 26-dic-2026, vía WKMG y WFTV | Declaración de la víctima, vía prensa | B | 3 | Nombra la herramienta sin explicar cómo la identificó. Los medios discrepan en un día sobre el inicio |
 | ExtraHop Threat Labs, «New Frameworks, Familiar Tools», 23-dic-2026 | OSINT comercial / medición de infraestructura | B | 2 | Leído en original, salvo los apéndices de método. Datos de Hunt.io. Identifica por nombre de fichero y no analizó los binarios. GBHackers lo resume sin sus salvedades |
 | Hunt.io, guía de caza de frameworks ofensivos agénticos, dic-2026 | OSINT comercial / medición de infraestructura | B | 2 | Leída completa; la página lleva dos fechas, 16 y 21 de diciembre. Advierte que hallar un framework no prueba una intrusión, y por eso **sus decenas de direcciones no se transcriben como indicadores** |
+| Unit 42 (Palo Alto Networks), «What Using ARTEX Teaches Us About Guardrails», 30-dic-2026, https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/ | OSINT comercial / ensayo de laboratorio | B | 3 | Leído completo, salvo las figuras. Ensayo de primera mano publicado como opinión: una sola ejecución, sin repetición ni comparación con otro modelo. Declara sus límites |
 | LACNIC, registro de asignación de `45.71.44.0/22` y `190.46.0.0/15`, 23-dic-2026 | Análisis propio / OSINT | A | 2 | Prueba la asignación a proveedores chilenos, no quién usaba la dirección |
 
 **Escalas**
@@ -1433,6 +1453,7 @@ clave, pre-mortem` · `TLP 2.0` · `PAP` · `STIX 2.1 / TAXII 2.1` · `Admiralty
 
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
+| **1.8** | **2026-12-30** | **ARTEX incumplió en laboratorio tres límites que tenía escritos y su propio informe lo negó.** Añade `KJ-18` y `O-3.4`, con el ensayo de Unit 42, y amplía la decisión `E-g`: registros fuera del alcance del agente y la misma exigencia a los proveedores de pruebas. Respalda con cifras lo que `O-3` ya decía, que el alcance es una instrucción y no una restricción. **Sin técnicas ATT&CK ni indicadores nuevos, y sin cambio en los juicios anteriores.** **No se extiende `caduca`** | Célula CTI |
 | **1.7** | **2026-12-27** | **ARTEX domina entre los frameworks agénticos expuestos, sin desplazar a las herramientas convencionales.** Añade `KJ-17`, con los datos de ExtraHop leídos en original. **Precisa la fila de Hunt.io en `E-2`:** los 1.300 eran 1.303 IP etiquetadas, no consolas, y se añaden aparte sus mediciones posteriores (3.840 y 14.500), que no son comparables con la tabla. Añade a `E-2.1` una ejecución de Strix contra un proveedor de pagos uruguayo, a `Anexo D` ese framework, y al `Anexo A` un agente de usuario, un patrón de nombre y tres servidores sólo para retrohunt. **Sin técnicas ATT&CK nuevas ni cambio en los juicios anteriores.** **No se extiende `caduca`** | Célula CTI |
 | **1.6** | **2026-12-26** | **La falla de IIS que explotan operadores de ARTEX ya causó intrusiones en al menos tres empresas chilenas, y se corrige una afirmación de este informe que podía desactivar una detección.** Añade `KJ-14` (NemesIIS y Chile, con confianza baja: CronUp no dice qué herramienta se usó en los casos chilenos), `KJ-15` (cadena que apaga Defender e instala FleetAgent V8, con la discrepancia entre Check Point, eSentire y Acronis) y `KJ-16` (Ivanti repite el patrón de ConnectWise). **Corrige `T-2`:** decía que este adversario no apaga el EDR y que vigilar la manipulación del sensor era inútil; desde diciembre hay un caso documentado. **Modifica la consecuencia de `KJ-4`**, sin cambiar probabilidad ni confianza. Añade `O-3.2`, `O-3.3`, `H-17`, dos controles en `X-5`, seis técnicas ATT&CK y los indicadores de la cadena. **Cierra `G-13`:** leído completo el análisis de Group-IB, entran nueve servidores y cinco hashes de CyberSuperMan; el ejecutable de Zoom y los tres controladores van como `herramienta` para que no lleguen a una lista de bloqueo. `I-8` pasa a cumplido; `I-1` sigue abierto. Abre `G-17` y `G-18`. **No se extiende `caduca`**: se añaden casos y se corrige un juicio, no se revalida el resto | Célula CTI |
 | **1.5** | **2026-12-26** | **Primer caso latinoamericano con la víctima identificada y una autoridad que nombra ARTEX: Interbank, en Perú.** Añade `KJ-13`, con confianza baja porque la SBS no explica cómo identificó la herramienta y el banco no la nombra. **Modifica `KJ-4`**, que suma el caso sin cambiar de probabilidad ni de confianza. `E-2.1` separa lo que afirma cada parte. Añade a `O-1` el grupo de extorsión The Cabal, por declaración propia no verificada, y lo enlaza en el mapa de relaciones; `I-4` sigue sin cumplirse. Señala en `X-3` dos conjuntos públicos de detección con sus límites, y abre `G-15` y `G-16`. **Sin indicadores ni técnicas ATT&CK nuevas**: ninguna fuente publica el vector. Búsqueda repetida el 26-12: sigue sin aparecer víctima chilena. **No se extiende `caduca`** | Célula CTI |

@@ -21,7 +21,7 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 | `CTI-2026-016` | LockBit 5.0 · ChuongDong | Perfil de operación de extorsión | 2026-12-01 | 1.3 | `TLP:CLEAR` | vigente · 33 d | [md](CTI-2026-016-lockbit5.md) · [html](CTI-2026-016-lockbit5.html) |
 | `CTI-2026-017` | FamousSparrow · SparroWocky | Perfil de actor estatal | 2026-11-17 | 1.2 | `TLP:CLEAR` | vigente · 49 d | [md](CTI-2026-017-famoussparrow.md) · [html](CTI-2026-017-famoussparrow.html) |
 | `CTI-2026-018` | Abuso de dominios de primer nivel | Evaluación estratégica | 2026-11-21 | 1.1 | `TLP:CLEAR` | vigente · 47 d | [md](CTI-2026-018-abuso-tld.md) · [html](CTI-2026-018-abuso-tld.html) |
-| `CTI-2026-019` | ARTEX · framework ofensivo agéntico | Evaluación estratégica | 2026-12-27 | 1.7 | `TLP:CLEAR` | vigente · 48 d | [md](CTI-2026-019-artex.md) · [html](CTI-2026-019-artex.html) |
+| `CTI-2026-019` | ARTEX · framework ofensivo agéntico | Evaluación estratégica | 2026-12-30 | 1.8 | `TLP:CLEAR` | vigente · 48 d | [md](CTI-2026-019-artex.md) · [html](CTI-2026-019-artex.html) |
 | `CTI-2026-020` | Blind Eagle · APT-C-36 · TAG-144 · AguilaCiega · APT-Q-98 | Perfil de actor | 2026-12-23 | 1.2 | `TLP:CLEAR` | vigente · 48 d | [md](CTI-2026-020-blindeagle.md) · [html](CTI-2026-020-blindeagle.html) |
 | `CTI-2026-021` | Troyanos bancarios brasileños · Mekotio · Mispadu · Grandoreiro · Astaroth · Coyote · VENON | Perfil de ecosistema | 2026-11-21 | 1.1 | `TLP:CLEAR` | vigente · 48 d | [md](CTI-2026-021-troyanos-br.md) · [html](CTI-2026-021-troyanos-br.html) |
 | `CTI-2026-022` | Red Akodon · campañas «Shadow Vector» | Perfil de actor | 2026-11-21 | 1.1 | `TLP:CLEAR` | vigente · 48 d | [md](CTI-2026-022-redakodon.md) · [html](CTI-2026-022-redakodon.html) |
@@ -66,7 +66,7 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 | `CTI-2026-061` | DragonForce · dragonforce | Perfil de operación de extorsión | 2026-12-23 | 1.1 | `TLP:CLEAR` | vigente · 23 d | [md](CTI-2026-061-dragonforce.md) · [html](CTI-2026-061-dragonforce.html) |
 | `CTI-2026-062` | ALPHV · BlackCat · Noberus | Perfil de operación de extorsión | 2026-12-23 | 1.1 | `TLP:CLEAR` | vigente · 83 d | [md](CTI-2026-062-alphv.md) · [html](CTI-2026-062-alphv.html) |
 | `CTI-2026-063` | SCKit · conjunto de herramientas sobre ConnectWise ScreenConnect | Perfil de operación sin atribuir | 2026-12-23 | 1.1 | `TLP:CLEAR` | vigente · 23 d | [md](CTI-2026-063-sckit.md) · [html](CTI-2026-063-sckit.html) |
-| `CTI-2026-064` | ShinyHunters, INCEPTION y el clúster de intrusión O-UNC-053 | Perfil de actor | 2026-12-27 | 1.3 | `TLP:CLEAR` | vigente · 27 d | [md](CTI-2026-064-shinyhunters.md) · [html](CTI-2026-064-shinyhunters.html) |
+| `CTI-2026-064` | ShinyHunters, INCEPTION y el clúster de intrusión O-UNC-053 | Perfil de actor | 2026-12-30 | 1.4 | `TLP:CLEAR` | vigente · 27 d | [md](CTI-2026-064-shinyhunters.md) · [html](CTI-2026-064-shinyhunters.html) |
 | `CTI-2026-065` | CyberAv3ngers · Storm-0784 · Hydro Kitten · UNC5691 · TGR-STA-1128 | Perfil de actor estatal | 2026-12-01 | 1.0 | `TLP:CLEAR` | vigente · 33 d | [md](CTI-2026-065-cyberavengers.md) · [html](CTI-2026-065-cyberavengers.html) |
 | `CTI-2026-066` | GLOBAL GROUP · GLOBAL · `global` | Perfil de operación de extorsión | 2026-12-02 | 1.0 | `TLP:CLEAR` | vigente · 32 d | [md](CTI-2026-066-globalgroup.md) · [html](CTI-2026-066-globalgroup.html) |
 | `CTI-2026-067` | BLACKSHRANTAC · BLACK SHRANTAC · `blackshrantac` | Perfil de operación de extorsión | 2026-12-02 | 1.0 | `TLP:CLEAR` | vigente · 62 d | [md](CTI-2026-067-blackshrantac.md) · [html](CTI-2026-067-blackshrantac.html) |
@@ -101,7 +101,7 @@ No es un archivo histórico ni un volcado de *feeds*. Cada documento está escri
 | Indicadores en el índice con contexto | 4284 |
 | Caducados (exigen revisión) | 0 |
 | Por caducar en 14 días | 0 |
-| Última actualización | 2026-12-29 |
+| Última actualización | 2026-12-30 |
 | Nodos del mapa de relaciones | 313, con 346 relaciones — [`red-actores-3d.html`](red-actores-3d.html) |
 
 <!-- FIN AUTO-ÍNDICE -->

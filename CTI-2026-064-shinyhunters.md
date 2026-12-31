@@ -2,7 +2,7 @@
 tlp: "TLP:CLEAR"
 pap: "PAP:WHITE"
 id: "CTI-2026-064"
-version: "1.3"
+version: "1.4"
 tipo: "Perfil de actor"
 foco_regional: "Global · lectura para Latinoamérica y Chile"
 niveles: ["Estratégico", "Operacional", "Táctico", "Técnico"]
@@ -10,7 +10,7 @@ actor: "ShinyHunters, INCEPTION y el clúster de intrusión O-UNC-053"
 fecha: "2026-11-24"
 caduca: "2027-01-26"
 autor: "Célula CTI"
-distribucion: "Revalidado el 2026-12-27: claves, señuelos, catálogo y prefijos vueltos a medir. INCEPTION pasa de 7 a 28 reclamaciones, y 15 de ellas tenían un dominio de señuelo registrado con su marca (`KJ-9`). El FBI atribuye su brecha de septiembre a un parche sin aplicar en un contratista (`KJ-5`). Se corrige un error propio: `breachforums.hn` está incautado desde octubre de 2025. Incluye la acusación federal estadounidense hecha pública el 21-12-2026 (`KJ-8`). Elaborado sobre tres fuentes de primera mano leídas en original —el expediente de Okta Threat Intelligence del 24-11-2026, la investigación de ReversingLabs y el aviso público `I-051526-PSA` del IC3 del FBI— más **medición propia del 24-11-2026** sobre servidores de claves OpenPGP, DNS, WHOIS, RDAP, RIPEstat, NVD y dos agregadores de sitios de extorsión. **No se reproducen los nombres de las personas detenidas** —§3.2— ni los nombres de las organizaciones que un sitio de filtración reivindica sin muestras. **Advertencia de uso: las dos direcciones de `breachforums.hn` son de Cloudflare y NO deben bloquearse**; van en el Anexo A con tipo artefacto y marca NUNCA bloqueo. Difusión libre conservando la atribución de las fuentes y las salvedades de §3."
+distribucion: "Actualizado el 2026-12-30 con la primera vista del caso neerlandés, leída en prensa (`KJ-11`), y con la intermitencia de dos direcciones del antiguo sitio (`KJ-7`). Revalidado el 2026-12-27: claves, señuelos, catálogo y prefijos vueltos a medir. INCEPTION pasa de 7 a 28 reclamaciones, y 15 de ellas tenían un dominio de señuelo registrado con su marca (`KJ-9`). El FBI atribuye su brecha de septiembre a un parche sin aplicar en un contratista (`KJ-5`). Se corrige un error propio: `breachforums.hn` está incautado desde octubre de 2025. Incluye la acusación federal estadounidense hecha pública el 21-12-2026 (`KJ-8`). Elaborado sobre tres fuentes de primera mano leídas en original —el expediente de Okta Threat Intelligence del 24-11-2026, la investigación de ReversingLabs y el aviso público `I-051526-PSA` del IC3 del FBI— más **medición propia del 24-11-2026** sobre servidores de claves OpenPGP, DNS, WHOIS, RDAP, RIPEstat, NVD y dos agregadores de sitios de extorsión. **No se reproducen los nombres de las personas detenidas** —§3.2— ni los nombres de las organizaciones que un sitio de filtración reivindica sin muestras. **Advertencia de uso: las dos direcciones de `breachforums.hn` son de Cloudflare y NO deben bloquearse**; van en el Anexo A con tipo artefacto y marca NUNCA bloqueo. Difusión libre conservando la atribución de las fuentes y las salvedades de §3."
 ---
 
 # INFORME DE CIBERINTELIGENCIA — CTI-2026-064
@@ -30,7 +30,7 @@ distribucion: "Revalidado el 2026-12-27: claves, señuelos, catálogo y prefijos
 | Campo | Valor |
 |---|---|
 | Identificador | `CTI-2026-064` |
-| Versión / fecha | `1.3` — 2026-12-27 |
+| Versión / fecha | `1.4` — 2026-12-30 |
 | Tipo de producto | Perfil de actor |
 | Niveles cubiertos | Estratégico · Operacional · Táctico · Técnico |
 | Foco regional | Global, con lectura para Latinoamérica y Chile |
@@ -69,13 +69,15 @@ distribucion: "Revalidado el 2026-12-27: claves, señuelos, catálogo y prefijos
 
 **KJ-6.** **Chile no figura entre las víctimas reclamadas por ShinyHunters ni por INCEPTION, pero sí hay datos de ejecutivos chilenos en filtraciones de terceros atribuidas al primero.** Ninguna de las 161 entradas de un catálogo ni de las 28 del otro lleva país `CL` o dominio `.cl`. En cambio, una empresa chilena de protección de marca afirma haber encontrado **3.614 registros de 47 empresas chilenas** en tres filtraciones de plataformas globales, el 98,8 % en una sola. Valoramos **probable** *(55–80 %)* que esa exposición indirecta exista. **Confianza: baja**: es una sola fuente, con interés comercial, y no se ha podido verificar. *Base:* §E-4. *Consecuencia:* para Chile el riesgo inmediato es la suplantación de directivos con datos reales, y encaja con un actor que ataca por teléfono. El perfil de registrante «Chile» de algunos señuelos sigue sin poder corroborarse (`G-3`).
 
-**KJ-7.** **El sitio de filtración cayó, pero los prefijos que lo alojaban siguen anunciados y en manos del mismo alojador.** Medición propia del 24-11-2026: las cuatro direcciones que los agregadores asocian al sitio están en **`PROSPERO OOO` (`AS200593`)** y **`Proton66 OOO` (`AS198953`)**; `91.202.233.0/24` lo anuncia `AS200593` con **313 de 322** pares RIS viéndolo y `176.120.22.0/24` lo anuncia `AS198953` con **311 de 322**, ambos con última observación de **hoy a las 08:00 UTC**. Valoramos **muy probable** *(80–95 %)* que el bloque `/24` del alojador sobreviva a cualquier marca que opere sobre él. **Confianza: alta.** *Base:* RDAP y RIPEstat, §X-2. *Consecuencia:* el indicador duradero es el prefijo, no la dirección de servicio oculto, que no se resuelve por DNS y cuyo bloqueo no produce efecto alguno. **Revalidado el 27-12-2026:** los tres prefijos siguen anunciados por los mismos sistemas autónomos, con 315, 315 y 313 de 324 pares RIS. Además, `91.215.85.103` **vuelve a constar disponible con el rótulo «// SH»**, el del antiguo sitio (§O-3.2).
+**KJ-7.** **El sitio de filtración cayó, pero los prefijos que lo alojaban siguen anunciados y en manos del mismo alojador.** Medición propia del 24-11-2026: las cuatro direcciones que los agregadores asocian al sitio están en **`PROSPERO OOO` (`AS200593`)** y **`Proton66 OOO` (`AS198953`)**; `91.202.233.0/24` lo anuncia `AS200593` con **313 de 322** pares RIS viéndolo y `176.120.22.0/24` lo anuncia `AS198953` con **311 de 322**, ambos con última observación de **hoy a las 08:00 UTC**. Valoramos **muy probable** *(80–95 %)* que el bloque `/24` del alojador sobreviva a cualquier marca que opere sobre él. **Confianza: alta.** *Base:* RDAP y RIPEstat, §X-2. *Consecuencia:* el indicador duradero es el prefijo, no la dirección de servicio oculto, que no se resuelve por DNS y cuyo bloqueo no produce efecto alguno. **Revalidado el 27-12-2026:** los tres prefijos siguen anunciados por los mismos sistemas autónomos, con 315, 315 y 313 de 324 pares RIS. Además, dos de las direcciones del antiguo sitio **aparecen y desaparecen**: `91.215.85.103` cambió de estado cuatro veces entre el 26 y el 30-12-2026, y `91.215.85.22` la acompañó en las dos últimas (§O-3.2).
 
 **KJ-8.** **Que nadie sepa quién es ShinyHunters no es un accidente: según la fiscalía estadounidense, uno de sus miembros lo preparó por si lo detenían.** La acusación hecha pública el 21-12-2026 sostiene que compartió las cuentas asociadas al nombre **para que otros continuaran y se dudara de si el detenido era el verdadero ShinyHunters**. Añade que a veces cobraba extorsiones de robos ajenos y los presentaba como propios de la marca. Los dos acusados están presos en Francia desde junio y septiembre de 2025, de modo que valoramos **muy probable** *(80–95 %)* que **ninguno firmara el regreso del 23-11-2026 ni la autorrevocación de claves del 17-03-2026**: las claves privadas están en otras manos. **Confianza: moderada**, porque son alegaciones no probadas y la acusación habla de cuentas, no de claves. *Base:* §E-2.1, nota del Departamento de Justicia leída en original, y §X-1. *Consecuencia:* **una detención no permite dar por cerrada ninguna amenaza firmada con este nombre**, y pagar tampoco garantiza el borrado: la acusación describe casos en que los datos no se destruyeron.
 
 **KJ-9 (nuevo en v1.3).** **El registro de un dominio de señuelo con el nombre de una organización anticipa que INCEPTION la reclame: ocurrió en 15 de sus 28 entradas.** De las 21 publicadas después de emitirse este informe, **ocho tenían un señuelo que ya figuraba en el `Anexo A.2`**. El plazo entre registro y reclamación fue de **8 a 50 días**, más largo que los 1 a 28 que Okta midió en el sitio anterior. Valoramos **muy probable** *(80–95 %)* que un señuelo con la marca propia indique un ataque en preparación o en curso. **Confianza: moderada**, porque son reclamaciones sin verificar y porque 13 de las 21 no tenían señuelo conocido. *Base:* cruce propio de las fechas de WHOIS con el catálogo, §O-1.4. *Consecuencia:* **quien encuentre un señuelo con su nombre debe tratarlo como incidente durante al menos 60 días**; no encontrarlo no descarta nada.
 
 **KJ-10 (nuevo en v1.3).** **INCEPTION se ha convertido en la amenaza activa de este expediente: 28 reclamaciones en 26 días, con sanidad y comercio a la cabeza.** Veinticinco son estadounidenses y ninguna latinoamericana. Todas declaran volumen de datos, que en el catálogo de ShinyHunters está vacío, y 12 dan un plazo de 24 o 48 horas. Una farmacéutica suiza confirmó que **investiga** un posible incidente; su ficha desapareció del sitio el día en que vencía el plazo. No consta que ninguna organización haya confirmado el robo. Valoramos **casi con certeza** *(≥99 %)* el recuento y **no emitimos juicio** sobre la autenticidad de los datos. **Confianza: alta** en la medición. *Base:* §O-1.2 y catálogo leído el 27-12-2026. *Consecuencia:* la última reclamación es del 12-12-2026; **quince días sin publicar no permiten hablar de cese**.
+
+**KJ-11 (nuevo en v1.4).** **La fiscalía neerlandesa no sostiene con rotundidad que el detenido en septiembre sea el líder de ShinyHunters, como había dicho el FBI.** En la vista del 21-12-2026 en Róterdam le atribuyó participar en una organización criminal, sospechas de dirigirla y haber intentado encargar dos asesinatos en el extranjero: el de otro presunto miembro y el de un investigador que trabajaba para Google. No consta que ninguno se ejecutara, y la defensa niega que fueran en serio. Sigue en prisión preventiva, de modo que valoramos **muy probable** *(80–95 %)* que **tampoco él firmara el regreso del 23-11-2026**. **Confianza: moderada**, porque son acusaciones no probadas, leídas en prensa. *Base:* §E-2.2. *Consecuencia:* **no se debe rebajar la alerta porque «cayó el líder»**, y quien investigue o negocie con este entorno debe tratar las amenazas a su personal como un riesgo físico, con denuncia y protocolo propios.
 
 **Qué cambiaría estos juicios.** Tres falsadores concretos y observables: **(1)** que aparezca un mensaje firmado con `F4953411…20978A`, la clave vigente de marzo —eso convertiría `KJ-1` en lo contrario y acreditaría continuidad—; **(2)** que una organización nombrada en INCEPTION o en el sitio nuevo **confirme** una brecha —una ya investiga, ninguna ha confirmado—, lo que daría por primera vez un numerador a las reclamaciones; **(3)** que `ShinySp1d3r` publique una primera víctima verificable, lo que lo movería de «plataforma anunciada» a «capacidad en uso» y cambiaría por completo el perfil de impacto de §E-1.
 
@@ -321,6 +323,7 @@ quien tuviera con qué reclamarlo.
 | 2026-12-09 | Carta del Congreso de EE. UU.: la brecha del FBI afecta al menos a 100.000 personas | Prensa que cita el documento |
 | 2026-12-12 | Última reclamación de INCEPTION a fecha de esta versión | Medición propia |
 | 2026-12-21 | Se hace pública en Estados Unidos la acusación contra dos presuntos miembros, detenidos en Francia desde 2025 | Fuente oficial |
+| 2026-12-21 | Primera vista pública en Róterdam contra el detenido el 15 de septiembre; se prolonga su prisión preventiva | Prensa y publicación jurídica |
 
 ### E-2.1 Lo que añade la acusación federal del 21-12-2026 *(añadido en la versión 1.2)*
 
@@ -337,6 +340,27 @@ tres objetos que hoy reclaman el nombre**. Inclina la balanza de §O-5 hacia `H2
 acceso heredado— frente a `H1`, pero sin nombrar a nadie ni mencionar las claves; por eso las
 probabilidades de esa tabla no se mueven. Toda persona acusada se presume inocente, y sus
 nombres no se reproducen (§3.2).
+
+### E-2.2 Lo que se dijo en la vista de Róterdam del 21-12-2026 *(añadido en la versión 1.4)*
+
+Fue una vista de trámite, sin examen del fondo. Coincidió en fecha con la acusación
+estadounidense, pero es **otro procedimiento y otra persona**: el detenido en los Países Bajos el
+15 de septiembre.
+
+| Asunto | Lo que sostiene la fiscalía | Lo que responde la defensa |
+|---|---|---|
+| Pertenencia | Participación en una organización criminal, con un vínculo económico con el grupo | Investigaba al grupo y cobraba por mantener un servidor |
+| Liderazgo | Es una de las sospechas, pero **no quiso afirmarlo con la rotundidad del FBI**. Un resumen secundario añade que reconoció no tener hoy prueba suficiente para condenar por ello | Niega ser miembro del grupo |
+| Dos cuentas ligadas al grupo | Con una pidió a ChatGPT mensajes de extorsión; con otra buscó empresas que después fueron atacadas | Usó ChatGPT para analizar esos mensajes, no para escribirlos |
+| Dos encargos de asesinato | Intento de incitación, contra otro presunto miembro preso en Francia y contra un investigador | Fue una conversación absurda para sonsacar a su interlocutor, sin intención de ejecutarla |
+| Sabotaje de módems | Sospecha de participación en la inutilización de miles de equipos de un operador neerlandés en agosto de 2026 | Sin respuesta localizada |
+
+**Qué cambia y qué no.** La policía considera los encargos de asesinato **un asunto separado** de la
+investigación sobre ShinyHunters: no prueban que el grupo use la violencia, pero sí que quien lo
+investiga puede acabar señalado. Quedan unos 65 TB incautados por examinar y habrá otra vista de
+trámite, sin fecha publicada. Las hipótesis de §O-5 no se mueven. Las fuentes discrepan en un matiz
+que importa: la publicación jurídica habla de **intento** de incitación y parte de la prensa, de
+incitación.
 
 ## E-3. Decisiones
 
@@ -619,6 +643,12 @@ de ficheros del actor, con el rótulo **«// SH»**. Tres constan no disponibles
 `91.215.85.103`, disponible**; el parte del 26-12 la dio por recuperada. Es el indicio más
 concreto de que parte del antiguo alojamiento sigue en servicio. No prueba quién lo mantiene, y
 esta célula no la ha sondeado.
+
+**Actualización del 30-12-2026: el servicio es intermitente.** Según los partes diarios sobre la
+misma fuente, `91.215.85.103` volvió el 26-12, cayó el 27-12, volvió el 29-12 y cayó de nuevo el
+30-12; `91.215.85.22` hizo lo mismo en las dos últimas fechas. Una consulta suelta, en cualquier
+sentido, no dice si el alojamiento está vivo. Puede ser el servidor o el propio sondeo, y no se
+puede distinguir sin medirlo. **El bloqueo se mantiene aunque consten caídas.**
 
 ### O-3.3 El dominio público del grupo está retirado por el registro nacional
 
@@ -947,7 +977,7 @@ prevenir. Lo que conserva valor es el patrón de nombre y la franja horaria.
 | `G-1` | No tenemos los dos mensajes firmados del 23-11-2026: viven en un servicio oculto al que esta célula no accede | `KJ-1` depende de la verificación declarada por un tercero (§3.3) | Obtención de los mensajes por una fuente con acceso, o publicación del texto firmado por cualquier proveedor | **Alta** |
 | `G-2` | No hay muestra pública del kit de suplantación; los retos de Cloudflare impidieron a la propia Okta analizarlo | Sin lógica de detección de contenido; §T-2 sólo propone caza por comportamiento | Una muestra o una captura del flujo por parte de una víctima | **Alta** |
 | `G-3` | El perfil de registrante «Chile» no es corroborable: el WHOIS público viene redactado | `KJ-6` queda en confianza baja | Acceso a WHOIS histórico o no redactado del conjunto NICENIC | Media |
-| `G-4` **(PARCIAL en 1.3)** | Una de las cuatro direcciones consta disponible con el rótulo del actor; no sabemos quién la mantiene ni qué contiene | §O-3.2 no puede ir más allá de «parte del alojamiento sigue en servicio» | Sondeo autorizado, o telemetría de un tercero que declare qué puerto y qué servicio | Media |
+| `G-4` **(PARCIAL en 1.3)** | Dos de las cuatro direcciones constan disponibles de forma intermitente, una con el rótulo del actor; no sabemos quién la mantiene ni qué contiene | §O-3.2 no puede ir más allá de «parte del alojamiento sigue en servicio» | Sondeo autorizado, o telemetría de un tercero que declare qué puerto y qué servicio | Media |
 | `G-5` | El expediente de ShinySp1d3r en el agregador contiene una dirección que es un marcador de posición | No afecta a ningún juicio; afecta a cualquiera que ingiera la fuente | Aviso al agregador y comprobación de si hay más expedientes con el mismo defecto | Media |
 | `G-6` | No tenemos telemetría propia de identidad: no sabemos si esta campaña nos ha llamado | §3.4; la afirmación «no nos afecta» no tiene base | Ejecución de las cuatro consultas de §T-2 | **Alta** |
 | `G-7` **(PARCIAL en 1.3)** | El FBI confirma un parche sin aplicar, pero ninguna fuente oficial nombra `CVE-2026-35273` | Sólo el identificador queda en confianza moderada en `KJ-5` | Confirmación oficial del vector, o del propio proveedor del portal afectado | Media |
@@ -1026,7 +1056,7 @@ registros históricos. Lo que dura es el **patrón** y los **prefijos** del aloj
 | Tipo | Valor | Contexto | Confianza | Acción |
 |---|---|---|---|---|
 | ipv4 | `91.202.233.104` | Dirección asociada al sitio de filtración. **PROSPERO OOO, `AS200593`, Rusia** (medición propia RDAP, 24-11-2026) | Alta | Bloqueo |
-| ipv4 | `91.215.85.22` · `91.215.85.103` | Ídem, mismo titular y mismo `/24`. **La segunda consta disponible con el rótulo «// SH» el 27-12-2026** | Alta | Bloqueo |
+| ipv4 | `91.215.85.22` · `91.215.85.103` | Ídem, mismo titular y mismo `/24`. **Disponibles de forma intermitente entre el 26 y el 30-12-2026**; la segunda, con el rótulo «// SH» (§O-3.2) | Alta | Bloqueo |
 | ipv4 | `176.120.22.24` | Ídem. **Proton66 OOO, `AS198953`, Rusia** | Alta | Bloqueo |
 | pattern | `91.202.233.0/24` · `91.215.85.0/24` · `176.120.22.0/24` | **Los prefijos son el indicador duradero**, no las direcciones: los tres siguen anunciados por los mismos sistemas autónomos el 27-12-2026, con 315, 315 y 313 de 324 pares RIS | Alta | Vigilancia del prefijo y bloqueo selectivo tras verificación |
 | asn | `AS200593` · `AS198953` | PROSPERO OOO y Proton66 OOO. **El alojador sobrevive a la marca**: es el objeto a vigilar según `KJ-7` | Alta | Vigilancia de anuncios y de prefijos nuevos |
@@ -1078,6 +1108,9 @@ registros históricos. Lo que dura es el **patrón** y los **prefijos** del aloj
 | **ReversingLabs**, «Threat Researcher's Notebook: SSO Vishing Campaign Associated with Emerging Inception Extortion Group» | Los tres niveles de confianza de dominios, la ausencia de MX/DKIM/DMARC, los registradores, los pares de servidores de nombres y los perfiles de registrante | **A-1.** Primaria, leída en original; publica su lista completa y separa confirmado de inferido | Descarga directa |
 | **IC3 / FBI**, aviso `I-051526-PSA` del 15-05-2026 | El documento que el actor exigió retirar, íntegro, con sus tres frases citadas y su nota al pie sobre el término «víctima» | **Oficial.** Fuente de Estado, leída en original | Descarga directa |
 | **Departamento de Justicia de EE. UU.**, nota de prensa del 21-12-2026 sobre la acusación contra dos presuntos miembros | El nombre como alias individual desde 2023, la extorsión por cuenta ajena y el reparto deliberado de las cuentas | **Oficial.** Leída en original. **Son alegaciones de parte, no hechos probados** | Descarga directa |
+| **NOS**, [21-12-2026](https://nos.nl/artikel/2644903-moordopdracht-van-nederlandse-hacker-24-was-gericht-op-google-onderzoeker), y **NL Times**, [21-12-2026](https://nltimes.nl/2026/12/21/dutch-man-accused-plotting-murders-targeting-shinyhunters-hacker-google-researcher) | La vista de Róterdam, los dos encargos, la cautela de la fiscalía sobre el liderazgo y la respuesta de la defensa | **B-2.** Prensa que recoge lo dicho en la vista. Son alegaciones de parte | Lectura directa |
+| **BijzonderStrafrecht.nl**, [primera vista pública del caso](https://www.bijzonderstrafrecht.nl/home/eerste-openbare-zitting-in-strafzaak-rond-hackersgroep-shinyhunters) | Calificación jurídica de los cargos, prisión preventiva y sabotaje de módems | **B-2.** Publicación jurídica que reúne lo publicado por otros medios: **no es una fuente independiente de ellos** | Lectura directa |
+| **DataBreaches**, [29-12-2026](https://databreaches.net/2026/12/29/an-alleged-shinyhunters-leader-what-the-fbi-claimed-what-the-dutch-allege-and-what-the-defense-says/) | La admisión de que hoy no hay prueba suficiente del liderazgo, y los 65 TB pendientes | **C-3.** **Original no leído (`403`)**: se conoce por un resumen de Mallory, que advierte de que su autor tiene relación personal con el detenido | Vía terciaria |
 | **NVD**, `CVE-2026-35273` | Fecha de publicación, CVSS 9.8, versiones afectadas y estado | **Oficial.** Consulta a la API | Medición propia |
 | **BleepingComputer** (23-11-2026) | Existencia y contenido del sitio del 23-11, y **verificación propia declarada** de las dos firmas PGP contra la clave pública que ya usó en agosto de 2025 | **B-2.** Prensa especializada que declara el método de verificación y sus límites —dice expresamente que las claves circularon y que no prueban identidad— | Descarga directa |
 | **Help Net Security** (24-11-2026) | Cobertura del expediente de Okta y de la investigación de ReversingLabs, con citas atribuidas | **B-2.** Secundaria usada como vehículo de citas, no como análisis | Descarga directa |
@@ -1278,6 +1311,7 @@ fuente, que no es lo mismo que no haber sido atacado.
 
 | Versión | Fecha | Qué juicio se movió | Autor |
 |---|---|---|---|
+| **1.4** | **2026-12-30** | **La fiscalía neerlandesa no respalda con rotundidad que el detenido en septiembre sea el líder, y le atribuye además dos encargos de asesinato.** Se añaden `KJ-11` y §E-2.2, con la vista del 21-12-2026, que la versión 1.3 no recogía. **Se modifica `KJ-7`**: decía que `91.215.85.103` volvía a constar disponible, y en realidad ella y `91.215.85.22` alternan entre disponibles y caídas (§O-3.2). Sin técnicas ATT&CK ni indicadores nuevos. **`caduca` no se extiende**: no se han vuelto a medir claves, señuelos ni prefijos | Célula CTI |
 | **1.3** | **2026-12-27** | **Revalidación** (§O-6): claves, catálogo, prefijos y los 70 señuelos vueltos a medir. **`caduca` pasa a 2027-01-26.** **`KJ-5` se modifica**: el día cero queda refutado, porque el FBI lo atribuye a un parche sin aplicar en un contratista. **`KJ-6` se modifica**: Chile sigue sin víctimas reclamadas, pero se añade una exposición indirecta sin verificar. **Dos juicios nuevos**: el señuelo anticipa la reclamación (`KJ-9`) e INCEPTION pasa de 7 a 28 reclamaciones (`KJ-10`). **Tres errores propios corregidos**: `breachforums.hn` figuraba como infraestructura del actor y lo tiene incautado el FBI desde octubre de 2025; se omitía el aviso de ColCERT de abril de 2026; y se daba por inexistente una muestra de ShinySp1d3r que es pública desde noviembre de 2025. Brechas nuevas `G-9` y `G-10`; `G-4` y `G-7`, parciales | Célula CTI |
 | **1.2** | **2026-12-23** | **La confusión sobre quién es ShinyHunters fue, según la fiscalía estadounidense, deliberada.** Se añaden `KJ-8` y §E-2.1 a partir de la acusación hecha pública el 21-12-2026. **Ningún juicio anterior se modifica**; `KJ-2` gana una causa. Los dos acusados estaban presos cuando se revocaron las claves y cuando se firmó el regreso. **`caduca` no se extiende: el informe vence el 2026-12-24**, porque no se han vuelto a medir la infraestructura, las claves ni el catálogo | Célula CTI |
 | **1.1** | **2026-11-24** | **Ningún juicio se movió. Se cierra la brecha de utillaje `G-8` y se generaliza su medición.** La carencia del conjunto anual frente al histórico por grupo **no es propia de este actor**: comprobada sobre dieciocho grupos, aparece en nueve. El recolector de la cartera consulta ya el histórico para los grupos con informe y recuperó **90 entradas en siete grupos** —seis de ellas las que `§O-2.3` midió aquí—, **ninguna actividad del día** y cuatro de países prioritarios. `§O-2.3` lo consigna y la fila de `G-8` queda cerrada | **Sin cambios en los juicios. `caduca` no se extiende: no se ha revalidado ninguna medición del informe** |
