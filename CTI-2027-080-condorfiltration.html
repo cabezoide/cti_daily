@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CTI-2027-080 · UNK_CondorFiltration</title>
+<style>
+/* ============================================================
+   CTI-2026-014 — Hoja de estilo
+   Paleta: #f7a400 · #4db99c · #375d9d · #5a7ebe
+   ============================================================ */
+:root{
+  --amber:#f7a400;
+  --mint:#4db99c;
+  /* Aclarados respecto a la paleta (#375d9d, #5a7ebe): se usan como color de
+     texto y no llegaban a 4,5:1 sobre estos fondos (WCAG 1.4.3). */
+  --deep:#6c8cd0;
+  --sky:#8fb0ea;
+
+  --amber-soft:rgba(247,164,0,.14);
+  --mint-soft:rgba(77,185,156,.14);
+  --deep-soft:rgba(55,93,157,.18);
+  --sky-soft:rgba(90,126,190,.16);
+
+  --bg:#080c18;
+  --bg-2:#0b1225;
+  --surface:#0f1830;
+  --surface-2:#131e3a;
+  --line:rgba(90,126,190,.22);
+  --line-strong:rgba(90,126,190,.42);
+
+  --ink:#e9eefb;
+  --ink-2:#b9c6e2;
+  --ink-3:#8294b8;
+
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Fira Code",Menlo,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --r:14px;
+  --r-s:9px;
+  --shadow:0 18px 48px -22px rgba(0,0,0,.85);
+  --nav-w:286px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 12% -8%, rgba(55,93,157,.38), transparent 62%),
+    radial-gradient(760px 560px at 92% 4%, rgba(247,164,0,.10), transparent 60%),
+    radial-gradient(900px 700px at 60% 108%, rgba(77,185,156,.10), transparent 62%),
+    linear-gradient(180deg,#080c18 0%,#080c18 40%,#070a14 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42;
+  background-image:linear-gradient(rgba(90,126,190,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.055) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(1200px 800px at 50% 0%,#000 0%,transparent 78%);
+}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid currentColor;transition:color .18s,border-color .18s}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.saltar{position:absolute;left:12px;top:-90px;z-index:90;background:var(--amber);color:#1a1200;
+  font-weight:650;padding:12px 18px;border:0;border-radius:0 0 8px 8px}
+.saltar:focus{top:0;color:#1a1200}
+a:hover{color:var(--mint);border-color:var(--mint)}
+
+/* ---------- Barra superior ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  padding-top:env(safe-area-inset-top,0px);
+  background:rgba(8,12,24,.82);backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:11px 20px;max-width:1560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.01em;font-size:14.5px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft);flex:none}
+.brand small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.topbar .spacer{flex:1}
+.tlp{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;
+  padding:5px 10px;border-radius:6px;background:var(--amber);color:#1a1200;white-space:nowrap
+}
+.pap{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;padding:5px 10px;border-radius:6px;
+  background:var(--amber-soft);color:var(--amber);border:1px solid rgba(247,164,0,.45);white-space:nowrap}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--sky),var(--mint),var(--amber));transition:width .1s linear}
+.navtoggle{
+  display:none;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);
+  border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)
+}
+
+/* ---------- Layout ---------- */
+.shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);gap:0;max-width:1560px;margin:0 auto}
+nav.toc{
+  position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;
+  padding:26px 14px 60px 22px;border-right:1px solid var(--line);scrollbar-width:thin
+}
+nav.toc::-webkit-scrollbar{width:7px}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(90,126,190,.3);border-radius:4px}
+nav.toc h6{
+  margin:20px 0 8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:700;
+  display:flex;align-items:center;gap:8px
+}
+nav.toc h6::before{content:"";width:16px;height:2px;border-radius:2px;background:currentColor;opacity:.5}
+nav.toc h6:first-child{margin-top:0}
+nav.toc a{
+  display:block;padding:6px 12px;margin:1px 0;border-radius:8px;font-size:13.4px;line-height:1.4;
+  color:var(--ink-2);border:0;border-left:2px solid transparent;transition:all .16s
+}
+nav.toc a:hover{background:rgba(90,126,190,.12);color:var(--ink)}
+nav.toc a.on{background:rgba(90,126,190,.16);color:#fff;border-left-color:var(--sky);font-weight:600}
+nav.toc .g-e h6{color:var(--deep)} nav.toc .g-e a.on{border-left-color:var(--deep)}
+nav.toc .g-o h6{color:var(--sky)}  nav.toc .g-o a.on{border-left-color:var(--sky)}
+nav.toc .g-t h6{color:var(--mint)} nav.toc .g-t a.on{border-left-color:var(--mint)}
+nav.toc .g-x h6{color:var(--amber)}nav.toc .g-x a.on{border-left-color:var(--amber)}
+
+main:focus{outline:none}
+main{padding:0 clamp(16px,3.2vw,52px) 120px;min-width:0}
+section{scroll-margin-top:92px}
+.wrap{max-width:1020px;margin:0 auto}
+
+/* ---------- Tipografía ---------- */
+h1,h2,h3,h4{letter-spacing:-.022em;line-height:1.18;margin:0}
+h2{font-size:clamp(25px,3.1vw,35px);font-weight:700;margin:0 0 6px}
+h3{font-size:clamp(19px,2.2vw,23px);font-weight:670;margin:44px 0 12px;color:#fff}
+h4{font-size:16.5px;font-weight:650;margin:28px 0 8px;color:var(--ink)}
+p{margin:0 0 16px;color:var(--ink-2)}
+strong{color:#fff;font-weight:650}
+em{color:var(--ink);font-style:italic}
+code{font-family:var(--mono);font-size:.875em;background:rgba(90,126,190,.15);border:1px solid var(--line);
+  padding:1.5px 6px;border-radius:5px;color:#cfe0ff;white-space:nowrap}
+ul,ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+li{margin:5px 0}
+li::marker{color:var(--sky)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+
+/* ---------- Encabezado de sección ---------- */
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin:0 0 26px;padding-top:8px}
+.sec-num{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;
+  padding:6px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line-strong);
+  color:var(--sky);flex:none;margin-top:6px
+}
+.sec-head p{margin:6px 0 0;font-size:15px;color:var(--ink-3)}
+
+/* Divisores de nivel */
+.level{
+  position:relative;margin:86px 0 40px;padding:30px 30px 28px;border-radius:var(--r);
+  border:1px solid var(--line);overflow:hidden;background:var(--surface)
+}
+.level::before{content:"";position:absolute;inset:0;opacity:.9;
+  background:linear-gradient(115deg,var(--lv-soft) 0%,transparent 58%)}
+.level::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lv)}
+.level>*{position:relative}
+.level .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lv);font-weight:700}
+.level h2{margin:8px 0 8px;color:#fff}
+.level .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--ink-3)}
+.level .meta b{color:var(--ink-2);font-weight:600}
+.lv-e{--lv:var(--deep);--lv-soft:var(--deep-soft)}
+.lv-o{--lv:var(--sky);--lv-soft:var(--sky-soft)}
+.lv-t{--lv:var(--mint);--lv-soft:var(--mint-soft)}
+.lv-x{--lv:var(--amber);--lv-soft:var(--amber-soft)}
+
+/* ---------- Tarjetas ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin:0 0 18px}
+.card.tight{padding:16px 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+
+/* Cifras */
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-34px;top:-34px;width:104px;height:104px;border-radius:50%;background:var(--c,var(--sky));opacity:.09}
+.stat .n{font-size:clamp(28px,4.2vw,38px);font-weight:750;letter-spacing:-.03em;line-height:1;color:var(--c,var(--sky));font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.44em;font-weight:600;letter-spacing:0;margin-left:3px;color:var(--ink-3)}
+.stat .l{margin-top:9px;font-size:13px;color:var(--ink-2);line-height:1.45}
+.stat .s{margin-top:5px;font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em}
+
+/* Notas */
+.note{
+  border-radius:var(--r);padding:16px 20px;margin:20px 0;border:1px solid var(--line);
+  background:var(--surface-2);position:relative;padding-left:22px
+}
+.note::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--nc,var(--sky))}
+.note p:last-child{margin-bottom:0}
+.note .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--nc,var(--sky));margin-bottom:8px}
+.note.warn{--nc:var(--amber);background:rgba(247,164,0,.07);border-color:rgba(247,164,0,.3)}
+.note.good{--nc:var(--mint);background:rgba(77,185,156,.07);border-color:rgba(77,185,156,.28)}
+.note.info{--nc:var(--sky)}
+.note.gap{--nc:#8294b8;background:rgba(130,148,184,.08)}
+
+/* ---------- Tablas ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:18px 0;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;min-width:520px}
+thead th{
+  text-align:left;padding:12px 15px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:700;background:rgba(90,126,190,.09);border-bottom:1px solid var(--line-strong);white-space:nowrap
+}
+tbody td{padding:11px 15px;border-bottom:1px solid rgba(90,126,190,.12);color:var(--ink-2);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(90,126,190,.06)}
+tbody td strong{color:#fff}
+table.mono td:nth-child(2){font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+
+/* ---------- Píldoras ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;letter-spacing:.03em;
+  padding:3px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;line-height:1.5}
+.p-amber{color:var(--amber);background:var(--amber-soft)}
+.p-mint{color:var(--mint);background:var(--mint-soft)}
+.p-sky{color:var(--sky);background:var(--sky-soft)}
+.p-deep{color:#7d9fdd;background:var(--deep-soft)}
+.p-grey{color:var(--ink-3);background:rgba(130,148,184,.1)}
+.p-red{color:#ff8b7a;background:rgba(255,139,122,.12)}
+
+/* ---------- Código ---------- */
+pre{
+  background:#060a14;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;overflow-x:auto;
+  font-family:var(--mono);font-size:12.6px;line-height:1.62;color:#c6d6f2;margin:16px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03)
+}
+pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
+.codewrap{position:relative;margin:16px 0}
+.codewrap pre{margin:0}
+.codehead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface-2);border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;
+  padding:8px 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase
+}
+.codewrap .codehead+pre{border-radius:0 0 var(--r) var(--r)}
+.copy{background:rgba(90,126,190,.16);border:1px solid var(--line-strong);color:var(--ink-2);border-radius:6px;
+  min-height:24px;padding:3px 9px;font-size:11px;font-family:var(--mono);cursor:pointer;transition:.16s;letter-spacing:.04em}
+.copy:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+.copy.ok{background:var(--mint);color:#04140f;border-color:var(--mint)}
+.tok-k{color:var(--amber)} .tok-s{color:var(--mint)} .tok-c{color:#8294b8;font-style:italic} .tok-n{color:#d8a6ff}
+
+/* ---------- Animación de entrada ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  :root{--nav-w:0px}
+  .shell{grid-template-columns:1fr}
+  nav.toc{
+    position:fixed;top:0;left:0;bottom:0;width:284px;z-index:70;background:var(--bg-2);
+    height:100dvh;padding-top:calc(24px + env(safe-area-inset-top,0px));
+    transform:translateX(-102%);visibility:hidden;box-shadow:var(--shadow);
+    transition:transform .3s cubic-bezier(.16,1,.3,1),visibility .3s
+  }
+  nav.toc.open{transform:none;visibility:visible}
+  .navtoggle{display:block}
+  .scrim{position:fixed;inset:0;background:rgba(4,7,14,.66);z-index:69;backdrop-filter:blur(2px)}
+}
+@media (max-width:560px){
+  body{font-size:15.3px}
+  .card{padding:17px 15px}
+  .level{padding:22px 18px}
+  .topbar-in{padding:9px 14px;gap:9px}
+  .brand small{display:none}
+  .pill{white-space:normal;overflow-wrap:anywhere}
+}
+
+/* ---------- Impresión ---------- */
+@media print{
+  :root{--sky:#375d9d;--deep:#375d9d}
+  body{background:#fff;color:#111}
+  body::before,body::after,nav.toc,.topbar,.scrim,.hero-3d,.fab{display:none!important}
+  .shell{display:block}
+  .card,.note,.tw,pre{break-inside:avoid;border-color:#ccc;background:#fff;color:#111}
+  a{color:#375d9d}
+  .rv{opacity:1;transform:none}
+}
+
+/* ============================================================
+   COMPONENTES ESPECIALES
+   ============================================================ */
+
+/* ---------- Portada ---------- */
+.hero{position:relative;padding:clamp(46px,8vw,92px) 0 46px;overflow:hidden}
+.hero .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:22px}
+.hero h1{font-size:clamp(33px,6.1vw,64px);font-weight:760;letter-spacing:-.036em;line-height:1.03;margin:0 0 6px;max-width:15ch}
+.hero h1 .hl{
+  background:linear-gradient(105deg,var(--amber) 0%,#ffd06b 42%,var(--mint) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero .sub{font-size:clamp(16px,2.1vw,20.5px);color:var(--ink-2);max-width:62ch;margin:16px 0 0;line-height:1.55}
+.hero .sub2{font-size:15px;color:var(--ink-3);max-width:58ch;margin:10px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:26px}}
+
+/* Escena 3D de portada: red que se auto-propaga */
+.hero-3d{position:relative;height:clamp(290px,38vw,392px);perspective:1100px;user-select:none}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-34deg);
+  transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.scene .plane{
+  position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;
+  border:1px solid rgba(90,126,190,.34);border-radius:10px;transform-style:preserve-3d;
+  background-image:linear-gradient(rgba(90,126,190,.1) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,126,190,.1) 1px,transparent 1px);
+  background-size:37.5px 37.5px
+}
+.scene .plane.p1{transform:translateZ(0);background-color:rgba(55,93,157,.1)}
+.scene .plane.p2{transform:translateZ(62px);background-color:rgba(90,126,190,.07)}
+.scene .plane.p3{transform:translateZ(124px);background-color:rgba(247,164,0,.05);border-color:rgba(247,164,0,.3)}
+.scene .plabel{
+  position:absolute;left:308px;top:132px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);white-space:nowrap;transform:rotateZ(90deg) rotateY(0deg);transform-origin:0 0
+}
+.node{
+  position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:3px;
+  background:var(--sky);box-shadow:0 0 0 0 rgba(90,126,190,.5);transform-style:preserve-3d;transition:background .35s,box-shadow .35s
+}
+.node.host{background:rgba(90,126,190,.42)}
+.node.seed{background:var(--amber);box-shadow:0 0 14px 2px rgba(247,164,0,.6)}
+.node.hit{background:var(--amber);box-shadow:0 0 12px 1px rgba(247,164,0,.55)}
+.node.edr{background:var(--mint)}
+.hero-3d .legend{
+  position:absolute;left:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.3px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.03em
+}
+.hero-3d .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.hero-3d .hint{position:absolute;right:0;top:0;font-size:11px;color:var(--ink-3);font-family:var(--mono)}
+
+/* Metadatos de portada */
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:36px 0 0}
+.meta-grid div{background:var(--bg-2);padding:14px 16px}
+.meta-grid dt{font-size:10.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin:0 0 5px}
+.meta-grid dd{margin:0;font-size:14px;color:var(--ink);font-weight:600}
+.meta-grid dd.m{font-family:var(--mono);font-size:13px}
+
+/* ---------- Juicios clave ---------- */
+.kj{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
+  position:relative;overflow:hidden;transition:border-color .2s,transform .2s
+}
+.kj:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.kj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--kc,var(--sky))}
+.kj .id{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--kc,var(--sky))}
+.kj h4{margin:8px 0 10px;font-size:16.5px;line-height:1.38;color:#fff}
+.kj p{font-size:14.4px;margin:0 0 12px}
+.kj .base{font-size:12.6px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:10px;margin:12px 0 0}
+.kj .base b{color:var(--ink-2)}
+.kj-hi{--kc:var(--amber)} .kj-md{--kc:var(--sky)} .kj-lo{--kc:var(--ink-3)}
+
+/* Medidor de probabilidad */
+.gauge{margin:12px 0 6px}
+.gauge .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11.4px;color:var(--ink-3);
+  font-family:var(--mono);letter-spacing:.05em;margin-bottom:6px;gap:12px}
+.gauge .lab b{color:var(--kc,var(--sky));font-weight:700}
+.gauge .track{height:7px;border-radius:99px;background:rgba(90,126,190,.16);overflow:hidden;position:relative}
+.gauge .track i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.16,1,.3,1);
+  background:linear-gradient(90deg,var(--deep),var(--kc,var(--sky)))}
+.gauge .track::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 19px,rgba(8,12,24,.55) 19px 20px)}
+
+/* ---------- Gráfico de crecimiento ---------- */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 14px;margin:18px 0}
+.chart h4{margin:0 0 4px}
+.chart .cap{font-size:12.8px;color:var(--ink-3);margin:0 0 16px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.7s cubic-bezier(.22,1,.3,1)}
+.in .ln{stroke-dashoffset:0}
+.pt{cursor:pointer;transition:r .18s}
+.pt:hover{r:7}
+.gtxt{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3);letter-spacing:.04em}
+.gval{font-family:var(--mono);font-size:12px;font-weight:700;fill:#fff}
+
+/* Barras horizontales */
+.bars{display:grid;gap:9px;margin:14px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(96px,auto) 1fr minmax(38px,auto);gap:12px;align-items:center;font-size:13.4px}
+.bar .bn{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt{height:9px;border-radius:99px;background:rgba(90,126,190,.13);overflow:hidden}
+.bar .bt i{display:block;height:100%;width:0;border-radius:99px;background:var(--bc,var(--sky));
+  transition:width 1.05s cubic-bezier(.16,1,.3,1)}
+.bar .bv{font-family:var(--mono);font-size:12.4px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Cronología ---------- */
+.tl{position:relative;margin:22px 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--deep),var(--sky) 42%,var(--mint) 72%,var(--amber))}
+.tl .ev{position:relative;padding:0 0 20px 6px}
+.tl .ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2.4px solid var(--ec,var(--sky));box-shadow:0 0 0 4px rgba(8,12,24,.9)}
+.tl .ev.big::before{background:var(--ec,var(--amber));box-shadow:0 0 0 4px rgba(8,12,24,.9),0 0 14px 2px var(--ec)}
+.tl .d{font-family:var(--mono);font-size:11.6px;letter-spacing:.06em;color:var(--ec,var(--sky));font-weight:700}
+.tl .x{font-size:14.3px;color:var(--ink-2);margin-top:3px}
+.tl .x b{color:#fff}
+.tl .ev.cl{--ec:var(--amber)} .tl .ev.gl{--ec:var(--sky)} .tl .ev.ok{--ec:var(--mint)}
+.tlfilter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{
+  font-size:12.4px;font-weight:600;padding:5px 13px;border-radius:99px;cursor:pointer;
+  background:rgba(90,126,190,.1);border:1px solid var(--line);color:var(--ink-2);transition:.17s;font-family:var(--sans)
+}
+.chip:hover{border-color:var(--line-strong);color:#fff}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#06101f}
+.chip.on.a{background:var(--amber);border-color:var(--amber);color:#1a1200}
+
+/* ---------- Cadena de intrusión isométrica ---------- */
+.kill{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;overflow:hidden}
+.kill-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.kill-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:760px){.kill-stage{grid-template-columns:1fr}}
+.stage{
+  position:relative;border-radius:12px;padding:16px 16px 14px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--sc-soft),transparent 72%);transition:transform .22s,border-color .22s
+}
+.stage:hover,.stage.fixed{transform:translateY(-3px);border-color:var(--sc)}
+.stage.fixed{box-shadow:0 0 0 1px var(--sc),0 18px 40px -22px rgba(0,0,0,.9)}
+.stage .st{font-family:var(--mono);font-size:10.6px;letter-spacing:.15em;text-transform:uppercase;color:var(--sc);font-weight:700}
+.stage h5{margin:7px 0 10px;font-size:15.6px;color:#fff;font-weight:650;letter-spacing:-.01em}
+.stage ul{margin:0;padding-left:16px;font-size:13.2px}
+.stage li{margin:4px 0;color:var(--ink-2)}
+.stage li::marker{color:var(--sc)}
+.s-edge{--sc:var(--deep);--sc-soft:var(--deep-soft)}
+.s-dom{--sc:var(--sky);--sc-soft:var(--sky-soft)}
+.s-imp{--sc:var(--amber);--sc-soft:var(--amber-soft)}
+.dwell{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border-radius:10px;
+  background:rgba(247,164,0,.08);border:1px solid rgba(247,164,0,.26);font-size:13.6px;color:var(--ink-2)}
+.dwell b{color:var(--amber)}
+
+/* ---------- Pirámide del Dolor 3D ---------- */
+.pyr-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:20px 0}
+@media (max-width:820px){.pyr-wrap{grid-template-columns:1fr}}
+.pyr{perspective:900px;height:330px;position:relative;user-select:none}
+.pyr-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(64deg) rotateZ(0deg);
+  transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.slab{
+  position:absolute;left:50%;top:50%;border-radius:8px;transform-style:preserve-3d;cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,filter .3s;
+  display:flex;align-items:center;justify-content:center
+}
+.slab span{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:#fff;background:rgba(8,12,24,.78);border-radius:4px;padding:1px 6px;pointer-events:none
+}
+.slab.act{box-shadow:0 0 0 2px #fff, 0 16px 40px -12px rgba(0,0,0,.8);filter:brightness(1.18)}
+.pyr-info{min-height:132px}
+.pyr-info .lv{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pc,var(--sky))}
+.pyr-info h4{margin:7px 0 8px;color:#fff}
+.pyr-info p{margin:0 0 10px;font-size:14.3px}
+.pyr-info .pv{font-size:13px;color:var(--ink-3)}
+
+/* ---------- Matriz ATT&CK ---------- */
+.attck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
+.search{
+  flex:1;min-width:190px;display:flex;align-items:center;gap:9px;background:var(--surface);
+  border:1px solid var(--sky);border-radius:10px;padding:9px 13px
+}
+.search:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+.search input{
+  flex:1;background:none;border:0;outline:none;color:var(--ink);font-family:var(--sans);font-size:14px;min-width:0
+}
+.search input::placeholder{color:var(--ink-3)}
+.search svg{flex:none;opacity:.6}
+.count{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px;margin:12px 0}
+.mcol{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+.mcol h5{margin:0 0 9px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);font-weight:700;
+  display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mcol h5 i{font-style:normal;font-family:var(--mono);font-size:10.6px;color:var(--ink-3);
+  background:rgba(90,126,190,.14);border-radius:5px;padding:1px 6px}
+.tq{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:7px;
+  cursor:default;transition:.16s
+}
+.tq:hover{border-color:var(--mint);background:rgba(77,185,156,.08)}
+.tq .tid{font-family:var(--mono);font-size:10.8px;color:var(--amber);font-weight:700;letter-spacing:.04em}
+.tq .tn{font-size:13px;color:#fff;font-weight:600;margin:2px 0 3px;line-height:1.3}
+.tq .tp{font-size:11.8px;color:var(--ink-3);line-height:1.45}
+.tq .tp code{font-size:10.8px;white-space:normal}
+
+/* ---------- Acordeón de hipótesis ---------- */
+.acc{border:1px solid var(--line);border-radius:11px;background:var(--surface);margin-bottom:9px;overflow:hidden}
+.acc>button{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:none;border:0;cursor:pointer;
+  padding:14px 16px;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:620;line-height:1.4;transition:background .16s
+}
+.acc>button:hover{background:rgba(90,126,190,.08)}
+.acc .hid{font-family:var(--mono);font-size:11.6px;font-weight:700;color:var(--hc,var(--mint));flex:none;margin-top:2px;
+  background:var(--hc-soft,var(--mint-soft));border-radius:6px;padding:2px 7px;letter-spacing:.05em}
+.acc .ht{flex:1;min-width:0}
+.acc .ar{flex:none;transition:transform .25s;color:var(--ink-3);margin-top:3px}
+.acc.open .ar{transform:rotate(180deg)}
+.acc .body{padding:0 16px;max-height:0;overflow:hidden;visibility:hidden;
+  transition:max-height .34s cubic-bezier(.16,1,.3,1),padding .34s,visibility .34s}
+.acc.open .body{padding:0 16px 16px;max-height:1400px;visibility:visible}
+.acc .body p,.acc .body ul{font-size:14.1px;margin-bottom:10px}
+.acc .body p:last-child,.acc .body ul:last-child{margin-bottom:0}
+.h-crit{--hc:var(--amber);--hc-soft:var(--amber-soft)}
+.h-reg{--hc:#7d9fdd;--hc-soft:var(--deep-soft)}
+
+/* ---------- Detecciones ---------- */
+.det{border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden;margin-bottom:11px}
+.det .dh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,var(--dc-soft),transparent 60%)}
+.det .did{font-family:var(--mono);font-size:12.4px;font-weight:700;color:var(--dc);letter-spacing:.06em}
+.det .dn{font-size:14.4px;font-weight:620;color:#fff;flex:1;min-width:140px}
+.det pre{border:0;border-radius:0;margin:0;background:#060a14;font-size:12.2px}
+.det .act{padding:10px 15px;font-size:13.2px;color:var(--ink-2);border-top:1px solid var(--line);background:rgba(90,126,190,.05)}
+.det .act b{color:var(--dc)}
+.d-crit{--dc:var(--amber);--dc-soft:var(--amber-soft)}
+.d-high{--dc:var(--sky);--dc-soft:var(--sky-soft)}
+.d-med{--dc:var(--ink-3);--dc-soft:rgba(130,148,184,.1)}
+
+/* ---------- IOC ---------- */
+.ioc-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px;
+  border-bottom:1px solid rgba(90,126,190,.12);font-size:13.4px}
+.ioc-row:last-child{border-bottom:0}
+.ioc-row .ty{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.07em;text-transform:uppercase;
+  background:rgba(90,126,190,.12);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.ioc-row .vv{font-family:var(--mono);font-size:12px;color:#cfe0ff;word-break:break-all;line-height:1.5}
+.ioc-row .vv em{display:block;font-family:var(--sans);font-style:normal;font-size:12.4px;color:var(--ink-3);margin-top:2px}
+
+/* ---------- Fuentes ---------- */
+.src{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:13px 15px;
+  border-bottom:1px solid rgba(90,126,190,.12)}
+.src:last-child{border-bottom:0}
+.src .rank{font-family:var(--mono);font-size:13px;font-weight:700;border-radius:7px;padding:4px 8px;white-space:nowrap;
+  background:var(--rc-soft,rgba(90,126,190,.14));color:var(--rc,var(--sky));border:1px solid currentColor}
+.src .sn{font-size:14.2px;color:#fff;font-weight:600;line-height:1.35}
+.src .sm{font-size:12.4px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+.r-a{--rc:var(--mint);--rc-soft:var(--mint-soft)}
+.r-b{--rc:var(--sky);--rc-soft:var(--sky-soft)}
+.r-c{--rc:var(--amber);--rc-soft:var(--amber-soft)}
+.r-d{--rc:var(--ink-3);--rc-soft:rgba(130,148,184,.12)}
+
+/* ---------- Botón flotante ---------- */
+.fab{
+  position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s,background .2s;transform:translateY(8px)
+}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+.fab:hover{background:var(--sky);color:#06101f;border-color:var(--sky)}
+
+/* ---------- Pie ---------- */
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 10px;color:var(--ink-3);font-size:13.2px}
+footer .fg{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="topbar"><div class="topbar-in"><button class="navtoggle" id="navToggle" aria-label="Abrir índice">&#9776; Índice</button><div class="brand"><span class="dot"></span><span>CTI-2027-080<small>UNK_CondorFiltration</small></span></div><div class="spacer"></div><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div><div class="progress"><i id="prog"></i></div></header>
+<div class="shell">
+<nav class="toc" id="toc"><div class="g-top"><h6>Apertura</h6><a href="#portada">Portada y control</a><a href="#0-cabecera-de-control">0. Cabecera de control</a><a href="#1-juicios-clave">1. Juicios clave</a><a href="#2-resumen-ejecutivo">2. Resumen ejecutivo</a><a href="#3-alcance-fuentes-y-veredicto">3. Alcance, fuentes y veredicto</a></div><div class="g-e"><h6>Estratégico</h6><a href="#e-1-el-coste-para-cada-lado">E-1. El coste para cada lado</a><a href="#e-2-quien-puede-ser">E-2. Quién puede ser</a><a href="#e-3-decisiones">E-3. Decisiones</a></div><div class="g-o"><h6>Operacional</h6><a href="#o-1-la-campana-en-cifras">O-1. La campaña en cifras</a><a href="#o-2-por-que-esas-siete">O-2. Por qué esas siete</a><a href="#o-3-veintiseis-minutos-dentro-de-una-cuenta">O-3. Veintiséis minutos dentro de una cuenta</a></div><div class="g-t"><h6>Táctico</h6><a href="#t-1-como-trabaja">T-1. Cómo trabaja</a><a href="#t-2-mapa-mitre-att-ck">T-2. Mapa MITRE ATT&amp;CK</a></div><div class="g-x"><h6>Técnico</h6><a href="#x-1-la-direccion-alemana-esta-en-santiago">X-1. La dirección «alemana» está en Santiago</a><a href="#x-2-los-rangos-de-amazon-mejor-acotados">X-2. Los rangos de Amazon, mejor acotados</a><a href="#x-3-logica-de-deteccion">X-3. Lógica de detección</a><a href="#x-4-si-se-encuentra-una-cuenta-afectada">X-4. Si se encuentra una cuenta afectada</a><a href="#14-brechas-de-inteligencia-y-requisitos-de-coleccion">14. Brechas de inteligencia y requisitos de colección</a></div><div class="g-an"><h6>Anexos</h6><a href="#anexo-a-indicadores">Anexo A — Indicadores</a><a href="#anexo-b-fuentes-y-valoracion">Anexo B — Fuentes y valoración</a><a href="#anexo-c-lo-que-no-se-publica-y-por-que">Anexo C — Lo que no se publica, y por qué</a><a href="#anexo-d-como-comprobar-donde-esta-una-direccion">Anexo D — Cómo comprobar dónde está una dirección</a><a href="#anexo-g-control-de-cambios">Anexo G — Control de cambios</a></div></nav>
+<main id="contenido" tabindex="-1">
+<section id="portada" class="hero">
+<div class="wrap"><div class="hero-grid"><div><div class="eyebrow"><span class="pill p-amber">Perfil de operación sin atribuir</span><span class="pill p-mint">Chile como objetivo principal: 91,7 % de las cuentas atacadas · comercio y banca</span><span class="pill p-sky">v1.0 · 2027-01-01</span></div><h1>UNK_CondorFiltration</h1><p class="sub">UNK_CondorFiltration probó contraseñas contra más de cinco mil cuentas chilenas y entró por las que nadie usaba</p><p class="sub2">Tras entrar en una gran cadena de comercio se conectó desde Santiago, de modo que un filtro por país no lo habría detenido</p></div><div class="hero-3d" id="hero3d">
+  <div class="scene" id="scene">
+    <div class="plane p1" id="plane1"></div>
+    <div class="plane p2" id="plane2"></div>
+    <div class="plane p3" id="plane3"></div>
+  </div>
+  <div class="hint">arrastra para girar &#8635;</div>
+  <div class="legend">
+    <span><i style="background:var(--amber)"></i>host comprometido</span>
+    <span><i style="background:var(--sky)"></i>alcanzable</span>
+    <span><i style="background:rgba(90,126,190,.42)"></i>no alcanzado</span>
+  </div>
+</div></div>
+<dl class="meta-grid rv"><div><dt>Identificador</dt><dd class="m">CTI-2027-080</dd></div><div><dt>Caducidad / revisión</dt><dd class="m">2027-04-01</dd></div><div><dt>Niveles cubiertos</dt><dd>Estratégico · Operacional · Táctico · Técnico</dd></div><div><dt>Autor (analista)</dt><dd>Célula CTI</dd></div><div><dt>Marcado de difusión</dt><dd class="m" style="color:var(--amber)">TLP:CLEAR · PAP:WHITE</dd></div></dl></div>
+</section>
+<section id="0-cabecera-de-control" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">0</span><div><h2>Cabecera de control</h2></div></div>
+<dl class="meta-grid rv" style="margin-top:0"><div><dt>Identificador</dt><dd class="m"><code>CTI-2027-080</code></dd></div><div><dt>Versión</dt><dd><strong>1.0 — 2027-01-01</strong></dd></div><div><dt>Clasificación</dt><dd class="m"><code>TLP:CLEAR</code> · <code>PAP:WHITE</code></dd></div><div><dt>Tipo</dt><dd class="m">Perfil de operación sin atribuir</dd></div><div><dt>Actor</dt><dd><strong><code>UNK_CondorFiltration</code></strong>, nombre provisional de Proofpoint. Nadie lo ha identificado</dd></div><div><dt>Lo que la distingue</dt><dd class="m"><strong>Se concentra en Chile y sólo consigue entrar por cuentas sin dueño</strong>: las que se crearon para un proceso y nadie volvió a mirar</dd></div><div><dt>Foco regional</dt><dd><strong>Chile: 5.238 de 5.714 cuentas atacadas, el 91,7 %.</strong> Una cadena de comercio y varias entidades financieras</dd></div><div><dt>Horizonte</dt><dd class="m">Del 21-07 al 16-08-2026. <strong>Sin actividad publicada después</strong></dd></div><div><dt>Caducidad</dt><dd><strong>2027-04-01 (90 días)</strong></dd></div><div><dt>Origen de los datos</dt><dd>Proofpoint (09-2026), leído en original; medición propia de geolocalización, registro y rangos de Amazon</dd></div><div><dt>Relación con otros informes</dt><dd class="m"><code>CTI-2026-076</code>: otra operación contra Chile, también de julio de 2026. <strong>Sin indicadores en común</strong>, comprobado. <code>CTI-2026-019</code>: actores que abusan de identidades de aplicación en la misma plataforma</dd></div><div><dt>Autor</dt><dd class="m">Célula CTI</dd></div></dl>
+</section>
+<section id="1-juicios-clave" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">1</span><div><h2>Juicios clave</h2></div></div>
+<div class="grid g2">
+<div class="kj kj-hi rv"><div class="id">KJ-1</div>
+<h4>UNK_CondorFiltration atacó cuentas de Microsoft 365 de organizaciones chilenas durante casi cuatro semanas de 2026. Hizo 32.825 intentos contra 5.714 cuentas de 28 organizaciones, y más de nueve de cada diez cuentas eran chilenas</h4><p>Valoramos <strong>casi con certeza</strong> <em>(≥99 %)</em> que Chile fue el objetivo buscado y no un resultado casual. para el reparto, que sale de registros; es una sola fuente.</p><div class="gauge" data-p="97"><div class="lab"><span>Casi con certeza</span><b>97 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> §O-1, Proofpoint. <em>Consecuencia:</em> es una de las pocas operaciones publicadas con Chile en el centro, y debe leerse como alerta y no como contexto.</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-2</div>
+<h4>Sólo entró por cuentas de servicio abandonadas. Cayeron siete, todas en la misma cadena de comercio, sin uso humano previo y probablemente con la contraseña de fábrica</h4><p>Contra cuentas personales no consta ningún éxito. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que compartieran contraseña, porque seis cayeron en siete minutos. : la contraseña no se publicó.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> §O-2. <em>Consecuencia:</em> la pregunta útil no es si los empleados tienen buenas contraseñas, sino <strong>cuántas cuentas activas no tienen dueño</strong>.</p></div>
+<div class="kj kj-hi rv"><div class="id">KJ-3</div>
+<h4>El atacante continuó desde una dirección situada en Santiago, no en Alemania como se publicó. Cinco servicios de geolocalización y la declaración del propio operador de red la ubican en Chile</h4><p>Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que también estuviera allí en agosto. para hoy; <strong>moderada</strong> para agosto, porque la medición es posterior.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: alta.</b> §X-1, medición propia. <em>Consecuencia:</em> <strong>una regla que permita el acceso sólo desde Chile no lo habría frenado</strong>. Buscar accesos desde Alemania, tampoco lo encontraría.</p></div>
+<div class="kj kj-lo rv"><div class="id">KJ-4</div>
+<h4>Pudo registrar un segundo factor propio en una cuenta robada. El portal de Azure le pidió dar de alta uno, señal de que la cuenta no tenía</h4><p>Veinte minutos después ya navegaba por el portal de Microsoft 365 y por SharePoint. Valoramos <strong>posible</strong> <em>(40–60 %)</em> que completara ese registro. : ninguna fuente lo confirma ni lo descarta.</p><div class="gauge" data-p="50"><div class="lab"><span>Probabilidad estimada</span><b>40–60 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: baja.</b> §O-3, inferencia propia. <em>Consecuencia:</em> cambiar la contraseña puede no bastar; hay que <strong>revisar y borrar los métodos de autenticación</strong> de esas cuentas.</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-5</div>
+<h4>El segundo factor cerró la única puerta que lo tenía. Cincuenta segundos después de entrar probó la conexión remota de la empresa y fue rechazado</h4><p>Con la misma cuenta accedió sin obstáculo a lo que no lo exigía. Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que sin ese control hubiera alcanzado la red interna. , por apoyarse en una sola cuenta.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> §O-3. <em>Consecuencia:</em> la protección existía; faltaba aplicarla a todas las cuentas y a todas las aplicaciones.</p></div>
+<div class="kj kj-md rv"><div class="id">KJ-6</div>
+<h4>No fue una prueba de seguridad autorizada. La herramienta se creó para eso, pero nadie contrata una auditoría simultánea de 28 organizaciones, varias de ellas bancos competidores</h4><p>Valoramos <strong>muy probable</strong> <em>(80–95 %)</em> que sea actividad maliciosa.</p><div class="gauge" data-p="88"><div class="lab"><span>Muy probable</span><b>80–95 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: moderada.</b> §E-2. <em>Consecuencia:</em> quien encuentre rastros de esas fechas debe abrir un incidente, después de preguntar si hubo una prueba propia.</p></div>
+<div class="kj kj-lo rv"><div class="id">KJ-7</div>
+<h4>Su objetivo final se desconoce, y vender el acceso es la explicación más sencilla. No hay extorsión, fraude ni filtración conocida que se le atribuya</h4><p>Valoramos <strong>probable</strong> <em>(55–80 %)</em> un fin económico, por los sectores elegidos.</p><div class="gauge" data-p="68"><div class="lab"><span>Probable</span><b>55–80 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: baja.</b> §E-2. <em>Consecuencia:</em> una organización afectada debe suponer que <strong>otro actor puede usar ese acceso meses después</strong>.</p></div>
+<div class="kj kj-lo rv"><div class="id">KJ-8</div>
+<h4>Repetirá el método, aquí o en otro país, porque le resulta barato. La herramienta es pública, la infraestructura se alquila por horas y siete cuentas bastaron</h4><p>Valoramos <strong>probable</strong> <em>(55–80 %)</em> otra oleada contra organizaciones chilenas en los próximos seis meses, suya o de un imitador.</p><div class="gauge" data-p="68"><div class="lab"><span>Probable</span><b>55–80 %</b></div><div class="track"><i></i></div></div><p class="base"><b>Confianza: baja.</b> §E-1 y §T-1. <em>Consecuencia:</em> conviene tener la regla <code>D-1</code> activa antes, no después; la firma que lo delató es un valor que puede cambiar en un minuto.</p></div></div>
+<div class="note info rv"><div class="t">Qué cambiaría estos juicios</div><p>Cuatro hechos: <strong>(1)</strong> que una víctima diga si se registró un segundo factor ajeno, que decidiría <code>KJ-4</code>; <strong>(2)</strong> una filtración o un cifrado que empiece por una de esas cuentas; <strong>(3)</strong> un aviso de la ANCI o de otra autoridad chilena; <strong>(4)</strong> una segunda fuente con telemetría propia.</p></div>
+</section>
+<section id="2-resumen-ejecutivo" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">2</span><div><h2>Resumen ejecutivo</h2></div></div>
+<p class="rv">Entre julio y agosto de 2026 alguien probó contraseñas contra más de cinco mil cuentas de Microsoft 365, <strong>casi todas de organizaciones chilenas</strong>. Empezó por bancos, calló dos semanas y volvió contra una gran cadena de comercio. Allí entró.</p>
+<p class="rv">No engañó a ningún empleado ni usó un fallo desconocido. <strong>Encontró siete cuentas que no eran de nadie</strong>: las que gestionaban avisos, pagos a proveedores o un punto de venta. Conservaban la contraseña inicial, no tenían segundo factor y ninguna persona las usaba, así que nadie notó el acceso.</p>
+<p class="rv">Con esas cuentas abrió correo, conversaciones y archivos. En una fue más lejos: probó la red privada de la empresa, donde el segundo factor lo detuvo, y recorrió después el portal de Azure y SharePoint.</p>
+<p class="rv">La publicación original dice que esa segunda fase llegó desde Alemania. <strong>No es así: la dirección está en Santiago.</strong> El error viene de leer la ficha postal del proveedor, que es alemana, en lugar de la ubicación del equipo. Para quien defiende cambia una medida muy extendida: permitir sólo accesos desde Chile no sirve contra quien alquila una salida en Chile.</p>
+<p class="rv"><strong>El remedio es barato.</strong> No hace falta comprar nada: hay que listar las cuentas sin dueño, cerrarlas o ponerles uno, y exigir segundo factor sin excepciones.</p>
+<div class="grid g3 rv">
+<div class="card tight" style="border-top:2px solid var(--amber)"><div class="pill p-amber" style="margin-bottom:9px">15 días</div>
+<h4 style="margin:0 0 6px"><strong>Listar las cuentas activas sin dueño y deshabilitar las que no se usen</strong></h4><p style="font-size:13.8px;margin:0">Es la única vía por la que consta que entró (<code>KJ-2</code>)</p></div>
+<div class="card tight" style="border-top:2px solid var(--sky)"><div class="pill p-sky" style="margin-bottom:9px">30 días</div>
+<h4 style="margin:0 0 6px"><strong>Exigir segundo factor o bloquear el inicio interactivo en todas, también las de servicio</strong></h4><p style="font-size:13.8px;margin:0">Detuvo al atacante donde existía (<code>KJ-5</code>)</p></div>
+<div class="card tight" style="border-top:2px solid var(--mint)"><div class="pill p-mint" style="margin-bottom:9px">7 días</div>
+<h4 style="margin:0 0 6px"><strong>Buscar hacia atrás, del 21-07 al 16-08-2026, con las reglas de §X-3</strong></h4><p style="font-size:13.8px;margin:0">28 organizaciones atacadas; no todas lo sabrán (<code>KJ-1</code>)</p></div></div>
+</section>
+<section id="3-alcance-fuentes-y-veredicto" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">3</span><div><h2>Alcance, fuentes y veredicto</h2></div></div>
+<h3 class="rv">3.1 Qué pregunta responde</h3><ol class="rv"><li>¿Qué hizo esta operación en Chile y por dónde entró? §O-1 y §O-2.</li><li>¿Qué controles lo frenaron y cuáles no habrían servido? §O-3 y §X-1.</li><li>¿Cómo saber si una organización fue atacada? §X-3.</li></ol>
+<h3 class="rv">3.2 Qué no responde</h3><ul class="rv"><li><strong>No dice quién es</strong> (<code>G-1</code>), ni qué buscaba (<code>G-2</code>).</li><li><strong>No acredita que se llevara información.</strong> Proofpoint ve un patrón compatible con la descarga automática y advierte que los registros no lo prueban.</li><li><strong>No nombra a las organizaciones.</strong> Algún medio secundario lo hace; no se pudo comprobar.</li></ul>
+<h3 class="rv">3.3 Una sola fuente, y lo que eso implica</h3>
+<p class="rv">Todo lo publicado deriva de <strong>Proofpoint</strong>. Hay una decena de notas que lo repiten: no son confirmaciones. No se encontró ningún aviso de una autoridad chilena (<code>G-4</code>).</p>
+<p class="rv">Proofpoint ve los inicios de sesión de quienes son sus clientes o pasan por sus sistemas. <strong>Las 28 organizaciones son las que pudo ver, no necesariamente todas las atacadas.</strong></p>
+<h3 class="rv">3.4 Lo que no cuadra en la publicación</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Dato publicado</th><th>Qué se observa</th><th>Efecto</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td>Nodo de VPN <strong>alemán</strong></td><td>La dirección está en <strong>Santiago</strong></td><td>Importante: cambia una medida (<code>KJ-3</code>)</td></tr>
+<tr><td>Una entidad financiera con 110 cuentas en la tabla y <strong>114</strong> en el texto</td><td>No se explica</td><td>Menor</td></tr>
+<tr><td>El relato habla de dos bancos y de «otra» entidad financiera; la tabla sólo lista dos</td><td>O son tres, o una se cuenta dos veces</td><td>Menor. Se escribe «varias entidades»</td></tr>
+<tr><td>Más de la mitad de los intentos contra un banco fueron a 57 cuentas de <strong>directivos</strong></td><td>Son la mitad de las cuentas. <strong>Cada una recibió unos 14 intentos, los mismos que las demás</strong></td><td>No hubo más insistencia con ellos. Lo llamativo es que <strong>la lista ya venía cargada de directivos</strong></td></tr></tbody></table></div>
+<h3 class="rv">3.5 Veredicto</h3>
+<div class="tw rv"><table><thead>
+<tr><th>Dimensión</th><th>Veredicto</th><th>Base</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Relevancia para Chile</strong></td><td><strong>ALTA</strong>, como objetivo directo</td><td><code>KJ-1</code></td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Sectores</strong></td><td><strong>ALTA</strong> para comercio y banca</td><td>§O-1</td></tr>
+<tr><td><strong>Compromiso de cuentas</strong></td><td><strong>CONFIRMADO por el proveedor</strong>: siete</td><td><code>KJ-2</code></td></tr>
+<tr><td><strong>Robo de datos</strong></td><td><strong>PROBABLE, no demostrado</strong></td><td>§O-3</td></tr>
+<tr><td><strong>Salida desde Alemania</strong></td><td><strong>DESCARTADA</strong></td><td><code>KJ-3</code></td></tr>
+<tr><td><strong>Identidad y motivo</strong></td><td><strong>DESCONOCIDOS</strong></td><td><code>KJ-7</code></td></tr>
+<tr><td><strong>Actividad</strong></td><td><strong>SIN DATOS</strong> desde el 16-08-2026</td><td><code>G-3</code></td></tr></tbody></table></div>
+</section>
+<div class="level lv-e rv" id="nivel-e"><div class="kicker">Nivel 01</div><h2>Estratégico</h2></div>
+<section id="e-1-el-coste-para-cada-lado" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-1</span><div><h2>El coste para cada lado</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th></th><th>Para el atacante</th><th>Para la organización</th></tr></thead><tbody>
+<tr><td>Herramienta</td><td>Gratuita y pública</td><td>—</td></tr>
+<tr><td>Infraestructura</td><td>Direcciones de Amazon alquiladas por uso</td><td>No se pueden bloquear: las usan miles de servicios legítimos</td></tr>
+<tr><td>Esfuerzo</td><td>32.825 intentos automáticos</td><td>Revisar cuentas creadas durante años</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td>Resultado</td><td><strong>Siete</strong> cuentas, el 0,23 % de las atacadas en esa cadena</td><td>Correo, conversaciones y archivos de procesos internos al alcance</td></tr></tbody></table></div>
+<p class="rv"><strong>Un 99,8 % de fracaso le bastó.</strong> Por eso no sirve medir la higiene de contraseñas por el promedio: el resultado lo decide la peor cuenta.</p>
+</section>
+<section id="e-2-quien-puede-ser" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-2</span><div><h2>Quién puede ser</h2></div></div>
+<div class="grid g3 rv">
+<div class="card tight" style="border-top:2px solid var(--amber)"><div class="pill p-amber" style="margin-bottom:9px">Probable · 55–80 %</div>
+<h4 style="margin:0 0 6px"><strong>H1 — Delincuencia que busca acceso para usarlo o venderlo</strong></h4><p style="font-size:13.8px;margin:0">Comercio y banca; prueba de la conexión remota a los cincuenta segundos</p></div>
+<div class="card tight" style="border-top:2px solid var(--sky)"><div class="pill p-sky" style="margin-bottom:9px">Poco probable · 20–45 %</div>
+<h4 style="margin:0 0 6px"><strong>H2 — Espionaje o encargo concreto</strong></h4><p style="font-size:13.8px;margin:0">Lista de objetivos con muchos directivos y foco en un país</p></div>
+<div class="card tight" style="border-top:2px solid var(--mint)"><div class="pill p-mint" style="margin-bottom:9px">Muy improbable · 5–20 %</div>
+<h4 style="margin:0 0 6px"><strong>H3 — Prueba de seguridad autorizada</strong></h4><p style="font-size:13.8px;margin:0">La herramienta se creó para eso</p></div></div>
+<p class="rv"><strong>La misma herramienta no significa el mismo actor.</strong> Proofpoint la vio antes en otra campaña, <code>UNK_SneakyStrike</code>, que alcanzó unas 80.000 cuentas repartidas por el mundo. Aquí el reparto es el contrario, y mantiene los nombres separados. Con razón: cualquiera puede descargarla.</p>
+</section>
+<section id="e-3-decisiones" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--deep)">E-3</span><div><h2>Decisiones</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>#</th><th>Decisión</th><th>A quién</th><th>Coste</th><th>Contra qué</th></tr></thead><tbody>
+<tr><td><strong>1</strong></td><td><strong>Inventario de cuentas sin dueño.</strong> Deshabilitar las que lleven noventa días sin uso</td><td>Identidad</td><td>Bajo</td><td>La única entrada que le funcionó</td></tr>
+<tr><td><strong>2</strong></td><td><strong>Sustituir las cuentas de servicio con contraseña por identidades de aplicación</strong></td><td>Identidad · Desarrollo</td><td>Medio</td><td>La contraseña misma</td></tr>
+<tr><td><strong>3</strong></td><td><strong>Segundo factor en todas las cuentas y aplicaciones, sin excepciones</strong></td><td>Identidad</td><td>Bajo</td><td>El uso de la contraseña robada</td></tr>
+<tr><td><strong>4</strong></td><td><strong>Restringir desde dónde se puede registrar un segundo factor</strong></td><td>Identidad</td><td>Bajo</td><td>Que el intruso registre el suyo (<code>KJ-4</code>)</td></tr>
+<tr><td><strong>5</strong></td><td><strong>No dar por segura una conexión por venir de Chile.</strong> Exigir dispositivo gestionado</td><td>Identidad</td><td>Medio</td><td>La salida por Santiago (<code>KJ-3</code>)</td></tr>
+<tr><td><strong>6</strong></td><td><strong>Cambiar el proceso de alta</strong>: contraseña aleatoria por cuenta, caducidad y responsable con nombre</td><td>Operaciones · RR. HH.</td><td>Bajo</td><td>Que vuelva a ocurrir</td></tr></tbody></table></div>
+<p class="rv"><strong>La 1 y la 3 habrían evitado las siete.</strong> La 4 suele olvidarse: si una cuenta no tiene segundo factor, el primero que entra con la contraseña elige cuál será.</p>
+</section>
+<div class="level lv-o rv" id="nivel-o"><div class="kicker">Nivel 02</div><h2>Operacional</h2></div>
+<section id="o-1-la-campana-en-cifras" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-1</span><div><h2>La campaña en cifras</h2></div></div>
+<div class="grid g4 rv">
+<div class="stat" style="--c:var(--amber)"><div class="n" data-count="32825">0</div><div class="l">Intentos de inicio de sesión</div><div class="s">Del 21-07 al 16-08-2026</div></div>
+<div class="stat" style="--c:var(--sky)"><div class="n" data-count="5714">0</div><div class="l">Cuentas distintas</div><div class="s"><strong>5.238 chilenas</strong></div></div>
+<div class="stat" style="--c:var(--mint)"><div class="n" data-count="28">0</div><div class="l">Organizaciones</div><div class="s">No se publica cuántas son chilenas</div></div>
+<div class="stat" style="--c:var(--deep)"><div class="n" data-count="1487">0</div><div class="l">Direcciones de origen, todas de Amazon</div><div class="s">Unos 22 intentos por dirección: <strong>poco para que salte un límite por dirección</strong></div></div>
+<div class="stat" style="--c:var(--amber)"><div class="n" data-count="7">0</div><div class="l">Cuentas comprometidas</div><div class="s">Todas en la misma cadena de comercio</div></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Objetivo</th><th>Cuentas</th><th>Intentos</th><th>Intentos por cuenta</th><th>Comprometidas</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td><strong>Cadena de comercio</strong></td><td>3.038</td><td>25.715</td><td>8,5</td><td><strong>7</strong></td></tr>
+<tr><td>Entidad financiera 1</td><td>1.873</td><td>3.776</td><td>2,0</td><td>No consta</td></tr>
+<tr><td>Entidad financiera 2</td><td>110</td><td>1.536</td><td><strong>14,0</strong></td><td>No consta</td></tr>
+<tr><td>Otras organizaciones chilenas</td><td>217</td><td>464</td><td>2,1</td><td>No consta</td></tr>
+<tr><td>Fuera de Chile</td><td>476</td><td>1.334</td><td>2,8</td><td>No consta</td></tr></tbody></table></div>
+<p class="rv">La cuarta columna es cálculo propio. <strong>«No consta» no es «no»</strong>: Proofpoint escribe «N/A» en esas filas.</p>
+<p class="rv"><strong>Una lectura que la tabla original no hace.</strong> Contra la primera entidad hubo mucha anchura y poca insistencia; contra la segunda, al revés. Son dos formas distintas de atacar, y la segunda indica que alguien eligió a quién.</p>
+<div class="tlfilter rv" data-for="timeline"><button class="chip on" data-tl="all">Todo</button><button class="chip" data-tl="proofpoint">Proofpoint</button><button class="chip" data-tl="proofpointca">Proofpoint · calendario</button><button class="chip" data-tl="big">Hitos</button></div>
+<div class="tl rv" id="timeline">
+<div class="ev gl" data-k="proofpoint"><div class="d">2026-07-21 a 24</div><div class="x">Primera oleada, de 100 a 120 cuentas al día, contra dos bancos chilenos</div></div>
+<div class="ev gl" data-k="proofpoint"><div class="d">2026-07-26 a 28</div><div class="x">Segunda oleada, contra otra entidad financiera. Pico de unas 1.520 cuentas el día 27</div></div>
+<div class="ev gl big" data-k="proofpoint big"><div class="d">2026-07-29 a 08-12</div><div class="x"><strong>Silencio</strong></div></div>
+<div class="ev gl big" data-k="proofpointca big"><div class="d">2026-08-13 a 16</div><div class="x">Tercera oleada, contra la cadena de comercio. Pico de unas 1.560 cuentas el <strong>sábado 15, festivo en Chile</strong></div></div>
+<div class="ev gl big" data-k="proofpoint big"><div class="d">2026-08-14 y 15</div><div class="x"><strong>Caen las siete cuentas</strong></div></div>
+<div class="ev gl" data-k="proofpoint"><div class="d">2026-09-22</div><div class="x">Publicación del análisis</div></div></div>
+<p class="rv"><strong>El pico en sábado y festivo</strong> pudo ser casual: es una sola observación. Pero quien revise sus turnos de guardia debería contarlo.</p>
+</section>
+<section id="o-2-por-que-esas-siete" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-2</span><div><h2>Por qué esas siete</h2></div></div>
+<p class="rv">Las siete cuentas tenían cuatro cosas en común: nombre previsible por su función, contraseña que nadie cambió, ausencia de segundo factor y <strong>ningún inicio de sesión legítimo anterior</strong> en el periodo visible. Servían para gestionar avisos, aprobar pagos a proveedores, operar un punto de venta y atender solicitudes.</p>
+<p class="rv">La última característica es también la mejor defensa. <strong>Una cuenta que nunca ha iniciado sesión y de pronto lo hace es una alerta casi sin falsos positivos</strong>, y no depende de la herramienta ni de la dirección que use el atacante.</p>
+</section>
+<section id="o-3-veintiseis-minutos-dentro-de-una-cuenta" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--sky)">O-3</span><div><h2>Veintiséis minutos dentro de una cuenta</h2><p>Proofpoint publica la secuencia de una de ellas. La hora chilena se añade aquí.</p></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Hora UTC</th><th>Hora de Chile</th><th>Qué hizo</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>18:41:41</td><td>14:41</td><td>Acierta la contraseña desde Amazon</td><td>Entra</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td>18:42:30</td><td>14:42</td><td>Prueba la red privada de la empresa, <strong>ya desde Santiago</strong></td><td><strong>Rechazado</strong> por el segundo factor o la regla de acceso</td></tr>
+<tr><td>18:43:29</td><td>14:43</td><td>Portal de Azure</td><td>El sistema le <strong>pide registrar</strong> un segundo factor</td></tr>
+<tr><td>19:03:59</td><td>15:03</td><td>Portal de Microsoft 365</td><td>Entra</td></tr>
+<tr><td>19:07:23</td><td>15:07</td><td>SharePoint</td><td>Entra</td></tr>
+<tr><td>19:07:35</td><td>15:07</td><td>Solicita un permiso para consultar datos</td><td>Solicitado</td></tr></tbody></table></div>
+<p class="rv"><strong>Entre la tercera fila y la cuarta hay veinte minutos sin explicar.</strong> Hay dos lecturas: que registrara un segundo factor propio y siguiera, o que lo dejara y entrara en aplicaciones que no lo pedían. La diferencia importa mucho a quien limpie la cuenta, y se resuelve mirando un solo registro: el de métodos de autenticación añadidos entre las 18:43 y las 19:04 UTC.</p>
+<p class="rv"><strong>El paso a la conexión remota tardó cincuenta segundos.</strong> A esa velocidad ya conocía la dirección: había estudiado a la empresa antes.</p>
+</section>
+<div class="level lv-t rv" id="nivel-t"><div class="kicker">Nivel 03</div><h2>Táctico</h2></div>
+<section id="t-1-como-trabaja" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-1</span><div><h2>Cómo trabaja</h2></div></div>
+<div class="kill rv">
+<div class="kill-head">
+<h4 style="margin:0">De la lista de correos a los archivos</h4><span class="count">pulsa una etapa para fijarla</span></div>
+<div class="kill-stage">
+<div class="stage s-edge"><div class="st">1 · Lista</div><h5>Comprueba qué cuentas existen mediante Teams, unas 300 por segundo</h5><ul><li>Casi invisible para la víctima</li></ul></div>
+<div class="stage s-dom"><div class="st">2 · Contraseñas</div><h5>Prueba pocas por cuenta, repartidas entre muchas direcciones de Amazon</h5><ul><li><strong>Registro de inicios de sesión</strong>: un cliente de Teams de 2020</li></ul></div>
+<div class="stage s-imp"><div class="st">3 · Descarga</div><h5>Abre Office, Teams y OneDrive desde la misma infraestructura</h5><ul><li>Accesos de una cuenta que nunca entraba</li></ul></div>
+<div class="stage s-edge"><div class="st">4 · Exploración a mano</div><h5>Pasa a una salida de VPN en Santiago y prueba red privada, Azure y SharePoint</h5><ul><li>Dos redes distintas en menos de un minuto</li></ul></div></div><div class="dwell"><span>⏱</span><span>El paso de la 3 a la 4 es el momento en que una persona releva al programa. <strong>Cambiar de Amazon a otra red en cincuenta segundos no lo hace ningún usuario.</strong></span></div></div>
+</section>
+<section id="t-2-mapa-mitre-att-ck" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--mint)">T-2</span><div><h2>Mapa MITRE ATT&amp;CK</h2><p><strong>[P]</strong> observado por Proofpoint en la campaña. <strong>[T]</strong> función de la herramienta, sin confirmar en Chile.</p></div></div>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="attckSearch" type="search" placeholder="Buscar: técnica, ID, herramienta…" autocomplete="off"></label><span class="count" id="attckCount"></span></div>
+<div class="matrix" id="matrix">
+<div class="mcol" data-col><h5>Reconocimiento <i>1</i></h5>
+<div class="tq" data-s="reconocimiento t1589.002 gather victim identity information: email addresses lista de cuentas, con muchos directivos en un banco [p]"><div class="tid">T1589.002</div><div class="tn">Gather Victim Identity Information: Email Addresses</div><div class="tp">Lista de cuentas, con muchos directivos en un banco [P]</div></div></div>
+<div class="mcol" data-col><h5>Desarrollo de recursos <i>2</i></h5>
+<div class="tq" data-s="desarrollo de recursos t1588.002 obtain capabilities: tool teamfiltration, herramienta pública [p]"><div class="tid">T1588.002</div><div class="tn">Obtain Capabilities: Tool</div><div class="tp">TeamFiltration, herramienta pública [P]</div></div>
+<div class="tq" data-s="desarrollo de recursos t1583.007 acquire infrastructure: serverless pasarelas de amazon para cambiar de dirección [t]; los rangos publicados son compatibles, medición propia"><div class="tid">T1583.007</div><div class="tn">Acquire Infrastructure: Serverless</div><div class="tp">Pasarelas de Amazon para cambiar de dirección [T]; los rangos publicados son compatibles, medición propia</div></div></div>
+<div class="mcol" data-col><h5>Descubrimiento <i>2</i></h5>
+<div class="tq" data-s="descubrimiento t1087.004 account discovery: cloud account comprobación de cuentas por teams [t]"><div class="tid">T1087.004</div><div class="tn">Account Discovery: Cloud Account</div><div class="tp">Comprobación de cuentas por Teams [T]</div></div>
+<div class="tq" data-s="descubrimiento t1538 cloud service dashboard portal de azure [p]"><div class="tid">T1538</div><div class="tn">Cloud Service Dashboard</div><div class="tp">Portal de Azure [P]</div></div></div>
+<div class="mcol" data-col><h5>Acceso a credenciales <i>1</i></h5>
+<div class="tq" data-s="acceso a credenciales t1110.003 brute force: password spraying 32.825 intentos contra 5.714 cuentas [p]"><div class="tid">T1110.003</div><div class="tn">Brute Force: Password Spraying</div><div class="tp">32.825 intentos contra 5.714 cuentas [P]</div></div></div>
+<div class="mcol" data-col><h5>Acceso inicial <i>1</i></h5>
+<div class="tq" data-s="acceso inicial t1078.004 valid accounts: cloud accounts siete cuentas de servicio [p]"><div class="tid">T1078.004</div><div class="tn">Valid Accounts: Cloud Accounts</div><div class="tp">Siete cuentas de servicio [P]</div></div></div>
+<div class="mcol" data-col><h5>Mando y control <i>1</i></h5>
+<div class="tq" data-s="mando y control t1090 proxy salida de vpn comercial en santiago [p]; ubicación, medición propia"><div class="tid">T1090</div><div class="tn">Proxy</div><div class="tp">Salida de VPN comercial en Santiago [P]; ubicación, medición propia</div></div></div>
+<div class="mcol" data-col><h5>Movimiento lateral <i>1</i></h5>
+<div class="tq" data-s="movimiento lateral t1021.007 remote services: cloud services azure, microsoft 365 y sharepoint con la misma cuenta [p]"><div class="tid">T1021.007</div><div class="tn">Remote Services: Cloud Services</div><div class="tp">Azure, Microsoft 365 y SharePoint con la misma cuenta [P]</div></div></div>
+<div class="mcol" data-col><h5>Recolección <i>4</i></h5>
+<div class="tq" data-s="recolección t1114.002 email collection: remote email collection acceso a office compatible con descarga automática [p]"><div class="tid">T1114.002</div><div class="tn">Email Collection: Remote Email Collection</div><div class="tp">Acceso a Office compatible con descarga automática [P]</div></div>
+<div class="tq" data-s="recolección t1213.002 data from information repositories: sharepoint sharepoint en una cuenta [p]"><div class="tid">T1213.002</div><div class="tn">Data from Information Repositories: Sharepoint</div><div class="tp">SharePoint en una cuenta [P]</div></div>
+<div class="tq" data-s="recolección t1213.005 data from information repositories: messaging applications conversaciones de teams [t]"><div class="tid">T1213.005</div><div class="tn">Data from Information Repositories: Messaging Applications</div><div class="tp">Conversaciones de Teams [T]</div></div>
+<div class="tq" data-s="recolección t1530 data from cloud storage onedrive en varias cuentas [p]"><div class="tid">T1530</div><div class="tn">Data from Cloud Storage</div><div class="tp">OneDrive en varias cuentas [P]</div></div></div></div>
+<p class="rv">La herramienta puede también <strong>sustituir archivos de OneDrive por versiones maliciosas</strong>. No consta que lo hiciera aquí, pero quien limpie una de estas cuentas debe revisar el historial de versiones.</p>
+</section>
+<div class="level lv-x rv" id="nivel-x"><div class="kicker">Nivel 04</div><h2>Técnico</h2></div>
+<section id="x-1-la-direccion-alemana-esta-en-santiago" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-1</span><div><h2>La dirección «alemana» está en Santiago</h2><p>Medición propia del 01-01-2027 sobre <code>149.88.104[.]19</code>. <strong>No se contactó con ella.</strong></p></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Fuente</th><th>Qué dice</th></tr></thead><tbody>
+<tr style="background:rgba(247,164,0,.05)"><td>Lista de ubicaciones que publica el propio operador, Datacamp</td><td>El bloque <code>149.88.104[.]0/24</code> está en <strong>Santiago</strong>, Región Metropolitana</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td>Nombre del bloque en el registro, desde el 05-12-2023</td><td><code>CDNEXT-SCL-CG</code>. SCL es el código del aeropuerto de <strong>Santiago</strong></td></tr>
+<tr><td>MaxMind, ipinfo, ip-api, ipwho.is y AbuseIPDB</td><td><strong>Chile</strong>, cinco de cinco</td></tr>
+<tr style="background:rgba(247,164,0,.05)"><td>Shodan</td><td>622 respuestas en el bloque, todas en <strong>Santiago</strong></td></tr>
+<tr><td>Ficha del bloque mayor en el servidor del revendedor</td><td>Oficina en Fráncfort, <strong>Alemania</strong></td></tr></tbody></table></div>
+<p class="rv"><strong>De la última fila sale el error</strong>: es la dirección postal de la empresa, no la del equipo.</p>
+<p class="rv">La medición es de enero y la campaña de agosto. El nombre del bloque, fijado en 2023, hace poco probable un traslado entre medias, pero no lo excluye.</p>
+<p class="rv"><strong>La dirección es compartida, y eso limita su valor.</strong> AbuseIPDB recoge ataques automáticos desde ella los días 10 y 11 de agosto, antes de que cayera ninguna cuenta. Pueden ser de otro cliente de la misma VPN. Encontrarla en un registro es motivo para mirar, no para concluir.</p>
+</section>
+<section id="x-2-los-rangos-de-amazon-mejor-acotados" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-2</span><div><h2>Los rangos de Amazon, mejor acotados</h2><p>Proofpoint publica tres rangos, uno de ellos con 65.536 direcciones. <strong>Bloquearlos cortaría servicios legítimos.</strong> Cotejados con la lista oficial de Amazon del 01-01-2027:</p></div></div><ul class="rv"><li>Los tres pertenecen a <strong>una sola región</strong>, la del norte de California (<code>us-west-1</code>). La herramienta puede rotar entre regiones; lo publicado no muestra esa rotación.</li><li>Dentro de ellos hay <strong>diez bloques asignados a API Gateway</strong>, el servicio que usa la herramienta para cambiar de dirección. Suman 2.112 direcciones.</li><li>La dirección del acceso documentado, <code>3.101.157[.]240</code>, <strong>está en uno de esos diez</strong>.</li></ul>
+<p class="rv">Un empleado no inicia sesión desde una pasarela de Amazon. <strong>Como señal de alerta, el servicio es mucho más preciso que el rango</strong>, y vale también si el atacante cambia de región: Amazon publica la lista completa y actualizada.</p>
+</section>
+<section id="x-3-logica-de-deteccion" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-3</span><div><h2>Lógica de detección</h2></div></div>
+<div class="det d-crit rv"><div class="dh"><span class="did">D-1</span><span class="dn">Cuenta dormida que despierta</span><span class="pill p-amber">CRÍTICO</span></div>
+<pre><code>SigninLogs | where ResultType == 0
+| join kind=leftanti (SigninLogs | where TimeGenerated between (ago(120d) .. ago(1d)) | where ResultType == 0
+    | distinct UserPrincipalName) on UserPrincipalName
+| where TimeGenerated &gt; ago(1d)</code></pre><div class="act">Descartar altas recientes. <strong>Es la regla que sobrevive a un cambio de herramienta.</strong> Exige 120 días de registros en el área de trabajo.</div></div>
+<div class="det d-crit rv"><div class="dh"><span class="did">D-2</span><span class="dn">La firma de TeamFiltration</span><span class="pill p-amber">CRÍTICO</span></div>
+<pre><code>union SigninLogs, AADNonInteractiveUserSignInLogs
+| where UserAgent has &quot;Teams/1.3.00.30866&quot; and UserAgent has &quot;Electron/8.5.1&quot;
+| summarize intentos=count(), cuentas=dcount(UserPrincipalName), exitos=countif(tostring(ResultType)==&quot;0&quot;) by bin(TimeGenerated,1d)</code></pre><div class="act">Ejecutar hacia atrás desde el 01-07-2026. Cualquier éxito es un incidente. Que no haya resultados <strong>no descarta nada</strong>: el valor se cambia en la configuración.</div></div>
+<div class="det d-high rv"><div class="dh"><span class="did">D-3</span><span class="dn">Inicio de sesión desde una pasarela de Amazon</span><span class="pill p-sky">ALTO</span></div>
+<pre><code>SigninLogs | where ipv4_is_in_any_range(IPAddress, &lt;bloques API_GATEWAY de ip-ranges.json&gt;)</code></pre><div class="act">Actualizar la lista a diario. Excluir integraciones propias conocidas.</div></div>
+<div class="det d-high rv"><div class="dh"><span class="did">D-4</span><span class="dn">Segundo factor registrado en una cuenta sin dueño</span><span class="pill p-sky">ALTO</span></div>
+<pre><code>AuditLogs | where OperationName has_any (&quot;registered security info&quot;,&quot;Update user&quot;)
+| where tostring(TargetResources[0].userPrincipalName) in (&lt;cuentas de servicio&gt;)</code></pre><div class="act">Borrar el método, cerrar sesiones y revisar todo lo que hizo la cuenta.</div></div>
+<div class="det d-med rv"><div class="dh"><span class="did">D-5</span><span class="dn">Salto de red en menos de dos minutos</span><span class="pill p-grey">MEDIO</span></div>
+<pre><code>misma cuenta: éxito desde AS de Amazon Y cualquier intento desde otro AS EN 120 s</code></pre><div class="act">Aplicar también a la red privada: en este caso el rechazo allí fue la señal más clara.</div></div>
+<div class="note gap rv"><div class="t">⬛ Son plantillas sin probar contra datos reales</div><p>Validar nombres de tabla y columnas en cada entorno.</p></div>
+</section>
+<section id="x-4-si-se-encuentra-una-cuenta-afectada" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">X-4</span><div><h2>Si se encuentra una cuenta afectada</h2></div></div><ol class="rv"><li><strong>Deshabilitarla</strong>, no sólo cambiar la contraseña.</li><li>Cerrar sesiones y permisos emitidos.</li><li><strong>Borrar los métodos de autenticación</strong> y comprobar cuándo se añadió cada uno.</li><li>Revisar aplicaciones autorizadas, reglas de correo y versiones de archivos de OneDrive.</li><li>Buscar <strong>otras cuentas creadas por el mismo proceso</strong>: si comparten contraseña, comparten riesgo.</li></ol>
+</section>
+<section id="14-brechas-de-inteligencia-y-requisitos-de-coleccion" class="wrap"><div class="sec-head rv"><span class="sec-num" style="color:var(--amber)">14</span><div><h2>Brechas de inteligencia y requisitos de colección</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Id</th><th>Brecha</th><th>Efecto</th><th>Cómo se cierra</th><th>Prioridad</th></tr></thead><tbody>
+<tr><td><strong>G-1</strong></td><td>Quién opera</td><td><code>KJ-7</code></td><td>Segunda fuente o investigación penal</td><td><span class="pill p-sky">Media</span></td></tr>
+<tr><td><strong>G-2</strong></td><td>Qué hizo con los accesos</td><td><code>KJ-7</code></td><td>Vigilar ventas de accesos y filtraciones del sector</td><td><span class="pill p-amber">Alta</span></td></tr>
+<tr><td><strong>G-3</strong></td><td>Actividad después del 16-08-2026</td><td><code>KJ-8</code></td><td>Regla <code>D-2</code> en organizaciones chilenas</td><td><span class="pill p-amber">Alta</span></td></tr>
+<tr><td><strong>G-4</strong></td><td>Si las organizaciones fueron avisadas</td><td><code>KJ-1</code></td><td>Consulta a la ANCI</td><td><span class="pill p-amber">Alta</span></td></tr>
+<tr><td><strong>G-5</strong></td><td>Si registró un segundo factor</td><td><code>KJ-4</code></td><td>Registro de auditoría de la víctima</td><td><span class="pill p-amber">Alta</span></td></tr>
+<tr><td><strong>G-6</strong></td><td>Ubicación de la dirección en agosto</td><td><code>KJ-3</code></td><td>Histórico de geolocalización</td><td><span class="pill p-grey">Baja</span></td></tr></tbody></table></div>
+<p class="rv"><strong>Disparadores de reevaluación.</strong> <code>I-1</code>: nueva oleada contra Chile. <code>I-2</code>: incidente público de comercio o banca con entrada por cuenta de servicio. <code>I-3</code>: aviso oficial. <code>I-4</code>: atribución por cualquier proveedor. <code>I-5</code>: aparición de la misma dirección en otro caso.</p>
+</section>
+<div class="level  rv" id="nivel-an" style="--lv:var(--ink-3);--lv-soft:rgba(130,148,184,.12)"><h2>Anexos</h2></div>
+<section id="anexo-a-indicadores" class="wrap"><div class="sec-head rv"><div><h2>Anexo A — Indicadores</h2></div></div>
+<div class="attck-bar rv"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="iocSearch" type="search" placeholder="Filtrar indicadores…" autocomplete="off"></label><span class="count" id="iocCount"></span></div>
+<div class="card rv" style="padding:0">
+<div class="ioc-row" data-s="useragent mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) teams/1.3.00.30866 chrome/80.0.3987.165 electron/8.5.1 safari/537.36 valor fijo de teamfiltration. identifica la herramienta, no al actor · alta · 180 días alerta y retrohunt desde 2026-07-01"><span class="ty">useragent</span><span class="vv">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Teams/1.3.00.30866 Chrome/80.0.3987.165 Electron/8.5.1 Safari/537.36<em>Valor fijo de TeamFiltration. Identifica la herramienta, no al actor · Alta · 180 días</em></span><span class="pill p-grey">Alerta y retrohunt desde 2026-07-01</span></div>
+<div class="ioc-row" data-s="artefacto 149.88.104[.]19 salida de vpn comercial en santiago, usada tras el acceso. proofpoint la sitúa en alemania. compartida con usuarios ajenos · media · 30 días retrohunt de 2026-07-21 a 2026-08-31. nunca bloqueo"><span class="ty">artefacto</span><span class="vv">149.88.104[.]19<em>Salida de VPN comercial en Santiago, usada tras el acceso. Proofpoint la sitúa en Alemania. Compartida con usuarios ajenos · Media · 30 días</em></span><span class="pill p-grey">Retrohunt de 2026-07-21 a 2026-08-31. NUNCA bloqueo</span></div>
+<div class="ioc-row" data-s="artefacto 3.101.157[.]240 origen del acceso documentado. pasarela de amazon, de uso compartido · media · caducado retrohunt de 2026-08-13 a 2026-08-16. nunca bloqueo"><span class="ty">artefacto</span><span class="vv">3.101.157[.]240<em>Origen del acceso documentado. Pasarela de Amazon, de uso compartido · Media · Caducado</em></span><span class="pill p-grey">Retrohunt de 2026-08-13 a 2026-08-16. NUNCA bloqueo</span></div>
+<div class="ioc-row" data-s="servicio 3.101.0[.]0/16 rango de amazon publicado por proofpoint. contiene servicios ajenos · baja · caducado correlación con inicios de sesión. nunca bloqueo"><span class="ty">servicio</span><span class="vv">3.101.0[.]0/16<em>Rango de Amazon publicado por Proofpoint. Contiene servicios ajenos · Baja · Caducado</em></span><span class="pill p-mint">Correlación con inicios de sesión. NUNCA bloqueo</span></div>
+<div class="ioc-row" data-s="servicio 18.144.76[.]0/24 rango de amazon publicado por proofpoint · baja · caducado correlación con inicios de sesión. nunca bloqueo"><span class="ty">servicio</span><span class="vv">18.144.76[.]0/24<em>Rango de Amazon publicado por Proofpoint · Baja · Caducado</em></span><span class="pill p-mint">Correlación con inicios de sesión. NUNCA bloqueo</span></div>
+<div class="ioc-row" data-s="servicio 13.52.201[.]0/24 rango de amazon publicado por proofpoint, asignado entero a api gateway · media · caducado correlación con inicios de sesión. nunca bloqueo"><span class="ty">servicio</span><span class="vv">13.52.201[.]0/24<em>Rango de Amazon publicado por Proofpoint, asignado entero a API Gateway · Media · Caducado</em></span><span class="pill p-mint">Correlación con inicios de sesión. NUNCA bloqueo</span></div></div>
+</section>
+<section id="anexo-b-fuentes-y-valoracion" class="wrap"><div class="sec-head rv"><div><h2>Anexo B — Fuentes y valoración</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Fuente</th><th>Disciplina</th><th>Fiab.</th><th>Cred.</th><th>Notas</th></tr></thead><tbody>
+<tr><td><strong>Proofpoint</strong>, «Spraying in the Andes», 22-09-2026, actualizada el 24, https://www.proofpoint.com/us/blog/threat-insight/Spraying-in-the-Andes-TeamFiltration-Returns</td><td>OSINT comercial · TECHINT</td><td><strong>B</strong></td><td><strong>2</strong></td><td>Leída en original. <strong>Única primaria.</strong> Ubicación de una dirección corregida (§X-1); dos cifras sin conciliar (§3.4)</td></tr>
+<tr><td><strong>Proofpoint</strong>, «Attackers Unleash TeamFiltration», 11-06-2025, https://www.proofpoint.com/us/blog/threat-insight/attackers-unleash-teamfiltration-account-takeover-campaign</td><td>OSINT comercial · TECHINT</td><td><strong>B</strong></td><td><strong>2</strong></td><td>Leída en original. Funcionamiento de la herramienta y campaña anterior</td></tr>
+<tr><td><strong>Medición propia</strong> — geolocalización y registro de la dirección, 01-01-2027</td><td>Propia</td><td><strong>A</strong></td><td><strong>1</strong></td><td>Base de <code>KJ-3</code></td></tr>
+<tr><td><strong>Datacamp</strong>, lista de ubicaciones, https://network.cdn77.com/geolocation-feed</td><td>Dato del operador</td><td><strong>A</strong></td><td><strong>2</strong></td><td>Lo declara quien opera la red</td></tr>
+<tr><td><strong>Amazon</strong>, rangos de direcciones, 01-01-2027, https://ip-ranges.amazonaws.com/ip-ranges.json</td><td>Dato del operador</td><td><strong>A</strong></td><td><strong>1</strong></td><td>Base de §X-2</td></tr>
+<tr><td><strong>AbuseIPDB</strong> y <strong>ThreatFox</strong>, 01-01-2027</td><td>Telemetría comunitaria</td><td><strong>C</strong></td><td><strong>3</strong></td><td>Denuncias sobre la dirección; ThreatFox no la conoce</td></tr>
+<tr><td><strong>Dark Reading</strong> y una decena de notas, 09-2026</td><td>OSINT</td><td><strong>C</strong></td><td><strong>3</strong></td><td>Repiten a Proofpoint. Dark Reading rechazó la lectura. No cuentan como corroboración</td></tr></tbody></table></div>
+</section>
+<section id="anexo-c-lo-que-no-se-publica-y-por-que" class="wrap"><div class="sec-head rv"><div><h2>Anexo C — Lo que no se publica, y por qué</h2></div></div><ul class="rv"><li><strong>Los nombres de las organizaciones atacadas.</strong> Ninguna lo ha reconocido en lo que se ha podido leer.</li><li><strong>Los identificadores de aplicación que lista Proofpoint.</strong> Son los de Teams, Office o SharePoint, iguales en todo el mundo: como indicador no distinguen nada.</li></ul>
+</section>
+<section id="anexo-d-como-comprobar-donde-esta-una-direccion" class="wrap"><div class="sec-head rv"><div><h2>Anexo D — Cómo comprobar dónde está una dirección</h2><p>«País de la dirección» puede significar tres cosas distintas, y sólo una sirve para decidir:</p></div></div><ol class="rv"><li><strong>Dónde está registrada la empresa.</strong> Es lo que dan muchas fichas. No dice dónde está el equipo.</li><li><strong>Dónde declara el operador que está el bloque.</strong> Muchas redes publican una lista de ubicaciones; su enlace figura en el registro.</li><li><strong>Dónde la sitúan los servicios de geolocalización.</strong> Conviene mirar más de uno, sabiendo que suelen copiar la lista anterior.</li></ol>
+<p class="rv">Si 1 contradice a 2 y 3, <strong>valen 2 y 3</strong>. Y una pista barata: los nombres de bloque suelen llevar códigos de aeropuerto.</p>
+</section>
+<section id="anexo-g-control-de-cambios" class="wrap"><div class="sec-head rv"><div><h2>Anexo G — Control de cambios</h2></div></div>
+<div class="tw rv"><table><thead>
+<tr><th>Versión</th><th>Fecha</th><th>Cambio</th><th>Autor</th></tr></thead><tbody>
+<tr><td><strong>1.0</strong></td><td><strong>2027-01-01</strong></td><td>Primera emisión. Ocho juicios. Corrige la ubicación de la dirección usada tras el acceso, de Alemania a Santiago, y con ella la utilidad de filtrar por país; señala el posible registro de un segundo factor ajeno y acota los rangos de Amazon</td><td>Célula CTI</td></tr></tbody></table></div>
+<p class="rv"><em>Fin de <code>CTI-2027-080</code> v1.0. <code>TLP:CLEAR</code> · <code>PAP:WHITE</code>.</em></p>
+</section>
+<footer class="wrap"><div class="fg"><div><strong style="color:var(--ink-2)">CTI-2027-080 · v1.0 · 2027-01-01</strong> · caduca 2027-04-01</div><div style="display:flex;gap:8px;align-items:center"><span class="tlp">TLP:CLEAR</span><span class="pap">PAP:WHITE</span></div></div><p style="margin:14px 0 0;font-size:12.6px;max-width:74ch">Una sola fuente primaria, Proofpoint, leída en original. Las organizaciones chilenas atacadas NO se nombran: Proofpoint no lo hace y los nombres que circulan en medios secundarios no se han podido comprobar. La ubicación de la dirección usada tras el acceso es medición propia del 01-01-2027 y corrige a la fuente. Los rangos de Amazon NO deben bloquearse.</p></footer>
+<div class="fab" id="toTop" title="Volver arriba" role="button" tabindex="0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+</main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $  = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in"); animateIn(e.target); io.unobserve(e.target);
+    });
+  },{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  $$(".rv").forEach(function(el){io.observe(el);});
+
+  function animateIn(root){
+    $$(".gauge",root).concat(root.classList&&root.classList.contains("gauge")?[root]:[]).forEach(function(g){
+      var p = Math.max(0,Math.min(100, parseFloat(g.getAttribute("data-p"))||0));
+      var bar = $(".track i",g); if(bar) setTimeout(function(){bar.style.width = p+"%";},60);
+    });
+    $$("[data-bars] i[data-w]",root).forEach(function(i,k){
+      setTimeout(function(){ i.style.width = i.getAttribute("data-w")+"%"; }, 40+k*55);
+    });
+    $$("[data-count]",root).forEach(countUp);
+  }
+
+  function countUp(el){
+    if(el.dataset.done) return; el.dataset.done="1";
+    var target = parseFloat(el.getAttribute("data-count"))||0;
+    var suf = el.querySelector("small"); var sufHTML = suf ? suf.outerHTML : "";
+    if(reduce){ el.innerHTML = target.toLocaleString("es-CL")+sufHTML; return; }
+    var dur = 1100, t0 = performance.now();
+    (function step(t){
+      var k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3);
+      el.innerHTML = Math.round(target*e).toLocaleString("es-CL")+sufHTML;
+      if(k<1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  var prog = $("#prog"), fab = $("#toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(prog) prog.style.width = (h>0 ? (window.scrollY/h)*100 : 0).toFixed(2)+"%";
+    if(fab) fab.classList.toggle("show", window.scrollY > 700);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  if(fab){
+    var up=function(){ window.scrollTo({top:0,behavior: reduce?"auto":"smooth"}); };
+    fab.addEventListener("click", up);
+    fab.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();up();} });
+  }
+
+  var links = $$("nav.toc a"), map = {};
+  links.forEach(function(a){
+    var s = document.getElementById(a.getAttribute("href").slice(1));
+    if(s) map[s.id] = a;
+  });
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting || !map[e.target.id]) return;
+      links.forEach(function(l){l.classList.remove("on");});
+      map[e.target.id].classList.add("on");
+    });
+  },{rootMargin:"-88px 0px -72% 0px",threshold:0});
+  Object.keys(map).forEach(function(k){ spy.observe(document.getElementById(k)); });
+
+  var toc = $("#toc"), toggle = $("#navToggle"), scrim = null;
+  function closeNav(){ if(toc && toggle && toc.classList.contains("open") && toc.contains(document.activeElement)) toggle.focus(); if(toc) toc.classList.remove("open"); if(toggle) toggle.setAttribute("aria-expanded","false"); if(scrim){scrim.remove(); scrim=null;} }
+  if(toggle) toggle.setAttribute("aria-expanded","false");
+  if(toggle) toggle.addEventListener("click", function(){
+    if(toc.classList.contains("open")) return closeNav();
+    toc.classList.add("open"); toggle.setAttribute("aria-expanded","true");
+    scrim = document.createElement("div"); scrim.className="scrim";
+    scrim.addEventListener("click", closeNav); document.body.appendChild(scrim);
+  });
+  links.forEach(function(a){ a.addEventListener("click", function(){ if(window.innerWidth<=1080) closeNav(); }); });
+
+  /* escena 3D de portada */
+  (function(){
+    var scene = $("#scene"), host = $("#hero3d"); if(!scene||!host) return;
+    var planes = [$("#plane1"),$("#plane2"),$("#plane3")], G=5, nodes=[];
+    planes.forEach(function(pl,pi){
+      for(var r=0;r<G;r++) for(var c=0;c<G;c++){
+        if(pi===0 && (r+c)%2===1) continue;
+        if(pi===2 && (r%2===1||c%2===1)) continue;
+        var n=document.createElement("i"); n.className="node host";
+        n.style.left=(12+c*19)+"%"; n.style.top=(12+r*19)+"%";
+        pl.appendChild(n); nodes.push({el:n,p:pi,r:r,c:c,on:false});
+      }
+    });
+    function neighbours(n){
+      return nodes.filter(function(m){
+        if(m.on) return false;
+        var dp=Math.abs(m.p-n.p), dr=Math.abs(m.r-n.r), dc=Math.abs(m.c-n.c);
+        if(dp===0) return dr+dc<=2 && dr+dc>0;
+        if(dp===1) return dr<=2 && dc<=2;
+        return false;
+      });
+    }
+    /* Se detiene sola a los cinco segundos: lo que se mueve más tiempo exige un
+       control para pararlo (WCAG 2.2.2) y aquí es sólo adorno. */
+    var queue=[], fin=performance.now()+4800;
+    function seed(){
+      nodes.forEach(function(n){n.on=false;n.el.className="node host";});
+      queue=[];
+      var start=nodes.filter(function(n){return n.p===0;});
+      var s=start[Math.floor(Math.random()*start.length)];
+      s.on=true; s.el.className="node seed"; queue.push(s); step();
+    }
+    function step(){
+      if(reduce || performance.now()>fin) return;
+      setTimeout(function(){
+        if(!queue.length){ setTimeout(seed,1600); return; }
+        var batch=queue.splice(0,2), next=[];
+        batch.forEach(function(n){
+          neighbours(n).slice(0,3).forEach(function(m){
+            if(m.on) return; m.on=true; m.el.className="node hit"; next.push(m);
+          });
+        });
+        queue=queue.concat(next); step();
+      },220);
+    }
+    if(!reduce) seed(); else nodes.forEach(function(n,i){ if(i%3===0) n.el.className="node hit"; });
+    drag(host, scene, 58, -34, 24, 80);
+  })();
+
+  /* pirámide 3D, alimentada por data-* */
+  (function(){
+    var pyr=$("#pyr"), inner=$("#pyrIn"); if(!pyr||!inner) return;
+    var slabs=$$(".slab",inner), infoEl=$("#pyrInfo");
+    function darken(hex,f){
+      var n=parseInt(hex.slice(1),16);
+      return "rgb("+Math.round(((n>>16)&255)*f)+","+Math.round(((n>>8)&255)*f)+","+Math.round((n&255)*f)+")";
+    }
+    slabs.forEach(function(s){
+      var col=s.style.getPropertyValue("--col").trim();
+      s.style.width=s.style.getPropertyValue("--w").trim();
+      s.style.height=s.style.getPropertyValue("--d").trim();
+      s.style.background="linear-gradient(135deg,"+col+","+darken(col,.78)+")";
+      s.style.transform="translate(-50%,-50%) translateZ("+s.style.getPropertyValue("--z").trim()+")";
+      var side=darken(col,.5), sh=[];
+      for(var i=1;i<=13;i++) sh.push("0 "+i+"px 0 "+side);
+      sh.push("0 22px 34px -12px rgba(0,0,0,.75)");
+      s.style.boxShadow=sh.join(",");
+    });
+    function select(i){
+      slabs.forEach(function(s){ var a=+s.getAttribute("data-i")===i; s.classList.toggle("act", a); s.setAttribute("aria-pressed", a); });
+      var s=slabs.filter(function(x){return +x.getAttribute("data-i")===i;})[0]; if(!s) return;
+      infoEl.style.setProperty("--pc", s.style.getPropertyValue("--col").trim());
+      $("#pyrLv").textContent = s.getAttribute("data-lv")||"";
+      $("#pyrTitle").textContent = s.getAttribute("data-t")||"";
+      $("#pyrBody").innerHTML = s.getAttribute("data-b")||"";
+      var src=$("#pyrSrc"); if(src) src.innerHTML = s.getAttribute("data-s")||"";
+    }
+    slabs.forEach(function(s){
+      pulsable(s, function(){ select(+s.getAttribute("data-i")); });
+    });
+    if(slabs.length) select(slabs.length-1);
+    drag(pyr, inner, 64, 0, 20, 84);
+  })();
+
+  /* lo que responde al ratón sin ser un botón, que responda al teclado */
+  function pulsable(el, f){
+    el.setAttribute("role","button"); el.tabIndex=0;
+    el.addEventListener("click", f);
+    el.addEventListener("keydown", function(e){
+      if(e.target===el && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); f(); }
+    });
+  }
+
+  /* tablas y código que se desplazan: alcanzables con el teclado, y sólo
+     mientras de verdad se desplazan */
+  function desplazables(){
+    $$(".tw, pre").forEach(function(el){
+      if(el.scrollWidth>el.clientWidth || el.scrollHeight>el.clientHeight+1){
+        el.tabIndex=0; el.setAttribute("role","group");
+        el.setAttribute("aria-label", el.tagName==="PRE"?"Código desplazable":"Tabla desplazable");
+      } else if(el.hasAttribute("tabindex")){
+        el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-label");
+      }
+    });
+  }
+  window.addEventListener("resize", desplazables); desplazables();
+
+  /* rotación por arrastre, compartida */
+  function drag(host, target, rx0, rz0, minX, maxX){
+    var rx=rx0, rz=rz0, on=false, sx=0, sy=0;
+    function apply(){ target.style.transform="rotateX("+rx+"deg) rotateZ("+rz+"deg)"; }
+    function pt(e){ var t=e.touches&&e.touches[0]; return {x:t?t.clientX:e.clientX, y:t?t.clientY:e.clientY}; }
+    function down(e){ on=true; var p=pt(e); sx=p.x; sy=p.y; target.style.transition="none"; }
+    function move(e){
+      if(!on) return; var p=pt(e);
+      rz += (p.x-sx)*0.44; rx = Math.max(minX, Math.min(maxX, rx-(p.y-sy)*0.3));
+      sx=p.x; sy=p.y; apply();
+      if(e.type==="touchmove" && e.cancelable) e.preventDefault();
+    }
+    function up(){ on=false; target.style.transition=""; }
+    host.addEventListener("mousedown",down);
+    host.addEventListener("touchstart",down,{passive:true});
+    window.addEventListener("mousemove",move);
+    window.addEventListener("touchmove",move,{passive:false});
+    window.addEventListener("mouseup",up);
+    window.addEventListener("touchend",up);
+    apply();
+  }
+
+  /* cronologías con filtros */
+  $$(".tlfilter").forEach(function(bar){
+    var tl = document.getElementById(bar.getAttribute("data-for")); if(!tl) return;
+    var evs = $$(".ev", tl);
+    $$("[data-tl]", bar).forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.classList.contains("on"));
+      btn.addEventListener("click", function(){
+        var k = btn.getAttribute("data-tl");
+        $$("[data-tl]", bar).forEach(function(b){ b.classList.remove("on","a"); b.setAttribute("aria-pressed","false"); });
+        btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
+        if(k!=="all" && k!=="gl") btn.classList.add("a");
+        evs.forEach(function(ev){
+          var keys=(ev.getAttribute("data-k")||"").split(" ");
+          ev.hidden = !(k==="all" || keys.indexOf(k)>=0);
+        });
+      });
+    });
+  });
+
+  /* buscadores */
+  function wire(inputId, counterId, itemSel, groupSel, noun){
+    var input=$("#"+inputId); if(!input) return;
+    var items=$$(itemSel), groups=groupSel?$$(groupSel):[], counter=$("#"+counterId);
+    if(counter) counter.setAttribute("role","status");
+    function run(){
+      var q=input.value.trim().toLowerCase(), shown=0;
+      items.forEach(function(t){
+        var hay=((t.getAttribute("data-s")||"")+" "+t.textContent).toLowerCase();
+        var ok = !q || hay.indexOf(q)>=0; t.hidden=!ok; if(ok) shown++;
+      });
+      groups.forEach(function(g){ g.hidden = $$(itemSel,g).every(function(t){return t.hidden;}); });
+      if(counter) counter.textContent = shown+" de "+items.length+" "+noun;
+    }
+    input.addEventListener("input", run); run();
+  }
+  wire("attckSearch","attckCount",".tq","[data-col]","técnicas");
+  wire("iocSearch","iocCount",".ioc-row",null,"indicadores");
+
+  $$(".ioc-row .vv").forEach(function(v){
+    v.style.cursor="copy"; v.title="Pulsa para copiar";
+    pulsable(v, function(){
+      var txt = v.childNodes[0] ? v.childNodes[0].textContent.trim() : v.textContent.trim();
+      copy(txt, function(ok){
+        var old=v.style.color; v.style.color= ok?"#4db99c":"#f7a400";
+        setTimeout(function(){ v.style.color=old; },700);
+      });
+    });
+  });
+
+  $$(".acc > button").forEach(function(b){
+    b.setAttribute("aria-expanded", b.parentElement.classList.contains("open"));
+    b.addEventListener("click", function(){ b.setAttribute("aria-expanded", b.parentElement.classList.toggle("open")); });
+  });
+
+  $$(".stage").forEach(function(s){
+    s.addEventListener("click", function(){
+      var on=s.classList.contains("fixed");
+      $$(".stage").forEach(function(o){ o.classList.remove("fixed"); });
+      if(!on) s.classList.add("fixed");
+    });
+  });
+
+  function copy(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){cb(true);},function(){cb(false);}); return;
+    }
+    try{
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); cb(true);
+    }catch(e){ cb(false); }
+  }
+  $$(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var wrap=btn.closest(".codewrap"), pre=wrap?wrap.querySelector("pre"):null; if(!pre) return;
+      copy(pre.innerText, function(ok){
+        btn.textContent = ok?"copiado ✓":"error"; btn.classList.toggle("ok",ok);
+        setTimeout(function(){ btn.textContent="copiar"; btn.classList.remove("ok"); },1500);
+      });
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    /* con modificador: una tecla suelta choca con el dictado por voz (WCAG 2.1.4) */
+    if((e.ctrlKey||e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase()==="k"){
+      var vis=$$(".search input").filter(function(i){
+        var r=i.getBoundingClientRect(); return r.top>0 && r.top<window.innerHeight;
+      });
+      if(vis.length){ e.preventDefault(); vis[0].focus(); }
+    }
+    if(e.key==="Escape") closeNav();
+  });
+})();
+</script>
+</body>
+</html>

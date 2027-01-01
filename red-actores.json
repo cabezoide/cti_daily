@@ -2962,6 +2962,98 @@
    "d": "Marca de cifrado con primeros rastros en abril de 2024. Comparte correo de contacto con un grupo sin nombre vinculado a su vez con SenSayQ",
    "a": "proveedor",
    "af": "Group-IB, 14-08-2024, que lo atribuye al mismo operador que BrainCipher. Una sola fuente"
+  },
+  {
+   "id": "storm2603",
+   "l": "Warlock · Storm-2603",
+   "t": "crimen",
+   "p": "cn",
+   "r": "CTI-2027-079",
+   "d": "Extorsión que entra por SharePoint y roba sus claves de firma. Cuatro víctimas en países hispanohablantes y lusófonos en 2026",
+   "a": "proveedor",
+   "af": "Microsoft, confianza moderada. Sophos no halló pruebas suficientes para corroborarlo"
+  },
+  {
+   "id": "chamelgang",
+   "l": "ChamelGang · CamoFei",
+   "t": "clúster",
+   "p": "cn",
+   "r": "CTI-2027-079",
+   "d": "Actividad anterior que Symantec une a Warlock",
+   "a": "proveedor",
+   "af": "Symantec. Microsoft no halló vínculos con otros actores chinos conocidos"
+  },
+  {
+   "id": "ak47c2",
+   "l": "AK47 C2",
+   "t": "herramienta",
+   "p": "-",
+   "r": "CTI-2027-079",
+   "d": "Programa de control propio de Warlock, con variantes HTTP y DNS",
+   "a": "-"
+  },
+  {
+   "id": "toolshell",
+   "l": "ToolShell · CVE-2025-53770 · y 3 más",
+   "t": "cve",
+   "p": "-",
+   "r": "CTI-2027-079",
+   "d": "Cuatro fallos de SharePoint Server explotados desde julio de 2025",
+   "a": "-"
+  },
+  {
+   "id": "k7rkscan",
+   "l": "K7RKScan · CVE-2025-1055",
+   "t": "cve",
+   "p": "-",
+   "r": "CTI-2027-079",
+   "d": "Controlador firmado y vulnerable que termina procesos protegidos",
+   "a": "-"
+  },
+  {
+   "id": "vscodetunnel",
+   "l": "VS Code Tunnel",
+   "t": "servicio",
+   "p": "-",
+   "r": "CTI-2027-079",
+   "d": "Función legítima de acceso remoto, instalada como servicio en servidores ajenos",
+   "a": "-"
+  },
+  {
+   "id": "condorfiltration",
+   "l": "UNK_CondorFiltration",
+   "t": "clúster",
+   "p": "-",
+   "r": "CTI-2027-080",
+   "d": "Probó contraseñas contra 5.714 cuentas de Microsoft 365, el 91,7 % chilenas. Entró en siete",
+   "a": "-"
+  },
+  {
+   "id": "sneakystrike",
+   "l": "UNK_SneakyStrike",
+   "t": "clúster",
+   "p": "-",
+   "r": "CTI-2027-080",
+   "d": "Campaña de 2024 y 2025 contra unas 80.000 cuentas, con la misma herramienta pública",
+   "a": "-"
+  },
+  {
+   "id": "teamfiltration",
+   "l": "TeamFiltration",
+   "t": "publica",
+   "p": "-",
+   "r": "CTI-2027-080",
+   "d": "Herramienta pública de pruebas sobre Microsoft 365: enumera, prueba contraseñas y descarga",
+   "a": "-"
+  },
+  {
+   "id": "awsapigateway",
+   "l": "Amazon API Gateway",
+   "t": "servicio",
+   "p": "-",
+   "r": "CTI-2027-080",
+   "d": "Servicio legítimo usado para cambiar de dirección en cada intento",
+   "a": "-"
   }
  ],
  "aristas": [
@@ -5040,6 +5132,72 @@
    "estateransomware",
    "solapa",
    "proveedor"
+  ],
+  [
+   "storm2603",
+   "chamelgang",
+   "solapa",
+   "inferido"
+  ],
+  [
+   "storm2603",
+   "ak47c2",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "storm2603",
+   "toolshell",
+   "explota",
+   "proveedor"
+  ],
+  [
+   "storm2603",
+   "k7rkscan",
+   "explota",
+   "proveedor"
+  ],
+  [
+   "dragonforceactor",
+   "k7rkscan",
+   "explota",
+   "proveedor"
+  ],
+  [
+   "storm2603",
+   "vscodetunnel",
+   "abusa",
+   "proveedor"
+  ],
+  [
+   "storm2603",
+   "s3",
+   "abusa",
+   "proveedor"
+  ],
+  [
+   "condorfiltration",
+   "teamfiltration",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "sneakystrike",
+   "teamfiltration",
+   "usa",
+   "proveedor"
+  ],
+  [
+   "condorfiltration",
+   "sneakystrike",
+   "noesalias",
+   "inferido"
+  ],
+  [
+   "condorfiltration",
+   "awsapigateway",
+   "abusa",
+   "propio"
   ]
  ],
  "_evidencia": {
