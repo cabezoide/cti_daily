@@ -2801,6 +2801,16 @@
    "af": "Capacidades declaradas por la fuente, que confirma cada controlador por su firma. Direcciones y bloques, por medición propia del 29-12-2026. No se ha encontrado ninguna publicación externa con este nombre."
   },
   {
+   "id": "kataru",
+   "l": "KATARU",
+   "t": "crimen",
+   "p": "-",
+   "r": "CTI-2026-044",
+   "d": "Red de bots para Linux, IoT y Android que ataca casi sólo a Brasil. El 31-12-2026 tenía siete controladores, uno de ellos en México. Entra por Telnet con contraseñas débiles.",
+   "a": "-",
+   "af": "Actividad y controladores, por medición propia del 31-12-2026. La entrada por Telnet es de Nozomi Networks, sobre una sola muestra; la fuente de la medición declara propagación por ADB."
+  },
+  {
    "id": "silentpayout",
    "l": "Silent Payout",
    "t": "crimen",
