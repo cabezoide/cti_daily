@@ -2531,9 +2531,9 @@
    "t": "crimen",
    "p": "-",
    "r": "CTI-2026-044",
-   "d": "Familia de DDoS con terminal interactiva y actualización de ejecutables. Tercera por volumen de eventos del ecosistema, y la única con mando y control alojado en Chile en dos observaciones distintas",
+   "d": "Familia de DDoS con consola remota. Tercera por volumen de eventos del ecosistema. Tuvo mando y control alojado en Chile en noviembre de 2026. Oculta en el DNS la dirección real de su servidor, y en octubre se usó en intentos contra servidores PHP.",
    "a": "-",
-   "af": "Capacidades declaradas por la matriz de la fuente; dos direcciones en el prefijo de Santiago del proveedor confirmadas por medición propia y por el geofeed del operador el 24-11-2026"
+   "af": "Alojamiento en Santiago, por medición propia y geofeed del operador (24-11-2026). El truco del DNS, por Nokia Deepfield; los intentos contra PHP, por Sophos y Arctic Wolf, sin instalación demostrada."
   },
   {
    "id": "leet1337",
